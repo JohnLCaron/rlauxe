@@ -75,7 +75,7 @@ data class ActivityReport(
                         rowno++ // skip the header
 
                         val results = mutableListOf<ActivityReport>()
-                        while (rowno < sheet.getLastRowNum()) {
+                        while (rowno <= sheet.getLastRowNum()) {
                             val cellValues = sheet.getRow(rowno).toList()
                             // println(cellValues)
                             if (cellValues.size >= 15) {

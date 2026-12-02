@@ -44,8 +44,8 @@ class CompareContestInput {
 
     @Test
     fun compareGeneralCountyRound() {
-        val countyRound1 = readColoradoContestRoundCsv(input1.contestRoundFile)
-        val countyRound2 = readColoradoContestRoundCsv(input2.contestRoundFile)
+        val countyRound1 = readColoradoContestRoundCsv(input1.contestRoundFile())
+        val countyRound2 = readColoradoContestRoundCsv(input2.contestRoundFile())
 
         println("compare contestRound contest names")
         compareLists(
@@ -56,8 +56,8 @@ class CompareContestInput {
 
     @Test
     fun compareMvrContests() {
-        val mvr1 = readContestComparisonCsv(input1.mvrComparisonFile)
-        val mvr2 = readContestComparisonCsv(input2.mvrComparisonFile)
+        val mvr1 = readContestComparisonCsv(input1.mvrComparisonFile())
+        val mvr2 = readContestComparisonCsv(input2.mvrComparisonFile())
 
         println("compare mvr county names")
         compareLists(

@@ -19,6 +19,7 @@ private val logger = KotlinLogging.logger("ContestMvrMergedInfo")
 data class CountyMvrComparison(val county: String) {
     val mvrs = mutableListOf<MvrMergedComparison>() // allows duplicates for sequence chanking
     val mvrMap = mutableMapOf<Int, MvrMergedComparison>()   // dbid -> MvrMergedInfo
+    var missing = mutableSetOf<Int>()
 
     fun addActivity(activity: ActivityReport, auditReason: AuditReason) {
         val mvr = MvrMergedComparison(
@@ -50,8 +51,13 @@ data class CountyMvrComparison(val county: String) {
         val mvr = mvrMap[line.cvr_id]
         if (mvr != null) {
             mvr.lines.add(line)
-        }  else
-            logger.warn {"dont have line.cvr_id ${line.cvr_id}"}
+        }  else {
+            if (county == "Bent")
+                print("")
+            if (missing.add(line.cvr_id))
+                logger.warn { "dont have line.cvr_id ${line.cvr_id} for county $county ${missing.size} / ${mvrMap.size} " }
+            // throw RuntimeException()
+        }
     }
 }
 
@@ -172,8 +178,8 @@ class ContestMvrComparisons(val stateInput: StatewideInput, minfos: List<Contest
         }
 
         // Results add prn, seq, mult to the Mvrs
-        if (stateInput.resultsReportFile != null) {
-            val results = ResultsReport.readFromFile(stateInput.resultsReportFile!!)
+        if (stateInput.resultsReportFile() != null) {
+            val results = ResultsReport.readFromFile(stateInput.resultsReportFile()!!)
             results.forEach { (contestName, resultsList) ->
                 resultsList.forEach { result ->
                     if (!stateInput.skipCounties(result.county)) {
@@ -194,7 +200,7 @@ class ContestMvrComparisons(val stateInput: StatewideInput, minfos: List<Contest
         }
 
         // process comparison lines
-        val lines: List<MvrComparison> = MvrComparison.readFromFile(stateInput.mvrComparisonFile)
+        val lines: List<MvrComparison> = MvrComparison.readFromFile(stateInput.mvrComparisonFile())
         lines.forEach { line ->
             val ccname = stateInput.convertContestName("MvrComparison", line.contest_name) // TODO convert in MvrComparison?
             if (ccname != null) {

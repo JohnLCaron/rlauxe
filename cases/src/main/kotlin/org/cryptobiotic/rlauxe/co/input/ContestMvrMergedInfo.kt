@@ -187,8 +187,8 @@ class ContestMvrMergedInfos(val stateInput: StatewideInput, minfos: List<Contest
         }
 
         // Results add prn, seq, mult to the Mvrs
-        if (stateInput.resultsReportFile != null) {
-            val results = ResultsReport.readFromFile(stateInput.resultsReportFile!!)
+        if (stateInput.resultsReportFile() != null) {
+            val results = ResultsReport.readFromFile(stateInput.resultsReportFile()!!)
             results.forEach { (contestName, resultsList) ->
                 val mcontest = mcontests[contestName]!!
                 mcontest.addResults(resultsList)
@@ -197,8 +197,8 @@ class ContestMvrMergedInfos(val stateInput: StatewideInput, minfos: List<Contest
         }
 
         // add contest tabs
-        if (withTabs && (stateInput.tabulateCountyFile() != null)) {
-            val countyTabs = TabulateCounty.readFromFile(stateInput.tabulateCountyFile()!!, stateInput )
+        if (withTabs) {
+            val countyTabs = TabulateCounty.readFromFile(stateInput.tabulateCountyFile, stateInput )
             val contestTabs = TabulateContest.fromTabulateCounty(countyTabs)
             contestTabs.values.forEach { contestTab ->
                 val mcontest = mcontests[contestTab.contestName]!!
@@ -208,7 +208,7 @@ class ContestMvrMergedInfos(val stateInput: StatewideInput, minfos: List<Contest
 
         // add comparison lines
         if (withLines) {
-            val linesById: Map<Int, List<MvrComparison>> = MvrComparison.readFromFile(stateInput.mvrComparisonFile).groupBy { it.cvr_id }
+            val linesById: Map<Int, List<MvrComparison>> = MvrComparison.readFromFile(stateInput.mvrComparisonFile()).groupBy { it.cvr_id }
             mcontests.values.forEach { mcontest ->
                 mcontest.mvrs.forEach { mvr ->
                     mvr.lines = linesById[mvr.dbId]

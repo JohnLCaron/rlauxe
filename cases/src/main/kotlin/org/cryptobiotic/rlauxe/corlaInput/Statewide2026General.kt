@@ -8,22 +8,21 @@ import kotlin.io.path.Path
 import kotlin.io.path.listDirectoryEntries
 
 // mostly TODO
-open class Statewide2026General(ac:String?=auditcenter): StatewideInput() {
+open class Statewide2026General(val ac:String?=auditcenter): StatewideInput() {
     override val seed = "38589646444703560910"
     override val year = "2026"
 
     // encoded in ISO-8859-1 for "CITY OF CÃNON CITY ISSUE 2A"; UTF-8 has C�NON
-    override val generalCanonicalFile = "$ac/2026/general/files//2026GeneralCanonicalList.csv"
+    override val generalCanonicalFile = "$ac/2026/general/files/2026GeneralCanonicalList.csv"
     override val tabulateCountyFile = "$ac/2026/general/files/tabulateCountyPlurality.csv"
     override val targetContestsFile = "$ac/2026/general/files/2026GeneralRLAContestList.xlsx"
 
-    // round specific
-    override val contestRoundFile = "$ac/2026/general/files/round2/contest.csv"
-    override val mvrComparisonFile = "$ac/2026/general/files/round2/contestComparison.csv"
-    override val contestSelectionFile = "$ac/2026/general/files/round2/contestSelection.csv"
-    override val resultsReportFile = "$ac/2026/general/files/round2/resultsReport.xlsx"
-
-    override fun activityReportFile(): String? = "$auditcenter/2026/general/files/round2/activityReport.xlsx"
+    // TODO these are round specific
+    override fun activityReportFile(round:Int?) = "$ac/2026/general/files/round${round?:2}/activityReport.xlsx"
+    override fun contestRoundFile(round:Int?)  = "$ac/2026/general/files/round${round ?: 2}/contest.csv"
+    override fun mvrComparisonFile(round:Int?) = "$ac/2026/general/files/round${round ?: 2}/contestComparison.csv"
+    override fun contestSelectionFile(round:Int?) = "$ac/2026/general/files/round${round ?: 2}/contestSelection.csv"
+    override fun resultsReportFile(round:Int?) = "$ac/2026/general/files/round${round?:2}/resultsReport.xlsx"
 
     val cvrsPresent = listOf("La Plata", "Morgan", )
 

@@ -1,4 +1,33 @@
 # Notes on 2026 General Election
+12/2/26
+
+
+Statewide2020General
+            Round, CorlaMvrs, target, success,      Rlauxe,    target, success, mean, stdev
+          round 1,      6432,     66,     364,     TargetOnly,
+                                                    Important,    173,    253,  3372,  12
+                                                    AddTarget,    231,    348,  6042,  10
+
+| CoRLA Target Only      | Rlauxe                        |
+| round | target | mvrs | target | mvrs | extra | ratio |
+|-------|--------|------|--------|------|-------|-------|
+| 1     | 66*     | 6432 | 66     | 4212 | 2220  | 1.53  |
+| 2     | 66*     | 8006 | 66     |      |       |       |  
+
+* 6 contests are fragments 
+in round 2, rlauxe uses same defect rate as corla.
+
+Rlauxe
+|           | target | mvrs |   |
+|-----------|--------|------|---|
+| Important | 175    | 3446 |   |
+| Target    | 66     | 4212 |   |
+| Both      | 233    | 5969 |   |
+| All       | 401    | 16104 | |
+
+all contests are complete
+
+
 11/25/2026
 
 ## Proposed Rules (strawman) Draft 2
@@ -76,11 +105,31 @@ Amanda K. Glazer, Jacob V. Spertus, Philip B. Stark, https://arxiv.org/abs/2309.
 --------------------------------
 Preliminary results for 2020:
 
-Corla used 8340 samples, with about 60% of all contests reaching risk limit of 4%.
+````
+            Election, CorlaMvrs, target, success, Rlauxe,    target, success, mean, stdev
+Statewide2020General,      8161,     66,     364, Important,    173,    253,  3372,  12
+                                                  AddTarget,    231,    348,  6042,  10
+````
 
-Rlauxe uses 3912 for only the 59 Corla targeted contests (but far fewer opportunistic contests below risk level)
+where
+target is number of targeted contests
+success is number of contests that achieve the risk limit (in this case, 4%)
+Important are the "important contests" as before
+AddTarget adds all the Corla targeted contests to Important
+mean, stddev are for the number of rlauxe mvrs over 10 trials
 
-If I just target the "important contests" (a bit more than the algorithm above), there are 173 contests and I need 3365 samples.
+These numbers are quick estimates; if we were to publish thrm, we would want to add the same error rates that Corla sees to Rlauxe.
+
+
+Before, I was focused on how many contests were under the risk limit. That favors contests that have high margin, which arent the ones we care about because the higher the margin, the harder it would be to flip the outcome undetected.
+
+I think this is much better in that we focus on "spending our MVR budget" on what's important, and we can choose those without regard to their margin.
+
+Using Corla gives greater opportunistic success, but again, those will tend to have high margins.
+
+Consistent sampling also has non-trivial opportunistic success, reflecting where contests appear together on the same card. This is why we need card style information to accurately measure style based sampling. If the ballot manifest had style info for each card, we really wouldnt need the CVRS until the actual audit to find the errors.
+
+Letting counties add contests that only they have to "pay for" seems like a good feature. But we can decide how to convince people all this is a doable incremental evolution of the existing system.
 
             if ((bean.counties()?.size ?: 0) > 60) bean.setInclude(true) // statewide
             if (bean.getName().contains("Judicial District")) bean.setInclude(true) // district court judges and district attorneys
@@ -89,9 +138,8 @@ If I just target the "important contests" (a bit more than the algorithm above),
             if (bean.getName().startsWith("Representative to the")) bean.setInclude(true) // us congress 
             if (bean.getName().startsWith("State")) bean.setInclude(true) // board of education, representative, senator
 
-There are very few single county contests in this sample. If we also include all the Corla targeted contests, we have 224 contests and use 5472 samples.
 
-So we are using 2900 fewer samples, and audit all the Corla targeted contests, and all the "important" contests. There are also another ~70 opportunistic contests below risk limit, and ~325 contests that are above the risk limit.
+So we are using 3100 fewer samples, and audit all the Corla targeted contests, and all the "important" contests.
 
 
 
@@ -1255,7 +1303,7 @@ Seed
 
 Enter the seed again; A new entry replaces the seed in effect; a different value is flagged as a change.
 
-seems kind of dangerous..
+seems kind of dangerous.
 
 
 

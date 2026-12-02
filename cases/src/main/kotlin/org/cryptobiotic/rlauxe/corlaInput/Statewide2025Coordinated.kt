@@ -6,17 +6,20 @@ import org.cryptobiotic.rlauxe.corlacvr.RedactionBoulder
 import org.cryptobiotic.rlauxe.corlacvr.readCountyCvrs
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 
-open class Statewide2025Coordinated(ac:String?=auditcenter): StatewideInput () {
+open class Statewide2025Coordinated(val ac:String?=auditcenter): StatewideInput () {
     override val seed = ""
     override val year = "2025"
 
     override val targetContestsFile = "$ac/2025/2025CoordinatedRLASelectedContests.xlsx"
     override val generalCanonicalFile = "$ac/2025/canonicalList.csv" // Needs ISO-8859-1
-    override val contestRoundFile = "$ac/2025/round2/contest.csv"
     override val tabulateCountyFile = "$ac/2025/tabulateCountyPlurality.csv"
-    override val mvrComparisonFile = "$ac/2025/finalReports/contestComparison.csv"
-    override val contestSelectionFile = "$ac/2025/round2/contestSelection.csv"
-    override val resultsReportFile = "$ac/2025/finalReports/resultsReport.xlsx"
+
+    // TODO these are round specific
+    override fun activityReportFile(round:Int?) = "$ac/2025/finalReports/activityReport.xlsx"
+    override fun contestRoundFile(round:Int?)  = "$ac/2025/round${round ?: 2}/contest.csv"
+    override fun mvrComparisonFile(round:Int?) = "$ac/2025/round${round ?:2}/contestComparison.csv"
+    override fun contestSelectionFile(round:Int?) = "$ac/2025/round${round ?: 2}/contestSelection.csv"
+    override fun resultsReportFile(round:Int?) = "$ac/2025/finalReports/resultsReport.xlsx"
 
     val manifestDir = "$ac/2025/files"
 

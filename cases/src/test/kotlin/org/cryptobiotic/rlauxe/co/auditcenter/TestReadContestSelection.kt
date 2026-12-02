@@ -7,18 +7,25 @@ import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import kotlin.test.Test
 
 class TestReadContestSelection {
+    fun roundSelection(round: Int) = "$auditcenter/2020/general/round_${round}/contest_selection.csv"
+    // override val contestSelectionFile = "$ac/2020/general/round_3/contest_selection.csv"
 
     @Test
     fun testContestSelection() {
-        val round1 = testContestSelection(1, emptyMap())
-        val round2 = testContestSelection(2, round1)
-        println("round 1 ${round1.size} targeted contests")
-        println("round 2 ${round2.size} targeted contests")
+        val (round1, dbs1) = testContestSelection(1, emptyMap())
+        val (round2, dbs2) = testContestSelection(2, round1)
+        val (round3, dbs3) = testContestSelection(3, round2)
+        println()
+        println("round 1 ${round1.size} targeted contests $dbs1 samples" )
+        println("round 2 ${round2.size} targeted contests $dbs2 samples")
+        println("round 3 ${round3.size} targeted contests $dbs3 samples")
     }
 
-    fun testContestSelection(round:Int, prev: Map<String, ContestSelection>): Map<String, ContestSelection> {
-        val filename = "$auditcenter/2026/general/files/round${round}/contestSelection.csv"
+    fun testContestSelection(round:Int, prev: Map<String, ContestSelection>): Pair<Map<String, ContestSelection>, Int> {
+        val filename = roundSelection(round)
         val mcs: Map<String, ContestSelection> = ContestSelection.readFromFile(filename)
+        val dbSet = mutableSetOf<Int>()
+
         println()
         println(filename)
         println("${ContestSelection.showHeader}, new")
@@ -27,8 +34,11 @@ class TestReadContestSelection {
             val prevSize = prev[it.contest_name]?.dbList?.size ?: 0
             val diff = it.dbList.size - prevSize
             println("${it.show()}, $diff")
+            it.dbList.forEach {
+                dbSet.add(it)
+            }
         }
-        return mcs
+        return Pair(mcs, dbSet.size)
     }
 
     @Test

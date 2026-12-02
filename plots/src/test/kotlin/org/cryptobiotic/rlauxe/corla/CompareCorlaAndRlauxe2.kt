@@ -15,7 +15,7 @@ import org.cryptobiotic.rlauxe.util.roundToClosest
 import org.cryptobiotic.rlauxe.util.trunc
 import kotlin.test.Test
 
-// Uses the round's estimate samples from Estimate. Cant be used when there are no CVRs.
+// Uses the round's estimate samples from Estimate. Must have CVRs.
 
 class CompareCorlaAndRlauxe2 {
 

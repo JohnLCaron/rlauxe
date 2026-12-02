@@ -24,7 +24,7 @@ import org.cryptobiotic.rlauxe.util.trunc
 import org.cryptobiotic.rlauxe.workflow.PersistedMvrManager
 import kotlin.test.Test
 
-// Uses the round's estimate samples from Estimate. Cant be used when there are no CVRs.
+// Uses the round's estimate samples from Estimate. Must have CVRs.
 
 class CompareCorlaAndRlauxe {
 
@@ -63,7 +63,7 @@ class CompareCorlaAndRlauxe {
         val lastAuditRound = auditRecord.rounds.last()
         val auditRiskLimit = auditRecord.config.riskLimit
 
-        val selected: Map<String, ContestSelection> = ContestSelection.readFromFile(input.contestSelectionFile)
+        val selected: Map<String, ContestSelection> = ContestSelection.readFromFile(input.contestSelectionFile())
         val corlaTargets = selected.size
 
         val contests = lastAuditRound.contestRounds.filter{ it.status == TestH0Status.InProgress }

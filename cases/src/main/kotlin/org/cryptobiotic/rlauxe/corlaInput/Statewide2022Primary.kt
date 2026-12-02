@@ -3,17 +3,20 @@ package org.cryptobiotic.rlauxe.corlaInput
 import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 
-class Statewide2022Primary(ac:String?=auditcenter): StatewideInput() {
+class Statewide2022Primary(val ac:String?=auditcenter): StatewideInput() {
     override val seed = ""
     override val year = "2022p"
 
     override val targetContestsFile = null
     override val generalCanonicalFile = "$ac/2022/primary/2022PrimaryRLACounty-CandidateList.csv"
-    override val contestRoundFile = "$ac/2022/primary/round_2/contest.csv"
     override val tabulateCountyFile = "$ac/2022/primary/tabulate_county.csv"
-    override val mvrComparisonFile = "$ac/2022/primary/round_2/contest_comparison.csv"
-    override val contestSelectionFile = "$ac/2022/primary/round_2/contest_selection.csv"
-    override val resultsReportFile = "$ac/2022/primary/round_2/ResultsReport.xlsx"
+
+    // TODO these are round specific
+    override fun activityReportFile(round:Int?): String? = "$ac/2022/primary/round_${round ?: 2}/ActivityReport.xlsx"
+    override fun mvrComparisonFile(round:Int?) = "$ac/2022/primary/round_${round ?: 2}/contest_comparison.csv"
+    override fun contestRoundFile(round:Int?) = "$ac/2022/primary/round_${round ?: 2}/contest.csv"
+    override fun contestSelectionFile(round:Int?) = "$ac/2022/primary/round_${round ?: 2}/contest_selection.csv"
+    override fun resultsReportFile(round:Int?) = "$ac/2022/primary/round_${round ?: 2}/ResultsReport.xlsx"
 
     val manifestDir = "$ac/2022/primary/round_1"
     override fun manifestFile(county: String): String {

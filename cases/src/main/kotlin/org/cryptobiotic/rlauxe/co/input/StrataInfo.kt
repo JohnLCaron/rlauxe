@@ -54,7 +54,7 @@ fun makeCountyStrata(input: StatewideInput, show: Boolean = false): List<StrataI
     val countySamples = mutableMapOf<String, Int>()
     var multi = 0
     // ContestSelection have list of dbids
-    val selected: Map<String, ContestSelection> = ContestSelection.readFromFile(input.contestSelectionFile)
+    val selected: Map<String, ContestSelection> = ContestSelection.readFromFile(input.contestSelectionFile())
     selected.values.filter { it.dbList.isNotEmpty() }.forEach { cs ->
         val cc = input.matchCanonicalContest(cs.contest_name)
         if (cc == null) logger.warn{ "Cant find ${cs.contest_name}"} else {

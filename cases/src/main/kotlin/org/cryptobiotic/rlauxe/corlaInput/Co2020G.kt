@@ -10,17 +10,20 @@ import org.cryptobiotic.rlauxe.corlaCounty.StateManifest
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import kotlin.collections.plus
 
-open class Co2020G(ac:String?=auditcenter): StatewideInput() {
+open class Co2020G(val ac:String?=auditcenter): StatewideInput() {
     override val seed = "92076602804272786701"
     override val year = "2020"
 
     override val targetContestsFile = "$ac/2020/general/targetContests.xlsx"
     override val generalCanonicalFile = "$ac/2020/general/canonicalTitleCase.csv"
-    override val contestRoundFile = "$ac/2020/general/round_3/contest.csv"
     override val tabulateCountyFile = "$ac/2020/general/tabulate_county.csv"
-    override val mvrComparisonFile = "$ac/2020/general/round_3/contestComparison.csv"
-    override val contestSelectionFile = "$ac/2020/general/round_3/contest_selection.csv"
-    override val resultsReportFile = "$ac/2020/general/round_3/resultsReport.xlsx"
+
+    // TODO these are round specific
+    override fun activityReportFile(round:Int?): String? = "$auditcenter/2020/general/round_${round?:3}/activityReport.xlsx"
+    override fun mvrComparisonFile(round:Int?) = "$ac/2020/general/round_${round?:3}/contestComparison.csv"
+    override fun contestRoundFile(round:Int?) = "$ac/2020/general/round_${round?:3}/contest.csv"
+    override fun contestSelectionFile(round:Int?) = "$ac/2020/general/round_${round?:3}/contest_selection.csv"
+    override fun resultsReportFile(round:Int?) = "$ac/2020/general/round_${round?:3}/resultsReport.xlsx"
 
     val cvrsMissing = listOf("Baca", "Las Animas")
     val manifestDir = "$auditcenter/2020/general/round_1"

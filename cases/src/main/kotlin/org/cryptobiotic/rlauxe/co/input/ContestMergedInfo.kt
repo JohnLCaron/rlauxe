@@ -4,6 +4,7 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.auditcenter.AuditReason
 import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.auditcenter.getAuditReason
+import org.cryptobiotic.rlauxe.betting.estRiskStandardBet
 import org.cryptobiotic.rlauxe.betting.estSampleSizeStandardBet
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestRound
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
@@ -35,7 +36,6 @@ data class ContestMergedInfo(
 
     // rlauxe style based
     val rlauxeEstSamples: Int,  // uses margin = marginInVotes / corlaNc
-
 ) {
     var strata: StrataInfo? = null
     var errors = emptyList<Int>()
@@ -87,7 +87,7 @@ fun makeMergedInfo(input: StatewideInput): MergedInfo {
     //    val optimistic_samples_to_audit: Int, // check if these ever differ
     //    val estimated_samples_to_audit: Int,
     //)
-    val contestRounds: List<ContestRound> = ContestRound.readFromFile(input.contestRoundFile, input) // one line for each contest
+    val contestRounds: List<ContestRound> = ContestRound.readFromFile(input.contestRoundFile(), input) // one line for each contest
     val contestRoundsMap = mutableMapOf<String, ContestRound>()
     contestRounds.forEach {
         val ccname = input.convertContestName("contestRound", it.contest_name)

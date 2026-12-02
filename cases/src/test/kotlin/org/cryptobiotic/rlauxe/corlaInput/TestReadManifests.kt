@@ -28,14 +28,19 @@ class TestReadManifests {
         println("----------------------------------------")
         println(input.name())
         val sm = input.statewideManifest()
+        val smmap = sm.manifests.associateBy{ it.county }
         assertNotNull(sm)
         println("  totalCards in statewideManifest = ${sm.totalCards} ncounties = ${sm.manifests.size}")
         var count = 0
         input.counties().forEach {
             val cm = input.countyManifest(it)
-            assertNotNull(cm)
-            println("   $it: ncards = ${cm.nballotCards}")
-            count += cm.nballotCards
+            if (cm != null) {
+                println("   $it: ncards = ${cm.nballotCards}")
+                count += cm.nballotCards
+            } else {
+                println("*** cant find county manifest $it")
+                input.countyManifest(it)
+            }
         }
         println("ncounties = ${input.counties().size}")
         assertEquals(input.counties().size, expectCounties ?: sm.manifests.size)

@@ -46,7 +46,7 @@ class TestContestMergedInfos {
             }
         } */
 
-        val rounds: Map<String, ContestRound> = ContestRound.readFromFile(stateInput.contestRoundFile, stateInput).associateBy { it.contest_name }
+        val rounds: Map<String, ContestRound> = ContestRound.readFromFile(stateInput.contestRoundFile(), stateInput).associateBy { it.contest_name }
         println("  ContestRound")
         rounds.entries.forEach { entry ->
             if (null == stateInput.matchCanonicalContest(entry.key)) {
@@ -56,7 +56,7 @@ class TestContestMergedInfos {
         }
 
         println("  ResultsReport")
-        val results = if (stateInput.resultsReportFile != null) ResultsReport.readFromFile(stateInput.resultsReportFile!!) else null
+        val results = if (stateInput.resultsReportFile() != null) ResultsReport.readFromFile(stateInput.resultsReportFile()!!) else null
         if (results != null) {
             results.entries.forEach { entry ->
                 if (null == stateInput.matchCanonicalContest(entry.key)) {
@@ -67,7 +67,7 @@ class TestContestMergedInfos {
         }
 
         println("  ContestSelection")
-        val selected: Map<String, ContestSelection> = ContestSelection.readFromFile(stateInput.contestSelectionFile)
+        val selected: Map<String, ContestSelection> = ContestSelection.readFromFile(stateInput.contestSelectionFile())
         selected.entries.forEach { entry ->
             if (null == stateInput.matchCanonicalContest(entry.key)) {
                 println("no canon for selected contest ${entry.key}")
@@ -76,7 +76,7 @@ class TestContestMergedInfos {
         }
 
         println("  MvrComparison") // test the contest names in the comparison file
-        val lines: List<MvrComparison> = MvrComparison.readFromFile(stateInput.mvrComparisonFile)
+        val lines: List<MvrComparison> = MvrComparison.readFromFile(stateInput.mvrComparisonFile())
         val mvrsByContest: Map<String, Map<String, List<MvrComparison>>>  = MvrComparison.mvrByContestAndCounties(lines)   // contest -> county -> lines
         mvrsByContest.keys.forEach { key ->
             if (null == stateInput.matchCanonicalContest(key)) {

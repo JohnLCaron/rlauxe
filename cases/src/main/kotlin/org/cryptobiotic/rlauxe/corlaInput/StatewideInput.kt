@@ -16,6 +16,7 @@ import org.cryptobiotic.rlauxe.co.input.StrataInfo
 import org.cryptobiotic.rlauxe.co.input.makeMergedInfo
 import org.cryptobiotic.rlauxe.corlaCounty.CountyManifest
 import org.cryptobiotic.rlauxe.corlaCounty.StateManifest
+import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import java.nio.charset.Charset
 
 val defaultCharset = Charset.forName("ISO-8859-1") // TODO or UTF-8 ? also see Windows-1252
@@ -56,16 +57,18 @@ abstract class StatewideInput {
     abstract val year: String
 
     abstract val generalCanonicalFile: String
-    abstract val contestRoundFile: String
     abstract val tabulateCountyFile: String
-    abstract val mvrComparisonFile: String
-
-    abstract val contestSelectionFile: String
-    abstract val resultsReportFile: String?
     abstract val targetContestsFile: String?
+    // abstract val contestSelectionFile: String
 
-    open fun activityReportFile(): String? = null
-    open fun tabulateCountyFile(): String? = null
+    // abstract val mvrComparisonFile: String
+    // abstract val resultsReportFile: String?
+
+    abstract fun activityReportFile(round:Int? = null): String?
+    abstract fun mvrComparisonFile(round:Int? = null): String
+    abstract fun contestRoundFile(round:Int? = null): String
+    abstract fun contestSelectionFile(round:Int? = null): String
+    abstract fun resultsReportFile(round:Int? = null): String?
 
     fun name() = this.javaClass.simpleName
     fun ncontests() = canonicalContests().size
@@ -139,7 +142,7 @@ abstract class StatewideInput {
 
     open fun roundContests(): Map<String, ContestRound> = roundContests // contestName -> CorlaContestRoundCsv
     private val roundContests: Map<String, ContestRound> by lazy {
-        ContestRound.readFromFile(contestRoundFile, this ).associateBy { it.contest_name }
+        ContestRound.readFromFile(contestRoundFile(null), this ).associateBy { it.contest_name }
     }
 
     // TODO not converted yet
@@ -147,7 +150,7 @@ abstract class StatewideInput {
     // from the list of mvr, cvr comparisions, we derive the following:
     open fun cardComparison(): CardComparisonResults = cardComparison
     private val cardComparison: CardComparisonResults by lazy {
-        readContestComparisonCsv(mvrComparisonFile)
+        readContestComparisonCsv(mvrComparisonFile())
     }
 
     // for each county, over all contests

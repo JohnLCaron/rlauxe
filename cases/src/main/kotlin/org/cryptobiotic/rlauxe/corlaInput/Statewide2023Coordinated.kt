@@ -8,17 +8,20 @@ import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import org.cryptobiotic.rlauxe.corlacvr.RedactionBoulder
 import org.cryptobiotic.rlauxe.corlacvr.readCountyCvrs
 
-open class Statewide2023Coordinated(ac:String?=auditcenter): StatewideInput () {
+open class Statewide2023Coordinated(val ac:String?=auditcenter): StatewideInput () {
     override val seed = ""
     override val year = "2023"
 
-    override val targetContestsFile = null // "$ac/2023/coordinated/targetedContests.pdf",
+    override val targetContestsFile = null
     override val generalCanonicalFile = "$ac/2023/coordinated/canonicalListFinal.csv"
-    override val contestRoundFile = "$ac/2023/coordinated/round_2/contest.csv"
     override val tabulateCountyFile = "$ac/2023/coordinated/tabulateCounty.csv"
-    override val mvrComparisonFile = "$ac/2023/coordinated/round_2/CVRtoAuditBoardInterpretationComparison.csv"
-    override val contestSelectionFile = "$ac/2023/coordinated/round_2/contestSelection.csv"
-    override val resultsReportFile = "$ac/2023/coordinated/round_2/AuditResultsReport.xlsx"
+
+    // TODO these are round specific
+    override fun activityReportFile(round:Int?): String? = "$ac/2023/coordinated/round_${round ?: 2}/AuditActivityReport.xlsx"
+    override fun mvrComparisonFile(round:Int?) = "$ac/2023/coordinated/round_${round ?: 2}/CVRtoAuditBoardInterpretationComparison.csv" // TODO CVRtoAuditBoardInterpretativeComparison-augmented.csv and CVRtoAuditBoardInterpretativeComparison-augmented2.csv
+    override fun contestRoundFile(round:Int?) = "$ac/2023/coordinated/round_${round ?: 2}/contest.csv"
+    override fun contestSelectionFile(round:Int?) = "$ac/2023/coordinated/round_${round ?: 2}/contestSelection.csv"
+    override fun resultsReportFile(round:Int?) = "$ac/2023/coordinated/round_${round ?: 2}/AuditResultsReport.xlsx"
 
     val manifestDir = "$ac/2023/coordinated/round_1" // 2023/coordinated/round_2/AuditResultsReport.xlsx
 

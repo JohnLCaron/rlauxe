@@ -86,9 +86,9 @@ class TestReadAuditCenterFiles {
     @Test
     fun readColoradoContestRoundFile() {
         // no name cleanup
-        val contests = readColoradoContestRoundCsv(input.contestRoundFile)
+        val contests = readColoradoContestRoundCsv(input.contestRoundFile())
         // val contests = readColoradoContestRoundCsv(input.contestRoundFile) { contestNameCleanup(it) }
-        println("read ${contests.size} contests from ${input.contestRoundFile}")
+        println("read ${contests.size} contests from ${input.contestRoundFile()}")
 
         println("\n${trunc("contest", -50)}   Npop,   Nc,   needSamples, auditReason")
         contests.values.forEach {
@@ -127,9 +127,9 @@ class TestReadAuditCenterFiles {
 
     @Test
     fun readContestComparison() {
-        val (countyMvrs, mvrs, countyStyles) = readContestComparisonCsv(input.mvrComparisonFile)
+        val (countyMvrs, mvrs, countyStyles) = readContestComparisonCsv(input.mvrComparisonFile())
         // val (contestMvrs, countyMvrs, countyStyles) = readContestComparisonCsv(input.mvrComparisonFile) { contestNameCleanup(it) }
-        println("read ${countyStyles.size} counties from ${input.mvrComparisonFile}; totalStyles=${countyStyles.sumOf { it.styles.size }} totalCards=${ countyStyles.sumOf{it.cardCount} }")
+        println("read ${countyStyles.size} counties from ${input.mvrComparisonFile()}; totalStyles=${countyStyles.sumOf { it.styles.size }} totalCards=${ countyStyles.sumOf{it.cardCount} }")
 
         println("Styles by County")
         countyStyles.forEach {
@@ -145,6 +145,26 @@ class TestReadAuditCenterFiles {
         }
         println("total mvrs = $countMvrs")
     }
+
+    // data class ContestMergedInfo(
+    //    // canonical
+    //    val canonicalContest: CanonicalContest,
+    //    val contestName: String,
+    //    val choices: List<String>, // canonical choice names
+    //    val counties: Set<String>,
+    //    val voteForN: Int,  // winners_allowed
+    //    val marginInVotes: Int, // min_margin
+    //    val riskLimit: Double, // risk_limit
+    //
+    //    /// CORLA
+    //    val corlaReason: AuditReason,
+    //    val corlaPop:Int,        // ballot_card_count = corla population
+    //    val corlaNc:Int,         // contest_ballot_card_count
+    //    val corlaEstSamples: Int,  // uses margin = marginInVotes / corlaPop
+    //
+    //    // rlauxe style based
+    //    val rlauxeEstSamples: Int,  // uses margin = marginInVotes / corlaNc
+    //)
 
     // data class MergedContestInfo(
     //    // canonical
@@ -165,28 +185,28 @@ class TestReadAuditCenterFiles {
     //    val statewideMvrs: Int,
     //)
     //
-    //data class MergedCountyInfo(
-    //    val countyName: String,
-    //    val countyMvrs: Int,
-    //    val Npop: Int,
+    //data class StrataInfo(
+    //    val strataName: String, // county or canonical contest name
+    //    val countyMvrs: Int, // the number of mvrs drawn in the county sampling
+    //    val stateMvrs: Int, // the number of mvrs drawn from the state sampling that are in the county or in one of the contest's counties ??
+    //    val population: Int,  // round.ballot_card_count == population
     //)
     //
     //data class MergedInfo(
-    //    val mergedContestInfo: List<MergedContestInfo>,
-    //    val mergedCountyInfo: List<MergedCountyInfo>,
-    //    val statewideContests: List<CorlaContestRoundCsv>,
+    //    val mergedContestInfo: List<ContestMergedInfo>,
+    //    val countyStrata: Map<String, StrataInfo>,
     //)
     @Test
     fun showMergeContestInfo() {
         val (mergedContestInfo, countyStrata) = makeMergedInfo(Statewide2020General())
 
         println("\nMerged Contest Info")
-        println("\n${trunc("contest", -50)}    Npop,      Nc, voteMargin, countyMvrs, stateMvrs, Ncounties, auditReason")
+        println("\n${trunc("contest", -50)} corlaPop, corlaNc, voteMargin, countyMvrs, stateMvrs, Ncounties, corlaReason")
         mergedContestInfo.forEach {
             print("${trunc(it.contestName, -50)} ")
-            print("${nfn(it.corlaPop, 7)}, ${nfn(it.corlaNc, 7)}, ${nfn(it.marginInVotes, 7)},")
-            print("   ${nfn(it.strata!!.countyMvrs, 7)},  ${nfn(it.strata!!.stateMvrs, 7)}, ")
-            println("         ${nfn(it.counties.size, 3)},   ${it.corlaReason}")
+            print(" ${nfn(it.corlaPop, 7)}, ${nfn(it.corlaNc, 7)},   ${nfn(it.marginInVotes, 7)},")
+            print("    ${nfn(it.strata!!.countyMvrs, 7)},  ${nfn(it.strata!!.stateMvrs, 7)}, ")
+            println("        ${nfn(it.counties.size, 3)},   ${it.corlaReason}")
         }
         println()
 

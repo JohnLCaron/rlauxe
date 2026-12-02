@@ -22,22 +22,23 @@ class TestReadCountyCvrs {
 
     @Test
     fun testReadLaPlataRedactedCvrs() {
-        val filename1 = "Modified_CVR_Export_20261113122247.csv"
-        val output = "/home/joncifer/Downloads/LaPlata.anon.csv"
-        val corlaCvrs = readCountyCvrs("/home/joncifer/Downloads/$filename1")
+        val work = "/home/joncifer/rla/cases/corla/2026/cvrs/"
+        val filename1 = "LaPlata.csv"
+        val output = "$work/LaPlata.anon.csv"
+        val corlaCvrs = readCountyCvrs("$work/$filename1")
         println(filename1)
         println(corlaCvrs.show())
         println(corlaCvrs.redaction().show(corlaCvrs.schema))
 
         val anon = Anonomicer(corlaCvrs) // , styleOnly=styleOnly)
         anon.writeRedactedFile(output)
-        anon.rpt.writeTo("/home/joncifer/Downloads/LaPlata-Report.txt")
+        anon.rpt.writeTo("$work/LaPlata-Report.txt")
         println("write and verify Redaction to $output")
     }
 
     @Test
     fun testPythonOutput() {
-        val filename = "/home/joncifer/rla/cases/corla/2026/cvrs/Morgan-unredact-redacted.csv"
+        val filename = "/home/joncifer/rla/cases/corla/2026/cvrs/anciennes/Morgan-unredact-redacted.csv"
         val corlaCvrs = readCountyCvrs(filename)
         println(filename)
         println(corlaCvrs.show())

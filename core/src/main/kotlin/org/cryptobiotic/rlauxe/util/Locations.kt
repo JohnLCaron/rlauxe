@@ -5,6 +5,8 @@ object Locations {
     val user: String = System.getProperty("user.name")
     val startingDir: String = System.getProperty("user.dir")
 
+    // /home/stormy/dev/github/rla/rlauxe/cases/src/test/data/Boulder2024
+
     // TODO allow setting an environment variable for external developers
     val library = if (user == "joncifer") "$home/IdeaProjects/rlauxe/cases/build/libs" else "$home/dev/github/rla/rlauxe/cases/build/libs"
     val auditcenter = if (user == "joncifer") "$home/IdeaProjects/nealmcb/auditcenter" else "$home/datadrive/github/nealmcb/auditcenter"

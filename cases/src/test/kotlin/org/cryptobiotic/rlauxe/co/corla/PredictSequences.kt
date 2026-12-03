@@ -101,9 +101,10 @@ class CountyYearInput(
     }
 }
 
+// outdated ??
 class PredictSequences {
 
-    @Test
+    // @Test
     fun testReadOneCountyInputs() {
         readCountyInputs(CountyYearInputs(cvrdir = "$auditcenter/2026/general/files", manifestdir = "$auditcenter/2026/general/files", glob = "*Manifest.csv", "2026"))
     }

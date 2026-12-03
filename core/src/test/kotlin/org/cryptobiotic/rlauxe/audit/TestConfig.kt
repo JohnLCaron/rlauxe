@@ -12,8 +12,8 @@ class TestConfig {
         val expected =
             """Config(
   ElectionInfo(electionName='testing', auditType=CLCA, totalCardCount=42, contestCount=1, cvrsContainUndervotes=true, pollingMode=null, mvrSource=testClcaSimulated, metadata={}), 
-  AuditCreationConfig(auditType=CLCA, riskLimit=0.05, seed=-1, riskMeasuringSampleLimit=null, other={}), 
-  ContestSampleControl(minRecountMargin=0.005, minMargin=0.0, minSize=null, maxSamplePct=0.0, contestSampleCutoff=2000, auditSampleCutoff=null, other={}, sampling=consistent))
+  AuditCreationConfig(auditType=CLCA, riskLimit=0.05, seed=ffffffffffffffff, prng=OurPrng, maximum=null, riskMeasuringSampleLimit=null, other={}), 
+  ContestSampleControl(minRecountMargin=0.005, minMargin=0.0, minSize=10, maxSamplePct=0.25, contestSampleCutoff=2000, auditSampleCutoff=null, other={}, sampling=consistent))
   SimulationControl(nsimTrials=10, estPercentile=[50, 80], simFuzzPct=null, simulationStrategy=optimistic), 
   ClcaConfig(strategy=generalAdaptive, fuzzMvrs=null, d=100, maxLoss=0.9624175929935999, apriori=TausRates(rates={})) )
 """
@@ -26,8 +26,8 @@ class TestConfig {
         val expected =
 """Config(
   ElectionInfo(electionName='testing', auditType=CLCA, totalCardCount=42, contestCount=1, cvrsContainUndervotes=true, pollingMode=null, mvrSource=testClcaSimulated, metadata={}), 
-  AuditCreationConfig(auditType=CLCA, riskLimit=0.1, seed=-1, riskMeasuringSampleLimit=null, other={}), 
-  ContestSampleControl(minRecountMargin=0.005, minMargin=0.0, minSize=null, maxSamplePct=0.0, contestSampleCutoff=2000, auditSampleCutoff=null, other={}, sampling=consistent))
+  AuditCreationConfig(auditType=CLCA, riskLimit=0.1, seed=ffffffffffffffff, prng=OurPrng, maximum=null, riskMeasuringSampleLimit=null, other={}), 
+  ContestSampleControl(minRecountMargin=0.005, minMargin=0.0, minSize=10, maxSamplePct=0.25, contestSampleCutoff=2000, auditSampleCutoff=null, other={}, sampling=consistent))
   SimulationControl(nsimTrials=11, estPercentile=[50, 80], simFuzzPct=0.002, simulationStrategy=optimistic), 
   ClcaConfig(strategy=generalAdaptive, fuzzMvrs=0.001, d=100, maxLoss=0.9624175929935999, apriori=TausRates(rates={})) )
 """
@@ -41,8 +41,8 @@ class TestConfig {
         val expected =
             """Config(
   ElectionInfo(electionName='testPollingAudit', auditType=POLLING, totalCardCount=4200, contestCount=11, cvrsContainUndervotes=true, pollingMode=withBatches, mvrSource=testPrivateMvrs, metadata={}), 
-  AuditCreationConfig(auditType=POLLING, riskLimit=0.05, seed=-1, riskMeasuringSampleLimit=null, other={}), 
-  ContestSampleControl(minRecountMargin=0.005, minMargin=0.0, minSize=null, maxSamplePct=0.0, contestSampleCutoff=10000, auditSampleCutoff=null, other={}, sampling=consistent))
+  AuditCreationConfig(auditType=POLLING, riskLimit=0.05, seed=ffffffffffffffff, prng=OurPrng, maximum=null, riskMeasuringSampleLimit=null, other={}), 
+  ContestSampleControl(minRecountMargin=0.005, minMargin=0.0, minSize=10, maxSamplePct=0.25, contestSampleCutoff=10000, auditSampleCutoff=null, other={}, sampling=consistent))
   SimulationControl(nsimTrials=100, estPercentile=[50, 80], simFuzzPct=0.002, simulationStrategy=optimistic), 
   PollingConfig(d=100) )
 """
@@ -70,7 +70,7 @@ class TestConfig {
         val expected =
             """Config(
   ElectionInfo(electionName='testSoftParams', auditType=CLCA, totalCardCount=4200, contestCount=11, cvrsContainUndervotes=true, pollingMode=null, mvrSource=testClcaSimulated, metadata={}), 
-  AuditCreationConfig(auditType=CLCA, riskLimit=0.045, seed=-1, riskMeasuringSampleLimit=1000, other={}), 
+  AuditCreationConfig(auditType=CLCA, riskLimit=0.045, seed=ffffffffffffffff, prng=OurPrng, maximum=null, riskMeasuringSampleLimit=1000, other={}), 
   ContestSampleControl(minRecountMargin=0.0, minMargin=0.0, minSize=null, maxSamplePct=0.0, contestSampleCutoff=null, auditSampleCutoff=null, other={}, sampling=consistent))
   SimulationControl(nsimTrials=1, estPercentile=[50, 80], simFuzzPct=null, simulationStrategy=optimistic), 
   ClcaConfig(strategy=generalAdaptive, fuzzMvrs=0.0, d=100, maxLoss=0.9624175929935999, apriori=TausRates(rates={win-oth=0.0099})) )
@@ -85,8 +85,8 @@ class TestConfig {
         val expected =
             """Config(
   ElectionInfo(electionName='testOneAudit', auditType=ONEAUDIT, totalCardCount=4200, contestCount=11, cvrsContainUndervotes=true, pollingMode=null, mvrSource=testPrivateMvrs, metadata={}), 
-  AuditCreationConfig(auditType=ONEAUDIT, riskLimit=0.05, seed=-1, riskMeasuringSampleLimit=null, other={}), 
-  ContestSampleControl(minRecountMargin=0.005, minMargin=0.0, minSize=null, maxSamplePct=0.0, contestSampleCutoff=2000, auditSampleCutoff=null, other={}, sampling=consistent))
+  AuditCreationConfig(auditType=ONEAUDIT, riskLimit=0.05, seed=ffffffffffffffff, prng=OurPrng, maximum=null, riskMeasuringSampleLimit=null, other={}), 
+  ContestSampleControl(minRecountMargin=0.005, minMargin=0.0, minSize=10, maxSamplePct=0.25, contestSampleCutoff=2000, auditSampleCutoff=null, other={}, sampling=consistent))
   SimulationControl(nsimTrials=101, estPercentile=[50, 80], simFuzzPct=0.0021, simulationStrategy=optimistic), 
   ClcaConfig(strategy=generalAdaptive, fuzzMvrs=0.0011, d=100, maxLoss=0.9624175929935999, apriori=TausRates(rates={})) )
 """

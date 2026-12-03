@@ -203,7 +203,8 @@ abstract class StatewideInput {
         val cc = matchCanonicalContest("any", from)
         if (cc != null) return cc.contestName
 
-        logger.warn{"Cant find canonical contest ${from} in $where"}
+        logger.warn{"Cant find canonical contest '${from}' in $where"}
+        matchCanonicalContest("any", from)
         return null
     }
 

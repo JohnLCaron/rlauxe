@@ -1,10 +1,12 @@
 package org.cryptobiotic.rlauxe.co.auditcenter
 
 import io.github.oshai.kotlinlogging.KotlinLogging
+import org.apache.poi.openxml4j.util.ZipSecureFile
 import java.io.File
 import java.io.IOException
 
 import org.apache.poi.ss.usermodel.DataFormatter;
+import org.apache.poi.ss.usermodel.Row
 import org.apache.poi.ss.usermodel.WorkbookFactory;
 import kotlin.String
 
@@ -39,7 +41,7 @@ data class ActivityReport(
             val result = mutableMapOf<String, MutableList<ActivityReport>>()
 
             val excelFile = File(filename)
-            val formatter = DataFormatter()
+            ZipSecureFile.setMinInflateRatio(.001)
 
             try {
                 WorkbookFactory.create(excelFile).use { workbook ->
@@ -76,6 +78,12 @@ data class ActivityReport(
 
                         val results = mutableListOf<ActivityReport>()
                         while (rowno <= sheet.getLastRowNum()) {
+                            val row: Row = sheet.getRow(rowno)
+                            if (isRowEmpty(row)) {
+                                rowno++
+                                continue
+                            } // sometimes theres a blank line at the end
+
                             val cellValues = sheet.getRow(rowno).toList()
                             // println(cellValues)
                             if (cellValues.size >= 15) {

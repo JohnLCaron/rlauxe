@@ -207,7 +207,7 @@ class ContestMvrComparisons(val stateInput: StatewideInput, minfos: List<Contest
                 val mcontest = mcontests[ccname]!!
                 mcontest.processLine(stateInput, line)
             } else {
-                logger.warn{ "cant find contest ${line.contest_name} from ${line.cvr_id}"}
+                logger.warn{ "cant find contest ${line.contest_name} from line ${line.cvr_id}"}
             }
             if (keepLines) {
                 val mcounty = mcounties[line.county_name]!!

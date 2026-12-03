@@ -2,12 +2,11 @@ package org.cryptobiotic.rlauxe.co.auditcenter
 
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.apache.poi.openxml4j.util.ZipSecureFile
+import org.apache.poi.ss.usermodel.*
 import java.io.File
 import java.io.IOException
 
-import org.apache.poi.ss.usermodel.DataFormatter;
-import org.apache.poi.ss.usermodel.WorkbookFactory;
-import kotlin.String
+// TODO poi using log4j: ERROR Log4j API could not find a logging provider.
 
 private val logger = KotlinLogging.logger("ResultsReport")
 private val show = false
@@ -38,6 +37,7 @@ data class ResultsReport(
 
     // I dont trust that this format wont change
     companion object {
+        val formatter: DataFormatter = DataFormatter()
 
         fun readFromFile(filename: String): Map<String, List<ResultsReport>> { // target contest name -> mvr
             val result = mutableMapOf<String, MutableList<ResultsReport>>()
@@ -51,7 +51,6 @@ data class ResultsReport(
             ZipSecureFile.setMinInflateRatio(.001)
 
             val excelFile = File(filename)
-            val formatter = DataFormatter()
 
             // Passing a File directly uses less memory than FileInputStream
             try {
@@ -89,6 +88,12 @@ data class ResultsReport(
 
                         val results = mutableListOf<ResultsReport>()
                         while (rowno <= sheet.getLastRowNum()) {
+                            val row: Row = sheet.getRow(rowno)
+                            if (isRowEmpty(row)) {
+                                rowno++
+                                continue
+                            } // sometimes theres a blank line at the end
+
                             val cellValues = sheet.getRow(rowno).toList()
                             // println(cellValues)
                             if (cellValues.size >= 15) {
@@ -115,6 +120,8 @@ data class ResultsReport(
                                         ))
                                     } catch (e: Exception) {
                                         println(cellValues)
+                                        isRowEmpty(row)
+                                        e.printStackTrace()
                                     }
                             }
                             rowno++
@@ -134,6 +141,21 @@ data class ResultsReport(
 
         fun removeNoData(s:String) = if (s == "No Data") "" else s.trim()
     }
+}
 
-
+fun isRowEmpty(row: Row?): Boolean {
+    if (row == null) {
+        return true
+    }
+    val firstcell = row.getCell(0)
+    if (firstcell.toString().trim { it <= ' ' }.lowercase() == "end of worksheet")
+        return true
+    for (c in row.getFirstCellNum()..<row.getLastCellNum()) {
+        val cell = row.getCell(c)
+        if (cell != null && cell.getCellType() != CellType.BLANK) {
+            val wtf = cell.toString().trim { it <= ' ' }
+            if (wtf.isNotEmpty()) return false
+        }
+    }
+    return true
 }

@@ -9,7 +9,7 @@ import org.cryptobiotic.rlauxe.corlacvr.RedactionBoulder
 import org.cryptobiotic.rlauxe.corlacvr.readCountyCvrs
 
 open class Statewide2023Coordinated(val ac:String?=auditcenter): StatewideInput () {
-    override val seed = ""
+    override val seed = "09175059342981586505"
     override val year = "2023"
 
     override val targetContestsFile = null

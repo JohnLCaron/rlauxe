@@ -15,6 +15,7 @@ import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.core.PluralityAssorter
 import org.cryptobiotic.rlauxe.core.SocialChoiceFunction
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2020General
+import org.cryptobiotic.rlauxe.corlaInput.Statewide2025Coordinated
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2026General
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 import org.cryptobiotic.rlauxe.corlaInput.statewideInputs
@@ -36,7 +37,7 @@ class TestContestMvrComparison {
 
     @Test
     fun testOneNames() {
-        testContestNames(Statewide2026General())
+        testContestNames(Statewide2025Coordinated())
     }
 
     @Test

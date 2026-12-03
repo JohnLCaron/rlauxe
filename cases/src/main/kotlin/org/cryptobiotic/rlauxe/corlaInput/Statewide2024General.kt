@@ -10,7 +10,7 @@ import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import org.cryptobiotic.rlauxe.util.Locations.cases
 
 class Statewide2024General(val ac:String?=auditcenter): StatewideInput () {
-    override val seed = ""
+    override val seed = "53417960661093690826"
     override val year = "2024"
 
     override val targetContestsFile = "$ac/2024/general/targetedContests.xlsx"
@@ -98,7 +98,7 @@ class Boulder24Input(): BoulderInput  {
     override val electionName= "Boulder-2024"
     override val manifestSource = "$auditcenter/2024/general/BoulderBallotManifest.csv"
     val cvrdir = "$cases/corla/2024/cvrs"
-    override val cvrsSource = "$cvrdir/2024-Boulder-County-General-Recount-Redacted-Cast-Vote-Record.csv"
+    override val cvrsSource = "$cvrdir/2024-Boulder-County-General-Redacted-Cast-Vote-Record.csv"
     override val sovoSource = "/resources/data/cases/boulder2024/2024G-Boulder-County-Official-Statement-of-Votes.csv"
     override val year = "2024"
 

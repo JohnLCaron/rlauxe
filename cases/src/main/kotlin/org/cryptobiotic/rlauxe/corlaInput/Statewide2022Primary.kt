@@ -4,7 +4,7 @@ import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 
 class Statewide2022Primary(val ac:String?=auditcenter): StatewideInput() {
-    override val seed = ""
+    override val seed = "63454660390103169462"
     override val year = "2022p"
 
     override val targetContestsFile = null

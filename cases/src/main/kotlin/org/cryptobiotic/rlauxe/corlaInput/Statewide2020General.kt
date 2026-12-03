@@ -88,7 +88,8 @@ open class Statewide2020General(val ac:String?=auditcenter): StatewideInput() {
         // resources/resources/data/cases/corla/augmentedData/GunnisonTabs.csv
         // val gunnisonTabs = TabulateCounty.readFromFile("resources/data/cases/corla/augmentedData/GunnisonTabs.csv", this)
         val gunnisonTabs = TabulateCounty.readFromFile(
-            "/home/joncifer/IdeaProjects/rlauxe/cases/src/main/resources/resources/data/cases/corla/augmentedData/GunnisonTabs.csv",
+            "/home/stormy/dev/github/rla/rlauxe/cases/src/main/resources/resources/data/cases/corla/augmentedData/GunnisonTabs.csv",
+            // "/home/joncifer/IdeaProjects/rlauxe/cases/src/main/resources/resources/data/cases/corla/augmentedData/GunnisonTabs.csv",
             this
         ) // TODO
         val otherTabs = super.countyTabsAllContests()

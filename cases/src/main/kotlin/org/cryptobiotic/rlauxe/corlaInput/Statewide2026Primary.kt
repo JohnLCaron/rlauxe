@@ -10,7 +10,7 @@ import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 
 
 open class Statewide2026Primary(val ac:String?=auditcenter): StatewideInput() {
-    override val seed = ""
+    override val seed = "49006417086137856424"
     override val year = "2026p"
 
     override val targetContestsFile = "$ac/2026/primary/files/targetContestSelections.xlsx"
@@ -18,11 +18,11 @@ open class Statewide2026Primary(val ac:String?=auditcenter): StatewideInput() {
     override val tabulateCountyFile = "$ac/2026/primary/finalReports/CandidateVoteTotalsByCounty.csv"
 
     // TODO these are round specific
-    override fun activityReportFile(round:Int?) = "$ac/2026/primary/activityReport.xlsx"
+    override fun activityReportFile(round:Int?) = "$ac/2026/primary/finalReports/AuditActivityReport.xlsx"
     override fun contestRoundFile(round:Int?)  = "$ac/2026/primary/finalReports/ContestsListRound1.csv"
     override fun mvrComparisonFile(round:Int?) = "$ac/2026/primary/finalReports/CVRtoAuditBoardInterpretationComparison.csv"
     override fun contestSelectionFile(round:Int?) = "$auditcenter/2026/primary/finalReports/ContestMarginAndContestCVR-IDs-Round1.csv"
-    override fun resultsReportFile(round:Int?) = null
+    override fun resultsReportFile(round:Int?) = "$ac/2026/primary/finalReports/AuditResultsReport.xlsx"
 
 
     val manifestDir = "$ac/2026/primary/files"

@@ -19,7 +19,10 @@ import org.cryptobiotic.rlauxe.corlaInput.writeCountyInputData
 import org.cryptobiotic.rlauxe.corlacvr.CardStyleId
 import org.cryptobiotic.rlauxe.corlacvr.CorlaCountyCvrsIF
 import org.cryptobiotic.rlauxe.corlacvr.CvrCardStyle
+import org.cryptobiotic.rlauxe.persist.validateOutputDir
 import org.cryptobiotic.rlauxe.util.Stopwatch
+import java.io.File
+import kotlin.io.path.Path
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -40,6 +43,28 @@ class WriteCountyInputData {
     @Test
     fun writeOneState() {
         writeCountyData(Statewide2026Primary())
+    }
+
+    @Test
+    fun copy2020Cvrs() {
+        val baseOutput = "/home/stormy/rla/temp/Cvra2020"
+        validateOutputDir(Path(baseOutput))
+
+        val stateInput = Statewide2020General()
+        stateInput.counties().forEach { county ->
+            val countyInput = stateInput.corlaCountyInput(county)
+            if (countyInput != null) {
+                val sourceFile = countyInput.cvrsSource
+                val targetFile = "$baseOutput/$county.csv"
+                println("copy $sourceFile to $targetFile")
+
+                try {
+                    File(sourceFile).copyTo(File(targetFile), overwrite = true)
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            }
+        }
     }
 
     @Test

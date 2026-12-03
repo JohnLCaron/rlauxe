@@ -6,6 +6,8 @@ import org.cryptobiotic.rlauxe.co.auditcenter.MvrComparison
 import org.cryptobiotic.rlauxe.co.auditcenter.ResultsReport
 import org.cryptobiotic.rlauxe.co.corla.CorlaPrng
 import org.cryptobiotic.rlauxe.corlaInput.Co2020G
+import org.cryptobiotic.rlauxe.corlaInput.Statewide2024General
+import org.cryptobiotic.rlauxe.corlaInput.Statewide2025Coordinated
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2026General
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 import org.cryptobiotic.rlauxe.corlaInput.statewideInputs
@@ -13,7 +15,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class TestContestMergedInfos {
-    val testInput = Co2020G()
+    val testInput = Statewide2024General()
+
     @Test
     fun testOneNames() {
         testContestNames(testInput)
@@ -90,12 +93,13 @@ class TestContestMergedInfos {
 
     @Test
     fun testOneContestMergedInfos() {
-        testContestMergedInfos(testInput)
+        testContestMergedInfos(Statewide2025Coordinated())
     }
 
     @Test
     fun testAllContestMergedInfos() {
         statewideInputs.forEach {
+            println("\n  ${it.name()} ")
             testContestMergedInfos(it)
         }
     }

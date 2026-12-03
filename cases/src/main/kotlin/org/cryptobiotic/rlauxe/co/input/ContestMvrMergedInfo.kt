@@ -53,7 +53,6 @@ data class ContestMvrMergedInfo(
     var winner: String? = null
     var loser: String? = null
 
-    // to calculate this we need to know the MinAssertion: winner and runner up
     var p2o: Int = 0 // twoOver
     var p1o: Int = 0 // oneOver
     var p1u: Int = 0 // oneUnder
@@ -85,7 +84,8 @@ data class ContestMvrMergedInfo(
     fun addContestWinner(contestTab: TabulateContest) {
         val sortedChoices = contestTab.choices.toList().sortedByDescending { it.second }
         this.winner = sortedChoices[0].first
-        this.loser = sortedChoices[1].first
+        if (sortedChoices.size > 1)
+            this.loser = sortedChoices[1].first
     }
 
     fun countErrors() {
@@ -180,8 +180,11 @@ class ContestMvrMergedInfos(val stateInput: StatewideInput, minfos: List<Contest
         if (stateInput.activityReportFile() != null) {
             val activities = ActivityReport.readFromFile(stateInput.activityReportFile()!!)
             activities.forEach { (contestName, activityList) ->
-                val mcontest = mcontests[contestName]!!
-                mcontest.addActivities(activityList)
+                val mcontest = mcontests[contestName]
+                if (mcontest != null)
+                    mcontest!!.addActivities(activityList)
+                else
+                    logger.warn{"Cant find activity contest '$contestName' in stateInput.mergedContest "}
             }
             if (show) println("added ${activities.size} target contests")
         }
@@ -190,8 +193,9 @@ class ContestMvrMergedInfos(val stateInput: StatewideInput, minfos: List<Contest
         if (stateInput.resultsReportFile() != null) {
             val results = ResultsReport.readFromFile(stateInput.resultsReportFile()!!)
             results.forEach { (contestName, resultsList) ->
-                val mcontest = mcontests[contestName]!!
-                mcontest.addResults(resultsList)
+                val mcontest = mcontests[contestName]
+                if (mcontest != null)
+                    mcontest.addResults(resultsList)
             }
             if (show) println("added ${results.size} target contests")
         }

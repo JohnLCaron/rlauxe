@@ -13,7 +13,7 @@ class TestReadManifests {
 
     @Test
     fun testReadAllManifests() {
-        testReadManifests(Statewide2020General())
+        testReadManifests(Co2020G())
         testReadManifests(Statewide2022Primary())
         testReadManifests(Statewide2023Coordinated())
         testReadManifests(Statewide2024General())
@@ -49,7 +49,7 @@ class TestReadManifests {
 
     @Test
     fun testCountyInput() {
-        val input = Statewide2020General()
+        val input = Co2020G()
         input.counties().forEach { county ->
             getCountyInput(input, county)
         }
@@ -57,7 +57,7 @@ class TestReadManifests {
 
     @Test
     fun testRedactionOneCounty() {
-        val input = Statewide2020General()
+        val input = Co2020G()
         val countyInput = input.corlaCountyInput("Jefferson")!!
         val corlaCvrs = countyInput.readCorlaCvrs()
         println(corlaCvrs.nrows())

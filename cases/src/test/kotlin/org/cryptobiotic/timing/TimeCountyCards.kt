@@ -1,7 +1,7 @@
 package org.cryptobiotic.timing
 
 import org.cryptobiotic.rlauxe.corlaCounty.CountyCardsFromManifest
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2020General
+import org.cryptobiotic.rlauxe.corlaInput.Co2020G
 import org.cryptobiotic.rlauxe.corlacvr.readCountyCvrs
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
@@ -20,7 +20,7 @@ class TimeCountyCards {
         val county = "Denver"
         val stopwatch = Stopwatch()
 
-        val stateInput = Statewide2020General()
+        val stateInput = Co2020G()
         val countyInput = stateInput.corlaCountyInput(county)!!
 
         println("readCorlaCvrs from ${countyInput.manifestSource} and ${countyInput.cvrsSource}")
@@ -35,7 +35,7 @@ class TimeCountyCards {
         val county = "Denver"
         val stopwatch = Stopwatch()
 
-        val stateInput = Statewide2020General()
+        val stateInput = Co2020G()
         val countyInput = stateInput.corlaCountyInput(county)!!
         println("readCorlaCvrs from ${countyInput.manifestSource} and ${countyInput.cvrsSource}")
 

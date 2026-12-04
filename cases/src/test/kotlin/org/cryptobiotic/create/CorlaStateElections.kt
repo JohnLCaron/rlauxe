@@ -5,7 +5,6 @@ import org.cryptobiotic.rlauxe.audit.AuditRoundConfig
 import org.cryptobiotic.rlauxe.audit.AuditType
 import org.cryptobiotic.rlauxe.audit.ClcaConfig
 import org.cryptobiotic.rlauxe.audit.ContestSampleControl
-import org.cryptobiotic.rlauxe.audit.Sampling
 import org.cryptobiotic.rlauxe.audit.SimulationControl
 import org.cryptobiotic.rlauxe.cli.RunRlaRoundCli
 import org.cryptobiotic.rlauxe.cli.StartAuditFirstRoundCli
@@ -31,7 +30,7 @@ class CorlaStateElections {
             topdir = "$cases/corla/2026",
             stateInput=stateInput,
             creation = AuditCreationConfig(AuditType.ONEAUDIT, riskLimit = .03),
-            roundConfig = corlaRoundSettings(),
+            roundConfig = corlaRoundSettings(stateInput.year),
             variant = ElectionVariantEnum.OnePool,
             alreadyMadeCounties = false,
         )
@@ -45,7 +44,7 @@ class CorlaStateElections {
             topdir = "$cases/corla/2026p",
             stateInput=stateInput,
             creation = AuditCreationConfig(AuditType.ONEAUDIT, riskLimit = .03),
-            roundConfig = corlaRoundSettings(),
+            roundConfig = corlaRoundSettings(stateInput.year),
             variant = ElectionVariantEnum.OnePool,
             alreadyMadeCounties = false,
         )
@@ -59,7 +58,7 @@ class CorlaStateElections {
             topdir = "$cases/corla/2026pm",
             stateInput=stateInput,
             creation = AuditCreationConfig(AuditType.ONEAUDIT, riskLimit = .03),
-            roundConfig = corlaRoundSettings(),
+            roundConfig = corlaRoundSettings(stateInput.year),
             variant = ElectionVariantEnum.OnePool,
             alreadyMadeCounties = false,
         )
@@ -73,7 +72,7 @@ class CorlaStateElections {
             topdir = "$cases/corla/2024",
             stateInput=stateInput,
             creation = AuditCreationConfig(AuditType.ONEAUDIT, riskLimit = .03),
-            roundConfig = corlaRoundSettings(),
+            roundConfig = corlaRoundSettings(stateInput.year),
             variant = ElectionVariantEnum.OnePool,
             alreadyMadeCounties = false,
         )
@@ -87,7 +86,7 @@ class CorlaStateElections {
             topdir = "$cases/corla/2020r",
             stateInput=stateInput,
             creation = AuditCreationConfig(AuditType.ONEAUDIT, riskLimit = .04),
-            roundConfig = corlaRoundSettings(),
+            roundConfig = corlaRoundSettings(stateInput.year),
             variant = ElectionVariantEnum.OnePool,
             alreadyMadeCounties = false,
         )
@@ -95,14 +94,14 @@ class CorlaStateElections {
 
     @Test
     fun create2020() {
-        val stateInput = Statewide2020General()
+        val stateInput = Co2020G()
         createCorlaStateElection(
             topdir = "$cases/corla/2020",
             stateInput=stateInput,
             creation = AuditCreationConfig(AuditType.ONEAUDIT, riskLimit = .04),
-            roundConfig = corlaRoundSettings(),
+            roundConfig = corlaRoundSettings(stateInput.year),
             variant = ElectionVariantEnum.OnePool,
-            alreadyMadeCounties = false,
+            alreadyMadeCounties = true,
         )
     }
 
@@ -205,7 +204,10 @@ fun testStartNewRound() {
 } */
 }
 
-fun corlaRoundSettings() = AuditRoundConfig(
-    SimulationControl(nsimTrials = 10, estPercentile = listOf(50, 80)),
-    ContestSampleControl(minRecountMargin = .005, minMargin = 0.005, minSize = 10, maxSamplePct = .50),
-    ClcaConfig(), null)
+fun corlaRoundSettings(year: String): AuditRoundConfig {
+    val errorRate = if (year == "2020") 0.0011 else null
+    return AuditRoundConfig(
+        SimulationControl(nsimTrials = 10, estPercentile = listOf(50, 80), errorRate=errorRate),
+        ContestSampleControl(minRecountMargin = .005, minMargin = 0.005, minSize = 10, maxSamplePct = .50),
+        ClcaConfig(), null)
+}

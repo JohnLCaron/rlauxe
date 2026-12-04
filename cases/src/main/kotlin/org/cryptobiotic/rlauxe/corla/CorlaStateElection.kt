@@ -29,6 +29,7 @@ import java.io.OutputStreamWriter
 import kotlin.collections.forEach
 import kotlin.collections.map
 import kotlin.io.path.Path
+import kotlin.random.Random
 
 private val logger = KotlinLogging.logger("CorlaStateElection")
 
@@ -38,9 +39,12 @@ class CorlaStateElection(
     val topdir: String,
     val stateInput: StatewideInput,
     val mvrSource: MvrSource = MvrSource.testPrivateMvrs,
-    // val hasStyle: Boolean, // TODO
+    val errorRate: Double? = null,
     variantEnum: ElectionVariantEnum,
 ): ElectionBuilder {
+    val everyNth = if (errorRate != null) roundUp(1.0 / errorRate) else 0
+    val random = Random.Default
+
     val variant = ElectionVariant(variantEnum)
     val electionName = stateInput.javaClass.simpleName
 
@@ -48,11 +52,13 @@ class CorlaStateElection(
     val stateStyles = mutableListOf<StyleIF>()
     val stateStyleMap: Map<Pair<String, Int>, StyleIF>
     val countyAcPools = mutableListOf<CountyPools>()
+
     // val countyCvrPools = mutableListOf<CountyPools>()
     val vunderPoolMap: Map<Int, VunderPool>
-    val countyPops = mutableMapOf<String, MutableMap<Int,Int>>() // county -> contest -> population
+    val countyPops = mutableMapOf<String, MutableMap<Int, Int>>() // county -> contest -> population
 
     val contestsUA: List<ContestWithAssertions>
+    val contestCandIds: Map<Int, IntArray> // contestId -> list of candidate Ids
     val ncards: Int
 
     init {
@@ -66,7 +72,6 @@ class CorlaStateElection(
         val stateContests = mutableMapOf<Int, MutableList<Pair<String, Contest>>>() // contestId -> countyName, countyContest
 
         var totalCvrCardCount = 0
-
         var countyPoolId = 1
         var stateCardIndex = 1
 
@@ -80,37 +85,17 @@ class CorlaStateElection(
             }
             val countyAuditRecord = result.unwrap()
 
-            //val statePoolIdMap = mutableMapOf<Int, Int>()
             val countyCardPools = countyAuditRecord.readCardPools()
             if (countyCardPools != null) statePools.addAll(countyCardPools)
-            /* if (countyCardPools != null) {
-                countyCardPools.forEach { pool ->
-                    statePoolIdMap[pool.poolId] = statePoolId
-                    statePools.add(pool.copy(poolName = "$countyName-${pool.poolName}", poolId = statePoolId))
-                    statePoolId++
-                }
-            } */
 
-            // val stateStyleIdMap = mutableMapOf<Int, Int>()
             val countyStyles = countyAuditRecord.readCardStyles()
             stateStyles.addAll(countyStyles)
-            /* countyStyles.forEach { style ->
-                stateStyleIdMap[style.id()] = stateStyleId
-                stateStyles.add(
-                    CardStyle(countyName,
-                        name = "$countyName-${style.name()}", id = stateStyleId,
-                        style.possibleContests(), style.hasExactContests()
-                    ).setNcards(style.ncards())
-                )
-                stateStyleId++
-            } */
             val countyStyleMap = countyStyles.associateBy { it.id() }
 
             // read county cvrs (already canonicalized) and write out unsorted card manifest
             // not adding the styles, but existing style and pools ids are correct
             // need to add styles to tabulate ??
 
-            val countyCvrTabs = mutableMapOf<Int, ContestTabulation>()
             val countyPop = mutableMapOf<Int, Int>() // contestId -> ncards
             countyPops[countyName] = countyPop
             val countyPublisher = Publisher(countyDir)
@@ -118,7 +103,7 @@ class CorlaStateElection(
 
                 // convenient to count population here; pools can make pop > ncards
                 if (countyStyleMap[org.styleId] == null)
-                    logger.error{"cant find ${org.styleId} in countyStyleMap"}
+                    logger.error { "cant find ${org.styleId} in countyStyleMap" }
                 val style = countyStyleMap[org.styleId]!!
                 style.possibleContests().forEach { contestId ->
                     val accum = countyPop.getOrDefault(contestId, 0)
@@ -148,24 +133,15 @@ class CorlaStateElection(
             }
 
             // used in viewer (maybe?)
-            countyAcPools.add( CountyPools(
-                countyName = countyName,
-                countyPoolId = countyPoolId++,
-                contestTabs = countyContestTabs,
-                cardCount = countyCardCount,
-                styles = countyStyles,
-            ))
-
-            // could also do the cvr tabulation and output countyCvrPools
-            // but you can only tabulate the unredacted cvrs ....
-            /* countyCvrPools.add( CountyPools(
-                countyName = countyName,
-                countyPoolId = countyPoolId++,
-                contestTabs = countyContestTabs,
-                cardCount = countyCardCount,
-                styles = countyStyles,
-            )) */
-
+            countyAcPools.add(
+                CountyPools(
+                    countyName = countyName,
+                    countyPoolId = countyPoolId++,
+                    contestTabs = countyContestTabs,
+                    cardCount = countyCardCount,
+                    styles = countyStyles,
+                )
+            )
         } // end loop over counties
         cardManifestWriter.close()
 
@@ -216,12 +192,14 @@ class CorlaStateElection(
         require(totalCvrCardCount == stateCardIndex - 1)
         this.ncards = totalCvrCardCount // or totalPoolCardCount? */
 
-        stateStyleMap = stateStyles.associate{ Pair(it.county(), it.id()) to it }
+        stateStyleMap = stateStyles.associate { Pair(it.county(), it.id()) to it }
         // this can only be use once, else must be reinitialized....
         vunderPoolMap = statePools.map { cardPool ->
             val vunders = cardPool.possibleContests().associate { Pair(it, cardPool.votesAndUndervotes(it)) }.toMap()
             VunderPool(vunders, cardPool.poolName, cardPool.poolId, cardPool.hasExactContests)
-        }.associateBy{ it.poolId }
+        }.associateBy { it.poolId }
+
+        contestCandIds = contestsUA.associate { it.id to it.contest.info().candidateIds.toIntArray() }
     }
 
     override fun electionInfo() =
@@ -236,12 +214,14 @@ class CorlaStateElection(
 
     // these are the mvrs, we need to simulate the cvrs when they dont exist...
     override fun unsortedMvrsInternal() = null
-    override fun unsortedMvrsExternal() = null // CardIteratorfromCountyMvrs(statePublisher, styles = stateStyles)
+    override fun unsortedMvrsExternal() = null
 
-    // convert card to mvr on the fly
+    // convert card to mvr on the fly. 0.0011 error rate, randomly change the choice.
     override fun cardToMvrTransformer(): ((AuditableCard) -> AuditableCard) {
         return { card ->
-            if (card.poolId == null) card else {
+            if (card.poolId == null) {
+                if (errorRate != null) flipChoices(card) else card
+            } else {
                 val style = stateStyleMap[Pair(card.county, card.styleId)]!!
                 card.setStyle(style)
                 val vunderPool = vunderPoolMap[card.poolId]!! // the poolId should match a VunderPool
@@ -252,6 +232,31 @@ class CorlaStateElection(
 
     override fun cards() = null // removeVotesFromMvrs(unsortedMvrsExternal(), variant)
     override fun ncards() = ncards
+
+    // seems kind of drastic, every single contest in every cvr
+    fun flipChoices(org: AuditableCard): AuditableCard {
+        var changed = false
+        val votes = org.contestIds.map { id ->
+            val candIds = contestCandIds[id]!!
+            // I think if there are multiple winners, we just change to a single winner, and so get an error (?).
+            if (candIds.size > 1 && random.nextInt(everyNth) == 0) {
+                changed = true
+                val choiceIdx = random.nextInt(candIds.size) // the index of the random choice
+                var newVotes = intArrayOf(candIds[choiceIdx]) // the cand id of the new choice
+                if (newVotes.contentEquals(org.votes(id)!!)) newVotes = intArrayOf() // if equals old vote, change to undervote
+                Pair(id, newVotes)
+            } else {
+                Pair(id, org.votes(id)!!)
+            }
+        }
+        return if (!changed) org else org.replaceVotes(votes.toMap())
+    }
+}
+
+
+fun AuditableCard.replaceVotes(replaceVotes: Map<Int, IntArray>): AuditableCard {
+    val (contestIds, contestStarts, candidates) = makeFromVotes(replaceVotes)
+    return this.copy(contestIds=contestIds, contestStarts=contestStarts, candidates=candidates)
 }
 
 fun makeCountyElections(
@@ -266,7 +271,7 @@ fun makeCountyElections(
         val countyInput = stateInput.corlaCountyInput(countyName)
         requireNotNull(countyInput)
         val countyElection = if (countyInput.hasCvrs()) {
-                CorlaCountyElection(countyInput, stateInput, contestBuilder, mvrSource, variantEnum)
+            CorlaCountyElection(countyInput, stateInput, contestBuilder, mvrSource, variantEnum)
         } else {
             logger.info { "county $countyName doesnt have cvrs"}
             // TODO can we still build it without the cvrs ??
@@ -313,7 +318,8 @@ fun createCorlaStateElection(
         makeCountyElections(topdir, stateInput, mvrSource = mvrSource, variant)
     }
 
-    val election = CorlaStateElection(topdir, stateInput, mvrSource = mvrSource, variant)
+    val errorRate = roundConfig.simulation.errorRate
+    val election = CorlaStateElection(topdir, stateInput, mvrSource = mvrSource, errorRate, variant)
 
     createElectionRecord(election, topdir = topdir)
 

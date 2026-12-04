@@ -9,6 +9,7 @@ import org.cryptobiotic.rlauxe.corlaCounty.CountyManifest
 import org.cryptobiotic.rlauxe.corlaCounty.StateManifest
 import org.cryptobiotic.rlauxe.corlaInput.CountyInput
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
+import org.cryptobiotic.rlauxe.util.Locations.cases
 import java.io.File
 import kotlin.collections.forEach
 import kotlin.io.path.Path
@@ -110,7 +111,7 @@ class PredictSequences {
     }
 
     fun readCountyInputs(inputs: CountyYearInputs, expectCounties: Int? = null, expectCards: Int? = null) {
-        val filename = "/home/joncifer/rla/cases/corla/2026/cvrs/2026GeneralRLAContestList.csv"
+        val filename = "$cases/corla/2026/cvrs/2026GeneralRLAContestList.csv"
         val targets = readTargetedContestsCsv(filename) { it }
         val countySamples = mutableMapOf<String, Int>()
         targets.forEach { target ->

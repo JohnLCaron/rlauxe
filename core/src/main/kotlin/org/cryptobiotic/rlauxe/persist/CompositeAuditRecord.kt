@@ -64,7 +64,7 @@ data class CompositeAuditRecord(
         return componentRecords.first().readSortedManifest(styles)
     }
 
-    override fun readSamplingCards(styles: List<StyleIF>): CloseableIterable<SamplingCardIF>? = null
+    override fun readFastSamplingCards(styles: List<StyleIF>): CloseableIterable<SamplingCardIF>? = null
 
     override fun readOneShotMvrs() = emptyMap<Int, Int>()
 

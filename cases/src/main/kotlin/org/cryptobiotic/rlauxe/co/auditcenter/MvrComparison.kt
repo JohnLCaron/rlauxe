@@ -11,7 +11,7 @@ import java.io.File
 import kotlin.text.appendLine
 
 // one line for each target mvr and contest on the mvr; ~200K
-// TODO test if stream is faster? avoild associate lookup ??
+// TODO test if stream is faster? avoid associate lookup ??
 
 // auditcenter 2020 has no "audit reason"
 // county_name,contest_name,imprinted_id,ballot_type,choice_per_voting_computer,audit_board_selection,consensus,record_type,audit_board_comment,timestamp,cvr_id

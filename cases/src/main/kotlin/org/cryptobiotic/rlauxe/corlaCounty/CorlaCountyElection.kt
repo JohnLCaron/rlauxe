@@ -42,7 +42,6 @@ class CorlaCountyElection(
     val stateInput: StatewideInput, // in order to do missing correctly, we need the countyTabs from stateInput,
     val stateContestInfoBuilder: CorlaStateContestInfoBuilder, // infos consistent across counties
     val mvrSource: MvrSource = MvrSource.testPrivateMvrs,
-    // val hasStyle: Boolean, // TODO
     variantEnum: ElectionVariantEnum, // TODO
 ): ElectionBuilder {
     val variant = ElectionVariant(variantEnum)

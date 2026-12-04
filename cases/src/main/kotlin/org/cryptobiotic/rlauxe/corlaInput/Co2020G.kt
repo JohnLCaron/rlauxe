@@ -645,8 +645,8 @@ object Delegate {
                     "Princess Khadijah Maryam Jacob-Fambro/Khadijah Maryam Jacob" -> "Princess Khadijah Maryam Jacob-Fambro / Khadijah Maryam Jacob Sr."
                     else -> exportCandidateName
                 }
-                "San Miguel" -> when (exportCandidateName) {
-                    "C.\"Kieffer\" Parrino" -> "Chris \"Kieffer\" Parrino"
+                "San Miguel" -> when {
+                    exportCandidateName.contains("Kieffer") && exportCandidateName.contains("Parrino") -> "Chris \"Kieffer\" Parrino"
                     else -> exportCandidateName
                 }
                 "Sedgwick" -> when (exportCandidateName) {

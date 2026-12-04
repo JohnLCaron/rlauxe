@@ -5,6 +5,7 @@ import org.cryptobiotic.rlauxe.betting.TestH0Status
 import org.cryptobiotic.rlauxe.betting.estSampleSizeStandardBet
 import org.cryptobiotic.rlauxe.corlaInput.removeParen
 import org.cryptobiotic.rlauxe.persist.AuditRecord
+import org.cryptobiotic.rlauxe.util.Locations.cases
 import kotlin.test.Test
 
 class TestMisc {
@@ -21,7 +22,7 @@ class TestMisc {
 
     @Test
     fun testNoerror() {
-        val auditRecord = AuditRecord.read("/home/joncifer/rla/cases/corla/2020")!!
+        val auditRecord = AuditRecord.read("$cases/corla/2020")!!
         val lastAuditRound = auditRecord.rounds.last()
 
         val contestRoundMap = mutableMapOf<Int, ContestRound>()

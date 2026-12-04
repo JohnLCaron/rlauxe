@@ -4,6 +4,7 @@ import org.cryptobiotic.rlauxe.audit.MvrSource
 import org.cryptobiotic.rlauxe.corla.CorlaStateContestInfoBuilder
 import org.cryptobiotic.rlauxe.corlaCounty.CorlaCountyElection
 import org.cryptobiotic.rlauxe.corlaCounty.ElectionVariantEnum
+import org.cryptobiotic.rlauxe.corlaInput.Co2020G
 import org.cryptobiotic.rlauxe.corlaInput.CountyInput
 import org.cryptobiotic.rlauxe.corlaInput.CountyInputData
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2020General
@@ -50,7 +51,7 @@ class WriteCountyInputData {
         val baseOutput = "/home/stormy/rla/temp/Cvra2020"
         validateOutputDir(Path(baseOutput))
 
-        val stateInput = Statewide2020General()
+        val stateInput = Co2020G()
         stateInput.counties().forEach { county ->
             val countyInput = stateInput.corlaCountyInput(county)
             if (countyInput != null) {
@@ -69,7 +70,7 @@ class WriteCountyInputData {
 
     @Test
     fun writeAllStateInput() {
-        writeCountyData(Statewide2020General())
+        writeCountyData(Co2020G())
         writeCountyData(Statewide2020Redacted())
         //writeCountyData(Statewide2022Primary())
         // writeCountyData(Statewide2023Coordinated())

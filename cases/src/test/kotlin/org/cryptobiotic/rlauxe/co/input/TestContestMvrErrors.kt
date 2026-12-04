@@ -1,39 +1,28 @@
 package org.cryptobiotic.rlauxe.co.input
 
-import org.cryptobiotic.rlauxe.betting.ClcaErrorRates
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestRound
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestSelection
 import org.cryptobiotic.rlauxe.co.auditcenter.MvrComparison
 import org.cryptobiotic.rlauxe.co.auditcenter.ResultsReport
 import org.cryptobiotic.rlauxe.co.corla.CorlaPrng
-import org.cryptobiotic.rlauxe.core.Assertion
 import org.cryptobiotic.rlauxe.core.ClcaAssorter
 import org.cryptobiotic.rlauxe.core.Contest
 import org.cryptobiotic.rlauxe.core.ContestInfo
-import org.cryptobiotic.rlauxe.core.ContestWithAssertions
-import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.core.PluralityAssorter
 import org.cryptobiotic.rlauxe.core.SocialChoiceFunction
+import org.cryptobiotic.rlauxe.corlaInput.Co2020G
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2020General
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2025Coordinated
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2026General
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 import org.cryptobiotic.rlauxe.corlaInput.statewideInputs
-import org.cryptobiotic.rlauxe.estimate.calcAssorterMargin
 import org.cryptobiotic.rlauxe.estimate.makeCvr
-import org.cryptobiotic.rlauxe.util.CvrBuilders
 import org.cryptobiotic.rlauxe.util.doublePrecision
 import org.cryptobiotic.rlauxe.util.listToMap
-import org.cryptobiotic.rlauxe.util.makeContestFromCvrs
-import org.cryptobiotic.rlauxe.util.margin2mean
-import org.cryptobiotic.rlauxe.util.mean2margin
-import kotlin.collections.forEachIndexed
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertIs
-import kotlin.test.assertNotNull
 
-class TestContestMvrComparison {
+class TestContestMvrErrors {
 
     @Test
     fun testOneNames() {
@@ -123,7 +112,7 @@ class TestContestMvrComparison {
 
     fun testContestMvrComparisons(stateInput: StatewideInput) {
 
-        val contestMvrComparisons = ContestMvrComparisons(stateInput, stateInput.mergedContestMap.values.toList(), false)
+        val contestMvrComparisons = MvrComparisons(stateInput, stateInput.mergedContestMap.values.toList(), false)
 
         // test sequences for all targeted ballots
         contestMvrComparisons.mcontests.values.filter { it.minfo.contestName.startsWith("Governor") }.forEach { mcontest ->
@@ -158,7 +147,7 @@ class TestContestMvrComparison {
     }
 
     fun testGetStatewideMvrCounty(stateInput: StatewideInput, county: String) {
-        val mvrs = ContestMvrComparisons(stateInput, stateInput.mergedContestMap.values.toList(), true).getMvrsForCounty(county)
+        val mvrs = MvrComparisons(stateInput, stateInput.mergedContestMap.values.toList(), true).getMvrsForCounty(county)
         mvrs.forEach {
             println("  $it")
             it.lines.forEach {line -> println("    $line") }
@@ -167,23 +156,43 @@ class TestContestMvrComparison {
 
     @Test
     fun setColoradoInput() {
-        val stateInput = Statewide2020General()
-        ContestMvrComparisons(stateInput, stateInput.mergedInfo().mergedContestInfo, keepLines = true)
+        val stateInput = Co2020G()
+        MvrComparisons(stateInput, stateInput.mergedInfo().mergedContestInfo, keepLines = true)
     }
 
     @Test
     fun testErrorCounts() {
-        testErrorCounts(Statewide2026General())
+        testErrorCounts(Co2020G())
     }
 
     fun testErrorCounts(input: StatewideInput) {
-        val wtf = ContestMvrComparisons(input, minfos = input.mergedContestMap.values.toList(), false)
-        var count = 0
-        wtf.mcontests.values.forEach {
-            if (it.hasErrors())
-                println("$count: ${it.p2o} ${it.p1o} ${it.p1u} ${it.p2u} ")
-            count++
+        val mvrs = MvrComparisons(input, minfos = input.mergedContestMap.values.toList(), true)
+        var ncontests = 0
+
+        var errs = 0
+        val accum = IntArray(4)
+        mvrs.mcontests.values.forEach { mcontest ->
+            errs += mcontest.countAllErrors // all discrepencies
+            if (mcontest.hasErrors()) {
+                // println("$total: ${mcontest.p2o} ${mcontest.p1o} ${mcontest.p1u} ${mcontest.p2u} ")
+                accum[0] += mcontest.p2o
+                accum[1] += mcontest.p2o
+                accum[2] += mcontest.p1u
+                accum[3] += mcontest.p2u
+            }
+            ncontests++
         }
+        val totalErrors = accum.sum()
+        println("$ncontests contests; totalDiscrepencies= $errs; accum = ${accum.contentToString()}; totalErrors in min assertion = $totalErrors")
+
+        var mvrCount = 0
+        var lines = 0
+        mvrs.mcounties.values.forEach { mcounty ->
+            mvrCount += mcounty.mvrs.size
+            lines += mcounty.mvrs.map { it.lines.size }.sum()
+        }
+        println("${mvrs.mcounties.size} counties; mvrs = ${mvrCount}; lines = $lines")
+
     }
 
     //     // TODO test assignments

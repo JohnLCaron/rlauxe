@@ -1,6 +1,6 @@
 package org.cryptobiotic.rlauxe.corlacvr
 
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2020General
+import org.cryptobiotic.rlauxe.corlaInput.Co2020G
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2020Redacted
 import org.cryptobiotic.rlauxe.corlaInput.defaultCharset
 import org.cryptobiotic.rlauxe.util.Locations.testdataDir
@@ -17,7 +17,7 @@ class TestCvrFormatting {
     @Test
     fun testRedacted2020Cvrs() {
         val stopwatch = Stopwatch()
-        val input = Statewide2020General()
+        val input = Co2020G()
         input.counties().forEach { county ->
             try {
                 val stopwatchCounty = Stopwatch()
@@ -100,7 +100,7 @@ class TestCvrFormatting {
     @Test
     fun testCommasFirstCvrLines() {
         val stopwatch = Stopwatch()
-        val input = Statewide2020General()
+        val input = Co2020G()
         input.counties().forEach { county ->
             try {
                 val countyInput = input.corlaCountyInput(county)!!
@@ -127,7 +127,7 @@ class TestCvrFormatting {
     fun showFirstCvrLines() {
         val nlines = 10
         val stopwatch = Stopwatch()
-        val input = Statewide2020General()
+        val input = Co2020G()
         input.counties().forEach { county ->
             try {
                 val countyInput = input.corlaCountyInput(county)!!

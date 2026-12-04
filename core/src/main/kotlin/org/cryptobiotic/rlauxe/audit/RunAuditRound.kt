@@ -72,7 +72,7 @@ fun runRoundResult(topdir: String, onlyTask: OnlyTask? = null, auditorMaxNewMvrs
             }
         }
 
-        // on a risk measureing audit, we dont want to do the next estimation round automatically, wait for explicit call.
+        // on a risk measuring audit, we dont want to do the next estimation round automatically, wait for explicit call.
         val waitOnRisk = auditRecord.config.creation.isRiskMeasuringAudit() && auditWasRun
 
         // start a new round by estimating the mvrs needed

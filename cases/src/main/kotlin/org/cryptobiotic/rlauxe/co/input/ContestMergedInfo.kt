@@ -4,7 +4,6 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.auditcenter.AuditReason
 import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.auditcenter.getAuditReason
-import org.cryptobiotic.rlauxe.betting.estRiskStandardBet
 import org.cryptobiotic.rlauxe.betting.estSampleSizeStandardBet
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestRound
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
@@ -51,7 +50,7 @@ data class ContestMergedInfo(
         }
     }
 
-    fun addErrors(cmc: ContestMvrComparison?) {
+    fun addErrors(cmc: ContestMvrErrors?) {
         if (cmc == null) return
         errors = listOf(cmc.p2o, cmc.p1o, cmc.p1u, cmc.p2u)
     }
@@ -139,8 +138,8 @@ fun makeMergedInfo(input: StatewideInput): MergedInfo {
 
     val strata = makeCountyStrata(input).associateBy { it.strataName }
 
-    // all we want i the error counts to put into mergedContestInfos
-    val contestMvrComparison: Map<String, ContestMvrComparison> = ContestMvrComparisons(input, minfos = mergedContestInfos, keepLines = false).mcontests
+    // all we want is the error counts to put into mergedContestInfos
+    val contestMvrComparison: Map<String, ContestMvrErrors> = MvrComparisons(input, minfos = mergedContestInfos, keepLines = false).mcontests
 
     val statewideMvrCount: Map<String, Int> = strata.mapValues { it.value.stateMvrs }
     mergedContestInfos.forEach { mcontest ->

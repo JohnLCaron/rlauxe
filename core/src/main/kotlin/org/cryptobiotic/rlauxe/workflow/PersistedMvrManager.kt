@@ -19,7 +19,7 @@ import org.cryptobiotic.rlauxe.util.ErrorMessages
 import org.cryptobiotic.rlauxe.verify.verifyMvrCardPairs
 
 // assumes that the mvrs have been set externally into the election record, eg by EnterMvrsCli.
-// skip writing when doing runRoundAgain
+// mvrWrite: skip writing when doing runRoundAgain
 open class PersistedMvrManager(val auditRecord: AuditRecord, val mvrWrite: Boolean = true): MvrManager {
     val config = auditRecord.config
     val contestsUA = auditRecord.contests.filter { it.preAuditStatus == TestH0Status.InProgress } // note: only InProgress
@@ -31,7 +31,7 @@ open class PersistedMvrManager(val auditRecord: AuditRecord, val mvrWrite: Boole
 
     //// problem is that you lose the cache when you close and open the AuditRecord between samplings
     val cachedCards : List<SamplingCardIF>? by lazy {
-        val scards = auditRecord.readSamplingCards(styles)
+        val scards = auditRecord.readFastSamplingCards(styles)
         if (scards == null) null else {
             val cards = mutableListOf<SamplingCardIF>()
             val siter = scards.iterator()
@@ -148,9 +148,5 @@ open class PersistedMvrManager(val auditRecord: AuditRecord, val mvrWrite: Boole
     }
 }
 
-/* for viewer
-fun readMvrsForRound(publisher: Publisher, roundIdx: Int): List<AuditableCard> {
-    return readCardCsvFile(publisher.sampleMvrsFile(roundIdx))
-} */
 
 

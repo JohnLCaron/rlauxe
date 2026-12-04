@@ -3,13 +3,14 @@ package org.cryptobiotic.rlauxe.auditcenter
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2020General
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 import org.cryptobiotic.rlauxe.co.input.makeMergedInfo
+import org.cryptobiotic.rlauxe.corlaInput.Co2020G
 import org.cryptobiotic.rlauxe.util.nfn
 import org.cryptobiotic.rlauxe.util.sfn
 import org.cryptobiotic.rlauxe.util.trunc
 import kotlin.test.Test
 
 class TestReadAuditCenterFiles {
-    val input: StatewideInput = Statewide2020General()
+    val input: StatewideInput = Co2020G()
 
     // @Test
     fun problem() {
@@ -198,7 +199,7 @@ class TestReadAuditCenterFiles {
     //)
     @Test
     fun showMergeContestInfo() {
-        val (mergedContestInfo, countyStrata) = makeMergedInfo(Statewide2020General())
+        val (mergedContestInfo, countyStrata) = makeMergedInfo(Co2020G())
 
         println("\nMerged Contest Info")
         println("\n${trunc("contest", -50)} corlaPop, corlaNc, voteMargin, countyMvrs, stateMvrs, Ncounties, corlaReason")

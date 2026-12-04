@@ -1,5 +1,6 @@
 package org.cryptobiotic.create
 
+import org.cryptobiotic.rlauxe.corlaInput.Co2020G
 import org.cryptobiotic.rlauxe.corlaInput.RedactionCount
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2020General
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2026PwithCvrs
@@ -103,7 +104,7 @@ class TestAnonData {
     fun testAnonymizeOne() {
         val stopwatch = Stopwatch()
 
-        val input = Statewide2020General() // thius now has arapahoe redacted fix
+        val input = Co2020G() // thius now has arapahoe redacted fix
         val county = "Bent"
         val countyInput = input.corlaCountyInput(county)!!
         println("County $county from ${countyInput.cvrsSource}")
@@ -140,7 +141,7 @@ class TestAnonData {
     @Test
     fun testAnonymize2020Cvrs() {
         val stopwatch = Stopwatch()
-        val input = Statewide2020General()
+        val input = Co2020G()
         val countNredacted = mutableMapOf<String, RedactionCount>()
         input.counties().filter{ it != "Garfield" && it != "El Paso" }.forEach { county ->
             try {

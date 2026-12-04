@@ -3,6 +3,7 @@ package org.cryptobiotic.rlauxe.auditcenter
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2024General
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 import org.cryptobiotic.rlauxe.betting.estSampleSizeStandardBet
+import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.util.dfn
 import org.cryptobiotic.rlauxe.util.nfn
 import org.cryptobiotic.rlauxe.util.noerror
@@ -32,7 +33,7 @@ class TestReadTargetedContests {
 
     @Test
     fun readTargetedContests2026() {
-        val filename = "/home/joncifer/rla/cases/corla/2026/cvrs/2026GeneralRLAContestList.csv"
+        val filename = "$cases/corla/2026/cvrs/2026GeneralRLAContestList.csv"
         val targets = readTargetedContestsCsv(filename) { it }
         println()
         println("${TargetedContestsCsv.header}, calcNeeded, diff")

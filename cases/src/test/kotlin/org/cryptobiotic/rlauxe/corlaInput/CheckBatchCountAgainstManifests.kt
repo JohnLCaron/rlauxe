@@ -11,7 +11,7 @@ class CheckBatchCountAgainstManifests {
     @Test
     fun readOneCountyManifest() {
         val batchCounts : Map<String, List<BatchCountComparison>> = BatchCountComparison.readFromFile(check).groupBy { it.county_name }
-        val stateInput = Statewide2020General()
+        val stateInput = Co2020G()
 
         batchCounts.forEach { (county, batches) ->
             println("-----$county")

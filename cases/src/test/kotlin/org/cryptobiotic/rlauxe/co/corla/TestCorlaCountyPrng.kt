@@ -2,7 +2,7 @@ package org.cryptobiotic.rlauxe.co.corla
 
 import org.cryptobiotic.rlauxe.auditcenter.ComparisonMvr
 import org.cryptobiotic.rlauxe.corla.CorlaPRNG
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2020General
+import org.cryptobiotic.rlauxe.corlaInput.Co2020G
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 import kotlin.test.Test
 
@@ -25,7 +25,7 @@ class TestCorlaCountyPrng {
     @Test
     fun testCorla2020PrngCounty() {
         val county = "Crowley"
-        val stateInput = Statewide2020General()
+        val stateInput = Co2020G()
         // stateInput.counties().forEach { county ->
         println("-------------- $county")
         val ccmvrs = stateInput.cardComparison().mvrs.filter { it.county() == county }.map {
@@ -139,7 +139,7 @@ class TestCorlaCountyPrng {
         var countMiss = 0
         var countExtra = 0
         // val county = "Gilpin" // Cheyenne, Crowley, Gilpin (1 mvr not in prn)
-        val stateInput = Statewide2020General()
+        val stateInput = Co2020G()
         val county = "Morgan"
         // stateInput.counties().forEach { county ->
             println("-------------- $county")
@@ -199,7 +199,7 @@ class TestCorlaCountyPrng {
         var countyHits = 0
         var countMiss = 0
 
-        val stateInput = Statewide2020General()
+        val stateInput = Co2020G()
         val allMvrs: List<ComparisonMvr> = stateInput.cardComparison().mvrs // 2020/general/round_3/contestComparison.csv  (round 3)
 
         val countyMap = stateInput.counties().filter{ it != "Gunnison"}.map { county -> CorlaPRNGcounty(stateInput, county) }.associateBy { it.county }
@@ -286,7 +286,7 @@ class TestCorlaCountyPrng {
         val statewideNmvrs = 953
         var countMiss = 0
 
-        val stateInput = Statewide2020General()
+        val stateInput = Co2020G()
         val allMvrs: List<ComparisonMvr> = stateInput.cardComparison().mvrs
 
         val countyMap = stateInput.counties().filter{ it != "Gunnison"}.map { county -> CorlaPrngCounty(stateInput, county) }.associateBy { it.county }

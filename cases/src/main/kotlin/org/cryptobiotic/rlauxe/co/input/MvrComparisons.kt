@@ -12,17 +12,17 @@ import kotlin.collections.set
 
 private val logger = KotlinLogging.logger("ContestMvrMergedInfo")
 
-
 // Originally to check that the sequence of Draws was correct.
-// Not trying to use it to count the errors in all the contests ....
+// Now trying to use it to count the errors in all the contests ....
 
-data class CountyMvrComparison(val county: String) {
-    val mvrs = mutableListOf<MvrMergedComparison>() // allows duplicates for sequence chanking
-    val mvrMap = mutableMapOf<Int, MvrMergedComparison>()   // dbid -> MvrMergedInfo
+// these hold the mvrs in this county
+data class CountyMvrs(val county: String) {
+    val mvrs = mutableListOf<MvrFromActivity>() // allows duplicates for sequence checking
+    val mvrMap = mutableMapOf<Int, MvrFromActivity>()   // dbid -> MvrFromActivity
     var missing = mutableSetOf<Int>()
 
     fun addActivity(activity: ActivityReport, auditReason: AuditReason) {
-        val mvr = MvrMergedComparison(
+        val mvr = MvrFromActivity(
             activity.dbId,
             activity.county,
             activity.imprintedId,
@@ -61,9 +61,8 @@ data class CountyMvrComparison(val county: String) {
     }
 }
 
-
-data class MvrMergedComparison(
-    // constructor params are from Activity
+// these are the mvrs from the ActivityReport
+data class MvrFromActivity(
     val dbId: Int,
     val county: String,
     val imprintedId: String,
@@ -72,29 +71,27 @@ data class MvrMergedComparison(
     val auditReason: AuditReason, // taken from contest, but duplicate when county targets multiple contests
     val timeOfSubmission: String,
 ) {
-    // from result needed?
+    // from ResultsReport; are these needed?
     var prn: Int = 0
     var seq: Int = 0
     var mult: Int = 1 // default; revised dont get set
 
-    // optional, from mvrComparisonFile; // TODO are these names canonical ??
-    val lines = mutableListOf<MvrComparison>()
+    // optional, from mvrComparisonFile; non-canonical names
+    val lines = mutableListOf<MvrComparison>() // one line for each contest and choice in the mvr
 
     override fun toString(): String {
-        return "MvrMergedComparison(dbId=$dbId, '$county', '$imprintedId', prn=$prn, seq=$seq, '$auditReason' $timeOfSubmission, discrepency='$discrepency', revision='$revision')"
+        return "MvrFromActivity(dbId=$dbId, '$county', '$imprintedId', prn=$prn, seq=$seq, '$auditReason' $timeOfSubmission, discrepency='$discrepency', revision='$revision')"
     }
 }
 
-// one for each contest
-data class ContestMvrComparison(val minfo: ContestMergedInfo) {
-    // var dbList = emptyList<Int>() // from target
-    //val mvrs = mutableListOf<MvrMergedComparison>() // allows duplicates for sequence chanking
-    //val mvrMap = mutableMapOf<Int, MvrMergedComparison>()   // dbid -> MvrMergedInfo
-
+// one for each contest, accumulate error counts across all counties
+data class ContestMvrErrors(val minfo: ContestMergedInfo) {
     var winner: String? = null
     var loser: String? = null
+    var countMvrs = 0
+    var countAllErrors = 0
 
-    // to calculate this we need to know the MinAssertion: winner and runner up
+    // accumulated error count across all mvrs with this contest, only for the min assertion
     var p2o: Int = 0 // twoOver
     var p1o: Int = 0 // oneOver
     var p1u: Int = 0 // oneUnder
@@ -110,7 +107,13 @@ data class ContestMvrComparison(val minfo: ContestMergedInfo) {
         if (sortedChoices.size > 1) this.loser = sortedChoices[1].first
     }
 
+    // heres where we match to canonical names
     fun processLine(stateInput: StatewideInput, line: MvrComparison) {
+        countMvrs++
+
+        if (line.audit_board_selection.contains("Mark Hall"))
+            print("")
+
         if (this.winner == null || this.loser == null) return
         val county = line.county_name
         val rawCvrChoice = line.choice_per_voting_computer
@@ -130,20 +133,24 @@ data class ContestMvrComparison(val minfo: ContestMergedInfo) {
             else -> {}
         }
     }
-}
 
-fun classifyDiscrepency(mvrChoice: String, cvrChoice: String, winner: String, loser: String): ErrorType2? {
-    if (cvrChoice == mvrChoice) return null
-    if (mvrChoice == winner) {
-        if (cvrChoice == loser) return ErrorType2.p2u
-        else return ErrorType2.p1u
-    } else if (mvrChoice == loser) {
-        if (cvrChoice == winner) return ErrorType2.p2o
-        else return ErrorType2.p1o
-    } else {
-        if (cvrChoice == loser) return ErrorType2.p1u
-        if (cvrChoice == winner) return ErrorType2.p1o
-        return null
+    // county_name,contest_name,          imprinted_id,ballot_type,choice_per_voting_computer,audit_board_selection,       consensus,record_type,audit_board_comment,timestamp,cvr_id
+    // Adams,Adams County Ballot Issue 1A,2-103-20,    Type 8,     "",                        """No/Against"",""Yes/For""", YES,     uploaded,   "",                 2020-11-17 14:12:32.695,3807914
+    fun classifyDiscrepency(mvrChoice: String, cvrChoice: String, winner: String, loser: String): ErrorType2? {
+        if (cvrChoice == mvrChoice) return null
+        // println("*** cvrChoice '$cvrChoice' != '$mvrChoice'")
+        countAllErrors++
+        if (mvrChoice == winner) {
+            if (cvrChoice == loser) return ErrorType2.p2u
+            else return ErrorType2.p1u
+        } else if (mvrChoice == loser) {
+            if (cvrChoice == winner) return ErrorType2.p2o
+            else return ErrorType2.p1o
+        } else {
+            if (cvrChoice == loser) return ErrorType2.p1u
+            if (cvrChoice == winner) return ErrorType2.p1o
+            return null
+        }
     }
 }
 
@@ -151,13 +158,13 @@ enum class ErrorType2 {p2o, p1o, p1u, p2u }
 
 private val show = false
 
-class ContestMvrComparisons(val stateInput: StatewideInput, minfos: List<ContestMergedInfo>, keepLines:Boolean) {
-    val mcontests: Map<String, ContestMvrComparison>
-    val mcounties = mutableMapOf<String, CountyMvrComparison>() // allows duplicates for sequence chanking
+class MvrComparisons(val stateInput: StatewideInput, minfos: List<ContestMergedInfo>, keepLines:Boolean) {
+    val mcontests: Map<String, ContestMvrErrors> // all contests that have mvrs
+    val mcounties = mutableMapOf<String, CountyMvrs>() // all counties that have mvrs
 
     init {
         // use minfos in order to get the canonical names
-        mcontests = minfos.map { minfo -> ContestMvrComparison(minfo) }.associateBy { it.minfo.contestName }
+        mcontests = minfos.map { minfo -> ContestMvrErrors(minfo) }.associateBy { it.minfo.contestName }
 
         // Activities have the Mvrs
         if (stateInput.activityReportFile() != null) {
@@ -168,7 +175,7 @@ class ContestMvrComparisons(val stateInput: StatewideInput, minfos: List<Contest
                     val mcontest = mcontests[ccname]!!
                     activityList.forEach { activity ->
                         if (!stateInput.skipCounties(activity.county)) {
-                            val mcounty = mcounties.getOrPut(activity.county) { CountyMvrComparison(activity.county) }
+                            val mcounty = mcounties.getOrPut(activity.county) { CountyMvrs(activity.county) }
                             mcounty.addActivity(activity, mcontest.minfo.corlaReason)
                         }
                     }
@@ -183,7 +190,7 @@ class ContestMvrComparisons(val stateInput: StatewideInput, minfos: List<Contest
             results.forEach { (contestName, resultsList) ->
                 resultsList.forEach { result ->
                     if (!stateInput.skipCounties(result.county)) {
-                        val mcounty = mcounties.getOrPut(result.county) { CountyMvrComparison(result.county) }
+                        val mcounty = mcounties.getOrPut(result.county) { CountyMvrs(result.county) }
                         mcounty.addResult(result)
                     }
                 }
@@ -191,7 +198,7 @@ class ContestMvrComparisons(val stateInput: StatewideInput, minfos: List<Contest
             if (show) println("added ${results.size} target contests")
         }
 
-        // add contest tabs
+        // add contest winner and closest loser
         val countyTabs = TabulateCounty.readFromFile(stateInput.tabulateCountyFile, stateInput )
         val contestTabs = TabulateContest.fromTabulateCounty(countyTabs)
         contestTabs.values.forEach { contestTab ->
@@ -216,7 +223,7 @@ class ContestMvrComparisons(val stateInput: StatewideInput, minfos: List<Contest
         }
     }
 
-    fun getMvrsForCounty(county: String): List<MvrMergedComparison> {
+    fun getMvrsForCounty(county: String): List<MvrFromActivity> {
         val mcounty = mcounties[county]!!
         return mcounty.mvrMap.values.toList() // or mvrs ??
     }

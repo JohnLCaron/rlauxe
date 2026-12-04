@@ -1,13 +1,14 @@
 package org.cryptobiotic.rlauxe.corlacvr
 
 import org.cryptobiotic.rlauxe.corlaInput.readCorlaCvrs
+import org.cryptobiotic.rlauxe.util.Locations.cases
 import kotlin.test.Test
 
 class TestReadCountyCvrs {
 
     @Test
     fun testReadMorganRedactedCvrs() {
-        val filename = "/home/joncifer/rla/cases/corla/2026/cvrs/Morgan-CVR_Export_20261113104631-redacted.csv"
+        val filename = "$cases/corla/2026/cvrs/Morgan-CVR_Export_20261113104631-redacted.csv"
         val corlaCvrs = readCountyCvrs(filename)
         println(filename)
         println(corlaCvrs.show())
@@ -22,7 +23,7 @@ class TestReadCountyCvrs {
 
     @Test
     fun testReadLaPlataRedactedCvrs() {
-        val work = "/home/joncifer/rla/cases/corla/2026/cvrs/"
+        val work = "$cases/corla/2026/cvrs/"
         val filename1 = "LaPlata.csv"
         val output = "$work/LaPlata.anon.csv"
         val corlaCvrs = readCountyCvrs("$work/$filename1")
@@ -38,7 +39,7 @@ class TestReadCountyCvrs {
 
     @Test
     fun testPythonOutput() {
-        val filename = "/home/joncifer/rla/cases/corla/2026/cvrs/anciennes/Morgan-unredact-redacted.csv"
+        val filename = "$cases/corla/2026/cvrs/anciennes/Morgan-unredact-redacted.csv"
         val corlaCvrs = readCountyCvrs(filename)
         println(filename)
         println(corlaCvrs.show())

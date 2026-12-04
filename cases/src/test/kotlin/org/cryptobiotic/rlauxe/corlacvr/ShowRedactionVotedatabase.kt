@@ -1,5 +1,6 @@
 package org.cryptobiotic.rlauxe.corlacvr
 
+import org.cryptobiotic.rlauxe.corlaInput.Co2020G
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2020General
 import org.cryptobiotic.rlauxe.util.Locations.votedatabase
 import kotlin.test.Test
@@ -121,7 +122,7 @@ class ShowRedactionVotedatabase {
 
     @Test
     fun allColorado2020Counties() {
-        val input = Statewide2020General()
+        val input = Co2020G()
         val errCount = emptyMap<String, Int>()
         input.counties().forEach { county ->
             lookForRedactions(votedatabase(county))

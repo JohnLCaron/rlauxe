@@ -41,7 +41,7 @@ interface AuditRecordIF {
     val rounds: List<AuditRoundIF>
 
     fun readSortedManifest(styles: List<StyleIF>): SortedManifest
-    fun readSamplingCards(styles: List<StyleIF>): CloseableIterable<SamplingCardIF>?
+    fun readFastSamplingCards(styles: List<StyleIF>): CloseableIterable<SamplingCardIF>?
 
     fun readOneShotMvrs(): Map<Int, Int>
     fun readCardStyles(): List<StyleIF>
@@ -60,7 +60,7 @@ open class AuditRecord(
 
     override fun name() = electionInfo.electionName // it.location.substring(stateRecord.location.length)
 
-    override fun readSamplingCards(styles: List<StyleIF>): CloseableIterable<SamplingCardIF>? {
+    override fun readFastSamplingCards(styles: List<StyleIF>): CloseableIterable<SamplingCardIF>? {
         if (!Files.exists(Path(publisher.fastSamplingFile()))) return null
         return CloseableIterable {
             // logger.info{"readSamplingCards at ${publisher.fastSamplingFile()}"}

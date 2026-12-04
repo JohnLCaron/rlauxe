@@ -11,7 +11,7 @@ import java.io.FileOutputStream
 import java.io.OutputStreamWriter
 import kotlin.math.max
 
-// lightweight estimation of samples when you have provate mvrs and no errors.
+// lightweight estimation of samples when you have private mvrs and no errors.
 // AuditRecord must have privateMvrs; run actual audit to compare to estimation
 class OneShotAudit(
     val topdir: String,

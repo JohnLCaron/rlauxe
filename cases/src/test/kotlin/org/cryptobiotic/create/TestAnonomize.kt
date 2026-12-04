@@ -1,5 +1,6 @@
 package org.cryptobiotic.create
 
+import org.cryptobiotic.rlauxe.corlaInput.Co2020G
 import org.cryptobiotic.rlauxe.corlaInput.RedactionCount
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2020General
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2023Coordinated
@@ -24,7 +25,7 @@ class TestAnonomize {
 
     @Test
     fun testOneStateOrCounty() {
-        testAnonomize(Statewide2020General())
+        testAnonomize(Co2020G())
     }
 
     @Test
@@ -34,7 +35,7 @@ class TestAnonomize {
 
     @Test
     fun compare2020withPython() {
-        testAnonomize(Statewide2020General(), python="/home/stormy/datadrive/github/nealmcb/anonymize_cvr/testData/2020") // , county = "Boulder")
+        testAnonomize(Co2020G(), python="/home/stormy/datadrive/github/nealmcb/anonymize_cvr/testData/2020") // , county = "Boulder")
     }
 
     @Test

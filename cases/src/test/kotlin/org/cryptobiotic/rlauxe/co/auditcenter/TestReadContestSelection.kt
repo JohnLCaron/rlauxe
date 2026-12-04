@@ -1,8 +1,7 @@
 package org.cryptobiotic.rlauxe.co.auditcenter
 
 import org.cryptobiotic.rlauxe.co.input.makeCountyStrata
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2026General
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
+import org.cryptobiotic.rlauxe.corlaInput.Co2020G
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import kotlin.test.Test
 
@@ -43,7 +42,7 @@ class TestReadContestSelection {
 
     @Test
     fun testMakeCountyStrata() {
-        val strata = makeCountyStrata(Statewide2026General())
+        val strata = makeCountyStrata(Co2020G())
         println("\nCounty Strata")
         strata.forEach{ println(it) }
         val stateTotal = strata.sumOf { it.stateMvrs }

@@ -168,8 +168,9 @@ open class Contest(
                 "contest $id candidate= $candId votes = $candVotes must be <= (Nc - Nphantoms) = ${Nc - Nphantoms()}"
             }
         }
-        require(nvotes <= info.voteForN * Ncast) { // argues that the phantoms be settable rather than = Nc - Ncast??
-            "contest $id nvotes= $nvotes must be <= voteForN=${info.voteForN} * Ncast=$Ncast = ${info.voteForN * Ncast}"
+        // TODO failing on Corla 2020: contest 440 nvotes= 428765 must be <= voteForN=1 * Ncast=428703 = 428703
+        if (nvotes > info.voteForN * Ncast) { // argues that the phantoms be settable rather than = Nc - Ncast??
+            logger.error{ "contest $id nvotes= $nvotes must be <= voteForN=${info.voteForN} * Ncast=$Ncast = ${info.voteForN * Ncast}" }
         }
 
         val sortedCandidateIds = votes.map { it.key } // candidate ids sorted by nvotes

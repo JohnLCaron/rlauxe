@@ -12,6 +12,7 @@ import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.corlaInput.CountyInput
 import org.cryptobiotic.rlauxe.corlaCounty.ElectionVariantEnum
 import org.cryptobiotic.rlauxe.corlaCounty.createCorlaCountyElection
+import org.cryptobiotic.rlauxe.corlaInput.Co2020G
 import org.cryptobiotic.rlauxe.corlaInput.CountyInput2026p
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2020General
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2020Redacted
@@ -42,7 +43,7 @@ class CorlaCountyElections {
             stateInput,
             topdir = countydir2,
             creation = AuditCreationConfig(AuditType.ONEAUDIT, riskLimit = .03),
-            roundConfig = corlaRoundSettings(),
+            roundConfig = corlaRoundSettings(stateInput.year),
             variant = ElectionVariantEnum.OnePool,
         )
     }
@@ -68,7 +69,7 @@ class CorlaCountyElections {
 
     @Test
     fun createBoulder20() {
-        val stateInput = Statewide2020General()
+        val stateInput = Co2020G()
         createCorlaCountyVariants("$cases/corlaCounty/boulder20",
             stateInput.corlaCountyInput("Boulder")!!,
             stateInput,
@@ -77,7 +78,7 @@ class CorlaCountyElections {
 
     @Test
     fun createPitkin20() {
-        val stateInput = Statewide2020General()
+        val stateInput = Co2020G()
         createCorlaCountyVariants("$cases/corlaCounty/pitkin20",
             stateInput.corlaCountyInput("Pitkin")!!,
             stateInput,
@@ -160,7 +161,7 @@ class CorlaCountyElections {
             stateInput,
             topdir = "$toptopdir/onepool",
             creation = AuditCreationConfig(AuditType.ONEAUDIT, riskLimit = .03),
-            roundConfig = corlaRoundSettings(),
+            roundConfig = corlaRoundSettings(stateInput.year),
             variant = ElectionVariantEnum.OnePool,
         )
 

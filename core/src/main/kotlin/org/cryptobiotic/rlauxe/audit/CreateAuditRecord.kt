@@ -24,11 +24,15 @@ import kotlin.use
 private val logger = KotlinLogging.logger("CreateAuditRecord")
 
 // fastSampling requires every card has a style; all styles must be in styleMap when reading (no fromCvr or phantoms)
-fun createAuditRecord(config: Config, election: ElectionBuilder, topdir: String,
+fun createAuditRecord(config: Config,
+                      election: ElectionBuilder,
+                      topdir: String,
                       externalSortDir: String? = null,
-                      verify: Boolean = false, sortManifest: Boolean = true, fastSampling: Boolean = true) {
-    val publisher = Publisher(topdir)
+                      verify: Boolean = false,
+                      sortManifest: Boolean = true,
+                      fastSampling: Boolean = true) {
 
+    val publisher = Publisher(topdir)
     writeAuditCreationConfigJsonFile(config.creation, publisher.auditCreationConfigFile())
     logger.info{"writeAuditCreationConfig to ${publisher.auditCreationConfigFile()}\n  ${config.creation}"}
 

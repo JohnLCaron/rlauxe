@@ -4,11 +4,10 @@ import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.audit.ContestRound
 import org.cryptobiotic.rlauxe.betting.TestH0Status
 import org.cryptobiotic.rlauxe.corlaCounty.sampleStateCvrs
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2020General
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2024General
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2026General
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
+import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.util.Welford
 import org.cryptobiotic.rlauxe.util.nfn
 import org.cryptobiotic.rlauxe.util.roundToClosest
@@ -16,8 +15,9 @@ import org.cryptobiotic.rlauxe.util.trunc
 import kotlin.test.Test
 
 // Uses the round's estimate samples from Estimate. Must have CVRs.
+// run ConsistentCountySampling
 
-class CompareCorlaAndRlauxe2 {
+class CompareCorlaAndRlauxe2026 {
 
     data class RlauxeData(val what: String, val welford: Welford)
     data class Data(val what: String, val corlaMvrs: Int, val rlauxe: List<RlauxeData>)
@@ -26,9 +26,7 @@ class CompareCorlaAndRlauxe2 {
     fun compareCorlaAndRlauxe() {
         val datas = mutableListOf<Data>()
 
-        // datas.add(compareCorlaAndRlauxe("/home/joncifer/rla/cases/corla/2020", Statewide2020General()))
-        // datas.add(compareCorlaAndRlauxe("/home/joncifer/rla/cases/corla/2024", Statewide2024General()))
-        datas.add(compareCorlaAndRlauxe("/home/joncifer/rla/cases/corla/2026", Statewide2026General()))
+        datas.add(compareCorlaAndRlauxe("$cases/corla/2026", Statewide2026General()))
 
         val table = buildString {
             appendLine("${trunc("Election", 20)}, CorlaMvrs, Rlauxe,    mean, stdev")

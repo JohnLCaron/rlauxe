@@ -29,8 +29,8 @@ interface MvrManager {
 }
 
 // when the MvrManager supplies the audited mvrs, its a test
-// calling this sets the internal state used by makeMvrCardPairsForRound()
 interface MvrManagerTestIF : MvrManager {
+    // calling this sets the internal state used by makeMvrCardPairsForRound()
     fun setMvrsBySampleNumber(sampleNumbers: List<Long>, round: Int): List<AuditableCard>
 }
 

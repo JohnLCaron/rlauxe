@@ -38,7 +38,7 @@ data class Vunder(val contestId: Int, val poolId: Int?, val voteCounts: List<Pai
 
     init {
          if (nvotes > ncards * voteForN) {
-             logger.warn { "contest $contestId has nvotes $nvotes > $ncards; simulated ballots tabulation will be short of the reported vote" }
+             logger.warn { "contest $contestId has nvotes $nvotes > $ncards ncards; simulated ballots tabulation will be short of the reported vote" }
          }
     }
 

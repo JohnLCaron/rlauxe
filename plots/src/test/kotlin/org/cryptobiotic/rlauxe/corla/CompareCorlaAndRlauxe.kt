@@ -9,13 +9,11 @@ import org.cryptobiotic.rlauxe.co.auditcenter.ContestSelection
 import org.cryptobiotic.rlauxe.co.corla.pValueApproximation
 import org.cryptobiotic.rlauxe.co.input.ContestMergedInfo
 import org.cryptobiotic.rlauxe.corlaCounty.sampleStateCvrs
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2020General
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2024General
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2026General
+import org.cryptobiotic.rlauxe.corlaInput.Co2020G
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
-import org.cryptobiotic.rlauxe.estimate.chooseSamples
 import org.cryptobiotic.rlauxe.estimate.consistentSampling
 import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
+import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.util.Welford
 import org.cryptobiotic.rlauxe.util.nfn
 import org.cryptobiotic.rlauxe.util.noerror
@@ -25,6 +23,8 @@ import org.cryptobiotic.rlauxe.workflow.PersistedMvrManager
 import kotlin.test.Test
 
 // Uses the round's estimate samples from Estimate. Must have CVRs.
+// run consistent sampling to get the opportunistic risks
+// all w are doing here is measuring first round estimated nmvrs
 
 class CompareCorlaAndRlauxe {
 
@@ -35,8 +35,8 @@ class CompareCorlaAndRlauxe {
     fun compareCorlaAndRlauxe() {
         val datas = mutableListOf<Data>()
 
-        datas.add(compareCorlaAndRlauxe("/home/joncifer/rla/cases/corla/2020", Statewide2020General()))
-        //datas.add(compareCorlaAndRlauxe("/home/joncifer/rla/cases/corla/2024", Statewide2024General()))
+        datas.add(compareCorlaAndRlauxe("$cases/corla/2020", Co2020G(), 1))
+        // datas.add(compareCorlaAndRlauxe("/home/joncifer/rla/cases/corla/2024", Statewide2024General()))
         // datas.add(compareCorlaAndRlauxe("/home/joncifer/rla/cases/corla/2026", Statewide2026General()))
 
         val table = buildString {
@@ -58,15 +58,16 @@ class CompareCorlaAndRlauxe {
         println(table)
     }
 
-    fun compareCorlaAndRlauxe(topdir: String, input: StatewideInput): Data {
+    fun compareCorlaAndRlauxe(topdir: String, input: StatewideInput, round: Int): Data {
         val auditRecord = AuditRecord.read(topdir)!! as CountyAuditRecord
-        val lastAuditRound = auditRecord.rounds.last()
+        val auditRound = auditRecord.rounds.get(round-1) // 0 based
         val auditRiskLimit = auditRecord.config.riskLimit
 
-        val selected: Map<String, ContestSelection> = ContestSelection.readFromFile(input.contestSelectionFile())
+        // read roundX/contestSelection.csv
+        val selected: Map<String, ContestSelection> = ContestSelection.readFromFile(input.contestSelectionFile(round))
         val corlaTargets = selected.size
 
-        val contests = lastAuditRound.contestRounds.filter{ it.status == TestH0Status.InProgress }
+        val contests = auditRound.contestRounds.filter{ it.status == TestH0Status.InProgress }
         val mcontestMap = input.mergedContestMap
         val corlaMvrs = input.countyStrataMap.values.sumOf{ it.nmvrs }
         val corlaSuccess = contests.filter {
@@ -78,11 +79,11 @@ class CompareCorlaAndRlauxe {
 
         println("Important")
         setImportant(contests)
-        rlauxe.add(sample("Important", auditRecord, contests, mcontestMap, lastAuditRound))
+        rlauxe.add(sample("Important", auditRecord, contests, mcontestMap, auditRound))
 
         println("Add Targets")
         addTargets(contests)
-        rlauxe.add(sample("AddTarget", auditRecord, contests, mcontestMap, lastAuditRound))
+        rlauxe.add(sample("AddTarget", auditRecord, contests, mcontestMap, auditRound))
 
         return Data(input.name(), corlaMvrs, corlaTargets, corlaSuccess, rlauxe)
     }
@@ -101,36 +102,38 @@ class CompareCorlaAndRlauxe {
         )
     }
 
-    // I think when you dont have cvrs, the sampling is from the county pool. but margin assumes you have styles.
+    // When you dont have cvrs, the sampling is from the county pool. but margin assumes you have styles.
     // so best you can do is to add up the contests, which doesnt take into account a card having multiple contests
-    fun sample(what: String, auditRecord: CountyAuditRecord, contests: List<ContestRound>, mcontestMap: Map<String, ContestMergedInfo>,
+    // So you must have real cvrs
+    fun sample(what: String,
+               auditRecord: CountyAuditRecord,
+               contestRounds: List<ContestRound>,
+               mcontestMap: Map<String, ContestMergedInfo>,
                auditRound: AuditRound): RlauxeData {
 
         val wantNmvrs = mutableMapOf<Int, Int>()
-        contests.map { contestRound ->
+        contestRounds.map { contestRound ->
             val mcontest = mcontestMap[contestRound.name]!!
             if (contestRound.included) {
                 wantNmvrs[contestRound.id] = mcontest.rlauxeEstSamples
             }
         }
+        // TODO here we are using ConsistentCountySampling, gives nmvrs distribution
         val qdist = sampleStateCvrs(auditRecord, wantNmvrs, 10)!!
 
         // in order to get "opportunistic risk", we have to run the actual sampler
         // THIS WILL MODIFY THE AUDIT ROUND
-        // fun consistentSampling(
-        //    auditRound: AuditRoundIF,
-        //    samplingCards: CloseableIterable<SamplingCardIF>,
-        //    previousSamples: Set<Long> = emptySet(),
-        //)
+        //   writes contestRound.haveSampleSize, haveNewSampleSize, maxSampleAllowed
+        //   writes auditRound.nmvrs, newmvrs, samplePrns
         val samplingCards = PersistedMvrManager(auditRecord).samplingCards()
         consistentSampling(auditRound, samplingCards, emptySet<Long>())
 
-        var success = 0
-        contests.map { contestRound -> // for each contest, included or not
+        var success = 0 // all we want is if it gets to the risk limit
+        contestRounds.map { contestRound -> // for each contest, included or not
             val mcontest = mcontestMap[contestRound.name]!!
-            val rlauxeMargin = mcontest.marginInVotes / mcontest.corlaNc.toDouble() // min_margin is from the min assertion
-            val rlauxeNoerror = noerror(rlauxeMargin, 1.0)// min_margin is from the min assertion
-            val rlauxeEstRisk = estRiskStandardBet(mcontest.corlaNc, rlauxeNoerror, contestRound.haveSampleSize)
+            val rlauxeMargin = mcontest.marginInVotes / mcontest.corlaNc.toDouble() // marginInVotes is from the min assertion
+            val rlauxeNoerror = noerror(rlauxeMargin, 1.0)
+            val rlauxeEstRisk = estRiskStandardBet(mcontest.corlaNc, rlauxeNoerror, contestRound.haveSampleSize) // haveSampleSize terminates when canonical ordering skips
             val isSuccess = (rlauxeEstRisk <= mcontest.riskLimit)
             if (isSuccess) success++
         }

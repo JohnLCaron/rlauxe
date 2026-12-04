@@ -187,11 +187,7 @@ data class AuditableCard (
                       votes: Map<Int, IntArray>?, // if null, then empty votes
                       poolId: Int?, // must be set if its from a CardPool
         ): AuditableCard {
-            val (contestIds, contestStarts, candidates) = if (votes != null)
-                makeFromVotes(votes)
-            else
-                Triple(IntArray(0), IntArray(0),IntArray(0))
-
+            val (contestIds, contestStarts, candidates) = makeFromVotes(votes)
             return AuditableCard(id, county, location, index, prn, phantom, styleId, contestIds, contestStarts, candidates, poolId)
         }
 

@@ -66,6 +66,7 @@ data class SimulationControlJson(
     val estPercentile: List<Int>, // use this percentile success for estimated sample size
     val simFuzzPct: Double?, // for simulating the estimation fuzzing
     val simulationStrategy: SimulationStrategy, // for simulating the estimation fuzzing
+    val errorRate: Double? = null
 )
 
 fun SimulationControl.publishJson() = SimulationControlJson(
@@ -73,6 +74,7 @@ fun SimulationControl.publishJson() = SimulationControlJson(
     this.estPercentile,
     this.simFuzzPct,
     this.simulationStrategy,
+    this.errorRate,
 )
 
 fun SimulationControlJson.import() = SimulationControl(
@@ -80,6 +82,7 @@ fun SimulationControlJson.import() = SimulationControl(
     this.estPercentile,
     this.simFuzzPct,
     this.simulationStrategy,
+    this.errorRate,
 )
 
 /*

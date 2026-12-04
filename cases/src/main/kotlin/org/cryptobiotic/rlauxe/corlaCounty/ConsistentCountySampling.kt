@@ -20,19 +20,19 @@ fun sampleCountyCvrs(countyAudit: CountyAuditRecord, county: String, wantNmvrs: 
     if (sampleDist != null) return sampleDist
 
     val cvrs = countyAudit.readCountyCards(county, null) // this only reads ~maxSamples if set
-    return sampleCountyCvrs(cvrs, wantNmvrs, ntrials)
+    return sampleFastCvrs(cvrs, wantNmvrs, ntrials)
 }
 
 fun sampleStateCvrs(auditRecord: CountyAuditRecord, wantNmvrs: Map<Int, Int>, ntrials: Int): List<Int>? {
     return sampleFastCvrsFromRecord(auditRecord, wantNmvrs, ntrials)
 }
 
-fun sampleFastCvrsFromRecord(auditRecord: AuditRecord, wantNmvrs: Map<Int, Int>, ntrials: Int): List<Int>? {
+private fun sampleFastCvrsFromRecord(auditRecord: AuditRecord, wantNmvrs: Map<Int, Int>, ntrials: Int): List<Int>? {
     val styles = auditRecord.readCardStyles()
-    val cardIter = auditRecord.readSamplingCards(styles)
+    val cardIter = auditRecord.readFastSamplingCards(styles)
     if (cardIter == null) return null
 
-    val fastCards = mutableListOf<SamplingCardIF>()
+    val fastCards = mutableListOf<SamplingCardIF>() // bring them into memory so we can permute them
     var count = 0
     cardIter.iterator().use { iter ->
         while( iter.hasNext()) {
@@ -40,12 +40,12 @@ fun sampleFastCvrsFromRecord(auditRecord: AuditRecord, wantNmvrs: Map<Int, Int>,
             count++
         }
     }
-    return sampleCountyCvrs(fastCards, wantNmvrs, ntrials)
+    return sampleFastCvrs(fastCards, wantNmvrs, ntrials)
 }
 
 // wantNmvrs: contestId -> wantCards
-// run ntrials, return distribution of nmvrs
-fun sampleCountyCvrs(cvrs: List<SamplingCardIF>, wantNmvrs: Map<Int, Int>, ntrials: Int): List<Int> {
+// run ntrials, return distribution of estimated nmvrs
+private fun sampleFastCvrs(cvrs: List<SamplingCardIF>, wantNmvrs: Map<Int, Int>, ntrials: Int): List<Int> {
     val random = Random.Default
     val mcvrs = cvrs.toMutableList()
     val result = mutableListOf<Int>()
@@ -57,8 +57,8 @@ fun sampleCountyCvrs(cvrs: List<SamplingCardIF>, wantNmvrs: Map<Int, Int>, ntria
     return result
 }
 
-// return how many were needed
-fun consistentSampling(
+// return how many were estimated to be needed
+private fun consistentSampling(
     wantNmvrs: Map<Int, Int>,
     samplingCards: Iterator<SamplingCardIF>,
 ): Int {
@@ -105,7 +105,7 @@ fun consistentSampling(
 
 // simplified example for consistent sampling with styles
 // return list of Pair(index, prn) that is the canonical sequence
-fun consistentSamplingByStyle(
+private fun simplifiedSamplingByStyle(
     wantNmvrs: Map<Int, Int>, // contest id -> number of samples wanted. contests not in this are ignored
     maxSamples: Int,
     sortedCards: Iterator<SamplingCardIF>, // sorted by prn

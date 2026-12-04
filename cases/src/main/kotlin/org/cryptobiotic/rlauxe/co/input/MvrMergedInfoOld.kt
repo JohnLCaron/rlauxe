@@ -12,9 +12,9 @@ import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 private val logger = KotlinLogging.logger("ContestMvrMergedInfo")
 private val show = false
 
-// obsolete i think
+// obsolete
 // Originally to check that the sequence of Draws was correct. Go back to that purpose
-// Count things by contest - move to ContestMvrComparison ....
+// Count things by contest - move to ContestMvrErrors ....
 // viewer using getMvrsForCounty, but getting duplicates
 
 data class MvrMergedInfo(

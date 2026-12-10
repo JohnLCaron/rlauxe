@@ -13,7 +13,7 @@ import org.cryptobiotic.rlauxe.audit.*
 import org.cryptobiotic.rlauxe.betting.ClcaErrorTracker
 import org.cryptobiotic.rlauxe.betting.TestH0Status
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.strata.Strata
+import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.util.ErrorMessages
 import org.cryptobiotic.rlauxe.util.Welford
 
@@ -53,7 +53,7 @@ fun AuditRoundIF.publishJson() : AuditRoundJson {
     return AuditRoundJson(
         this.roundIdx,
         contestRounds.map { it.publishJson() },
-        this.countyStrata?.map { it.publishJson() },
+        null, // this.countyStrata?.map { it.publishJson() },
         this.auditWasDone,
         this.auditIsComplete,
         this.nmvrs,
@@ -73,7 +73,7 @@ fun AuditRoundJson.import(contestUAs: List<ContestWithAssertions>, samplePrns: L
     val auditRound = AuditRound(
         this.roundIdx,
         contestRounds,
-        this.countyStrata?.map { it.import() },
+        // this.countyStrata?.map { it.import() },
         this.auditWasDone,
         this.auditIsComplete,
         samplePrns,
@@ -91,18 +91,22 @@ data class StrataJson(
     val strataName: String,// county name or a multicounty contest
     val nmvrs: Int,  // may be wantMvrs or haveMvrs
     val population: Int,
+    val countyMvrs: Int? = null,
+
 )
 
-fun Strata.publishJson() = StrataJson(
+fun Stratum.publishJson() = StrataJson(
     strataName,
-    nmvrs,
-    population
+    nmvrs=nmvrs,
+    population=population,
+    countyMvrs=countyMvrs,
 )
 
-fun StrataJson.import() = Strata(
+fun StrataJson.import() = Stratum(
     strataName,
-    nmvrs,
-    population
+    nmvrs=nmvrs,
+    population=population,
+    countyMvrs=countyMvrs ?: 0,
 )
 
 // data class ContestRound(val contestUA: ContestWithAssertions, val assertionRounds: List<AssertionRound>, val roundIdx: Int) {

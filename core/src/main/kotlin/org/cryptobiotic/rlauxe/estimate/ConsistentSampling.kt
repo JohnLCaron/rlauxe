@@ -4,7 +4,7 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.audit.*
 import org.cryptobiotic.rlauxe.betting.TestH0Status
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
-import org.cryptobiotic.rlauxe.strata.Strata
+import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.strata.setHaveSampleSize
 import org.cryptobiotic.rlauxe.util.Stopwatch
 import org.cryptobiotic.rlauxe.util.CloseableIterable
@@ -118,7 +118,8 @@ fun chooseSamples(
     previousSamples: Set<Long> = emptySet(), // all previous prns ever sampled
 ): List<Long> {
     return if (sampling.sampling == Sampling.uniform)
-        uniformSampling(auditRound, samplingCards, previousSamples)
+        throw UnsupportedOperationException()
+        // uniformSampling(auditRound, samplingCards, previousSamples)
     else
         consistentSampling(auditRound, samplingCards, previousSamples)
 }
@@ -229,6 +230,7 @@ fun consistentSampling(
     return sampledPrns
 }
 
+/* TODO withdraw as option
 // TODO this is not CORLA algorithm, just an approximation
 // reads auditRound.countyStrata.nmvrs
 // does not use contestRound.done, included, estMvrs, .haveSampleSize, haveNewSampleSize, maxSampleAllowed
@@ -242,8 +244,8 @@ fun uniformSampling(
     val stopwatch = Stopwatch()
     if (auditRound.countyStrata == null)  return emptyList()
     // what do you do if this isnt set ??
-    val countyStrataWant: Map<String, Strata> = auditRound.countyStrata!!.associateBy { it.strataName }
-    if (countyStrataWant.isEmpty()) return emptyList()
+    val countyStratumWant: Map<String, Stratum> = auditRound.countyStrata!!.associateBy { it.strataName }
+    if (countyStratumWant.isEmpty()) return emptyList()
 
     // included means these are included in the sampling
     // we still want to estimate risks for not-done contests
@@ -256,14 +258,14 @@ fun uniformSampling(
         it.haveSampleSize = 0
         it.haveNewSampleSize = 0
     }
-    val wantFromPools = countyStrataWant.mapValues { it.value.nmvrs }
+    val wantFromPools = countyStratumWant.mapValues { it.value.nmvrs }
     val haveFromPools = mutableMapOf<String, Int>()
     val sampledPrns = mutableListOf<Long>()
     var cardIndex = 0  // track maximum index (not done yet)
 
     var maxNewSamples = auditRound.auditorMaxNewMvrs // TODO test
     if (maxNewSamples == null || maxNewSamples < 0) maxNewSamples = Int.MAX_VALUE
-    val useAll = auditRound.auditorMaxNewMvrs != null
+    val useAll = auditRound.auditorMaxNewMvrs != null // wtf ??
     val samplingCardIter = samplingCards.iterator()
     while (
         samplingCardIter.hasNext() &&
@@ -298,12 +300,12 @@ fun uniformSampling(
     }
 
     // set the results into the contestRound
-    val countyStrata = mutableMapOf<String, Strata>()
-    countyStrataWant.forEach { (name, strata) ->
+    val countyStratum = mutableMapOf<String, Stratum>()
+    countyStratumWant.forEach { (name, strata) ->
         val have = haveFromPools[name] ?: 0
-        countyStrata[name] = Strata(name, have, strata.population)
+        countyStratum[name] = Stratum(name, nmvrs=have, population=strata.population, countyMvrs=0)
     }
-    setHaveSampleSize(auditRound.contestRounds.filter { !it.done }, countyStrata, useAll)
+    setHaveSampleSize(auditRound.contestRounds.filter { !it.done }, countyStratum, useAll)
 
     // set the results into the auditRound directly
     auditRound.nmvrs = sampledPrns.size
@@ -312,7 +314,7 @@ fun uniformSampling(
 
     logger.info{" uniformSampling read $cardIndex and chose ${sampledPrns.size} cards; took $stopwatch"}
     return sampledPrns
-}
+} */
 
 // not used
 fun counties(contestUA: ContestWithAssertions): List<String> {

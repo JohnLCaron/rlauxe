@@ -4,7 +4,6 @@ import com.github.michaelbull.result.unwrap
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.audit.*
 import org.cryptobiotic.rlauxe.corlaInput.writeCountyContestData
-import org.cryptobiotic.rlauxe.corlaInput.writeCountyData
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.corlaCounty.CorlaCountyElection
 import org.cryptobiotic.rlauxe.corlaCounty.CorlaCountyElectionNoCvrs
@@ -23,6 +22,7 @@ import org.cryptobiotic.rlauxe.persist.csv.writeCardCsv
 import org.cryptobiotic.rlauxe.persist.protobuf.writeProtoCards
 import org.cryptobiotic.rlauxe.persist.validateOutputDir
 import org.cryptobiotic.rlauxe.persist.validateOutputDirOfFile
+import org.cryptobiotic.rlauxe.strata.writeStrataData
 import org.cryptobiotic.rlauxe.util.*
 import java.io.FileOutputStream
 import java.io.OutputStreamWriter
@@ -327,7 +327,7 @@ fun createCorlaStateElection(
     createAuditRecord(config, election, topdir = topdir, externalSortDir = topdir, fastSampling = true)
 
     // TODO maybe just chosen counties ?
-    writeCountyData(topdir, stateInput.countyStrataMap.values.toList())
+    writeStrataData(topdir, stateInput.countyStrataMap.values.toList())
     val contestMap = election.contestsUA.associate { it.contest.info().name to it }
     writeCountyContestData(topdir, contestMap, stateInput, election.countyPops)
 

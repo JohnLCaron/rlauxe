@@ -12,11 +12,10 @@ import org.cryptobiotic.rlauxe.co.auditcenter.TabulateContest
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
 import org.cryptobiotic.rlauxe.co.input.ContestMergedInfo
 import org.cryptobiotic.rlauxe.co.input.MergedInfo
-import org.cryptobiotic.rlauxe.co.input.StrataInfo
 import org.cryptobiotic.rlauxe.co.input.makeMergedInfo
 import org.cryptobiotic.rlauxe.corlaCounty.CountyManifest
 import org.cryptobiotic.rlauxe.corlaCounty.StateManifest
-import org.cryptobiotic.rlauxe.util.Locations.auditcenter
+import org.cryptobiotic.rlauxe.strata.Stratum
 import java.nio.charset.Charset
 
 val defaultCharset = Charset.forName("ISO-8859-1") // TODO or UTF-8 ? also see Windows-1252
@@ -175,12 +174,12 @@ abstract class StatewideInput {
     }
 
     // strata ~= county
-    // data class StrataInfo(
+    // data class Stratum(
     //    val strataName: String,
     //    val nmvrs: Int, // countyMvr.countMvr
     //    val ncards: Int,  // round.ballotCardCount
     //)
-    open val countyStrataMap: Map<String, StrataInfo> by lazy { mergedInfo().countyStrata }
+    open val countyStrataMap: Map<String, Stratum> by lazy { mergedInfo().countyStrata }
     open fun countyPopulation() = strataPopulation
     private val strataPopulation: Map<String, Int> by lazy { mergedInfo().countyStrata.mapValues { it.value.population } } // county name to population
     open fun countyPopulation(countyName: String) = corlaCountyInput(countyName)?.countyPopulation() ?: 0
@@ -299,7 +298,7 @@ data class MergedContestInfo(
 
 data class MergedInfo(
     val mergedContestInfo: List<MergedContestInfo>,
-    val strataInfo: List<StrataInfo>,
+    val Stratum: List<Stratum>,
     val statewideContests: List<CorlaContestRoundCsv>, // from contest round, not mvrs
 )
 
@@ -344,7 +343,7 @@ fun mergeContestInfo(input: StatewideInput): MergedInfo {
     }
 
     // create a strata for each county
-    val strataMap = mutableMapOf<String, StrataInfo>()
+    val strataMap = mutableMapOf<String, Stratum>()
     val statewideContests = mutableListOf<CorlaContestRoundCsv>()
     canonical.values.forEach { canonicalContest ->
         val contestRound: CorlaContestRoundCsv? = roundContests[canonicalContest.contestName]
@@ -358,7 +357,7 @@ fun mergeContestInfo(input: StatewideInput): MergedInfo {
                     logger.warn{"*** contest ${canonicalContest.contestName} county $county has ballotCardCount $old != ${contestRound.ballotCardCount}"}
                 }
             } else {
-                strataMap[county] = StrataInfo(county, countyMvr?.countyMvr?: 0, countyMvr?.stateMvr?: 0, contestRound.ballotCardCount)
+                strataMap[county] = Stratum(county, countyMvr?.countyMvr?: 0, countyMvr?.stateMvr?: 0, contestRound.ballotCardCount)
             }
         }
         if (contestRound != null && contestRound.auditReason == AuditReason.state_wide_contest) {
@@ -370,7 +369,7 @@ fun mergeContestInfo(input: StatewideInput): MergedInfo {
     val stateMvrCount = mergedContestInfo.filter { it.auditReason == AuditReason.state_wide_contest}.maxOf {
         it.statewideMvrs
     }
-    strataMap["Statewide"] = StrataInfo("Statewide", nmvrs = stateMvrCount, ballotCardCount= statewideBallots) */
+    strataMap["Statewide"] = Stratum("Statewide", nmvrs = stateMvrCount, ballotCardCount= statewideBallots) */
 
     return MergedInfo(mergedContestInfo, strataMap.values.toList(), statewideContests)
 } */

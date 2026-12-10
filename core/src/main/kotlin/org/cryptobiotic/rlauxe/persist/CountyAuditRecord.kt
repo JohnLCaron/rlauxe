@@ -10,13 +10,13 @@ import org.cryptobiotic.rlauxe.core.ContestWithAssertions
 import org.cryptobiotic.rlauxe.persist.csv.AddStyles
 import org.cryptobiotic.rlauxe.persist.csv.readCardsCsvIterator
 import org.cryptobiotic.rlauxe.persist.json.readContestsJsonFileUnwrapped
-import org.cryptobiotic.rlauxe.strata.Strata
+import org.cryptobiotic.rlauxe.strata.Stratum
+import org.cryptobiotic.rlauxe.strata.readStrataData
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import org.cryptobiotic.rlauxe.util.Stopwatch
 import org.cryptobiotic.rlauxe.util.tabulateAuditableCards
 import java.io.BufferedReader
 import java.io.File
-import kotlin.collections.forEach
 import kotlin.collections.set
 import kotlin.math.max
 import kotlin.text.split
@@ -31,15 +31,15 @@ class CountyAuditRecord(
     contests: List<ContestWithAssertions>,
     rounds: List<AuditRound>,
     nmvrs: Int, // number of mvrs already sampled
-    val countyData: List<Strata>,
+    val strata: List<Stratum>,
     val countyContestData: List<CountyContestData>, // used by viewer
 ): AuditRecord(topdir, config, contests, rounds, nmvrs)  {
 
     private val styles by lazy { readCardStyles() }
 
-    // for viewer
-    // TODO assumes that we can see what county an mvr is from its styleName
-    fun countMvrsByCounty(): Map<String, Strata> {
+    /* for viewer
+    // same as strata?
+    fun countMvrsByCounty(): Map<String, Stratum> {
         if (rounds.isEmpty()) return emptyMap()
         val lastRound = rounds.last() // TODO last round that has results
 
@@ -54,12 +54,12 @@ class CountyAuditRecord(
             count++
         }
         val countyData = mvrCount.mapValues {
-            Strata(it.key, it.value, 0) // hijack CountyData
+            Stratum(it.key, it.value, 0)
         }
         logger.info{ "countMvrsByCounty mvrs=$count sumCounties = ${ countyData.values.sumOf { it.nmvrs } }"}
 
         return countyData.toSortedMap()
-    }
+    } */
 
     /* fun readCountyMvrsAndTabulate(countyName: String) : Map<Int, ContestTabulation> {
         val countyMvrFile = "${publisher.unsortedMvrsDirectory()}/$countyName.csv"
@@ -127,7 +127,7 @@ class CountyAuditRecord(
 
     companion object {
         private val logger = KotlinLogging.logger("CountyAudit")
-        val countyDataFile = "countyData.csv"
+        val countyDataFile = "strata.csv"
         val countyContestDataFile = "countyContestData.csv"
 
         // check CountyComposite exists
@@ -150,7 +150,7 @@ class CountyAuditRecord(
                 return null
             }
 
-            val countyData = readCountyData("$topdir/$countyDataFile")
+            val countyData = readStrataData(topdir)
             val countyContestData = readCountyContestData("$topdir/$countyContestDataFile")
 
             return CountyAuditRecord(auditRecord.topdir, auditRecord.config, auditRecord.contests, auditRecord.rounds,
@@ -165,28 +165,6 @@ class CountyAuditRecord(
             }
         } */
     }
-}
-
-// data class CountyData(val countyName: String, val nmvrs: Int, val npop: Int)
-
-fun readCountyData(filename: String): List<Strata> {
-    val reader: BufferedReader = File(filename).bufferedReader()
-    reader.readLine() // skip header line
-
-    val countyData = mutableListOf<Strata>()
-    while (true) {
-        val line = reader.readLine()
-        if (line == null) break
-
-        val tokens = line.split(",")
-        val countyName = tokens[0]
-        val nmvrs = tokens[1].trim().toInt()
-        val npop = tokens[2].trim().toInt()
-        countyData.add( Strata(countyName, nmvrs, npop))
-    }
-    reader.close()
-
-    return countyData
 }
 
 //     writer.write("county, contest, id, nPop, voteDiff, votes,\n")

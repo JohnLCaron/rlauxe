@@ -4,11 +4,11 @@ import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.auditcenter.ManifestBatch
 import org.cryptobiotic.rlauxe.auditcenter.readCountyManifestCsv
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
-import org.cryptobiotic.rlauxe.co.input.StrataInfo
 import org.cryptobiotic.rlauxe.corla.ManifestEntries
 import org.cryptobiotic.rlauxe.corla.GarfieldManifestEntries
 import org.cryptobiotic.rlauxe.corlaCounty.CountyManifest
 import org.cryptobiotic.rlauxe.corlaCounty.StateManifest
+import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import org.cryptobiotic.rlauxe.util.Locations.cases
 import kotlin.collections.plus
@@ -96,10 +96,10 @@ open class Statewide2020General(val ac:String?=auditcenter): StatewideInput() {
         otherTabs + gunnisonTabs
     }
 
-    override val countyStrataMap: Map<String, StrataInfo> by lazy {
+    override val countyStrataMap: Map<String, Stratum> by lazy {
         (mergedInfo().countyStrata.values + listOf(
-            StrataInfo("Gunnison", 34, 0, 11332), // TODO 0 state mvrs ??
-            StrataInfo("San Juan", 0, 0, 571),
+            Stratum("Gunnison", 34, 11332, 0), // TODO 0 state mvrs ??
+            Stratum("San Juan", 0, 571, 0),
         )).associateBy { it.strataName }
     }
 

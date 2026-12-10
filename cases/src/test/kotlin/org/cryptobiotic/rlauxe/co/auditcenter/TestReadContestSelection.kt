@@ -43,7 +43,7 @@ class TestReadContestSelection {
     @Test
     fun testMakeCountyStrata() {
         val strata = makeCountyStrata(Co2020G())
-        println("\nCounty Strata")
+        println("\nCounty Stratum")
         strata.forEach{ println(it) }
         val stateTotal = strata.sumOf { it.stateMvrs }
         val countyTotal = strata.sumOf { it.countyMvrs }

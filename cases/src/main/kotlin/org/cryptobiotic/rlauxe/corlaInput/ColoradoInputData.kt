@@ -4,11 +4,10 @@ import com.jsoizo.kotlincsv.csvReader
 import com.jsoizo.kotlincsv.reader.read
 import com.jsoizo.kotlincsv.reader.withHeader
 import io.github.oshai.kotlinlogging.KotlinLogging
-import org.cryptobiotic.rlauxe.auditcenter.CountyContestVotes
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
-import org.cryptobiotic.rlauxe.co.input.StrataInfo
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
 import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
+import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.util.nfn
 import org.cryptobiotic.rlauxe.util.sfn
 import java.io.BufferedReader
@@ -16,14 +15,15 @@ import java.io.File
 import java.io.FileOutputStream
 import java.io.OutputStreamWriter
 import kotlin.collections.forEach
+import kotlin.collections.sortedBy
 import kotlin.text.toInt
 
 private val logger = KotlinLogging.logger("ColoradoInput")
 
 // used by viewer
 val statewideInputs = listOf(
-    Statewide2020General(),
-    // Statewide2020Redacted(),
+    Co2020G(),
+    /* Statewide2020Redacted(),
     Statewide2022Primary(),
     Statewide2023Coordinated(),
     Statewide2024General(),
@@ -31,7 +31,7 @@ val statewideInputs = listOf(
     Statewide2026Primary(),
     //Statewide2026PMerged(),
     //Statewide2026PwithCvrs(),
-    Statewide2026General(),
+    Statewide2026General(), */
 )
 
 val statewideIndirections = listOf(
@@ -178,18 +178,6 @@ data class RedactionCount(val pythonNredact: Int, val rlauxeNredact: Int, val fa
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////
-
-fun writeCountyData(topdir: String, strataInfo: List<StrataInfo>) {
-    // misc data by county
-    val outputFilename = "$topdir/${CountyAuditRecord.countyDataFile}"
-    val writer: OutputStreamWriter = FileOutputStream(outputFilename).writer()
-    writer.write("county,   nmvrs, ballotCardCount\n")
-    strataInfo.sortedBy { it.strataName }.forEach {
-        writer.write("${it.strataName}, ${nfn(it.nmvrs, 5)}, ${nfn(it.population, 5)}\n")
-    }
-    writer.close()
-    logger.info{"wrote ${strataInfo.size} countyData to $outputFilename"}
-}
 
 // data class CountyContestTab(val countyName: String) {
 //    val contests = mutableMapOf<String, ContestTab>()

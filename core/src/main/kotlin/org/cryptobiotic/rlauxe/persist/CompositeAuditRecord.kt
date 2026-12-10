@@ -10,7 +10,6 @@ import org.cryptobiotic.rlauxe.audit.Config
 import org.cryptobiotic.rlauxe.audit.ContestRound
 import org.cryptobiotic.rlauxe.audit.SamplingCardIF
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.strata.Strata
 import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.util.ErrorMessages
 import org.cryptobiotic.rlauxe.util.sfn
@@ -228,7 +227,6 @@ data class ProxyAuditRound(
     override var mvrsUnused: Int = 0,
 ) : AuditRoundIF {
     override var auditorMaxNewMvrs: Int? = null
-    override val countyStrata: List<Strata>? = null// for uniform audits
 
     init {
         auditWasDone = auditRounds.all { it.auditWasDone }

@@ -6,14 +6,13 @@ import org.cryptobiotic.rlauxe.betting.TestH0Status
 import org.cryptobiotic.rlauxe.betting.makeAprioriErrorRates
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.oneaudit.OneAuditClcaAssorter
-import org.cryptobiotic.rlauxe.strata.Strata
 import org.cryptobiotic.rlauxe.util.calcDecilesFromInt
 import org.cryptobiotic.rlauxe.util.df
 
 interface AuditRoundIF {
     val roundIdx: Int
     val contestRounds: List<ContestRound>
-    val countyStrata: List<Strata>? // for uniform audits
+    // val countyStrata: List<Stratum>? // for uniform audits
 
     var auditWasDone: Boolean
     var auditIsComplete: Boolean
@@ -32,7 +31,7 @@ interface AuditRoundIF {
 data class AuditRound(
      override val roundIdx: Int,
      override val contestRounds: List<ContestRound>,
-     override var countyStrata: List<Strata>? = null, // for uniform audits TODO who sets this ??
+     // override var countyStrata: List<Stratum>? = null, // for uniform audits TODO who sets this ??
 
      override var auditWasDone: Boolean = false,
      override var auditIsComplete: Boolean = false,
@@ -56,7 +55,7 @@ data class AuditRound(
             val prevContestRound = this.contestRounds.find { it.id == contestRound.id }
             contestRound.createNextRound(prevContestRound)
         }
-        return AuditRound(roundIdx + 1, nextContests, countyStrata=this.countyStrata, samplePrns = emptyList())
+        return AuditRound(roundIdx + 1, nextContests, samplePrns = emptyList())
     }
 }
 

@@ -33,7 +33,7 @@ Corla wants to pick a contest in each county to target and audit. When there is 
 
 Contests are sorted by descending margin (larger margins are on the left), then an estimate is made of the Rlauxe sample size for the first N contests, assuming no errors are found. There is only one data point for the Corla sampling, shown at crossing of the red lines:
 
-<a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/Corla20Marginal.Linear.html" rel="Corla20Marginal">![Corla20Marginal](Corla20/Corla20Marginal.Linear.png)</a>
+<a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/Corla2020Marginal.Linear.html" rel="Marginal">![Marginal](Corla20/Corla2020Marginal.Linear.png)</a>
 
 * The contests are added to the audit 50 at a time, then 10 at a time over 400 and 5 at a time over 500.
 * The steep rise at the end shows how a small number of close contests sharply increase the samples needed.
@@ -45,7 +45,7 @@ Contests are sorted by descending margin (larger margins are on the left), then 
 
 Style-based auditing doesnt get as much opportunistic risk reduction as uniform sampling when the number of targeted contests is small. Here is a cumulative distribution of risk limits comparing Uniform and Style-Based samples when just the Corla contests are targeted:
 
-<a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/TargetOnly.html" rel="Corla20Targets">![Corla20Targets](Corla24Dist/Corla20/TargetOnly.png)</a>
+<a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/TargetOnly.html" rel="Corla20Targets">![Corla20Targets](Corla20/TargetOnly.png)</a>
 
 * lower is better
 * There are 66 targeted contests for both out of 520 auditable contests.
@@ -54,14 +54,14 @@ Style-based auditing doesnt get as much opportunistic risk reduction as uniform 
 
 However once the number of targeted contests becomes larger, rlauxe does somewhat better than Corla. Here, Rlauxe targets both Corla contests and "important" contest, for a total of 233 contests:
 
-<a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/TargetPlus.html" rel="Corla20TargetsPlus">![Corla20TargetsPlus](Corla20/TargetPlus.html.png)</a>
+<a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/TargetPlus.html" rel="TargetsPlus">![TargetsPlus](Corla20/TargetPlus.png)</a>
 
 * Rlauxe uses 6022 samples vs 8162 samples for Corla.
 * Rlauxe now gets around 67% of the contests (348 contests, about 115 more than targeted) to have risk livel below the threshold.
 
 If you want to maximize the number of contests that are below the risk limit, then just choose the first N contests with the highest margins, unil the number of samples needed is comparable to what Corla uses. That works out to all contests with margin > 4%; 485 contests using 8189 samples:
 
-<a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/First485.html" rel="Corla20First485">![First485](Corla20/First485.png)</a>
+<a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/First485.html" rel="First485">![First485](Corla20/First485.png)</a>
 
 * Rlauxe now gets around 92% of the contests below risk, all targeted. 
 

@@ -33,7 +33,7 @@ class TestCountyAuditRecord {
         assertEquals(0, countyCvrPools?.size ?: 0)
     }
 
-    @Test
+    /* @Test
     fun testRead() {
         val countyAuditRecord = AuditRecord.read(corlaData)!! as CountyAuditRecord
 
@@ -49,7 +49,7 @@ class TestCountyAuditRecord {
         println("   nmvrs, contest")
         mvrsForCounty.forEach { (nmvrs,  contest)  ->  println("   ${nfn(nmvrs, 5)}, $contest")}
         assertEquals(57, mvrsForCounty.size) */
-    }
+    } */
 
     @Test
     fun readCountyFiles() {

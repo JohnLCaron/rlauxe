@@ -43,7 +43,7 @@ class WriteCountyInputData {
 
     @Test
     fun writeOneState() {
-        writeCountyData(Statewide2026Primary())
+        writeCountyData(Co2020G())
     }
 
     @Test

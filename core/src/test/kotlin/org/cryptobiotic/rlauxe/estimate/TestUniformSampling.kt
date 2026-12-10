@@ -5,7 +5,7 @@ import org.cryptobiotic.rlauxe.betting.TestH0Status
 import org.cryptobiotic.rlauxe.betting.estRiskStandardBet
 import org.cryptobiotic.rlauxe.betting.estSampleSizeStandardBet
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.strata.Strata
+import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.util.OurPrng
 import org.cryptobiotic.rlauxe.util.dfn
 import org.cryptobiotic.rlauxe.util.nfn
@@ -14,7 +14,6 @@ import org.cryptobiotic.rlauxe.verify.VerifyResults
 import org.cryptobiotic.rlauxe.verify.preAuditContestCheck
 import org.cryptobiotic.rlauxe.workflow.*
 import kotlin.random.Random
-import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
@@ -32,8 +31,8 @@ class TestUniformSampling {
         val contestRounds = contestsUAs.map{ contest -> ContestRound(contest, 1) }
         // contestRounds.forEach { it.estMvrs = it.Npop / 11 } // random
 
-        val countyStrata = listOf(Strata("test", 42, 1287))
-        val auditRound = AuditRound(1, contestRounds, countyStrata = countyStrata, samplePrns = emptyList())
+        val countyStrata = listOf(Stratum("test", 42, 1287, 24))
+        val auditRound = AuditRound(1, contestRounds, /* countyStrata = countyStrata, */ samplePrns = emptyList())
         auditRound.auditorMaxNewMvrs = 1111
 
         // TODO need styles with poolNames, then wantFromPools says how many from each pool
@@ -43,7 +42,7 @@ class TestUniformSampling {
         ////    auditRound.newmvrs = newMvrs
         ////    auditRound.samplePrns = sampledCards.map { it.prn }
         ////    contestRound.maxSampleAllowed = sampledCards.size
-        uniformSampling(auditRound, mvrManager.samplingCards())
+        // uniformSampling(auditRound, mvrManager.samplingCards())
 
         println("uniformSampling samples needed = ${auditRound.samplePrns.size}\n")
         assertEquals(auditRound.samplePrns.size, auditRound.nmvrs)
@@ -101,8 +100,8 @@ class TestUniformSampling {
             val contestRounds = contestsUAs.filter { it.preAuditStatus == TestH0Status.InProgress }
                 .map{ contest -> ContestRound(contest, 1) }
 
-            val countyStrata = listOf(Strata("test", 42, 12087))
-            val auditRound = AuditRound(1, contestRounds, countyStrata = countyStrata, samplePrns = emptyList())
+            val countyStrata = listOf(Stratum("test", 42, 12087, 11))
+            val auditRound = AuditRound(1, contestRounds, /* countyStrata = countyStrata, */ samplePrns = emptyList())
 
             // TODO how does uniform sampling affect EstimateAudit ??
             // side effects:

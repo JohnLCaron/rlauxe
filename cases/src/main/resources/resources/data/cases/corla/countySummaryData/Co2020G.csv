@@ -5,7 +5,7 @@ county, manifestCount, unredactedCvrs, redactedCvrs, cvrInManifest, cvrNoManifes
            Archuleta,    9404,    9404,       0,    9404,       0,     0,    -1, 0, true, 79, 5
                 Baca,    2244,      -1,      -1,      -1,      -1,    -1,    -1, -1, false, -1, -1
                 Bent,    2295,    2295,       0,    2295,       0,     0,    -1, 0, true, 2295, 406
-             Boulder,  208445,  205796,    2634,  205796,       0,  2649,    -1, 205796, true, 42, 42
+             Boulder,  208445,  205796,       0,  205796,       0,  2649,    -1, 0, true, 42, 42
           Broomfield,   47103,   47103,       0,   47103,       0,     0,    -1, 0, true, 10, 10
              Chaffee,   13862,   13862,       0,   13862,       0,     0,    -1, 0, true, 2060, 15
             Cheyenne,    1146,    1146,       0,    1146,       0,     0,    -1, 0, true, 1146, 63

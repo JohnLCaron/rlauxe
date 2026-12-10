@@ -7,6 +7,7 @@ import org.cryptobiotic.rlauxe.auditcenter.getAuditReason
 import org.cryptobiotic.rlauxe.betting.estSampleSizeStandardBet
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestRound
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
+import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.util.noerror
 import kotlin.collections.forEach
 import kotlin.collections.set
@@ -36,16 +37,16 @@ data class ContestMergedInfo(
     // rlauxe style based
     val rlauxeEstSamples: Int,  // uses margin = marginInVotes / corlaNc
 ) {
-    var strata: StrataInfo? = null
+    var strata: Stratum? = null
     var errors = emptyList<Int>()
 
-    fun addStrata(statewideMvrCount: Map<String, Int>, countyStrata: Map<String, StrataInfo>) {
+    fun addStrata(statewideMvrCount: Map<String, Int>, countyStrata: Map<String, Stratum>) {
         if (counties.size == 1) {
             val county = counties.first()
         }
         strata = when {
             (counties.size == 1) -> countyStrata[counties.first()]
-            // fun computeStrataMinRate(strataName: String, contestCounties: Set<String>, statewideMvrCount: Map<String, Int>, strataMap: Map<String, StrataInfo>): StrataInfo {
+            // fun computeStrataMinRate(strataName: String, contestCounties: Set<String>, statewideMvrCount: Map<String, Int>, strataMap: Map<String, Stratum>): Stratum {
             else -> computeStrataMinRate(contestName, counties, statewideMvrCount, countyStrata)
         }
     }
@@ -58,7 +59,7 @@ data class ContestMergedInfo(
 
 data class MergedInfo(
     val mergedContestInfo: List<ContestMergedInfo>,
-    val countyStrata: Map<String, StrataInfo>,
+    val countyStrata: Map<String, Stratum>,
     // val statewideContests: List<ContestRound>, // from contest round, not mvrs TODO NOT USED
 )
 

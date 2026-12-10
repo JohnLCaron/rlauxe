@@ -2,7 +2,6 @@ package org.cryptobiotic.create
 
 import org.cryptobiotic.rlauxe.corlaInput.Co2020G
 import org.cryptobiotic.rlauxe.corlaInput.RedactionCount
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2020General
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2023Coordinated
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2024General
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2025Coordinated
@@ -14,11 +13,18 @@ import org.cryptobiotic.rlauxe.corlacvr.compareTwoRedactions
 import org.cryptobiotic.rlauxe.persist.validateOutputDir
 import org.cryptobiotic.rlauxe.util.Locations.home
 import org.cryptobiotic.rlauxe.util.Stopwatch
+import org.cryptobiotic.rlauxe.util.nfn
+import org.cryptobiotic.rlauxe.util.sfn
 import java.io.File
+import java.io.FileOutputStream
+import java.io.OutputStreamWriter
 import kotlin.io.path.Path
+import kotlin.io.path.exists
 import kotlin.test.Test
 
-class TestAnonomize {
+class WriteRedactionSummaries
+
+{
     val outputBase = "$home/rla/temp/Anonomice"
     val pythonBase = "$home/anonymize_cvr"
     val baseRedactedCount = "src/main/resources/resources/data/cases/corla/redactedCount"
@@ -100,4 +106,35 @@ class TestAnonomize {
         }
         println("that took $stopwatch")
     }
+}
+
+
+// feed WriteCountyInputData
+fun writeRedactionCount(outputFilename: String, countNredacted: Map<String, RedactionCount>) {
+    // misc data by county
+    val writer: OutputStreamWriter = FileOutputStream(outputFilename).writer()
+    writer.write("    county, pythonRedactions, rlauxeRedactions\n")
+    countNredacted.toSortedMap().forEach {
+        writer.write("${sfn(it.key, 10)}, ${nfn(it.value.pythonNredact, 7)}, ${nfn(it.value.rlauxeNredact, 7)}\n")
+    }
+    writer.close()
+    println("wrote ${countNredacted.size} redactionCount to $outputFilename")
+}
+
+fun readRedactionCount(filename: String): Map<String, RedactionCount> {
+    // misc data by county
+    val countNredacted = mutableMapOf<String, RedactionCount>()
+    if (!Path(filename).exists()) return countNredacted
+
+    val lines = File(filename).readLines()
+    lines.forEachIndexed { idx, line ->
+        if (idx > 0) {
+            val tokens = line.split(",")
+            val county = tokens[0].trim()
+            val predact = tokens[1].trim().toInt()
+            val rredact = tokens[2].trim().toInt()
+            countNredacted[county] = RedactionCount(predact, rredact, false)
+        }
+    }
+    return countNredacted
 }

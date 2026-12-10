@@ -1,6 +1,5 @@
 package org.cryptobiotic.rlauxe.belgium
 
-import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
 import org.cryptobiotic.rlauxe.util.nfn
 import org.cryptobiotic.rlauxe.util.sfn
 import java.io.File

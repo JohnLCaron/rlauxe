@@ -113,7 +113,7 @@ fun plotCumulRisk(writeFile: String, title: String, subtitle: String, data: List
         yname = "measured risk %", yfld = { it.y },
         catName = "sampling", catfld = { it.cat },
         addPoints = false,
-        addHLineAt= .03,
+        addHLineAt= .04,
     )
 }
 

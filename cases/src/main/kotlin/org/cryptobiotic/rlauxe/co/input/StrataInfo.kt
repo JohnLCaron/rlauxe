@@ -4,25 +4,37 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestSelection
 import org.cryptobiotic.rlauxe.co.corla.CorlaPrng
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
+import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.util.nfn
 import org.cryptobiotic.rlauxe.util.roundToClosest
 import org.cryptobiotic.rlauxe.util.trunc
 import kotlin.math.max
 
-private val logger = KotlinLogging.logger("StrataInfo")
+private val logger = KotlinLogging.logger("Stratum")
 
-data class StrataInfo(
+// TODO merge with StrataInfo
+// data class Stratum(
+//    val strataName: String, // county or canonical contest name
+//    val nmvrs: Int, // the number of mvrs drawn in the county sampling
+//    val population: Int,  // round.ballot_card_count == population
+//    val countyMvrs: Int, // the number of mvrs drawn from the state sampling that are in the county or in one of the contest's counties ??
+//) {
+//    val stateMvrs = nmvrs - countyMvrs
+//}
+
+/* data class StrataInfo(
     val strataName: String, // county or canonical contest name
     val countyMvrs: Int, // the number of mvrs drawn in the county sampling
     val stateMvrs: Int, // the number of mvrs drawn from the state sampling that are in the county or in one of the contest's counties ??
     val population: Int,  // round.ballot_card_count == population
 ) {
     val nmvrs = countyMvrs + stateMvrs
-}
+} */
 
+// TODO compare wuith STratum.computeMulticountyStrata()
 // Neals algorithm: use the minimum rate across strata
 // depends only on the set of counties used by the contest and the StrataIno for those contests
-fun computeStrataMinRate(strataName: String, contestCounties: Set<String>, statewideMvrCount: Map<String, Int>, strataMap: Map<String, StrataInfo>): StrataInfo {
+fun computeStrataMinRate(strataName: String, contestCounties: Set<String>, statewideMvrCount: Map<String, Int>, strataMap: Map<String, Stratum>): Stratum {
     var npop = 0
     var countyMvrCount = 0
     var stateMvrCount = 0 // sum of mvrs in the counties that the contest is in
@@ -38,7 +50,7 @@ fun computeStrataMinRate(strataName: String, contestCounties: Set<String>, state
     }
     val minRate = rates.min()
 
-    // reduuce the county cvrs to the minimum rate, so there is a unifor rate across the counties
+    // reduuce the county cvrs to the minimum rate, so there is a uniform rate across the counties
     var nmvrs = 0
     contestCounties.forEach {
         val strata = strataMap[it]
@@ -47,12 +59,13 @@ fun computeStrataMinRate(strataName: String, contestCounties: Set<String>, state
             nmvrs += truncSamples
         }
     }
-    return StrataInfo(strataName, nmvrs, stateMvrCount, npop)
+    return Stratum(strataName, nmvrs=nmvrs, npop, countyMvrs = (nmvrs - stateMvrCount))
 }
 
-fun makeCountyStrata(input: StatewideInput, show: Boolean = false): List<StrataInfo> {
-    val countySamples = mutableMapOf<String, Int>()
+fun makeCountyStrata(input: StatewideInput, show: Boolean = false): List<Stratum> {
+    val countySamples = mutableMapOf<String, Int>() // countyName -> countyCount
     var multi = 0
+
     // ContestSelection have list of dbids
     val selected: Map<String, ContestSelection> = ContestSelection.readFromFile(input.contestSelectionFile())
     selected.values.filter { it.dbList.isNotEmpty() }.forEach { cs ->
@@ -75,10 +88,10 @@ fun makeCountyStrata(input: StatewideInput, show: Boolean = false): List<StrataI
         countySamples.toSortedMap().forEach { println("${nfn(it.value, 3)} for ${trunc(it.key, -15)}") }
     }
 
-    // we need to find what county the statewide samples are in
+    // we need to find what county the statewide samples are in. stateManifest has to be right
     val stateSamples = mutableMapOf<String, Int>()
     val stateManifest = input.statewideManifest()
-    val prng = CorlaPrng(input.seed, true, 1, stateManifest.totalCards) // without replacement (!)
+    val prng = CorlaPrng(input.seed, true, 1, stateManifest.totalCards)
     repeat(multi) {
         val prn = prng.next()
         val id = stateManifest.idFromIndex(prn)
@@ -87,10 +100,11 @@ fun makeCountyStrata(input: StatewideInput, show: Boolean = false): List<StrataI
         stateSamples[countyName] = cc + 1
     }
 
-    val result = mutableListOf<StrataInfo>()
-    countySamples.toSortedMap().forEach {
-        val countyManifest = input.countyManifest(it.key)!!
-        result.add(StrataInfo(it.key, it.value, stateSamples[it.key] ?: 0, countyManifest.nballotCards))
+    val result = mutableListOf<Stratum>()
+    countySamples.toSortedMap().forEach { (countyName, countyCount) ->
+        val countyManifest = input.countyManifest(countyName)!!
+        val stateCount = (stateSamples[countyName] ?: 0)
+        result.add(Stratum(countyName, nmvrs=countyCount+stateCount, countyManifest.nballotCards, countyMvrs=countyCount))
     }
     return result
 }

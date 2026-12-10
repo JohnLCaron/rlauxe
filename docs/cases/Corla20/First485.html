@@ -1,0 +1,166 @@
+            <iframe src='about:blank' style='border:none !important;' width='600' height='400' srcdoc="&lt;html lang=&quot;en&quot;>
+   &lt;head>
+       &lt;meta charset=&quot;UTF-8&quot;>
+       &lt;style> html, body { margin: 0; padding: 0; overflow: hidden; } &lt;/style>
+       &lt;script type=&quot;text/javascript&quot; data-lets-plot-script=&quot;library&quot; src=&quot;https://cdn.jsdelivr.net/gh/JetBrains/lets-plot@v4.7.3/js-package/distr/lets-plot.min.js&quot;>&lt;/script>
+   &lt;/head>
+   &lt;body>
+          &lt;div id=&quot;ZkK40S&quot;>&lt;/div>
+   &lt;script type=&quot;text/javascript&quot; data-lets-plot-script=&quot;plot&quot;>
+   
+   (function() {
+   // ----------
+   
+   const forceImmediateRender = false;
+   const responsive = false;
+   
+   let sizing = {
+       width_mode: &quot;FIXED&quot;,
+       height_mode: &quot;FIXED&quot;,
+       width: 600.0, 
+       height: 400.0 
+   };
+   
+   const preferredWidth = document.body.dataset.letsPlotPreferredWidth;
+   if (preferredWidth !== undefined) {
+       sizing = {
+           width_mode: 'FIXED',
+           height_mode: 'SCALED',
+           width: parseFloat(preferredWidth)
+       };
+   }
+   
+   const containerDiv = document.getElementById(&quot;ZkK40S&quot;);
+   let fig = null;
+   
+   function renderPlot() {
+       if (fig === null) {
+           const plotSpec = {
+&quot;ggtitle&quot;:{
+&quot;text&quot;:&quot;Co2020 percentiles of contests' measured risk for varying targets&quot;,
+&quot;subtitle&quot;:&quot;Corla uses 8162 nmvrs for 265 contests under 0.04&quot;
+},
+&quot;mapping&quot;:{
+},
+&quot;data&quot;:{
+},
+&quot;kind&quot;:&quot;plot&quot;,
+&quot;scales&quot;:[{
+&quot;aesthetic&quot;:&quot;x&quot;,
+&quot;limits&quot;:[null,null]
+},{
+&quot;aesthetic&quot;:&quot;y&quot;,
+&quot;limits&quot;:[null,null]
+},{
+&quot;aesthetic&quot;:&quot;color&quot;,
+&quot;discrete&quot;:true
+}],
+&quot;layers&quot;:[{
+&quot;mapping&quot;:{
+&quot;x&quot;:&quot;percentile&quot;,
+&quot;y&quot;:&quot;measured risk %&quot;,
+&quot;color&quot;:&quot;sampling&quot;,
+&quot;group&quot;:&quot;&amp;merged_groups&quot;
+},
+&quot;stat&quot;:&quot;identity&quot;,
+&quot;data&quot;:{
+&quot;measured risk %&quot;:[1.5255550962610605E-132,5.954145289371935E-104,6.145125967745191E-91,8.070838849529715E-79,9.52243405375563E-55,7.35299510456036E-46,4.1268018205339037E-36,8.544163285077086E-34,4.5159188535806227E-29,1.979215139799604E-24,1.8411237441634751E-22,9.697113070421662E-22,3.446413767676661E-21,3.311016585687858E-20,6.274115152365763E-19,5.588213527374355E-18,7.041233632275077E-16,2.6487101136658783E-14,9.603501129706975E-14,1.4047780138634667E-12,9.628369047752951E-11,2.249760812659779E-9,1.6815380936576027E-8,4.508497683289655E-8,7.952944952621026E-8,2.1394539069245088E-7,6.859942873603688E-7,2.1634809483367003E-6,2.8822145760088016E-6,4.5792403373046865E-6,8.893301385436835E-6,1.2733177733175985E-5,3.623066721886831E-5,6.979322436568532E-5,1.5188812962490088E-4,1.935627427291073E-4,3.3915296194846837E-4,7.070721611658117E-4,0.0010334210061343347,0.0020116328026319463,0.002569551819337618,0.0034267929432079012,0.006198722197369992,0.007907140050785697,0.011689585063507164,0.012957871852711147,0.014445174497040686,0.016594640288490344,0.020217461425364465,0.02283435889517206,0.024994205381802834,0.026362093990184784,0.027656339677642913,0.030476342180480488,0.03292184103595447,0.03586933113893976,0.052685835466541944,0.06668123491336278,0.09433789263094344,0.15812180176370297,0.19902570610243303,0.33585268261497925,0.3793228096032756,0.42510193747199226,0.5246822139408632,0.5541380627128757,0.6107232423624477,0.6583465132835463,0.7035119796415631,0.7303723496352409,0.7805610020491379,0.807257899149962,0.8390264240830232,0.8660039576697627,0.8928447636018664,0.9216282523628738,0.9470274377982044,0.9620025074049028,0.9784837105302925,0.9880882375856965,0.9938231756720892,0.9979502692841037,0.9979502692841037,0.9979502692841037,0.9979502692841037,0.9979502692841037,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,5.6714669496740354E-24,2.8894773271525734E-19,5.211524532279441E-16,1.9831283994257347E-14,1.0879430926127474E-13,4.836336579510928E-13,1.5929454396679007E-11,3.849255102353675E-11,1.8804995387028252E-10,3.489829863812375E-10,9.40305101941353E-10,1.7342712920713237E-9,2.0443633225717633E-9,3.271157571647394E-9,1.191562210665074E-8,4.4108010387274796E-8,1.2847626637483906E-7,2.2591943943262184E-7,7.686018710568442E-7,2.184103499239361E-6,5.626912343478789E-6,1.1937991652243688E-5,2.1304786873668035E-5,3.077680693564589E-5,4.9712015258967674E-5,6.16627518906724E-5,7.347194963624505E-5,1.040733374949512E-4,1.382332432491948E-4,1.475222646950457E-4,1.9638883104274764E-4,4.422195424052293E-4,5.135873144401864E-4,6.847401941680744E-4,9.368501140400279E-4,0.001066191941695976,0.0013788439902775284,0.001922072983306937,0.002392289362851195,0.0030447508311616583,0.003309313903620317,0.004105478536159078,0.004788076832757894,0.005470944811434109,0.007515531414186486,0.009273268289882348,0.01080621708316986,0.012299494882873189,0.013671772865038604,0.016981837584259696,0.019035033030299124,0.022728114130222302,0.024157956684167092,0.025436582867425485,0.027651195888997424,0.028934465149570474,0.030278514680661676,0.031380655119364845,0.03211126679814058,0.032472656555254546,0.03341283421055168,0.03441048294145888,0.03520440920974646,0.03556761481142881,0.03595988505285617,0.03621187821650014,0.036757099385669706,0.036923838172396556,0.037295509163285036,0.037473385197102846,0.0376822138343296,0.03791739305816118,0.03803867424936536,0.03826456660051349,0.03838845720477998,0.03844809405718397,0.03855417349380148,0.03860556404626722,0.03873126635654626,0.038811433129394626,0.038929353959994806,0.039094320297124785,0.03915103250319571,0.039223902783106585,0.03934824638807053,0.039388760694037156,0.0394393053131353,0.039564932377269386,0.03966256486603702,0.039783491885404865,0.03984664986437374,0.04002782020840814,0.04388403177730873,0.19629978182020427,0.4758253206450689,0.711142817689813,0.7634892282410236,0.8861927365531237,0.9507467925126659,1.0,1.0],
+&quot;&amp;merged_groups&quot;:[&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;],
+&quot;percentile&quot;:[0.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0,26.0,27.0,28.0,29.0,30.0,31.0,32.0,33.0,34.0,35.0,36.0,37.0,38.0,39.0,40.0,41.0,42.0,43.0,44.0,45.0,46.0,47.0,48.0,49.0,50.0,51.0,52.0,53.0,54.0,55.0,56.0,57.0,58.0,59.0,60.0,61.0,62.0,63.0,64.0,65.0,66.0,67.0,68.0,69.0,70.0,71.0,72.0,73.0,74.0,75.0,76.0,77.0,78.0,79.0,80.0,81.0,82.0,83.0,84.0,85.0,86.0,87.0,88.0,89.0,90.0,91.0,92.0,93.0,94.0,95.0,96.0,97.0,98.0,99.0,100.0,0.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0,26.0,27.0,28.0,29.0,30.0,31.0,32.0,33.0,34.0,35.0,36.0,37.0,38.0,39.0,40.0,41.0,42.0,43.0,44.0,45.0,46.0,47.0,48.0,49.0,50.0,51.0,52.0,53.0,54.0,55.0,56.0,57.0,58.0,59.0,60.0,61.0,62.0,63.0,64.0,65.0,66.0,67.0,68.0,69.0,70.0,71.0,72.0,73.0,74.0,75.0,76.0,77.0,78.0,79.0,80.0,81.0,82.0,83.0,84.0,85.0,86.0,87.0,88.0,89.0,90.0,91.0,92.0,93.0,94.0,95.0,96.0,97.0,98.0,99.0,100.0],
+&quot;sampling&quot;:[&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;]
+},
+&quot;sampling&quot;:&quot;none&quot;,
+&quot;inherit_aes&quot;:false,
+&quot;position&quot;:&quot;identity&quot;,
+&quot;geom&quot;:&quot;line&quot;,
+&quot;data_meta&quot;:{
+&quot;series_annotations&quot;:[{
+&quot;type&quot;:&quot;str&quot;,
+&quot;column&quot;:&quot;sampling&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;percentile&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;measured risk %&quot;
+},{
+&quot;type&quot;:&quot;str&quot;,
+&quot;column&quot;:&quot;&amp;merged_groups&quot;
+}]
+}
+},{
+&quot;mapping&quot;:{
+&quot;group&quot;:&quot;&amp;merged_groups&quot;
+},
+&quot;stat&quot;:&quot;identity&quot;,
+&quot;yintercept&quot;:0.04,
+&quot;data&quot;:{
+&quot;&amp;merged_groups&quot;:[&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;,&quot;First485&quot;]
+},
+&quot;color&quot;:&quot;#ee6666&quot;,
+&quot;size&quot;:0.3,
+&quot;sampling&quot;:&quot;none&quot;,
+&quot;inherit_aes&quot;:false,
+&quot;position&quot;:&quot;identity&quot;,
+&quot;geom&quot;:&quot;hline&quot;,
+&quot;data_meta&quot;:{
+&quot;series_annotations&quot;:[{
+&quot;type&quot;:&quot;str&quot;,
+&quot;column&quot;:&quot;sampling&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;percentile&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;measured risk %&quot;
+},{
+&quot;type&quot;:&quot;str&quot;,
+&quot;column&quot;:&quot;&amp;merged_groups&quot;
+}]
+}
+}],
+&quot;spec_id&quot;:&quot;3&quot;
+};
+           fig = LetsPlot.buildPlotFromProcessedSpecs(plotSpec, containerDiv, sizing);
+       } else {
+           fig.updateView({});
+       }
+   }
+   
+   const renderImmediately = 
+       forceImmediateRender || (
+           sizing.width_mode === 'FIXED' &amp;&amp; 
+           (sizing.height_mode === 'FIXED' || sizing.height_mode === 'SCALED')
+       );
+   
+   if (renderImmediately) {
+       renderPlot();
+   }
+   
+   if (!renderImmediately || responsive) {
+       // Set up observer for initial sizing or continuous monitoring
+       var observer = new ResizeObserver(function(entries) {
+           for (let entry of entries) {
+               if (entry.contentBoxSize &amp;&amp; 
+                   entry.contentBoxSize[0].inlineSize > 0) {
+                   if (!responsive &amp;&amp; observer) {
+                       observer.disconnect();
+                       observer = null;
+                   }
+                   renderPlot();
+                   if (!responsive) {
+                       break;
+                   }
+               }
+           }
+       });
+       
+       observer.observe(containerDiv);
+   }
+   
+   // ----------
+   })();
+   
+   &lt;/script>
+   &lt;/body>
+&lt;/html>"></iframe>    

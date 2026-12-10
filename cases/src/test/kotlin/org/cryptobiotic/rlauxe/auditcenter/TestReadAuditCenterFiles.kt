@@ -211,7 +211,7 @@ class TestReadAuditCenterFiles {
         }
         println()
 
-        println("\nStrata Info")
+        println("\nStratum Info")
         println("\ncounty      countyMvrs, stateMvrs,  npop")
         countyStrata.forEach {
             println("${sfn(it.key, -10)}  ${nfn(it.value.countyMvrs, 5)}, ${nfn(it.value.stateMvrs, 5)}, ${nfn(it.value.population, 7)}")

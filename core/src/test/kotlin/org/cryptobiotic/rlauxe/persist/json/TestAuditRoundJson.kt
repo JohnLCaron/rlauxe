@@ -14,8 +14,7 @@ import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.irv.RaireContestWithAssertions
 import org.cryptobiotic.rlauxe.irv.simulateRaireTestContest
 import org.cryptobiotic.rlauxe.persist.CompositeAuditRecord
-import org.cryptobiotic.rlauxe.strata.Strata
-import org.cryptobiotic.rlauxe.util.OurPrng
+import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.workflow.*
 import kotlin.io.path.createTempFile
 import kotlin.test.Test
@@ -110,7 +109,7 @@ class TestAuditRoundJson {
         val target = AuditRound(
             2,
             contestRounds,
-            countyStrata = listOf(Strata("Silt", 42, 348730), Strata("Dawn", 422, 348730)),
+            // countyStrata = listOf(Stratum("Silt", 42, 0, 348730), Stratum("Dawn", 422, 0, 348730)),
             true,
             false,
             samplePrns = listOf(1,2,3),
@@ -141,7 +140,7 @@ class TestAuditRoundJson {
         val target = AuditRound(
             1,
             contestRounds,
-            countyStrata = null,
+            // countyStrata = null,
             false,
             false,
             samplePrns = listOf(1,2,3, 21),
@@ -188,7 +187,7 @@ class TestAuditRoundJson {
         val target = AuditRound(
             1,
             lastRound.contestRounds,
-            null,
+            // null,
             false,
             false,
             samplePrns = lastRound.samplePrns,
@@ -266,7 +265,7 @@ class TestAuditRoundJson {
         val target = AuditRound(
             1,
             nextRound.contestRounds,
-            null,
+            // null,
             false,
             false,
             samplePrns = nextRound.samplePrns,
@@ -315,7 +314,6 @@ class TestAuditRoundJson {
         val target = AuditRound(
             1,
             nextRound.contestRounds,
-            null,
             false,
             false,
             samplePrns = nextRound.samplePrns,

@@ -6,7 +6,7 @@ import org.cryptobiotic.rlauxe.core.ContestWithAssertions
 import org.cryptobiotic.rlauxe.estimate.EstimateAudit
 import org.cryptobiotic.rlauxe.util.OnlyTask
 import org.cryptobiotic.rlauxe.estimate.removeContestsAndSample
-import org.cryptobiotic.rlauxe.strata.Strata
+import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.util.Stopwatch
 
 // abstract superclass of workflows
@@ -16,7 +16,7 @@ import org.cryptobiotic.rlauxe.util.Stopwatch
     abstract fun auditRounds(): MutableList<AuditRoundIF>
     abstract fun contestsUA(): List<ContestWithAssertions>
 
-    open fun strata(): List<Strata>? = null
+    open fun strata(): List<Stratum>? = null  // this is how we get the strata into AuditRound
 
     // start new round and create estimated sample sizes
     open fun startNewRound(quiet: Boolean = true, onlyTask: OnlyTask? = null, auditorMaxNewMvrs: Int? = null): AuditRound {
@@ -30,7 +30,7 @@ import org.cryptobiotic.rlauxe.util.Stopwatch
             val contestRounds = contestsUA() // these have been filtered to InProgress only
                 .filter{ onlyTask == null || it.id == onlyTask.contestId }
                 .map { ContestRound(it, roundIdx) }
-            AuditRound(roundIdx, contestRounds = contestRounds, countyStrata=strata(), samplePrns = emptyList())
+            AuditRound(roundIdx, contestRounds = contestRounds, /* countyStrata=strata() */ samplePrns = emptyList())
         } else {
             // next time, create from previous round
             previousRound.createNextRound()

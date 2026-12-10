@@ -15,14 +15,17 @@ import kotlin.test.Test
 // show incremental costs of including close contests
 // first run in viewer to set up the include flags and risk levels; run "Resample" to write to audit record
 class CorlaMarginalPlot {
+    val name = "Corla2020Marginal"
+    val corlaNmvrs = 8162
+    val corlaSuccess = 265
+    val risk = .04
 
     @Test
-    fun makeCorla26PMarginal() {
-        val name = "Corla2024MarginalRelaxed"
+    fun makeCorlaMarginal() {
         val dirName = "$testdataDir/plots/corla/$name"
         validateOutputDir(Path(dirName))
 
-        val topdir = "$cases/corla/corla2024"
+        val topdir = "$cases/corla/2020"
         val corla = AuditRecord.read(topdir) as AuditRecord
         val round1: AuditRound = corla.rounds.first()
         val contests =
@@ -32,27 +35,29 @@ class CorlaMarginalPlot {
             it.auditorWantRisk = null
         }
         val contestIter = contests.iterator()
+        println("${contests.size} contests total")
 
         val mplotData = mutableListOf<MarginalPlotData>()
-        mplotData.add( MarginalPlotData(301.0, 4897.0, "corla"))
+        mplotData.add(MarginalPlotData(corlaSuccess.toDouble(), corlaNmvrs.toDouble(), "corla"))
 
         var contestNo = 0
         while (contestNo < contests.size) {
             var count = 0
-            val limit = if (contestNo < 550) 50 else 10
+            val limit = if (contestNo < 400) 50 else if (contestNo < 500) 10 else 5
             while (contestIter.hasNext() && count < limit) {
                 contestIter.next().included = true
                 count++
                 contestNo++
             }
+            println("$contestNo contests targeted")
             resampleAndSaveResults(corla, round1)
-            mplotData.add( MarginalPlotData(contestNo.toDouble(), round1.nmvrs.toDouble(), "rlauxe"))
+            mplotData.add(MarginalPlotData(contestNo.toDouble(), round1.nmvrs.toDouble(), "rlauxe"))
             println("$contestNo, ${round1.nmvrs}")
         }
-        mplotData.add( MarginalPlotData(contests.size.toDouble(), round1.nmvrs.toDouble(), "rlauxe"))
+        mplotData.add(MarginalPlotData(contests.size.toDouble(), round1.nmvrs.toDouble(), "rlauxe"))
 
-        val title = "Corla2024 (Relaxed risks) incremental costs of including close contests"
-        val subtitle = "(Corla uses 4897 nmvrs for 301 contests under 3%)"
+        val title = "Corla2020 incremental costs of including close contests"
+        val subtitle = "(Corla uses $corlaNmvrs nmvrs for $corlaSuccess contests under $risk"
         val scale = ScaleType.Linear
         makeMarginalPlot(
             writeFile = "$dirName/$name.$scale",
@@ -62,22 +67,23 @@ class CorlaMarginalPlot {
             scale
         )
     }
-}
 
-data class MarginalPlotData(val ncontests: Double, val nmvrs: Double, val cat: String)
 
-fun makeMarginalPlot(writeFile: String, title: String, subtitle: String, data: List<MarginalPlotData>, scaleType: ScaleType) {
-    genericPlotter(
-        titleS = title,
-        subtitleS = subtitle,
-        writeFile = writeFile,
-        scaleType=scaleType,
-        data = data,
-        xname = "ncontests included, sorted by margin", xfld = { it.ncontests },
-        yname = "nmvrs needed", yfld = { it.nmvrs },
-        catName = "auditor", catfld = { it.cat },
-        addPoints = true,
-        addHLineAt= 4897.0,
-        addVLineAt= 301.0,
-    )
+    data class MarginalPlotData(val ncontests: Double, val nmvrs: Double, val cat: String)
+
+    fun makeMarginalPlot(writeFile: String, title: String, subtitle: String, data: List<MarginalPlotData>, scaleType: ScaleType) {
+        genericPlotter(
+            titleS = title,
+            subtitleS = subtitle,
+            writeFile = writeFile,
+            scaleType = scaleType,
+            data = data,
+            xname = "ncontests under risk limit, sorted by margin", xfld = { it.ncontests },
+            yname = "nmvrs needed", yfld = { it.nmvrs },
+            catName = "auditor", catfld = { it.cat },
+            addPoints = true,
+            addHLineAt = corlaNmvrs.toDouble(),
+            addVLineAt = corlaSuccess.toDouble(),
+        )
+    }
 }

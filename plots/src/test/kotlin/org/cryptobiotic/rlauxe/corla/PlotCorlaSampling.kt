@@ -4,8 +4,9 @@ import org.cryptobiotic.rlauxe.betting.estRiskStandardBet
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.persist.validateOutputDir
 import org.cryptobiotic.rlauxe.rlaplots.ScaleType
-import org.cryptobiotic.rlauxe.rlaplots.genericPlotter
 import org.cryptobiotic.rlauxe.rlaplots.genericScatter
+import org.cryptobiotic.rlauxe.util.Locations.cases
+import org.cryptobiotic.rlauxe.util.Locations.plotsDir
 import org.cryptobiotic.rlauxe.util.Locations.testdataDir
 import org.cryptobiotic.rlauxe.util.Quantiles.percentiles
 import org.jetbrains.kotlinx.kandy.letsplot.settings.Symbol
@@ -15,15 +16,19 @@ import kotlin.test.Test
 import kotlin.test.assertNotNull
 
 class CompareCorlaSampling {
+    val election = "Co2020"
+    val name = "First485"
+    val corlaNmvrs = 8162
+    val corlaSuccess = 265
+    val risk = .04
 
     @Test
-    fun corla24Dist() {
-        val name = "Corla24Dist"
-        val dirName = "$testdataDir/plots/corla/$name"
+    fun corlaAttainedRisk() {
+        val dirName = "$plotsDir/corla/2020"
         validateOutputDir(Path(dirName))
 
-        val consistentData = readAuditRoundData("$testdataDir/cases/corla/consistent", "consistent")
-        val uniformData = readAuditContestData("$testdataDir/cases/corla/uniform", "uniform")
+        val consistentData = calcRlauxeRisk("$cases/corla/2020", "targeted")
+        val uniformData = calcCorlaRisk("$cases/corla/2020", "corla")
         val uniformMap = uniformData.associateBy { it.contestId }
 
         val plotData = mutableListOf<PlotData>()
@@ -40,21 +45,21 @@ class CompareCorlaSampling {
         repeat(101) { pct ->
             val wtf: Double = percentiles().index(pct).compute(*urisks.toDoubleArray())
             println("percent=$pct = $wtf")
-            percentiles.add(PercentileData(pct.toDouble(), wtf, "uniform"))
+            percentiles.add(PercentileData(pct.toDouble(), wtf, "corla"))
         }
 
         val crisks = consistentData.map { it.estRisk }
         repeat(101) { pct ->
             val wtf: Double = percentiles().index(pct).compute(*crisks.toDoubleArray())
             println("percent=$pct = $wtf")
-            percentiles.add(PercentileData(pct.toDouble(), wtf, "consistent"))
+            percentiles.add(PercentileData(pct.toDouble(), wtf, name))
         }
 
-        val title = "Corla24 Percentiles of contests' measured risk"
-        val subtitle = "nmvrs: uniform=4897, consistent=15417; targeted and contests margin >.02"
+        val title = "$election percentiles of contests' measured risk for varying targets"
+        val subtitle = "Corla uses $corlaNmvrs nmvrs for $corlaSuccess contests under $risk"
 
         plotCumulRisk(
-            writeFile = "$dirName/$name-AllGt02",
+            writeFile = "$dirName/$name",
             title=title,
             subtitle=subtitle,
             percentiles,
@@ -62,14 +67,53 @@ class CompareCorlaSampling {
         )
     }
 
+    fun calcRlauxeRisk(location: String, cat: String): List<PlotData> {
+        val countyAudit = AuditRecord.read(location)
+        assertNotNull(countyAudit)
+        val auditRound = countyAudit.rounds.last()
+
+        val plotData = mutableListOf<PlotData>()
+        auditRound.contestRounds.forEach { contestRound ->
+            val minAssertion = contestRound.contestUA.minClcaAssertion()
+            if (minAssertion != null) {
+                val margin = minAssertion.assorter.dilutedMargin()
+                val noerror = minAssertion.noerror
+                val haveMvrs = contestRound.haveSampleSize
+                val estRisk = estRiskStandardBet(contestRound.Npop, noerror, haveMvrs)
+                plotData.add(PlotData(contestRound.id, margin, estRisk, cat))
+            }
+        }
+        return plotData
+    }
+
+    fun calcCorlaRisk(location: String, cat: String): List<PlotData> {
+        val countyAudit = AuditRecord.read(location)
+        assertNotNull(countyAudit)
+
+        val plotData = mutableListOf<PlotData>()
+        countyAudit.contests.forEach { contestUA ->
+            val haveMvrss = contestUA.contest.info().metadata.get("StrataNmvrs")?.toInt() ?: 1
+            val marginInVotes = contestUA.contest.info().metadata.get("CORLAmarginInVotes")?.toInt()  ?: 0
+            val strataSize = contestUA.contest.info().metadata.get("CORLAstrataNcards")?.toInt() ?: 1
+            val margin = marginInVotes / strataSize.toDouble()
+            // fun estRiskStandardBet(voteDiff: Int, Npop: Int, upper: Double, nsamples: Int, ): Double {
+            val estRisk = estRiskStandardBet(marginInVotes, strataSize, 1.0, haveMvrss)
+            plotData.add(PlotData(contestUA.id, margin, estRisk, cat))
+        }
+        return plotData
+    }
+
+
+//////////////////////////////////////////////////////////////////////////////////
+
     @Test
     fun corla24Sampling() {
         val name = "Corla24Sampling"
         val dirName = "$testdataDir/plots/corla/$name"
         validateOutputDir(Path(dirName))
 
-        val consistentData = readAuditRoundData("$testdataDir/cases/corla/consistent", "consistent")
-        val uniformData = readAuditContestData("$testdataDir/cases/corla/uniform", "uniform")
+        val consistentData = calcRlauxeRisk("$testdataDir/cases/corla/consistent", "consistent")
+        val uniformData = calcCorlaRisk("$testdataDir/cases/corla/uniform", "uniform")
         val uniformMap = uniformData.associateBy { it.contestId }
 
         val plotData = mutableListOf<PlotData>()
@@ -83,41 +127,6 @@ class CompareCorlaSampling {
         makePlot(name, dirName, plotData)
     }
 
-    fun readAuditRoundData(location: String, cat: String): List<PlotData> {
-        val countyAudit = AuditRecord.read(location)
-        assertNotNull(countyAudit)
-        val auditRound = countyAudit.rounds.last()
-
-        val plotData = mutableListOf<PlotData>()
-        auditRound.contestRounds.forEach {
-            val minAssertion = it.contestUA.minAssertion()
-            if (minAssertion != null) {
-                val margin = minAssertion.assorter.dilutedMargin()
-                val noerror = it.contestUA.minNoerror()!! // TODO always valid ??
-                val haveMvrs = it.haveSampleSize
-                val estRisk = estRiskStandardBet(it.Npop, noerror, haveMvrs)
-                plotData.add(PlotData(it.id, margin, estRisk, cat))
-            }
-        }
-        return plotData
-    }
-
-    fun readAuditContestData(location: String, cat: String): List<PlotData> {
-        val countyAudit = AuditRecord.read(location)
-        assertNotNull(countyAudit)
-
-        val plotData = mutableListOf<PlotData>()
-        countyAudit.contests.forEach {
-            val noerror = it.minNoerror()
-            if (noerror != null) {
-                val haveMvrss: String = it.contest.info().metadata.get("StrataNmvrs")!!
-                val haveMvrs = haveMvrss.toInt()
-                val estRisk = estRiskStandardBet(it.Npop, noerror, haveMvrs)
-                plotData.add(PlotData(it.id, noerror, estRisk, cat)) // TODO margin vs noerror ??
-            }
-        }
-        return plotData
-    }
 }
 
 

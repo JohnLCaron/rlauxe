@@ -18,7 +18,7 @@ class KalamazooExample {
     @Test
     fun testKalamazooFromPython() {
         // reported results
-        val stratum = listOf("CVR", "polling")
+        val strata = listOf("CVR", "polling")
         val stratumSizes = listOf(5294, 22372) // CVR, polling
         val N = stratumSizes[0] + stratumSizes[1]
         val candidates = mapOf(
@@ -44,7 +44,7 @@ class KalamazooExample {
         println("Stratum")
         for (s in 0..1) {
             val vs = candidates.values.sumOf { it[s] }
-            println("  ${stratum[s]} has $vs votes out of ${stratumSizes[s]} = ${stratumSizes[s] - vs} undervotes/phantoms")
+            println("  ${strata[s]} has $vs votes out of ${stratumSizes[s]} = ${stratumSizes[s] - vs} undervotes/phantoms")
         }
         println()
 

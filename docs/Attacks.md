@@ -1,4 +1,35 @@
 # Attacks
+12/04/26
+
+1. Can you attack by changing the recorded margin?
+
+2. Can you attack by changing the ballot style?
+
+Re: https://rockymountainvoice.com/2026/12/03/colorado-risk-limiting-audit/
+
+
+"the audit examines only the contest in each county the secretary of state selects, generally one per county" 
+
+valid criticism
+
+"An error limited to one style can easily go unseen if it isn’t big enough to flip the race."
+"If the images differ from the paper, the audit only catches it when the difference is big enough to change who won."
+
+What is it you care about other than who won the contest?
+
+"But the audit examines only a thin sample of one selected contest and never compares the paper to the images for the ballots it does not pull. The public is not allowed the low-cost check of comparing the paper itself that would test the assumption. Until the paper ballots can be compared to the images used for the count, the claim of verified accuracy is a statement of faith, not a demonstration of fact."
+
+Confuses the image with the CVR.
+
+Public cant examine ballots or images because its a way to buy/sell votes.
+
+You dont understand statistical sampling theory, and lest face it, who does?
+
+Suppose you have 13,000 marbles in a jar, some are red and some are blue, and if theres more red than blue, the red candidate wins the election and vice versa. You run them through a marble counting device, and it tells you the count. How to check it? The device puts a number on each marble and gives you a computer file that has a list of the numbers and the claimed color. Its easy enough to add up the numbers yourself to check the totals you were given.
+
+Now heres where statistical sampling theory comes in. Based on the total counts, it can tell you how many random samples you need to test to prove that the reported winner really had more marbles than the loser, within some "risk factor" like "97 out of a hundred times", aka a 3% risk. That way you only have to look at, say, 46 marbles to be assured that the winner won with a probability of 97% 
+
+
 02/17/2026
 
 _Attacks_ are scenarios where the actual winner is not the reported winner. They may be intentional, due to malicious

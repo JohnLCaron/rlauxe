@@ -1,7 +1,6 @@
 package org.cryptobiotic.rlauxe.corlacvr
 
-import org.cryptobiotic.rlauxe.corlaInput.Co2020G
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2020General
+import org.cryptobiotic.rlauxe.co.input.Co2020G
 import org.cryptobiotic.rlauxe.util.Locations.votedatabase
 import kotlin.test.Test
 

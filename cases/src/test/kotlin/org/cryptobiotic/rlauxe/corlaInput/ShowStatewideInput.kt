@@ -1,10 +1,12 @@
 package org.cryptobiotic.rlauxe.corlaInput
 
+import org.cryptobiotic.rlauxe.co.input.Co2020G
+import org.cryptobiotic.rlauxe.co.input.Co2024G
 import kotlin.test.Test
 
 // check name consistency in StatewideInput
 class ShowStatewideInput {
-    val input: StatewideInput = Statewide2026General()
+    val input: StatewideInput = Co2024G()
     val canonical = input.canonicalContests()
 
     @Test
@@ -94,7 +96,7 @@ class ShowStatewideInput {
 
     @Test
     fun showStrataInfo() {
-        println("\nthere are ${input.mergedInfo().countyStrata.size} strataInfo")
+        println("\nthere are ${input.mergedInfo().countyStrata.size} strata")
         input.mergedInfo().countyStrata.forEach { println("  $it") }
     }
 
@@ -106,7 +108,7 @@ class ShowStatewideInput {
 
     @Test
     fun checkCanonicalNames() {
-        CheckCanonicalNames(Co2020G())
+        CheckCanonicalNames(Co2024G())
     }
 
     @Test

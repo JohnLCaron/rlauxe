@@ -66,12 +66,12 @@ abstract class StatewideInput {
     abstract fun activityReportFile(round:Int? = null): String?
     abstract fun mvrComparisonFile(round:Int? = null): String
     abstract fun contestRoundFile(round:Int? = null): String
-    abstract fun contestSelectionFile(round:Int? = null): String
+    abstract fun contestSelectionFile(round:Int? = null): String // TODO get rid of
     abstract fun resultsReportFile(round:Int? = null): String?
 
     fun name() = this.javaClass.simpleName
     fun ncontests() = canonicalContests().size
-    fun nuncontested() = canonicalContests().count() { it.value.choices.size < 2 }
+    fun nuncontested() = canonicalContests().count() { it.value.choices.size < 2 } // TODO < nwinners
 
     //////////////////////////////////////////////////
     abstract fun manifestFile(county: String): String

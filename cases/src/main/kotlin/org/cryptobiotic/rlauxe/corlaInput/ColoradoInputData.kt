@@ -5,9 +5,10 @@ import com.jsoizo.kotlincsv.reader.read
 import com.jsoizo.kotlincsv.reader.withHeader
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
+import org.cryptobiotic.rlauxe.co.input.Co2020G
+import org.cryptobiotic.rlauxe.co.input.Co2024G
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
 import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
-import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.util.nfn
 import org.cryptobiotic.rlauxe.util.sfn
 import java.io.BufferedReader
@@ -23,6 +24,7 @@ private val logger = KotlinLogging.logger("ColoradoInput")
 // used by viewer
 val statewideInputs = listOf(
     Co2020G(),
+    Co2024G(),
     /* Statewide2020Redacted(),
     Statewide2022Primary(),
     Statewide2023Coordinated(),

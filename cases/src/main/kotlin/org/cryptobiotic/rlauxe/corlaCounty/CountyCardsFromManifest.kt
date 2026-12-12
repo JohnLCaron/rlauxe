@@ -15,7 +15,7 @@ import org.cryptobiotic.rlauxe.util.ContestTabulation
 
 private val logger = KotlinLogging.logger("CountyCardsFromManifest")
 
-// Match manifest and Cvrs without reference to the state files, or an AuditRecord
+// Match manifest and Cvrs without reference to the state files or the AuditRecord
 class CountyCardsFromManifest(val countyInput: CountyInput) {
     val show = false
     val county = countyInput.countyName

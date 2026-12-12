@@ -1,6 +1,6 @@
 package org.cryptobiotic.create
 
-import org.cryptobiotic.rlauxe.corlaInput.Co2020G
+import org.cryptobiotic.rlauxe.co.input.Co2020G
 import org.cryptobiotic.rlauxe.corlaInput.RedactionCount
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2026PwithCvrs
 import org.cryptobiotic.rlauxe.corlaInput.readCorlaCvrs
@@ -10,13 +10,6 @@ import org.cryptobiotic.rlauxe.corlacvr.Redaction
 import org.cryptobiotic.rlauxe.corlacvr.compareTwoRedactions
 import org.cryptobiotic.rlauxe.corlacvr.readCountyCvrs
 import org.cryptobiotic.rlauxe.util.Stopwatch
-import org.cryptobiotic.rlauxe.util.nfn
-import org.cryptobiotic.rlauxe.util.sfn
-import java.io.File
-import java.io.FileOutputStream
-import java.io.OutputStreamWriter
-import kotlin.io.path.Path
-import kotlin.io.path.exists
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

@@ -22,7 +22,7 @@ private val logger = KotlinLogging.logger("CountyCardConverter")
 //    var ncards = 0
 // infosByName is from canonical contests
 class CountyTabsConverter(val county: String,
-                          val contestTabs: Map<String, TabulateCounty>,
+                          val contestTabs: Map<String, TabulateCounty>, // TODO shouldnt have to have the tabs I think
                           val stateInput: StatewideInput,
                           val infosByName: Map<String, ContestInfo>) {
 

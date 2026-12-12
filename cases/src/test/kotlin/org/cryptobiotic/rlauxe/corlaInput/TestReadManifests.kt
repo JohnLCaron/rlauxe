@@ -1,5 +1,6 @@
 package org.cryptobiotic.rlauxe.corlaInput
 
+import org.cryptobiotic.rlauxe.co.input.Co2020G
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull

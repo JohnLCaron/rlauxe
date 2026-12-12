@@ -28,9 +28,10 @@ data class CountyStylesFromMvrs(val countyName: String) {
     val styles = mutableMapOf<Set<String>, MvrStyle>()
     var cardCount = 0
 
-    fun add(contests:Set<String>) {
+    fun add(card:ComparisonMvr) {
+        val contests = card.contests().toSet()
         val style = styles.getOrPut(contests) { MvrStyle(styles.size, contests) }
-        style.cardCount++
+        style.cards.add(card.dbId)
         cardCount++
     }
 
@@ -46,15 +47,18 @@ data class CountyStylesFromMvrs(val countyName: String) {
 
 // styles derived from mvr cards
 data class MvrStyle(val id: Int, val contests: Set<String>) {
-    var cardCount = 0
+    // var cardCount = 0
+    var cards = mutableListOf<Int>()
+    fun cardCount() = cards.size
+
     override fun toString()= buildString {
-        append("style $id has ${contests.size} contests cardCount=$cardCount")
+        append("style $id has ${contests.size} contests cardCount=${cards.size}")
     }
 
     fun show(contestNameToId: Map<String, Int>, sort:Boolean = true): String {
         val contestIds = contests.map { contestNameToId[it]!! }
         val useIds = if (sort) contestIds.sorted() else contestIds
-        return "  MvrStyle(${id}, contests=${useIds}, count= ${cardCount}"
+        return "  MvrStyle(${id}, contests=${useIds}, cards= ${cards}"
     }
 }
 
@@ -216,7 +220,7 @@ fun readContestComparisonCsv(filename: String): CardComparisonResults {
     val stylesByCounty = mutableMapOf<String, CountyStylesFromMvrs>()
     cards.values.forEach { card: ComparisonMvr ->
         val countyStyles = stylesByCounty.getOrPut(card.county()) { CountyStylesFromMvrs(card.county()) }
-        countyStyles.add(card.contests())
+        countyStyles.add(card)
     }
 
     return CardComparisonResults(countyMvrs.values.toList(), cards.values.toList(), stylesByCounty.values.toList())

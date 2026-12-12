@@ -1,4 +1,4 @@
-package org.cryptobiotic.rlauxe.corlaInput
+package org.cryptobiotic.rlauxe.co.input
 
 import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.auditcenter.ManifestBatch
@@ -6,6 +6,10 @@ import org.cryptobiotic.rlauxe.auditcenter.readCountyManifestCsv
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
 import org.cryptobiotic.rlauxe.corlaCounty.CountyManifest
 import org.cryptobiotic.rlauxe.corlaCounty.StateManifest
+import org.cryptobiotic.rlauxe.corlaInput.County2020Input
+import org.cryptobiotic.rlauxe.corlaInput.County2020InputNoCvrs
+import org.cryptobiotic.rlauxe.corlaInput.CountyInput
+import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import kotlin.collections.plus
@@ -19,20 +23,20 @@ open class Co2020G(val ac:String?=auditcenter): StatewideInput() {
     override val tabulateCountyFile = "$ac/2020/general/tabulate_county.csv"
 
     // TODO these are round specific
-    override fun activityReportFile(round:Int?): String? = "$auditcenter/2020/general/round_${round?:3}/activityReport.xlsx"
+    override fun activityReportFile(round:Int?): String? = "$ac/2020/general/round_${round?:3}/activityReport.xlsx"
     override fun mvrComparisonFile(round:Int?) = "$ac/2020/general/round_${round?:3}/contestComparison.csv"
     override fun contestRoundFile(round:Int?) = "$ac/2020/general/round_${round?:3}/contest.csv"
     override fun contestSelectionFile(round:Int?) = "$ac/2020/general/round_${round?:3}/contest_selection.csv"
     override fun resultsReportFile(round:Int?) = "$ac/2020/general/round_${round?:3}/resultsReport.xlsx"
 
     val cvrsMissing = listOf("Baca", "Las Animas")
-    val manifestDir = "$auditcenter/2020/general/round_1"
+    val manifestDir = "$ac/2020/general/round_1"
 
     override fun manifestFile(county: String): String {
         val countyInput = corlaCountyInput(county)
         if (countyInput != null) return countyInput.manifestSource
         val noblanks = county.replace("\\s".toRegex(), "")
-        return "${County2020InputNoCvrs.manifestDir}/manifest-${noblanks}.csv"
+        return "${manifestDir}/manifest-${noblanks}.csv"
     }
 
     //////////////////////////////////////////////////////
@@ -109,9 +113,7 @@ open class Co2020G(val ac:String?=auditcenter): StatewideInput() {
         // add these missing contests:
         val extras = listOf(
             CanonicalContest(this, "Adams County Ballot Issue 1A", listOf("Yes/For", "No/Against",)).addCounties(
-                listOf(
-                    "Adams"
-                )
+                listOf("Adams")
             )
         )
         extras.forEach { result[it.contestName] = it }

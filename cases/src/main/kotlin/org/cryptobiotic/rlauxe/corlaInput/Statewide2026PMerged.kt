@@ -101,7 +101,7 @@ open class Statewide2026PMerged(ac:String?=auditcenter): Statewide2026Primary(ac
     //    var countMvr = 0
     //    var countStatewide = 0
     //}
-    override fun cardComparison(): CardComparisonResults = cardComparison
+    /* override fun cardComparison(): CardComparisonResults = cardComparison
     private val cardComparison: CardComparisonResults by lazy {
         val org = super.cardComparison()
 
@@ -133,7 +133,7 @@ open class Statewide2026PMerged(ac:String?=auditcenter): Statewide2026Primary(ac
         }
 
         CardComparisonResults(org.countyMvrs, org.mvrs, countyStyles)
-    }
+    } */
 
     /* override fun mergedInfo() = mergedInfo
     private val mergedInfo: MergedInfo by lazy {

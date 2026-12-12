@@ -1,6 +1,7 @@
 package org.cryptobiotic.rlauxe.corlaInput
 
 import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
+import org.cryptobiotic.rlauxe.co.auditcenter.ContestSelection
 
 // check name consistency in ColoradoInput
 class CheckCanonicalNames( val input: StatewideInput) {
@@ -16,6 +17,7 @@ class CheckCanonicalNames( val input: StatewideInput) {
         checkContestTabulateHasCanonical()
         // checkCountyTabulateAndCanonicalContests()
         // checkCanonicalHasMvrComparison()
+        checkContestSelectionAndCanonicalContests()
 
         // reportCorrectedCanonicalContests()
     }
@@ -142,6 +144,14 @@ class CheckCanonicalNames( val input: StatewideInput) {
         return allOk
     }
 
+    fun checkContestSelectionAndCanonicalContests() {
+        println("\n-------------------------- checkCountyTabulateAndCanonicalContests")
+        val selected: Map<String, ContestSelection> = ContestSelection.readFromFile(input.contestSelectionFile())
+        val contestsFromSelection = selected.keys.toSet()
+
+        set2InSet1(canonicalContestNames.toSet(), contestsFromSelection, "canonical", "contestSelection")
+    }
+
     fun checkCountyTabulateAndCanonicalContests() {
         println("\n-------------------------- checkCountyTabulateAndCanonicalContests")
         val countyTabs = input.countyTabsAllContests()
@@ -205,4 +215,15 @@ fun compareLists(list1: List<String>, list2: List<String>, name1: String = "cano
             println("  $name1 doesnt have '${it}' from $name2")
         }
     }
+}
+
+fun set2InSet1(set1: Set<String>, set2: Set<String>, name1: String = "canonical1", name2: String = "canonical2"): Boolean {
+    var missed = false
+    val set21 = set2 - set1
+    if (set21.isNotEmpty()) {
+        println("$name2 missing in $name1")
+        set21.forEach {println("  $it")}
+        missed = true
+    }
+    return missed
 }

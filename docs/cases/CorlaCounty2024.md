@@ -1,4 +1,19 @@
-# Colorado Statewide election by Counties 2024
+# Colorado Statewide election by Counties 2024 General
+
+_last updated 12/10/2026_
+
+totalCardCount=4,746,866
+
+Contest preAuditStatus 723 contests
+602 == InProgress
+112 == NoLosers
+5 == MinMargin
+4 == TooManyPhantoms
+
+Corla   213/461   4867
+target   62/461   3417
+plus    123/461   8205 
+all     461/461  22831
 
 _last updated 08/26/2026_
 

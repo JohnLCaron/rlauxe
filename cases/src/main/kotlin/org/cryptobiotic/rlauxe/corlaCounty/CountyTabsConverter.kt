@@ -225,4 +225,8 @@ class CountyTabsConverter(val county: String,
             )
         }.associateBy { it.id }
     }
+
+    fun convertNameToCanonicalId(name:String): Int {
+        throw UnsupportedOperationException()
+    }
 }

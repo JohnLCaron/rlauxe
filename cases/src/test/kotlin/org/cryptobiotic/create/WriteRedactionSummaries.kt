@@ -1,6 +1,6 @@
 package org.cryptobiotic.create
 
-import org.cryptobiotic.rlauxe.corlaInput.Co2020G
+import org.cryptobiotic.rlauxe.co.input.Co2020G
 import org.cryptobiotic.rlauxe.corlaInput.RedactionCount
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2023Coordinated
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2024General

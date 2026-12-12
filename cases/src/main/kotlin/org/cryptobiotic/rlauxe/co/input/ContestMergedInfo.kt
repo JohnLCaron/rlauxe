@@ -3,6 +3,7 @@ package org.cryptobiotic.rlauxe.co.input
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.auditcenter.AuditReason
 import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
+import org.cryptobiotic.rlauxe.auditcenter.ComparisonMvr
 import org.cryptobiotic.rlauxe.auditcenter.getAuditReason
 import org.cryptobiotic.rlauxe.betting.estSampleSizeStandardBet
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestRound
@@ -41,9 +42,6 @@ data class ContestMergedInfo(
     var errors = emptyList<Int>()
 
     fun addStrata(statewideMvrCount: Map<String, Int>, countyStrata: Map<String, Stratum>) {
-        if (counties.size == 1) {
-            val county = counties.first()
-        }
         strata = when {
             (counties.size == 1) -> countyStrata[counties.first()]
             // fun computeStrataMinRate(strataName: String, contestCounties: Set<String>, statewideMvrCount: Map<String, Int>, strataMap: Map<String, Stratum>): Stratum {
@@ -139,7 +137,7 @@ fun makeMergedInfo(input: StatewideInput): MergedInfo {
 
     val strata = makeCountyStrata(input).associateBy { it.strataName }
 
-    // all we want is the error counts to put into mergedContestInfos
+    // all we want from contestMvrComparison is the error counts; TODO simplify
     val contestMvrComparison: Map<String, ContestMvrErrors> = MvrComparisons(input, minfos = mergedContestInfos, keepLines = false).mcontests
 
     val statewideMvrCount: Map<String, Int> = strata.mapValues { it.value.stateMvrs }
@@ -148,4 +146,33 @@ fun makeMergedInfo(input: StatewideInput): MergedInfo {
         mcontest.addErrors(contestMvrComparison[mcontest.contestName])
     }
     return MergedInfo(mergedContestInfos, strata)
+}
+
+fun makeCountyStrata(input: StatewideInput): List<Stratum> {
+    val countySamples = mutableMapOf<String, Int>() // countyName -> countyCount
+    val stateSamples = mutableMapOf<String, Int>() // countyName -> countyCount
+
+    // use the contest round "state_wide_contest" and "county_wide_contest" as proxies for "state sampled" and "county sampled"
+    val mvrs: List<ComparisonMvr> = input.cardComparison().mvrs
+    mvrs.forEach { mvr ->
+        val county = mvr.county()
+        if (mvr.statewide()) {
+            val accum = stateSamples.getOrDefault(county, 0)
+            stateSamples[mvr.county()] = accum + 1
+        } else {
+            val accum = countySamples.getOrDefault(county, 0)
+            countySamples[mvr.county()] = accum + 1
+        }
+    }
+
+    val strata = mutableListOf<Stratum>()
+    input.counties().forEach { countyName ->
+        val countyInput = input.corlaCountyInput(countyName)
+        if (countyInput == null) logger.warn{"No countyInput for $countyName"} else {
+            val countyCount = countySamples[countyName] ?: 0
+            val stateCount = stateSamples[countyName] ?: 0
+            strata.add(Stratum(countyName, nmvrs = stateCount + countyCount, countyInput.countyPopulation(), countyMvrs = countyCount))
+        }
+    }
+    return strata
 }

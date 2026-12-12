@@ -128,6 +128,17 @@ fun findDiscreteMaximum(low: Int, high: Int, f: (Int) -> Double): Int {
     return left // Returns the integer input that maximizes the function
 }
 
+fun set2InSet1(set1: Set<Int>, set2: Set<Int>, name1: String = "canonical1", name2: String = "canonical2"): Boolean {
+    var missed = false
+    val set21 = set2 - set1
+    if (set21.isNotEmpty()) {
+        println("$name2 missing in $name1")
+        set21.forEach{println("  $it")}
+        missed = true
+    }
+    return missed
+}
+
 
 
 

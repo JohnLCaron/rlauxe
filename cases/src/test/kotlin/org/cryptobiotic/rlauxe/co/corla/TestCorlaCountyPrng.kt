@@ -2,7 +2,7 @@ package org.cryptobiotic.rlauxe.co.corla
 
 import org.cryptobiotic.rlauxe.auditcenter.ComparisonMvr
 import org.cryptobiotic.rlauxe.corla.CorlaPRNG
-import org.cryptobiotic.rlauxe.corlaInput.Co2020G
+import org.cryptobiotic.rlauxe.co.input.Co2020G
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 import kotlin.test.Test
 

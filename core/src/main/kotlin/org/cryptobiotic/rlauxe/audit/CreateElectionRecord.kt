@@ -34,7 +34,7 @@ interface ElectionBuilder {
 
     fun cardStyles(): List<StyleIF>
     fun cardPools(): List<CardPoolIF>?
-    fun countyAuditcenterPools(): List<CountyPools>? = null
+    fun countyAcPools(): List<CountyPools>? = null
     fun countyCvrPools(): List<CountyPools>? = null // for debugging
 
     // only used in CreateAuditRecord when sourceMvrs=testPrivateMvrs. supply one or these three:
@@ -83,7 +83,7 @@ fun createElectionRecord(election: ElectionBuilder, topdir: String, control: Con
         logger.info { "createElectionRecord write ${cardPools.size} cardPools to ${publisher.cardPoolsFile()}" }
     }
 
-    val countyCardPools = election.countyAuditcenterPools()
+    val countyCardPools = election.countyAcPools()
     if (!countyCardPools.isNullOrEmpty()) {
         writeCountyCardPoolCsvFile(countyCardPools, publisher.countyCardPoolsFile())
         logger.info { "createElectionRecord write ${countyCardPools.size} countyCardPoolsFile to ${publisher.countyCardPoolsFile()}" }

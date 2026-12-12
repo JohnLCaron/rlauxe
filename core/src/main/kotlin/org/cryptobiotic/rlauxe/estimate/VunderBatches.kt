@@ -17,7 +17,7 @@ import org.cryptobiotic.rlauxe.util.AuditableCardBuilder
 // class VunderPools(pools: List<CardPool>) {
 
 // for multiple styles, multiple contests and one "pool" of subtotaled votes
-// used for estimation for OneAudit; generating cards for CountyElectionSansCvrs; genererating cards for redacted pools
+// used for estimation for OneAudit; generating cards for CorlaCountyElectionSimCvrs; genererating cards for redacted pools
 class VunderBatches(val name: String, styles: List<StyleIF>, val onePool: VunderPool) {
     val styleMap: Map<Pair<String, Int>, StyleIF> = styles.associate{ Pair(it.county(), it.id()) to it }
 
@@ -56,7 +56,8 @@ class VunderBatches(val name: String, styles: List<StyleIF>, val onePool: Vunder
 
 // from CountyElectionSansCvrs
 // use VunderBatches to constrain the votes to the CountyPools' Tabulation
-class CreateCardsForCountyPools(val countyPool: CountyPools, val startCardno: Int) : Iterator<AuditableCard> {
+// does all of one style first, you better be permuting ...
+class CreateCardIteratorForCountyPools(val countyPool: CountyPools, val startCardno: Int) : Iterator<AuditableCard> {
     val vunderBatches: VunderBatches // tracks all the cvrs for this county
     var cardPoolIter = countyPool.styles.iterator()
     var innerIter = CardsFromStyle(cardPoolIter.next())
@@ -113,6 +114,9 @@ class CreateCardsForCountyPools(val countyPool: CountyPools, val startCardno: In
         override fun hasNext() = countCards < cardPool.ncards()
     }
 }
+
+/////////////////////////////////////////////////////////////////////////////////
+// not used I think
 
 fun simulateCards(cardPool: CardPool, startCardno: Int = 0): List<AuditableCard> {
     val cardIter = CvrIteratorFromCardPool(cardPool, startCardno)

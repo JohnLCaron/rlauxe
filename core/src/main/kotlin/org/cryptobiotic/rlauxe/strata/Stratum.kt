@@ -21,11 +21,11 @@ private val logger = KotlinLogging.logger("Stratum")
 // for one county or a multicounty. TODO rename to stratum
 data class Stratum(
     val strataName: String, // county or canonical contest name
-    val nmvrs: Int, // the number of mvrs drawn in the county sampling
+    val nmvrs: Int, // the total number of mvrs drawn in this county
     val population: Int,  // round.ballot_card_count == population
-    val countyMvrs: Int, // the number of mvrs drawn from the state sampling that are in the county or in one of the contest's counties ??
+    val countyMvrs: Int, // the number of mvrs drawn in this county that are from the county sampling
 ) {
-    val stateMvrs = nmvrs - countyMvrs
+    val stateMvrs = nmvrs - countyMvrs // the number of mvrs drawn in this county that are from the state sampling
 }
 
 //// calculate how many samples each contest has, using Neils algorithm for multicounty samples

@@ -1,6 +1,8 @@
 package org.cryptobiotic.rlauxe.co.input
 
 import io.github.oshai.kotlinlogging.KotlinLogging
+import org.cryptobiotic.rlauxe.auditcenter.CardComparisonResults
+import org.cryptobiotic.rlauxe.auditcenter.MvrStyle
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestSelection
 import org.cryptobiotic.rlauxe.co.corla.CorlaPrng
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
@@ -31,9 +33,10 @@ private val logger = KotlinLogging.logger("Stratum")
     val nmvrs = countyMvrs + stateMvrs
 } */
 
-// TODO compare wuith STratum.computeMulticountyStrata()
+// TODO compare wuith Stratum.computeMulticountyStrata()
+// used in ContestMergedInfo
 // Neals algorithm: use the minimum rate across strata
-// depends only on the set of counties used by the contest and the StrataIno for those contests
+// depends only on the set of counties used by the contest and the Strata for those contests
 fun computeStrataMinRate(strataName: String, contestCounties: Set<String>, statewideMvrCount: Map<String, Int>, strataMap: Map<String, Stratum>): Stratum {
     var npop = 0
     var countyMvrCount = 0
@@ -62,7 +65,11 @@ fun computeStrataMinRate(strataName: String, contestCounties: Set<String>, state
     return Stratum(strataName, nmvrs=nmvrs, npop, countyMvrs = (nmvrs - stateMvrCount))
 }
 
-fun makeCountyStrata(input: StatewideInput, show: Boolean = false): List<Stratum> {
+// TODO why are we using contest selection ?? because we need to match statewide to a county ...
+// uses ContestSelection to build strata? but this doesnt have the county
+//  relies on matching contestSelection and Canonical.
+// assumes all counties are represented in the selection
+fun makeCountyStrataOld(input: StatewideInput, show: Boolean = false): List<Stratum> {
     val countySamples = mutableMapOf<String, Int>() // countyName -> countyCount
     var multi = 0
 
@@ -71,7 +78,6 @@ fun makeCountyStrata(input: StatewideInput, show: Boolean = false): List<Stratum
     selected.values.filter { it.dbList.isNotEmpty() }.forEach { cs ->
         val cc = input.matchCanonicalContest(cs.contest_name)
         if (cc == null) logger.warn{ "Cant find ${cs.contest_name}"} else {
-            // println("${cs.dbList.size} mvrs for ${cc.counties}")
             if (cc.counties.size == 1) {
                 val countyName = cc.counties.first()
                 if (!input.skipCounties(countyName)) {
@@ -105,6 +111,19 @@ fun makeCountyStrata(input: StatewideInput, show: Boolean = false): List<Stratum
         val countyManifest = input.countyManifest(countyName)!!
         val stateCount = (stateSamples[countyName] ?: 0)
         result.add(Stratum(countyName, nmvrs=countyCount+stateCount, countyManifest.nballotCards, countyMvrs=countyCount))
+    }
+
+    // 2024 doesnt have a targeted contest for Arapahoe
+    input.counties().forEach { countyName ->
+        if (countySamples[countyName] == null) {
+            logger.warn{ "There is no single county contest for $countyName in ${input.name()}" }
+            val countyManifest = input.countyManifest(countyName)
+            if (countyManifest != null) {
+                logger.warn{ "There is no manifest for $countyName in ${input.name()}" }
+                val stateCount = (stateSamples[countyName] ?: 0)
+                result.add(Stratum(countyName, nmvrs = stateCount, countyManifest.nballotCards, countyMvrs = 0))
+            }
+        }
     }
     return result
 }

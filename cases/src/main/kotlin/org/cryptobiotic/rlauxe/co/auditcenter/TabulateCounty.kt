@@ -25,6 +25,8 @@ data class TabulateCounty(
 ) {
     val choices = mutableMapOf<String, Int>() // choice name -> nvotes
 
+    fun sumVotes() = choices.values.sum()
+
     override fun toString(): String {
         return "TabulateCounty(county_name='$countyName', contest_name='$contestName', choices=$choices)"
     }
@@ -73,12 +75,13 @@ data class TabulateCounty(
     }
 }
 
-data class TabulateContest(
-    val contestName: String,
-) {
+data class TabulateContest(val contestName: String) {
+
     val choices = mutableMapOf<String, Int>() // choice name -> votes
     val counties = mutableSetOf<String>()     // county names
     val countyVotes = mutableMapOf<String, Int>() // total votes in county and contest // TODO needed ?
+
+    fun sumVotes() = countyVotes.values.sum()
 
     companion object {
 

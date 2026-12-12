@@ -3,10 +3,13 @@ package org.cryptobiotic.rlauxe.corla
 import com.github.michaelbull.result.unwrap
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.audit.*
+import org.cryptobiotic.rlauxe.co.simulate.EstCountyStyleNcards
 import org.cryptobiotic.rlauxe.corlaInput.writeCountyContestData
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.corlaCounty.CorlaCountyElection
 import org.cryptobiotic.rlauxe.corlaCounty.CorlaCountyElectionNoCvrs
+import org.cryptobiotic.rlauxe.corlaCounty.CorlaCountyElectionSimCvrs
+import org.cryptobiotic.rlauxe.corlaCounty.CountyTabsConverter
 import org.cryptobiotic.rlauxe.corlaCounty.ElectionVariant
 import org.cryptobiotic.rlauxe.corlaCounty.ElectionVariantEnum
 import org.cryptobiotic.rlauxe.corlaCounty.makeContestWAs
@@ -62,7 +65,7 @@ class CorlaStateElection(
     val ncards: Int
 
     init {
-        // write the card manifest here
+        // write the card manifest here, then generate mvrs against it
         // TODO put inside a use clause ??
         val publisher = Publisher(topdir)
         validateOutputDirOfFile(publisher.cardManifestFile())
@@ -209,7 +212,7 @@ class CorlaStateElection(
     override fun cardStyles() = stateStyles
     override fun cardPools() = statePools
 
-    override fun countyAuditcenterPools(): List<CountyPools> = countyAcPools // used by viewer
+    override fun countyAcPools(): List<CountyPools> = countyAcPools // used by viewer
     override fun countyCvrPools() = null // countyCvrPools
 
     // these are the mvrs, we need to simulate the cvrs when they dont exist...
@@ -265,35 +268,49 @@ fun makeCountyElections(
     mvrSource: MvrSource = MvrSource.testPrivateMvrs,
     variantEnum: ElectionVariantEnum,
 ) {
-    val contestBuilder = CorlaStateContestInfoBuilder(stateInput)
+    val estCountyCards = EstCountyStyleNcards(stateInput)
+    val contestInfoBuilder = CorlaStateContestInfoBuilder(stateInput)
     stateInput.counties().forEach { countyName ->
         val countyDir = "$topdir/county/$countyName"
         val countyInput = stateInput.corlaCountyInput(countyName)
         requireNotNull(countyInput)
         val countyElection = if (countyInput.hasCvrs()) {
-            CorlaCountyElection(countyInput, stateInput, contestBuilder, mvrSource, variantEnum)
+            CorlaCountyElection(countyInput, stateInput, contestInfoBuilder, mvrSource, variantEnum)
         } else {
             logger.info { "county $countyName doesnt have cvrs"}
-            // TODO can we still build it without the cvrs ??
-            CorlaCountyElectionNoCvrs(countyInput, stateInput, contestBuilder, mvrSource)
+            if (variantEnum == ElectionVariantEnum.Sim) {
+                val countyAcTabs = stateInput.countyTabsAllContests()[countyName]!!
+                val converter = CountyTabsConverter(countyName, countyAcTabs, stateInput, contestInfoBuilder.infosByName)
+                val styles = estCountyCards.forCounty(countyName, converter, countyInput.countyPopulation())
+
+                val contestNCards = mutableMapOf<Int, Int>()
+                styles.forEach { style ->
+                    style.possibleContests.forEach { id ->
+                        val contestCount = contestNCards.getOrDefault(id, 0)
+                        contestNCards[id] = contestCount + style.ncards()
+                    }
+                }
+
+                CorlaCountyElectionSimCvrs(countyInput, stateInput, contestInfoBuilder, mvrSource, contestNCards, styles)
+            } else
+                CorlaCountyElectionNoCvrs(countyInput, stateInput, contestInfoBuilder, mvrSource)
         }
         createElectionRecord(countyElection, topdir = countyDir)
         val countyPublisher = Publisher(countyDir)
         val styles = countyElection.cardStyles()
 
-        //  write fastCards with the unsorted manifest, for faster reading of county card manifest
+        //  write protobuf version of the unsorted manifest, for faster reading of county card manifest
         val csvIter1 = readCardsCsvIterator(countyPublisher.cardManifestFile(), AddStyles(styles))
         writeProtoCards(csvIter1, countyPublisher.unsortedCardsProtoFile())
 
         //  write fastCards with the unsorted manifest, for use in estimating county sample sizes
-        // fun writeFastSamplingCards(cards: CloseableIterator<AuditableCard>, styles: List<StyleIF>, filenameOut: String, limit: Int? = null): Int {
         val csvIter2 = readCardsCsvIterator(countyPublisher.cardManifestFile(), AddStyles(styles))
         writeFastSamplingCards(csvIter2, styles, countyPublisher.fastSamplingFile())
     }
 }
 
 ////////////////////////////////////////////////////////////////////
-// variant.Sim: CLCA with simulated cvrs for the redacted groups
+// variant.Sim: CLCA with simulated cvrs for elections without CVRs
 // variant.Styles: OneAudit with redacted cards in a multiple pools by style
 // variant.OnePool: OneAudit with redacted cards in a single pool
 // variant.Phantoms: OneAudit with redacted cards set to isPhantom
@@ -306,6 +323,7 @@ fun createCorlaStateElection(
     mvrSource: MvrSource = MvrSource.testPrivateMvrs,
     variant: ElectionVariantEnum,
     alreadyMadeCounties: Boolean = false,
+    startFirstRound: Boolean = true,
  ) {
     val stopwatch = Stopwatch()
 
@@ -326,13 +344,14 @@ fun createCorlaStateElection(
     val config = Config(election.electionInfo(), creation, roundConfig)
     createAuditRecord(config, election, topdir = topdir, externalSortDir = topdir, fastSampling = true)
 
-    // TODO maybe just chosen counties ?
     writeStrataData(topdir, stateInput.countyStrataMap.values.toList())
     val contestMap = election.contestsUA.associate { it.contest.info().name to it }
     writeCountyContestData(topdir, contestMap, stateInput, election.countyPops)
 
-    val result = startFirstRound(topdir)
-    if (result.isErr) logger.error{ result.toString() }
+    if (startFirstRound) {
+        val result = startFirstRound(topdir)
+        if (result.isErr) logger.error { result.toString() }
+    }
 
     logger.info{"createCorlaCountyElection took $stopwatch"}
 }

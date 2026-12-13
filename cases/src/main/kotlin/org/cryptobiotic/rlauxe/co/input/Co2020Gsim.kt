@@ -1,6 +1,5 @@
 package org.cryptobiotic.rlauxe.co.input
 
-import org.cryptobiotic.rlauxe.corlaInput.County2020InputNoCvrs
 import org.cryptobiotic.rlauxe.corlaInput.CountyInput
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 

@@ -25,7 +25,7 @@ open class Statewide2020General(val ac:String?=auditcenter): StatewideInput() {
     // TODO these are round specific
     override fun activityReportFile(round:Int?): String? = "$auditcenter/2020/general/round_${round?:3}/activityReport.xlsx"
     override fun mvrComparisonFile(round:Int?) = "$ac/2020/general/round_${round?:3}/contestComparison.csv"
-    override fun contestRoundFile(round:Int?) = "$ac/2020/general/round_${round?:3}/contest.csv"
+    override fun contestProgressFile(round:Int?) = "$ac/2020/general/round_${round?:3}/contest.csv"
     override fun contestSelectionFile(round:Int?) = "$ac/2020/general/round_${round?:3}/contest_selection.csv"
     override fun resultsReportFile(round:Int?) = "$ac/2020/general/round_${round?:3}/resultsReport.xlsx"
 
@@ -78,8 +78,7 @@ open class Statewide2020General(val ac:String?=auditcenter): StatewideInput() {
 
     ////////////////////////////////////////////////////////////////////////////
     // private val skipCounties = listOf("Baca", "Las Animas", "San Juan")
-    private val skipCounties = listOf("San Juan")
-    override fun skipCounties(countyName: String) = skipCounties.contains(countyName)
+    override fun skipCounties() = listOf("San Juan")
 
     // add Gunnison cvr totals to countyTabsAllContests, since those are missing from the tabulateCountyFile file
     // Gunnison is in canonical list, just missing from county tabs for some reasson.
@@ -673,73 +672,3 @@ open class Statewide2020General(val ac:String?=auditcenter): StatewideInput() {
         }
     }
 } */
-
-class County2020Input(
-    override val countyName: String,
-): CountyInput {
-    val countyNameZ = countyName.replace(" ", "")
-    val cvrdir = "$cases/corla/2020/cvrs"
-
-    override val electionName = "${countyName}2020"
-    override val manifestSource = if (countyName == "Gunnison") "$manifestDir/Manifest-${countyNameZ}.csv"
-                                  else "$manifestDir/manifest-${countyNameZ}.csv"
-    override val cvrsSource = "$cvrdir/$countyName.csv"
-    override val year = "2020"
-
-    override fun readManifestEntries(): ManifestEntries {
-        if (countyName == "Garfield") {
-            return GarfieldManifestEntries(manifestSource)
-        }
-
-        var result = super.readManifestEntries()
-        if (countyName == "Douglas") {
-            // Douglas,1,Gen-2026,30,295 must be Douglas,1,GEN-2026,30,295
-            // Douglas,1,GEn-2045,100,299
-            result = result.uppercase()
-        }
-        return result
-    }
-
-    override fun countyPopulation() = countyPopulation
-    private val countyPopulation by lazy {
-        readManifestEntries().totalCards
-    }
-    companion object {
-        val manifestDir = "$auditcenter/2020/general/round_1"
-    }
-}
-
-class County2020InputNoCvrs(
-    override val countyName: String,
-): CountyInput {
-    val countyNameZ = countyName.replace(" ", "")
-    override fun hasCvrs() = false
-
-    override val electionName = "${countyName}2020"
-    override val manifestSource = if (countyName == "Gunnison") "$manifestDir/Manifest-${countyNameZ}.csv"
-                                  else "$manifestDir/manifest-${countyNameZ}.csv"
-    override val cvrsSource = "NONE"
-    override val year = "2020"
-
-    override fun readManifestEntries(): ManifestEntries {
-        if (countyName == "Garfield") {
-            return GarfieldManifestEntries(manifestSource)
-        }
-        var result = super.readManifestEntries()
-        if (countyName == "Douglas") {
-            // Douglas,1,Gen-2026,30,295 must be Douglas,1,GEN-2026,30,295
-            // Douglas,1,GEn-2045,100,299
-            result = result.uppercase()
-        }
-        return result
-    }
-
-    override fun countyPopulation() = countyPopulation
-    private val countyPopulation by lazy {
-        readManifestEntries().totalCards
-    }
-
-    companion object {
-        val manifestDir = "$auditcenter/2020/general/round_1"
-    }
-}

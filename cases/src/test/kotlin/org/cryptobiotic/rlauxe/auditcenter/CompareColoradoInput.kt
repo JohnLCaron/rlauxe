@@ -5,7 +5,6 @@ import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 import org.cryptobiotic.rlauxe.corlaInput.compareLists
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import kotlin.test.Test
-import kotlin.test.assertEquals
 
 // compare two sources of StatewideInput supposedly identical
 class CompareContestInput {
@@ -44,8 +43,8 @@ class CompareContestInput {
 
     @Test
     fun compareGeneralCountyRound() {
-        val countyRound1 = readColoradoContestRoundCsv(input1.contestRoundFile())
-        val countyRound2 = readColoradoContestRoundCsv(input2.contestRoundFile())
+        val countyRound1 = readColoradoContestRoundCsv(input1.contestProgressFile())
+        val countyRound2 = readColoradoContestRoundCsv(input2.contestProgressFile())
 
         println("compare contestRound contest names")
         compareLists(
@@ -58,12 +57,6 @@ class CompareContestInput {
     fun compareMvrContests() {
         val mvr1 = readContestComparisonCsv(input1.mvrComparisonFile())
         val mvr2 = readContestComparisonCsv(input2.mvrComparisonFile())
-
-        println("compare mvr county names")
-        compareLists(
-            mvr1.countyMvrs.map { it.countyName },
-            mvr2.countyMvrs.map { it.countyName },
-        )
 
         println("compare mvr style names")
         compareLists(

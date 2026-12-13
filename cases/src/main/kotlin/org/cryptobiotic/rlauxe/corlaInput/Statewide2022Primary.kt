@@ -14,7 +14,7 @@ class Statewide2022Primary(val ac:String?=auditcenter): StatewideInput() {
     // TODO these are round specific
     override fun activityReportFile(round:Int?): String? = "$ac/2022/primary/round_${round ?: 2}/ActivityReport.xlsx"
     override fun mvrComparisonFile(round:Int?) = "$ac/2022/primary/round_${round ?: 2}/contest_comparison.csv"
-    override fun contestRoundFile(round:Int?) = "$ac/2022/primary/round_${round ?: 2}/contest.csv"
+    override fun contestProgressFile(round:Int?) = "$ac/2022/primary/round_${round ?: 2}/contest.csv"
     override fun contestSelectionFile(round:Int?) = "$ac/2022/primary/round_${round ?: 2}/contest_selection.csv"
     override fun resultsReportFile(round:Int?) = "$ac/2022/primary/round_${round ?: 2}/ResultsReport.xlsx"
 
@@ -25,7 +25,6 @@ class Statewide2022Primary(val ac:String?=auditcenter): StatewideInput() {
     }
 
     override fun corlaCountyInput(countyName: String): CountyInput? = null
-    override fun skipCounties(countyName: String) = false
 
     // canonical contests and choices
     override fun canonicalContests() = canonicalContests

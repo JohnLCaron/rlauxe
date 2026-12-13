@@ -19,7 +19,7 @@ open class Statewide2026General(val ac:String?=auditcenter): StatewideInput() {
 
     // TODO these are round specific
     override fun activityReportFile(round:Int?) = "$ac/2026/general/files/round${round?:2}/activityReport.xlsx"
-    override fun contestRoundFile(round:Int?)  = "$ac/2026/general/files/round${round ?: 2}/contest.csv"
+    override fun contestProgressFile(round:Int?)  = "$ac/2026/general/files/round${round ?: 2}/contest.csv"
     override fun mvrComparisonFile(round:Int?) = "$ac/2026/general/files/round${round ?: 2}/contestComparison.csv"
     override fun contestSelectionFile(round:Int?) = "$ac/2026/general/files/round${round ?: 2}/contestSelection.csv"
     override fun resultsReportFile(round:Int?) = "$ac/2026/general/files/round${round?:2}/resultsReport.xlsx"
@@ -61,7 +61,6 @@ open class Statewide2026General(val ac:String?=auditcenter): StatewideInput() {
         return if (countyName in cvrsPresent) CountyYearInput(cvrdir, manifestDir, year, countyName)
           else CountyYearInputNoCvrs(manifestDir, year, countyName)
     }
-    override fun skipCounties(countyName: String) = false
 
     // canonical contests and choices
     override fun canonicalContests() = canonicalContests

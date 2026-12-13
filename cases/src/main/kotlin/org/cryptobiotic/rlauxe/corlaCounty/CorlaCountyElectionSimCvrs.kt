@@ -12,7 +12,7 @@ import org.cryptobiotic.rlauxe.irv.IrvContest
 import org.cryptobiotic.rlauxe.util.*
 import kotlin.collections.forEach
 
-private val logger = KotlinLogging.logger("CorlaCountyElectionNoCvrs")
+private val logger = KotlinLogging.logger("CorlaCountyElectionSimCvrs")
 
 // suppose we have county -> style -> ncards
 // then we can simulate cvrs using Vunder
@@ -22,7 +22,7 @@ class CorlaCountyElectionSimCvrs(
     val stateContestInfoBuilder: CorlaStateContestInfoBuilder, // infos consistent across counties
     val mvrSource: MvrSource = MvrSource.testPrivateMvrs,
     val contestNcards: Map<Int,Int>,
-    val countyStyles: List<CardStyle>
+    val countyStyles: List<StyleIF>
 ): ElectionBuilder {
     val variant = ElectionVariant(ElectionVariantEnum.Sim)
 
@@ -107,7 +107,7 @@ class CorlaCountyElectionSimCvrs(
                 index++, 0, false,
                 // counts on having the styleId already set ...
                 //         val style = styleMap[Pair(card.county, card.styleId)]
-                styleId = currentStyle.id,
+                styleId = currentStyle.id(),
                 IntArray(0), IntArray(0),IntArray(0),
                 poolId = null, // ??
             )

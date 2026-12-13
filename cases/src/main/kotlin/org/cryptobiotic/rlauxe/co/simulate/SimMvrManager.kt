@@ -34,7 +34,7 @@ class SimMvrManager(auditRecord: AuditRecord, val input: StatewideInput): MvrMan
 
         // make these into cvr/mvr pairs. what about the sequence ??
         // we need to translate into canonical contest and candidate ids ...
-        val mvrComparisons = MvrComparisons(input, input.mergedInfo().mergedContestInfo, keepLines = true)
+        val mvrComparisons = MvrComparisons(input, input.mergedContestInfo, keepLines = true)
         val mvrs = mutableListOf<AuditableCard>()
         mvrComparisons.mcounties.forEach { mcounty ->
             // data class MvrFromActivity(

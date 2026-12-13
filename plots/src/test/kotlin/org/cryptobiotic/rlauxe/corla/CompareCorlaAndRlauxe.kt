@@ -68,7 +68,7 @@ class CompareCorlaAndRlauxe {
         val corlaTargets = selected.size
 
         val contests = auditRound.contestRounds.filter{ it.status == TestH0Status.InProgress }
-        val mcontestMap = input.mergedContestMap
+        val mcontestMap = input.mergedContestInfo
         val corlaMvrs = input.countyStrataMap.values.sumOf{ it.nmvrs }
         val corlaSuccess = contests.filter {
             corlaRisk(mcontestMap[it.name]) <= auditRiskLimit

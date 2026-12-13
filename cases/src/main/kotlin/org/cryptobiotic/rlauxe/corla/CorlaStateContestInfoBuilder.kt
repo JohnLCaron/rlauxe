@@ -20,7 +20,7 @@ open class CorlaStateContestInfoBuilder(val statewideInput: StatewideInput) {
         // val contestmSorted = statewideInput.mergedContestMap.toList().sortedByDescending { it.second.corlaPop }.toMap()
 
         // mergedContestInfo in canonical list order, which seems to be alphabetic; this determines contest id ordering.
-        statewideInput.mergedContestMap.values.forEach { mcontest ->
+        statewideInput.mergedContestInfo.values.forEach { mcontest ->
             val candidateNames = mcontest.choices.mapIndexed { idx, choice -> Pair(choice, idx) }.toMap()
 
             val info = ContestInfo(

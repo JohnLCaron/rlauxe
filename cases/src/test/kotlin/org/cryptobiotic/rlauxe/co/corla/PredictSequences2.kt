@@ -99,7 +99,7 @@ class PredictSequences2 {
         //    val choices: List<String>
         //    val counties =  mutableSetOf<String>()
         var targets = 0
-        val mcontests: Map<String, ContestMergedInfo> = input.mergedContestMap
+        val mcontests: Map<String, ContestMergedInfo> = input.mergedContestInfo
         val countySamples = mutableMapOf<String, Int>()
         mcontests.values.forEach { mcontest ->
             if (mcontest.corlaReason == AuditReason.county_wide_contest) {

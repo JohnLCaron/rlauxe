@@ -24,7 +24,7 @@ class CompareCorlaRisk {
         validateOutputDir(Path(root))
 
         val input = Statewide2026General()
-        val mcontests = input.mergedInfo().mergedContestInfo
+        val mcontests = input.mergedContestInfo.values.toList()
         val risks = mcontests.filter { it.choices.size > it.voteForN }.map { mcontest ->
             var pe = mcontest.errors
             if (pe.isEmpty()) pe = listOf(0, 0, 0, 0)
@@ -65,7 +65,7 @@ class CompareCorlaRisk {
         validateOutputDir(Path(root))
 
         val input = Co2020G()
-        val mcontests = input.mergedInfo().mergedContestInfo
+        val mcontests = input.mergedContestInfo.values.toList()
         val risks = mcontests.filter { it.choices.size > it.voteForN }.map { mcontest ->
             var pe = mcontest.errors
             if (pe.isEmpty()) pe = listOf(0, 0, 0, 0)

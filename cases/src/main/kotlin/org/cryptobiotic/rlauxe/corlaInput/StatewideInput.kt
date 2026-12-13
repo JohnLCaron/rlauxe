@@ -3,15 +3,14 @@ package org.cryptobiotic.rlauxe.corlaInput
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.auditcenter.CardComparisonResults
-import org.cryptobiotic.rlauxe.auditcenter.CountyMvrCount
 import org.cryptobiotic.rlauxe.auditcenter.readContestComparisonCsv
 import org.cryptobiotic.rlauxe.auditcenter.readCountyManifestCsv
 import org.cryptobiotic.rlauxe.auditcenter.readGeneralCanonicalList
-import org.cryptobiotic.rlauxe.co.auditcenter.ContestRound
+import org.cryptobiotic.rlauxe.co.auditcenter.ContestProgress
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateContest
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
 import org.cryptobiotic.rlauxe.co.input.ContestMergedInfo
-import org.cryptobiotic.rlauxe.co.input.MergedInfo
+import org.cryptobiotic.rlauxe.co.input.makeCountyStrata
 import org.cryptobiotic.rlauxe.co.input.makeMergedInfo
 import org.cryptobiotic.rlauxe.corlaCounty.CountyManifest
 import org.cryptobiotic.rlauxe.corlaCounty.StateManifest
@@ -65,7 +64,7 @@ abstract class StatewideInput {
 
     abstract fun activityReportFile(round:Int? = null): String?
     abstract fun mvrComparisonFile(round:Int? = null): String
-    abstract fun contestRoundFile(round:Int? = null): String
+    abstract fun contestProgressFile(round:Int? = null): String
     abstract fun contestSelectionFile(round:Int? = null): String // TODO get rid of
     abstract fun resultsReportFile(round:Int? = null): String?
 
@@ -89,8 +88,9 @@ abstract class StatewideInput {
     }
 
     //////////////////////////////////////////////////////
-    abstract fun corlaCountyInput(countyName: String): CountyInput?
-    abstract fun skipCounties(countyName: String): Boolean
+    open fun skipCounties(countyName: String) = skipCounties().contains(countyName)
+    open fun skipCounties(): List<String> = emptyList()
+    abstract fun corlaCountyInput(countyName: String): CountyInput? // not null if its a valid county name
 
     // in canonical manifest order
     open fun counties(): List<String> {
@@ -105,6 +105,12 @@ abstract class StatewideInput {
         return alphaList.toList()
     }
 
+    open fun countyPopulation() = countyPopulation // county name to population
+    private val countyPopulation: Map<String, Int> by lazy {
+        counties().associate { it to countyPopulation(it)  }
+    }
+    open fun countyPopulation(countyName: String) = corlaCountyInput(countyName)?.countyPopulation() ?: 0
+
     //////////////////////////////////////
     // data class CanonicalContest(
     //    val contestName: String,
@@ -113,6 +119,7 @@ abstract class StatewideInput {
     abstract fun canonicalContests(): Map<String, CanonicalContest>
     fun initializeCanonicalContests(): MutableMap<String, CanonicalContest> {
         val result: List<CanonicalContest> = readGeneralCanonicalList(generalCanonicalFile, this)
+            .filter { it.counties.any{ !skipCounties(it) } }
         return result.associateBy { it.contestName }.toMutableMap()
     }
 
@@ -139,50 +146,35 @@ abstract class StatewideInput {
         TabulateContest.fromTabulateCounty(countyTabsAllContests()) // make sure you call the subttype function
     }
 
-    open fun roundContests(): Map<String, ContestRound> = roundContests // contestName -> CorlaContestRoundCsv
-    private val roundContests: Map<String, ContestRound> by lazy {
-        ContestRound.readFromFile(contestRoundFile(null), this ).associateBy { it.contest_name }
+    open fun contestProgress(): Map<String, ContestProgress> = contestProgress // contestName -> ContestProgress
+    private val contestProgress: Map<String, ContestProgress> by lazy {
+        ContestProgress.readFromFile(contestProgressFile(null), this ).associateBy { it.contest_name }
     }
 
+    /////////////////////////////////////////////////
     // TODO not converted yet
 
+    // calling sequence is rather delicate ...
     // from the list of mvr, cvr comparisions, we derive the following:
-    open fun cardComparison(): CardComparisonResults = cardComparison
+    fun cardComparison(): CardComparisonResults = cardComparison
     private val cardComparison: CardComparisonResults by lazy {
         readContestComparisonCsv(mvrComparisonFile())
     }
 
-    // for each county, over all contests
-    // data class CountyMvrCount(val countyName: String) {
-    //    var countMvr = 0
-    val countiesFromMvrs: List<CountyMvrCount> by lazy { cardComparison().countyMvrs }
-
+    // strata ~= county
+    open val countyStrataMap: Map<String, Stratum> by lazy {
+        makeCountyStrata(this, cardComparison().countyMvrs).associateBy { it.strataName } // countyMvrs are annotated with auditReason
+    }
 
     ///////////////////
-    // merge info from all the above, derive the following
+    // merge info from all the above, derive the following:
 
-    open fun mergedInfo() = mergedInfo
-    private val mergedInfo: MergedInfo by lazy {
-        makeMergedInfo(this)
+    val mergedContestInfo: Map<String, ContestMergedInfo> by lazy { // contestName -> ContestMergedInfo
+        makeMergedInfo(this).associateBy { it.contestName }
     }
-
-    val mergedContestMap: Map<String, ContestMergedInfo> by lazy {
-        mergedInfo.mergedContestInfo.associateBy { it.contestName }
+    open val contestNc: Map<String, Int> by lazy {  // contestName -> contest Nc
+        mergedContestInfo.mapValues { it.value.corlaNc }
     }
-    val contestNc: Map<String, Int> by lazy {
-        mergedInfo.mergedContestInfo.associate { it.contestName to it.corlaNc }
-    }
-
-    // strata ~= county
-    // data class Stratum(
-    //    val strataName: String,
-    //    val nmvrs: Int, // countyMvr.countMvr
-    //    val ncards: Int,  // round.ballotCardCount
-    //)
-    open val countyStrataMap: Map<String, Stratum> by lazy { mergedInfo().countyStrata }
-    open fun countyPopulation() = strataPopulation
-    private val strataPopulation: Map<String, Int> by lazy { mergedInfo().countyStrata.mapValues { it.value.population } } // county name to population
-    open fun countyPopulation(countyName: String) = corlaCountyInput(countyName)?.countyPopulation() ?: 0
 
     ///////////////////////////////////////////////////////////////////////////////////
     //// needed to match the export contest/candidata names
@@ -269,130 +261,3 @@ fun removeParen(name: String): String {
     }
     return name
 }
-
-/*
-
-data class MergedContestInfo(
-    // canonical
-    val canonicalContest: CanonicalContest,
-    val contestName: String,
-    val choices: List<String>, // TODO why cant we convert to canonical choices immediately ??
-    val counties: Set<String>,
-
-    /// contest round
-    val auditReason: AuditReason,
-    val corlaPop:Int,   // ballot_card_count = corla population
-    val corlaNc:Int,         // contest_ballot_card_count
-    val voteForN: Int,  // winners_allowed
-    val estSamples: Int,  // estimated_samples_to_audit
-    val marginInVotes: Int, // min_margin
-    val riskLimit: Double, // risk_limit
-
-    // targetContests
-    // val singleCounty: Boolean,
-
-    // mvr file
-    val countyMvrs: Int,
-    val statewideMvrs: Int,
-)
-
-data class MergedInfo(
-    val mergedContestInfo: List<MergedContestInfo>,
-    val Stratum: List<Stratum>,
-    val statewideContests: List<CorlaContestRoundCsv>, // from contest round, not mvrs
-)
-
-fun mergeContestInfo(input: StatewideInput): MergedInfo {
-    val canonical: Map<String, CanonicalContest> = input.canonicalContests() // has canonical name
-
-    val roundContests: Map<String, CorlaContestRoundCsv> = input.roundContests() // TODO not canonical name (?)
-    // val mvrContests: Map<String, ContestMvrCount> = input.contestsFromMvrs.associateBy { it.contestName }
-    val mvrCounties: Map<String, CountyMvrCount>  = input.countiesFromMvrs.associateBy { it.countyName } // county => CountyMvrCount
-
-    // is there some other way to find single counties besides targetContestsFile, which has nonstandard names ...
-    val targetContests: List<TargetContest> = if (input.targetContestsFile == null) emptyList() else
-        TargetContest.readFromFile(input.targetContestsFile!!)
-    val singleContests = targetContests.filter { it.remarks.startsWith("Single") }.map { "${it.countyName} - ${it.contestName}" }.toSet()
-
-    // mergedContestInfo in canonical list order, which seems to be alphabetic; this determines contest id ordering.
-    val mergedContestInfo = canonical.values.map { cc: CanonicalContest ->
-        val round = roundContests[cc.contestName]
-        // val mvrContest = mvrContests[cc.contestName]
-        val singleCounty = singleContests.contains(cc.contestName)
-        val auditReason = if (singleCounty) AuditReason.single_county else round?.auditReason ?: AuditReason.none
-
-        MergedContestInfo(
-            cc,
-            cc.contestName,
-            cc.choices,
-            cc.counties,
-
-            // TODO can we really tolerate missing the contestRound ?? nc ? NO
-            auditReason = auditReason,
-            corlaPop = round?.ballotCardCount ?: 0,
-            corlaNc = round?.contestBallotCardCount ?: 0,
-            round?.nwinners ?: 1,
-            round?.optimisticSamplesToAudit ?: 0,
-            round?.minMargin ?: 0,
-            round?.riskLimit ?: 0.0,
-
-            // TODO is this the strata calculation ??
-            0, // mvrContest ?. countMvr ?: 0,    // ContestMvrCount.countMvr
-            0, // mvrContest ?. countStatewide ?: 0,   // ContestMvrCount.countStatewide
-        )
-    }
-
-    // create a strata for each county
-    val strataMap = mutableMapOf<String, Stratum>()
-    val statewideContests = mutableListOf<CorlaContestRoundCsv>()
-    canonical.values.forEach { canonicalContest ->
-        val contestRound: CorlaContestRoundCsv? = roundContests[canonicalContest.contestName]
-        if (contestRound != null && canonicalContest.counties.size == 1) {
-            val county: String = canonicalContest.counties.first() // use the first county
-            val countyMvr: CountyMvrCount? = mvrCounties[county]
-
-            if (strataMap[county] != null) {
-                val old = strataMap[county]?.population ?: 0
-                if (old != contestRound.ballotCardCount) {
-                    logger.warn{"*** contest ${canonicalContest.contestName} county $county has ballotCardCount $old != ${contestRound.ballotCardCount}"}
-                }
-            } else {
-                strataMap[county] = Stratum(county, countyMvr?.countyMvr?: 0, countyMvr?.stateMvr?: 0, contestRound.ballotCardCount)
-            }
-        }
-        if (contestRound != null && contestRound.auditReason == AuditReason.state_wide_contest) {
-            statewideContests.add(contestRound)
-        }
-    }
-
-    /*val statewideBallots = if (statewideContests.size > 0) statewideContests.first().ballotCardCount else 0
-    val stateMvrCount = mergedContestInfo.filter { it.auditReason == AuditReason.state_wide_contest}.maxOf {
-        it.statewideMvrs
-    }
-    strataMap["Statewide"] = Stratum("Statewide", nmvrs = stateMvrCount, ballotCardCount= statewideBallots) */
-
-    return MergedInfo(mergedContestInfo, strataMap.values.toList(), statewideContests)
-} */
-
-/* fun CountyTabAllContests.makeContestTabs(canonicalContests: Map<String, CanonicalContest>,
-                                         infos:Map<String, ContestInfo>, ncardsMap: Map<String, Int>,
-): List<ContestTabulation> {
-
-    return this.contests.values.map { countyContestVotes ->
-        val info = infos[countyContestVotes.contestName]!!
-        val ncards = ncardsMap[countyContestVotes.contestName] ?: 0 // eg Town of Lachbuie has all votes in Weld
-        val canonicalContest = canonicalContests[countyContestVotes.contestName]!!
-        countyContestVotes.makeContestTabulation(canonicalContest, info, ncards)
-    }
-}
-
-// ContestTabByCounty (for one contest, all counties) vs CountyContestTab (for one county, one contest) (jeesh)
-fun CountyContestVotes.makeContestTabulation(canonicalContest: CanonicalContest, info: ContestInfo, ncards: Int): ContestTabulation {
-    val candidateVotes = this.canonicalChoices(canonicalContest).map { (canonChoice, vote) ->
-        if (info.candidateNames[canonChoice] == null)
-            logger.error{"contestTab candidate name $canonChoice not found in info"}
-        Pair( info.candidateNames[canonChoice]!!, vote)
-    }.toMap()
-
-    return ContestTabulation(info, candidateVotes, ncards)
-} */

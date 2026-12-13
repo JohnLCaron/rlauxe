@@ -1,12 +1,13 @@
 package org.cryptobiotic.rlauxe.co.simulate
 
-import org.cryptobiotic.rlauxe.audit.CardStyle
+import org.cryptobiotic.rlauxe.audit.StyleIF
 import org.cryptobiotic.rlauxe.auditcenter.CardComparisonResults
 import org.cryptobiotic.rlauxe.auditcenter.MvrStyle
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
 import org.cryptobiotic.rlauxe.corlaCounty.CountyTabsConverter
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 import org.cryptobiotic.rlauxe.strata.Stratum
+import java.util.BitSet
 import kotlin.collections.forEach
 
 // and then the miracle happens ...
@@ -31,7 +32,7 @@ class EstCountyStyleNcards(val input: StatewideInput) {
         }.toMap() */
     }
 
-    fun forCounty(countyName: String, converter: CountyTabsConverter, countyCardCount: Int, show: Boolean = false): List<CardStyle> {
+    fun forCounty(countyName: String, converter: CountyTabsConverter, countyCardCount: Int, show: Boolean = false): List<EstMvrStyle> {
         val countyMvrStyles = mvrStyleMap[countyName]
         if (countyMvrStyles == null) return emptyList()
 
@@ -41,12 +42,13 @@ class EstCountyStyleNcards(val input: StatewideInput) {
         val ncards = estCounty(countyMvrStyles, input.countyStrataMap[countyName]!!, input.countyTabsAllContests()[countyName]!!, show)
         val cardStyles = countyMvrStyles.map { mvrStyle ->
             val ids = mvrStyle.contests.map { contestIds[it]!! }.sorted()
-            CardStyle(
+            EstMvrStyle(
                 county = countyName,
-                name = "style${mvrStyle.id}",
+                name = "mvrStyle${mvrStyle.id}",
                 id = mvrStyle.id,
                 possibleContests = ids.toIntArray(),
                 hasExactContests = true,
+                mvrCards = mvrStyle.cardCount()
             ).setNcards(ncards * mvrStyle.cardCount())
         }
         var totalCards = cardStyles.sumOf { it.ncards() }
@@ -121,4 +123,36 @@ class EstCountyStyleNcards(val input: StatewideInput) {
             }
         }
     }
+}
+
+data class EstMvrStyle(
+    val county: String,
+    val name: String,
+    val id: Int,
+    val possibleContests: IntArray,      // the list of possible contests.
+    val hasExactContests: Boolean,
+    val mvrCards: Int,
+) : StyleIF {
+    val maxId = possibleContests.maxOrNull() ?: 1
+    val bitset: BitSet
+    var ncards = 0
+
+    init {
+        bitset = BitSet(maxId)
+        possibleContests.forEach { bitset.set(it) }
+    }
+
+    fun setNcards(ncards:Int): EstMvrStyle {
+        this.ncards = ncards
+        return this
+    }
+
+    override fun county() = county
+    override fun name() = name
+    override fun id() = id
+    override fun possibleContests() = possibleContests
+    override fun hasExactContests() = hasExactContests
+    override fun ncards() = ncards
+
+    override fun hasContest(contestId: Int) = bitset.get(contestId) // optimize bottleneck
 }

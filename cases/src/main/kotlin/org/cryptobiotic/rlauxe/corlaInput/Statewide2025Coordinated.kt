@@ -16,7 +16,7 @@ open class Statewide2025Coordinated(val ac:String?=auditcenter): StatewideInput 
 
     // TODO these are round specific
     override fun activityReportFile(round:Int?) = "$ac/2025/finalReports/activityReport.xlsx"
-    override fun contestRoundFile(round:Int?)  = "$ac/2025/round${round ?: 2}/contest.csv"
+    override fun contestProgressFile(round:Int?)  = "$ac/2025/round${round ?: 2}/contest.csv"
     override fun mvrComparisonFile(round:Int?) = "$ac/2025/finalReports/contestComparison.csv"
     override fun contestSelectionFile(round:Int?) = "$ac/2025/round${round ?: 2}/contestSelection.csv"
     override fun resultsReportFile(round:Int?) = "$ac/2025/finalReports/resultsReport.xlsx"
@@ -35,9 +35,6 @@ open class Statewide2025Coordinated(val ac:String?=auditcenter): StatewideInput 
             else -> null
         }
     }
-
-    private val skipCounties = emptyList<String>() // listOf("Baca", "Gunnison", "Las Animas", "San Juan")
-    override fun skipCounties(countyName: String) = skipCounties.contains(countyName)
 
     // canonical contests and choices
     override fun canonicalContests() = canonicalContests

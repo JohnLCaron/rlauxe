@@ -19,7 +19,7 @@ class Statewide2024General(val ac:String?=auditcenter): StatewideInput () {
 
     // TODO these are round specific
     override fun activityReportFile(round:Int?) = "$ac/2024/general/round${round?:3}/ActivityReport${round ?: 3}.xlsx"
-    override fun contestRoundFile(round:Int?)  = "$ac/2024/general/round${round ?: 3}/contest.csv"
+    override fun contestProgressFile(round:Int?)  = "$ac/2024/general/round${round ?: 3}/contest.csv"
     override fun mvrComparisonFile(round:Int?) = "$ac/2024/general/round${round ?: 3}/contestComparison.csv"
     override fun contestSelectionFile(round:Int?) = "$ac/2024/general/round${round ?: 3}/contestSelection.csv"
     override fun resultsReportFile(round:Int?) = "$ac/2024/general/round${round?:3}/ResultsReport${round ?: 3}.xlsx"
@@ -30,8 +30,6 @@ class Statewide2024General(val ac:String?=auditcenter): StatewideInput () {
         val noblanks = county.replace("\\s".toRegex(), "")
         return "$manifestDir/${noblanks}BallotManifest.csv"
     }
-
-    override fun skipCounties(countyName: String) = false
 
     override fun corlaCountyInput(countyName: String): CountyInput? {
         return when (countyName) {

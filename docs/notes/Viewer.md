@@ -43,7 +43,7 @@ Redactions: CiRedactions
 
 Styles: CiStyles
     PrecinctStyles
-        PrecinctCardStyle constructed from corlaCvrs.cvrs()
+        PrecinctCardStyle constructed from CorlaCountyCvrs.CvrCardStyle and PrecinctPortion
     Styles
         CvrCardStyle from CorlaCountyCvrs.CvrCardStyle
 

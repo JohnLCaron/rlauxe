@@ -3,16 +3,16 @@ package org.cryptobiotic.rlauxe.co.auditcenter
 import org.apache.commons.csv.CSVFormat
 import org.apache.commons.csv.CSVParser
 import org.cryptobiotic.rlauxe.auditcenter.AuditReason
+import org.cryptobiotic.rlauxe.auditcenter.getAuditReason
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 import org.cryptobiotic.rlauxe.corlaInput.defaultCharset
-import org.cryptobiotic.rlauxe.corlacvr.reverseMungedDate
 import java.io.File
 
 // one line for each contest ~ 1K
 
 // contest_name,audit_reason,random_audit_status,winners_allowed,ballot_card_count,contest_ballot_card_count,winners,min_margin,risk_limit,audited_sample_count,two_vote_over_count,one_vote_over_count,one_vote_under_count,two_vote_under_count,disagreement_count,other_count,gamma,overstatements,optimistic_samples_to_audit,estimated_samples_to_audit
 // Adams County Assessor - DEM, opportunistic_benefits, not_auditable, 1,72075,37328,"""Ken Musso""",0,0.03000000,0,0,0,0,0,0,0,1.03905000,0,0,0
-data class ContestRound(
+data class ContestProgress(
     val contest_name: String,
     val audit_reason: String,
     val random_audit_status: String,
@@ -35,8 +35,8 @@ data class ContestRound(
 ) {
 
     companion object {
-        fun readFromFile(filename: String, input: StatewideInput): List<ContestRound> {
-            val results = mutableListOf<ContestRound>()
+        fun readFromFile(filename: String, input: StatewideInput): List<ContestProgress> {
+            val results = mutableListOf<ContestProgress>()
 
             val file = File(filename)
             val format = CSVFormat.DEFAULT.builder()
@@ -50,7 +50,7 @@ data class ContestRound(
                     val rcontestName = record.get("contest_name")
                     val ccname = input.convertContestName("ContestRound", rcontestName) ?: rcontestName
 
-                    val contest = ContestRound(
+                    val contest = ContestProgress(
                         contest_name = ccname,
                         audit_reason = record.get("audit_reason"),
                         random_audit_status = record.get("random_audit_status"),

@@ -2,11 +2,12 @@ package org.cryptobiotic.rlauxe.corlaInput
 
 import org.cryptobiotic.rlauxe.co.input.Co2020G
 import org.cryptobiotic.rlauxe.co.input.Co2024G
+import org.cryptobiotic.rlauxe.co.input.makeCountyStrata
 import kotlin.test.Test
 
 // check name consistency in StatewideInput
 class ShowStatewideInput {
-    val input: StatewideInput = Co2024G()
+    val input: StatewideInput = Co2020G()
     val canonical = input.canonicalContests()
 
     @Test
@@ -15,7 +16,7 @@ class ShowStatewideInput {
         println("there are ${canonical.size} auditcenter contests\n")
 
         var miss = 0
-        val rounds = input.roundContests()
+        val rounds = input.contestProgress()
         canonical.forEach {
             val round = rounds[it.key]
             if (round == null) {
@@ -23,24 +24,34 @@ class ShowStatewideInput {
                 miss++
             }
         }
-            println(" missing total $miss" )
+        println(" missing total $miss" )
     }
 
     @Test
     fun showCanonicalCounties() {
         val counties = input.counties()
-        counties.forEach { println( it )}
+        counties.forEach { println(it) }
         println("there are ${counties.size} auditcenter counties")
+    }
 
-        val inputCounties = input.counties()
-        println("there are ${inputCounties.size} input counties")
-        compareLists(counties, inputCounties, "auditcenter Counties", "inputCounties")
+    @Test
+    fun showStrata() {
+        val strata = input.countyStrataMap
+        strata.forEach { println( it ) }
+        println("there are ${strata.size} strata")
+    }
+
+    @Test
+    fun showContestNc() {
+        val contestNc = input.contestNc
+        contestNc.forEach { println( it ) }
+        println("there are ${contestNc.size} contestNc")
     }
 
     @Test
     fun showRoundContests() {
-        println("there are ${input.roundContests().size} roundContests")
-        input.roundContests().forEach { println( it )}
+        println("there are ${input.contestProgress().size} roundContests")
+        input.contestProgress().forEach { println( it )}
     }
 
     @Test
@@ -63,42 +74,6 @@ class ShowStatewideInput {
         println("there are ${ccr.stylesByCounty.size} stylesByCounty")
     }
 
-    /*
-    @Test
-    fun showContestsFromMvrs() {
-        println("there are ${input.contestsFromMvrs.size} contestsFromMvrs")
-        input.contestsFromMvrs.forEach { println( it )}
-    } */
-
-    @Test
-    fun showCountiesFromMvrs() {
-        println("there are ${input.countiesFromMvrs.size} countiesFromMvrs")
-        input.countiesFromMvrs.forEach { println( it )}
-    }
-
-    // data class MergedInfo(
-    //    val mergedContestInfo: List<MergedContestInfo>,
-    //    val strataInfo: List<StrataInfo>,
-    //    val statewideContests: List<CorlaContestRoundCsv>,
-    //)
-    @Test
-    fun showMergedContestInfo() {
-        println("there are ${input.mergedInfo().mergedContestInfo.size} mergedContestInfo")
-        input.mergedInfo().mergedContestInfo.forEach { println("  $it") }
-    }
-
-    @Test
-    fun showCanonicalContestInfo() {
-        val mergedInfo = input.mergedInfo()
-        println("there are ${mergedInfo.mergedContestInfo.size} mergedContestInfo")
-        mergedInfo.mergedContestInfo.forEach { println("  ${it.contestName} == ${it.corlaNc}") }
-    }
-
-    @Test
-    fun showStrataInfo() {
-        println("\nthere are ${input.mergedInfo().countyStrata.size} strata")
-        input.mergedInfo().countyStrata.forEach { println("  $it") }
-    }
 
     @Test
     fun showStrataPopulation() {

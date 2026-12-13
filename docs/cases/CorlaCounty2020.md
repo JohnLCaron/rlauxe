@@ -2,12 +2,14 @@
 _last updated 12/10/2026_
 
 * 4,125,823 cards cast in 63 Counties.
-* 658 contests
-     * 92 uncontested
+* 663 contests
+     * 93 uncontested
      * 6 have margin < .005
      * 34 have population < 10 
      * 6 have sample size > 50% of population
-  = 520 auditable contests
+= 524 auditable contests
+
+* Gunnison was left out of the audit, we added it back in from their CVRs  
 * no IRV
 * Corla targeted 66 contests, and sampled 8162 ballot cards over two rounds.
 * risk limit =  4%

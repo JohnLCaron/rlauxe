@@ -24,7 +24,7 @@ private val logger = KotlinLogging.logger("ColoradoInput")
 // used by viewer
 val statewideInputs = listOf(
     Co2020G(),
-    Co2024G(),
+    // Co2024G(),
     /* Statewide2020Redacted(),
     Statewide2022Primary(),
     Statewide2023Coordinated(),
@@ -36,6 +36,7 @@ val statewideInputs = listOf(
     Statewide2026General(), */
 )
 
+/*
 val statewideIndirections = listOf(
     StatewideIndirection("Statewide2020General"),
     StatewideIndirection("Co2020G"),
@@ -61,7 +62,7 @@ class StatewideIndirection(val name: String) {
             else -> null
         }
     }
-}
+} */
 
 //////////////////////////////////////////////////////////////////////////////
 // see WriteCountyInputData

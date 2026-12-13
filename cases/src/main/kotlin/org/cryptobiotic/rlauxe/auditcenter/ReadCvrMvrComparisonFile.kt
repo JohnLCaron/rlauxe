@@ -64,25 +64,24 @@ data class MvrStyle(val id: Int, val contests: Set<String>) {
 
 ///////////////////////////////////////////////////////////////
 
-// for each contest, total mvrs over all counties
+/* for each contest, total mvrs over all counties
 // mvr count for this contest in any county
 data class ContestMvrCount(val contestName: String) {
     var countMvr = 0
     var countStatewide = 0
-}
+} */
 
 // for each county, over all contests
-// 2020 doesnt have "statewide" field in this file
-data class CountyMvrCount(val countyName: String) {
+// 2020 doesnt have "statewide" field in this file Problem is nobody does
+/* data class CountyMvrCount(val countyName: String) {
     var countyMvr: Int = 0 // the number of mvrs drawn in the county sampling
     var stateMvr: Int = 0 // the number of mvrs drawn from the state sampling that are in this county ??
-}
+} */
 
 data class CardComparisonResults(
-    // val contestMvrs: List<ContestMvrCount>,
-    val countyMvrs: List<CountyMvrCount>,
-    val mvrs: List<ComparisonMvr>,
-    val stylesByCounty: List<CountyStylesFromMvrs>
+    val countyMvrs: Map<String, List<ComparisonMvr>>, // both county and state samples that are from this county
+    val mvrs: List<ComparisonMvr>, // all mvrs
+    val stylesByCounty: List<CountyStylesFromMvrs> // all styles for each county
 )
 
 ///////////////////////////////////////////
@@ -90,6 +89,7 @@ data class CardComparisonResults(
 
 data class ComparisonMvr(val dbId: Int) {
     val lines = mutableListOf<ComparisonLine>()
+    var auditReason = AuditReason.none
 
     fun add(line: ComparisonLine) {
         lines.add(line)
@@ -176,7 +176,7 @@ fun readContestComparisonCsv(filename: String): CardComparisonResults {
                     line.get(4).trim(), // choice_per_voting_computer
                     line.get(5).trim(), // audit_board_selection
                     line.get(10).toInt(), // cvr_id
-                    if (line.size() > 11) (line.get(11).trim().uppercase() == "STATE_WIDE_CONTEST") else false,
+                    if (line.size() > 11) (line.get(11).trim().uppercase() == "STATE_WIDE_CONTEST") else false, // NOT 2020
                 )
                 val card = cards.getOrPut(cmpline.dbId) { ComparisonMvr(cmpline.dbId) }
                 card.add(cmpline)
@@ -194,27 +194,13 @@ fun readContestComparisonCsv(filename: String): CardComparisonResults {
     }
     cards.values.forEach { card: ComparisonMvr -> card.validate() }
 
-    // accumulate mvr counts by County, segregate statewide
-    val countyMvrs = mutableMapOf<String, CountyMvrCount>()
-    // cards.values.filter { !it.statewide() }.forEach { card: Card ->
-    cards.values.forEach { card: ComparisonMvr ->
-        val line = card.lines.first()
-        val countyMvrs = countyMvrs.getOrPut(line.countyName) { CountyMvrCount(line.countyName) }
-        if (card.statewide())
-            countyMvrs.stateMvr++
-        else
-            countyMvrs.countyMvr++
+    // accumulate mvrs by County
+    val countyMvrs = mutableMapOf<String, MutableList<ComparisonMvr>>()
+    cards.values.forEach { mvr: ComparisonMvr ->
+        val line = mvr.lines.first()
+        val countyMvrs = countyMvrs.getOrPut(line.countyName) { mutableListOf() }
+        countyMvrs.add(mvr)
     }
-
-    /* accumulate mvr counts by Contest
-    val contestMvrs = mutableMapOf<String, ContestMvrCount>()
-    cards.values.forEach { card: ComparisonMvr ->
-        card.lines.forEach { line ->
-            val contestMvr = contestMvrs.getOrPut(line.contestName) { ContestMvrCount(line.contestName) }
-            if (card.statewide()) contestMvr.countStatewide++
-                                  else contestMvr.countMvr++
-        }
-    } */
 
     // create the CountyStyles; styles we can derive from the mvrs
     val stylesByCounty = mutableMapOf<String, CountyStylesFromMvrs>()
@@ -223,5 +209,5 @@ fun readContestComparisonCsv(filename: String): CardComparisonResults {
         countyStyles.add(card)
     }
 
-    return CardComparisonResults(countyMvrs.values.toList(), cards.values.toList(), stylesByCounty.values.toList())
+    return CardComparisonResults(countyMvrs, cards.values.toList(), stylesByCounty.values.toList())
 }

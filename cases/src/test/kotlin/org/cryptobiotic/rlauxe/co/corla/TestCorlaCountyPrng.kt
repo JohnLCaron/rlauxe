@@ -36,12 +36,12 @@ class TestCorlaCountyPrng {
         // ccmvrs.sorted().forEach { println("  ${it}") }
         // println()
 
-        val strata = stateInput.countyStrataMap[county]!!
+        // val strata = stateInput.countyStrataMap[county]!!
         val countyManifest = stateInput.countyManifest(county)!!
         // modulus max - min + 1 = 1_444_047
-        val corlaPRNG = CorlaPRNG(seed2020, true, 1, strata.population)
+        val corlaPRNG = CorlaPRNG(seed2020, true, 1, stateInput.countyPopulation(county))
 
-        val prns = corlaPRNG.getRandomNumbers(1, strata.nmvrs)
+        val prns = corlaPRNG.getRandomNumbers(1, 100) // strata.nmvrs)
         val ids = prns.map { prn -> countyManifest.idFromIndex(prn) }
 
         ids.forEachIndexed { idx, id ->
@@ -157,7 +157,7 @@ class TestCorlaCountyPrng {
             val corlaPRNG = CorlaPRNG(seed2020, false, 1, strata.population) // without replacement (!)
             if (verbose) println("  county population=${strata.population} nmvrs =${strata.nmvrs}")
 
-            val prns = corlaPRNG.getRandomNumbers(0, strata.nmvrs - 1)
+            val prns = corlaPRNG.getRandomNumbers(0, 100) // strata.nmvrs - 1)
             if (verbose) println("  prns size=${prns.size} unique=${prns.toSet().size}")
 
             val prnIds = prns.map { prn -> countyManifest.idFromIndex(prn) }
@@ -354,7 +354,7 @@ class TestCorlaCountyPrng {
             if (verbose) println("  county population=${strata.population} nmvrs =${strata.countyMvrs}") // 2020 doesnt know which are statewide
             countyMvrs = strata.countyMvrs
 
-            val prns = corlaPRNG.getRandomNumbers(0, strata.nmvrs - 1)
+            val prns = corlaPRNG.getRandomNumbers(0, 100) // strata.nmvrs - 1)
             if (verbose) println("  prns size=${prns.size} unique=${prns.toSet().size}")
 
             prnIds = prns.map { prn -> countyManifest.idFromIndex(prn) }

@@ -158,13 +158,13 @@ enum class ErrorType2 {p2o, p1o, p1u, p2u }
 
 private val show = false
 
-class MvrComparisons(val stateInput: StatewideInput, minfos: List<ContestMergedInfo>, keepLines:Boolean) {
+class MvrComparisons(val stateInput: StatewideInput, minfos: Map<String, ContestMergedInfo>, keepLines:Boolean) {
     val mcontests: Map<String, ContestMvrErrors> // all contests that have mvrs
     val mcounties = mutableMapOf<String, CountyMvrs>() // all counties that have mvrs
 
     init {
         // use minfos in order to get the canonical names
-        mcontests = minfos.map { minfo -> ContestMvrErrors(minfo) }.associateBy { it.minfo.contestName }
+        mcontests = minfos.mapValues { ContestMvrErrors(it.value) }
 
         // Activities have the Mvrs
         if (stateInput.activityReportFile() != null) {
@@ -224,7 +224,7 @@ class MvrComparisons(val stateInput: StatewideInput, minfos: List<ContestMergedI
     }
 
     fun getMvrsForCounty(county: String): List<MvrFromActivity> {
-        val mcounty = mcounties[county]!!
+        val mcounty = mcounties[county] ?: return emptyList()
         return mcounty.mvrMap.values.toList() // or mvrs ??
     }
 

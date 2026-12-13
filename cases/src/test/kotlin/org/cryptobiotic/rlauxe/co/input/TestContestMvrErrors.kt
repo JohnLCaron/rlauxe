@@ -1,6 +1,6 @@
 package org.cryptobiotic.rlauxe.co.input
 
-import org.cryptobiotic.rlauxe.co.auditcenter.ContestRound
+import org.cryptobiotic.rlauxe.co.auditcenter.ContestProgress
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestSelection
 import org.cryptobiotic.rlauxe.co.auditcenter.MvrComparison
 import org.cryptobiotic.rlauxe.co.auditcenter.ResultsReport
@@ -54,7 +54,7 @@ class TestContestMvrErrors {
             }
         } */
 
-        val rounds: Map<String, ContestRound> = ContestRound.readFromFile(stateInput.contestRoundFile(), stateInput).associateBy { it.contest_name }
+        val rounds: Map<String, ContestProgress> = ContestProgress.readFromFile(stateInput.contestProgressFile(), stateInput).associateBy { it.contest_name }
         println("  ContestRound")
         rounds.entries.forEach { entry ->
             if (null == stateInput.matchCanonicalContest(entry.key)) {
@@ -110,13 +110,13 @@ class TestContestMvrErrors {
 
     fun testContestMvrComparisons(stateInput: StatewideInput) {
 
-        val contestMvrComparisons = MvrComparisons(stateInput, stateInput.mergedContestMap.values.toList(), false)
+        val contestMvrComparisons = MvrComparisons(stateInput, stateInput.mergedContestInfo, false)
 
         // test sequences for all targeted ballots
         contestMvrComparisons.mcontests.values.filter { it.minfo.contestName.startsWith("Governor") }.forEach { mcontest ->
             println("ContestMvrMergedInfo for ${mcontest.minfo.contestName} maximumIndex=${mcontest.minfo.corlaPop} ")
             val prng = CorlaPrng(stateInput.seed, with_replacement = true, 1, mcontest.minfo.corlaPop)
-            val mergedContest = stateInput.mergedContestMap[mcontest.minfo.contestName]!!
+            val mergedContest = stateInput.mergedContestInfo[mcontest.minfo.contestName]!!
             println("ContestMergedInfo for ${mergedContest.contestName} strata = ${mergedContest.strata}")
 
             // val prns = prng.getRandomNumbers(0, mcontest.dbList.size-1)
@@ -145,7 +145,7 @@ class TestContestMvrErrors {
     }
 
     fun testGetStatewideMvrCounty(stateInput: StatewideInput, county: String) {
-        val mvrs = MvrComparisons(stateInput, stateInput.mergedContestMap.values.toList(), true).getMvrsForCounty(county)
+        val mvrs = MvrComparisons(stateInput, stateInput.mergedContestInfo, true).getMvrsForCounty(county)
         mvrs.forEach {
             println("  $it")
             it.lines.forEach {line -> println("    $line") }
@@ -155,7 +155,7 @@ class TestContestMvrErrors {
     @Test
     fun setColoradoInput() {
         val stateInput = Co2020G()
-        MvrComparisons(stateInput, stateInput.mergedInfo().mergedContestInfo, keepLines = true)
+        MvrComparisons(stateInput, stateInput.mergedContestInfo, keepLines = true)
     }
 
     @Test
@@ -164,7 +164,7 @@ class TestContestMvrErrors {
     }
 
     fun testErrorCounts(input: StatewideInput) {
-        val mvrs = MvrComparisons(input, minfos = input.mergedContestMap.values.toList(), true)
+        val mvrs = MvrComparisons(input, minfos = input.mergedContestInfo, true)
         var ncontests = 0
 
         var errs = 0

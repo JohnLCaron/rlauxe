@@ -14,7 +14,7 @@ class TestReadAuditCenterFiles {
     // @Test
     fun problem() {
         // heres what CountyContestBuilder uses
-        val mcontest = input.mergedContestMap["Presidential Electors"]!!
+        val mcontest = input.mergedContestInfo["Presidential Electors"]!!
         // here we git it from input; probably the same
         // no transform of the choices cause they supposed to match hahaha
         val candidateNames: Map<String, Int> = mcontest.choices.mapIndexed { idx, choice -> Pair(choice, idx) }.toMap()
@@ -86,9 +86,9 @@ class TestReadAuditCenterFiles {
     @Test
     fun readColoradoContestRoundFile() {
         // no name cleanup
-        val contests = readColoradoContestRoundCsv(input.contestRoundFile())
+        val contests = readColoradoContestRoundCsv(input.contestProgressFile())
         // val contests = readColoradoContestRoundCsv(input.contestRoundFile) { contestNameCleanup(it) }
-        println("read ${contests.size} contests from ${input.contestRoundFile()}")
+        println("read ${contests.size} contests from ${input.contestProgressFile()}")
 
         println("\n${trunc("contest", -50)}   Npop,   Nc,   needSamples, auditReason")
         contests.values.forEach {
@@ -139,9 +139,9 @@ class TestReadAuditCenterFiles {
         var countMvrs = 0
         println("\nNmvrs by County")
         println("\ncounty,     county nmvrs")
-        countyMvrs.sortedBy { it.countyName }.forEach {
-            println("${trunc(it.countyName, -11)}, ${nfn(it.countyMvr, 5)}")
-            countMvrs += it.countyMvr
+        countyMvrs.toSortedMap().forEach { (countyName, mvrs) ->
+            println("${trunc(countyName, -11)}, ${nfn(mvrs.size, 5)}")
+            countMvrs += mvrs.size
         }
         println("total mvrs = $countMvrs")
     }
@@ -198,7 +198,7 @@ class TestReadAuditCenterFiles {
     //)
     @Test
     fun showMergeContestInfo() {
-        val (mergedContestInfo, countyStrata) = makeMergedInfo(Co2020G())
+        val mergedContestInfo = makeMergedInfo(Co2020G())
 
         println("\nMerged Contest Info")
         println("\n${trunc("contest", -50)} corlaPop, corlaNc, voteMargin, countyMvrs, stateMvrs, Ncounties, corlaReason")
@@ -209,14 +209,6 @@ class TestReadAuditCenterFiles {
             println("        ${nfn(it.counties.size, 3)},   ${it.corlaReason}")
         }
         println()
-
-        println("\nStratum Info")
-        println("\ncounty      countyMvrs, stateMvrs,  npop")
-        countyStrata.forEach {
-            println("${sfn(it.key, -10)}  ${nfn(it.value.countyMvrs, 5)}, ${nfn(it.value.stateMvrs, 5)}, ${nfn(it.value.population, 7)}")
-        }
-        println()
-
     }
 
 }

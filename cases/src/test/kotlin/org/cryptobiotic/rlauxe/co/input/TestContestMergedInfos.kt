@@ -1,6 +1,6 @@
 package org.cryptobiotic.rlauxe.co.input
 
-import org.cryptobiotic.rlauxe.co.auditcenter.ContestRound
+import org.cryptobiotic.rlauxe.co.auditcenter.ContestProgress
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestSelection
 import org.cryptobiotic.rlauxe.co.auditcenter.MvrComparison
 import org.cryptobiotic.rlauxe.co.auditcenter.ResultsReport
@@ -48,7 +48,7 @@ class TestContestMergedInfos {
             }
         } */
 
-        val rounds: Map<String, ContestRound> = ContestRound.readFromFile(stateInput.contestRoundFile(), stateInput).associateBy { it.contest_name }
+        val rounds: Map<String, ContestProgress> = ContestProgress.readFromFile(stateInput.contestProgressFile(), stateInput).associateBy { it.contest_name }
         println("  ContestRound")
         rounds.entries.forEach { entry ->
             if (null == stateInput.matchCanonicalContest(entry.key)) {
@@ -88,61 +88,6 @@ class TestContestMergedInfos {
         }
 
         // if (fail) throw RuntimeException("Failed")
-    }
-
-    @Test
-    fun testOneContestMergedInfos() {
-        testContestMergedInfos(Statewide2025Coordinated())
-    }
-
-    @Test
-    fun testAllContestMergedInfos() {
-        statewideInputs.forEach {
-            println("\n  ${it.name()} ")
-            testContestMergedInfos(it)
-        }
-    }
-
-    fun testContestMergedInfos(stateInput: StatewideInput) {
-
-        val mvrInfos = ContestMvrMergedInfos(stateInput, true, true)
-
-        // test sequences for all targeted ballots
-        mvrInfos.mcontests.values.filter { it.contestName.startsWith("Governor") }.forEach { mcontest ->
-            println("ContestMvrMergedInfo for ${mcontest.contestName} mvrs=${mcontest.mvrs.size} maximumIndex=${mcontest.ballotCardCount} ")
-            val prng = CorlaPrng(stateInput.seed, with_replacement = true, 1, mcontest.ballotCardCount)
-            val mergedContest = stateInput.mergedContestMap[mcontest.contestName]!!
-            println("ContestMergedInfo for ${mergedContest.contestName} strata = ${mergedContest.strata}")
-
-            // val prns = prng.getRandomNumbers(0, mcontest.dbList.size-1)
-            val prns = mutableListOf<Int>()
-            repeat(mergedContest.strata!!.stateMvrs) { prns.add(prng.next()) }
-
-            val mvrMapPrn = mcontest.mvrs.associateBy { it.prn }
-
-            prns.forEachIndexed { idx, prn ->
-                val mvr = mvrMapPrn[prn]
-                if (mvr == null)
-                    println("$idx: $prn -> missing ")
-                else {
-                    println("($idx):   $prn ${mvr.prn} -> $mvr")
-                    assertEquals(prn, mvr.prn)
-                }
-            }
-            println()
-        }
-    }
-
-    @Test
-    fun testGetStatewideMvrCount() {
-        testGetStatewideMvrCount(Statewide2026General())
-    }
-
-    fun testGetStatewideMvrCount(stateInput: StatewideInput) {
-        val infos = ContestMvrMergedInfos(stateInput, false, false)
-        val counts = infos.getStatewideMvrCount()
-        counts.forEach { println(it )}
-        println("total = ${counts.values.sum()}")
     }
 
 }

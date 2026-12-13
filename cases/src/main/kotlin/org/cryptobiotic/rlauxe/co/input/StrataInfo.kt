@@ -1,37 +1,20 @@
 package org.cryptobiotic.rlauxe.co.input
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import org.cryptobiotic.rlauxe.auditcenter.CardComparisonResults
-import org.cryptobiotic.rlauxe.auditcenter.MvrStyle
-import org.cryptobiotic.rlauxe.co.auditcenter.ContestSelection
+import org.cryptobiotic.rlauxe.auditcenter.AuditReason
+import org.cryptobiotic.rlauxe.auditcenter.ComparisonMvr
 import org.cryptobiotic.rlauxe.co.corla.CorlaPrng
+import org.cryptobiotic.rlauxe.corlaCounty.CountyManifest
+import org.cryptobiotic.rlauxe.corlaCounty.StateManifest
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 import org.cryptobiotic.rlauxe.strata.Stratum
-import org.cryptobiotic.rlauxe.util.nfn
 import org.cryptobiotic.rlauxe.util.roundToClosest
-import org.cryptobiotic.rlauxe.util.trunc
-import kotlin.math.max
+import kotlin.collections.component1
+import kotlin.collections.component2
+import kotlin.collections.forEach
 
 private val logger = KotlinLogging.logger("Stratum")
-
-// TODO merge with StrataInfo
-// data class Stratum(
-//    val strataName: String, // county or canonical contest name
-//    val nmvrs: Int, // the number of mvrs drawn in the county sampling
-//    val population: Int,  // round.ballot_card_count == population
-//    val countyMvrs: Int, // the number of mvrs drawn from the state sampling that are in the county or in one of the contest's counties ??
-//) {
-//    val stateMvrs = nmvrs - countyMvrs
-//}
-
-/* data class StrataInfo(
-    val strataName: String, // county or canonical contest name
-    val countyMvrs: Int, // the number of mvrs drawn in the county sampling
-    val stateMvrs: Int, // the number of mvrs drawn from the state sampling that are in the county or in one of the contest's counties ??
-    val population: Int,  // round.ballot_card_count == population
-) {
-    val nmvrs = countyMvrs + stateMvrs
-} */
+private val silent = true
 
 // TODO compare wuith Stratum.computeMulticountyStrata()
 // used in ContestMergedInfo
@@ -65,65 +48,103 @@ fun computeStrataMinRate(strataName: String, contestCounties: Set<String>, state
     return Stratum(strataName, nmvrs=nmvrs, npop, countyMvrs = (nmvrs - stateMvrCount))
 }
 
-// TODO why are we using contest selection ?? because we need to match statewide to a county ...
-// uses ContestSelection to build strata? but this doesnt have the county
-//  relies on matching contestSelection and Canonical.
-// assumes all counties are represented in the selection
-fun makeCountyStrataOld(input: StatewideInput, show: Boolean = false): List<Stratum> {
-    val countySamples = mutableMapOf<String, Int>() // countyName -> countyCount
-    var multi = 0
+// if a contest is not in the ContestProgress file, its not a target.
+// side effect: countyMvrs are amended with the auditReason
+fun makeCountyStrata(input: StatewideInput, countyMvrs: Map<String, List<ComparisonMvr>>): List<Stratum> {
+    /*
+    val statewideContests = mutableListOf<ContestProgress>()
+    val countyContests = mutableListOf<ContestProgress>()
 
-    // ContestSelection have list of dbids
-    val selected: Map<String, ContestSelection> = ContestSelection.readFromFile(input.contestSelectionFile())
-    selected.values.filter { it.dbList.isNotEmpty() }.forEach { cs ->
-        val cc = input.matchCanonicalContest(cs.contest_name)
-        if (cc == null) logger.warn{ "Cant find ${cs.contest_name}"} else {
-            if (cc.counties.size == 1) {
-                val countyName = cc.counties.first()
-                if (!input.skipCounties(countyName)) {
-                    val cc = countySamples.getOrDefault(countyName, 0)
-                    countySamples[countyName] = max(cc, cs.dbList.size)
-                }
-            }
-            else multi = max(multi, cs.dbList.size)
+    // find contest progress' "state_wide_contest" and "county_wide_contest" as proxies for "state sampled" and "county sampled"
+    val progress: Map<String, ContestProgress> = input.roundContests() // contestName -> ContestProgress
+    progress.values.forEach { contestp ->
+        if (getAuditReason(contestp.audit_reason) == AuditReason.state_wide_contest) statewideContests.add(contestp)
+        if (getAuditReason(contestp.audit_reason) == AuditReason.county_wide_contest) countyContests.add(contestp)
+        if (getAuditReason(contestp.audit_reason) == AuditReason.single_county) countyContests.add(contestp) // pretend
+    } */
+
+    val strata = mutableListOf<Stratum>()
+
+    val countyPopulation: Map<String, Int> = input.countyPopulation()
+
+    // data class CardComparisonResults(
+    //    val countyMvrs: Map<String, List<ComparisonMvr>>,
+    //    val mvrs: List<ComparisonMvr>, // lines are aggregated by dbid.
+    //    val stylesByCounty: List<CountyStylesFromMvrs>
+    //)
+    // val mvrResults = input.cardComparison()
+
+    // TODO dont know the number of samples yet
+    val stateSequence = CorlaPrngState2(input, statewideNmvrs = 300, false)
+
+    countyMvrs.forEach { (county, mvrs) ->
+        // the numbre of county samples are <= mvrs
+        val countySequence = CorlaPrngCounty2(input, county, mvrs.size, false)
+        mvrs.forEach { mvr ->
+            val prnId= "$county: ${mvr.imprintedId()}"
+            if (countySequence.claims(prnId)) mvr.auditReason = AuditReason.county_wide_contest
+            else if (stateSequence.claims(prnId)) mvr.auditReason = AuditReason.state_wide_contest
+            else if (!silent) println("unclaimed ${prnId}")
         }
+        val countyCount = mvrs.count { it.auditReason == AuditReason.county_wide_contest }
+        val stateCount = mvrs.count { it.auditReason == AuditReason.state_wide_contest }
+        strata.add(Stratum(county, nmvrs = stateCount + countyCount, countyPopulation[county]!!, countyMvrs = countyCount))
     }
 
-    if (show) {
-        println("counties (${countySamples.size}) total = ${countySamples.values.sum()} multi = $multi")
-        countySamples.toSortedMap().forEach { println("${nfn(it.value, 3)} for ${trunc(it.key, -15)}") }
+    return strata
+}
+
+
+class CorlaPrngState2(val stateInput: StatewideInput, val statewideNmvrs: Int, val verbose: Boolean = false) {
+    val prnIdSequence: List<Pair<Int, String>>  // prn, Id
+    val idSet: Set<String> // unique Ids, remove duplicates
+
+    init {
+        val manifest = stateInput.statewideManifest()
+        println("  manifest.totalCards=${manifest.totalCards}")
+
+        val prng = CorlaPrng(stateInput.seed, true, 1, manifest.totalCards) // without replacement (!)
+
+        val prns = mutableListOf<Int>()
+        repeat(statewideNmvrs) { prns.add(prng.next()) }
+        if (verbose) println("  prns size=${prns.size} unique=${prns.toSet().size}")
+
+
+        // require(population == manifest.totalCards)
+
+        prnIdSequence = prns.map { prn -> Pair(prn, manifest.idFromIndex(prn)) }
+        idSet = prnIdSequence.map{ it.second }.toSet()
+        if (verbose) println("  prnIdSequence size=${prnIdSequence.size} unique=${idSet.size}")
     }
 
-    // we need to find what county the statewide samples are in. stateManifest has to be right
-    val stateSamples = mutableMapOf<String, Int>()
-    val stateManifest = input.statewideManifest()
-    val prng = CorlaPrng(input.seed, true, 1, stateManifest.totalCards)
-    repeat(multi) {
-        val prn = prng.next()
-        val id = stateManifest.idFromIndex(prn)
-        val countyName = id.split(":").first()
-        val cc = stateSamples.getOrDefault(countyName, 0)
-        stateSamples[countyName] = cc + 1
+    fun claims(id: String): Boolean {
+        return idSet.contains(id)
+    }
+}
+
+class CorlaPrngCounty2(stateInput: StatewideInput, val county: String, val countyNmvrs: Int, verbose: Boolean = false) {
+    val prnIdSequence: List<String>
+    val prnIdSet: Set<String>
+
+    init {
+        if (!silent)  println("-------------- $county")
+        val countyManifest = stateInput.countyManifest(county)!!
+        // require(population == countyManifest.nballotCards)
+
+        // modulus max - min + 1 = 1_444_047
+        val prng = CorlaPrng(stateInput.seed, true, 1, countyManifest.nballotCards) // without replacement (!)
+        if (verbose) println("  county population=${countyManifest.nballotCards} nmvrs =${countyNmvrs}") // 2020 doesnt know which are statewide
+
+        val prns = mutableListOf<Int>()
+        repeat(countyNmvrs) { prns.add(prng.next()) }
+        if (verbose) println("  prns size=${prns.size} unique=${prns.toSet().size}")
+
+        prnIdSequence = prns.map { prn -> countyManifest.idFromIndex(prn, 0) }
+        prnIdSet = prnIdSequence.toSet()
+        if (verbose) println("  sequence size=${prnIdSequence.size} unique=${prnIdSet.size}")
     }
 
-    val result = mutableListOf<Stratum>()
-    countySamples.toSortedMap().forEach { (countyName, countyCount) ->
-        val countyManifest = input.countyManifest(countyName)!!
-        val stateCount = (stateSamples[countyName] ?: 0)
-        result.add(Stratum(countyName, nmvrs=countyCount+stateCount, countyManifest.nballotCards, countyMvrs=countyCount))
+    fun claims(id: String): Boolean {
+        return prnIdSet.contains(id)
     }
-
-    // 2024 doesnt have a targeted contest for Arapahoe
-    input.counties().forEach { countyName ->
-        if (countySamples[countyName] == null) {
-            logger.warn{ "There is no single county contest for $countyName in ${input.name()}" }
-            val countyManifest = input.countyManifest(countyName)
-            if (countyManifest != null) {
-                logger.warn{ "There is no manifest for $countyName in ${input.name()}" }
-                val stateCount = (stateSamples[countyName] ?: 0)
-                result.add(Stratum(countyName, nmvrs = stateCount, countyManifest.nballotCards, countyMvrs = 0))
-            }
-        }
-    }
-    return result
 }

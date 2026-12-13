@@ -8,12 +8,7 @@ import org.cryptobiotic.rlauxe.corlaCounty.CountyCardConverter
 import org.cryptobiotic.rlauxe.corlaCounty.CountyCardsFromManifest
 import org.cryptobiotic.rlauxe.corlaCounty.ElectionVariantEnum
 import org.cryptobiotic.rlauxe.corlaCounty.makeContestInfo
-import org.cryptobiotic.rlauxe.corlaInput.CountyInput
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2020General
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2020Redacted
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2026Primary
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
-import org.cryptobiotic.rlauxe.corlacvr.CorlaCountyCvrsIF
 import org.cryptobiotic.rlauxe.corlacvr.CvrTabulations
 import org.cryptobiotic.rlauxe.corlacvr.tabulate
 import org.cryptobiotic.rlauxe.util.ContestTabulation

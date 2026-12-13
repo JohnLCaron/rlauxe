@@ -19,7 +19,7 @@ open class Statewide2023Coordinated(val ac:String?=auditcenter): StatewideInput 
     // TODO these are round specific
     override fun activityReportFile(round:Int?): String? = "$ac/2023/coordinated/round_${round ?: 2}/AuditActivityReport.xlsx"
     override fun mvrComparisonFile(round:Int?) = "$ac/2023/coordinated/round_${round ?: 2}/CVRtoAuditBoardInterpretationComparison.csv" // TODO CVRtoAuditBoardInterpretativeComparison-augmented.csv and CVRtoAuditBoardInterpretativeComparison-augmented2.csv
-    override fun contestRoundFile(round:Int?) = "$ac/2023/coordinated/round_${round ?: 2}/contest.csv"
+    override fun contestProgressFile(round:Int?) = "$ac/2023/coordinated/round_${round ?: 2}/contest.csv"
     override fun contestSelectionFile(round:Int?) = "$ac/2023/coordinated/round_${round ?: 2}/contestSelection.csv"
     override fun resultsReportFile(round:Int?) = "$ac/2023/coordinated/round_${round ?: 2}/AuditResultsReport.xlsx"
 
@@ -35,8 +35,7 @@ open class Statewide2023Coordinated(val ac:String?=auditcenter): StatewideInput 
         return null
     }
     // missing manifests
-    private val skipCounties = listOf("Delta", "Douglas","Moffat","Phillips","Sedgwick","Summit")
-    override fun skipCounties(countyName: String) = skipCounties.contains(countyName)
+    override fun skipCounties() = listOf("Delta", "Douglas","Moffat","Phillips","Sedgwick","Summit")
 
     // canonical contests and choices
     override fun canonicalContests() = canonicalContests

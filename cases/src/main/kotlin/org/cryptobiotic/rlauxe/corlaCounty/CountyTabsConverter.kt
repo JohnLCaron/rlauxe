@@ -22,7 +22,7 @@ private val logger = KotlinLogging.logger("CountyCardConverter")
 //    var ncards = 0
 // infosByName is from canonical contests
 class CountyTabsConverter(val county: String,
-                          val contestTabs: Map<String, TabulateCounty>, // TODO shouldnt have to have the tabs I think
+                          val contestTabs: Map<String, TabulateCounty>, // make CorlaContestInfo from tabs
                           val stateInput: StatewideInput,
                           val infosByName: Map<String, ContestInfo>) {
 
@@ -206,27 +206,33 @@ class CountyTabsConverter(val county: String,
     fun makeContestInfo(tabs: Map<String, TabulateCounty>): Map<Int, CorlaContestInfo> {
         var contestIdx = 0
 
-        return tabs.map { (contestName, contestTab) ->
+        val result = mutableListOf<CorlaContestInfo>()
+        tabs.forEach { (contestName, contestTab) ->
             val canonicalContest = stateInput.matchCanonicalContest(county, contestName)!!
-            val info = infosByName[canonicalContest.contestName]!!
-
-            val candidateMap = mutableMapOf<String, Int>()
-            var choiceIdx = 0
-            contestTab.choices.forEach { (choiceName, _) ->
-                if (!isWriteIn(choiceName)) { // remove write-ins
-                    candidateMap[choiceName] = choiceIdx
+            val info = infosByName[canonicalContest.contestName]
+            if (info == null)
+                print("")
+            else {
+                val candidateMap = mutableMapOf<String, Int>()
+                var choiceIdx = 0
+                contestTab.choices.forEach { (choiceName, _) ->
+                    if (!isWriteIn(choiceName)) { // remove write-ins
+                        candidateMap[choiceName] = choiceIdx
+                    }
+                    choiceIdx++
                 }
-                choiceIdx++
-            }
 
-            // val (name, nwinners) = if (exportContest.isIRV) parseIrvContestName(exportContest.contestName) else parseContestNameAndVoteFor(exportContest.contestName)
-            CorlaContestInfo(contestName, contestIdx++, candidateMap.toSortedMap(), info.isIrv,
-                info.voteForN
-            )
-        }.associateBy { it.id }
+                // val (name, nwinners) = if (exportContest.isIRV) parseIrvContestName(exportContest.contestName) else parseContestNameAndVoteFor(exportContest.contestName)
+                result.add(CorlaContestInfo(contestName, contestIdx++, candidateMap.toSortedMap(), info.isIrv, info.voteForN))
+            }
+        }
+
+        return result.associateBy { it.id }
     }
 
-    fun convertNameToCanonicalId(name:String): Int {
-        throw UnsupportedOperationException()
+    fun convertNameToCanonicalId(contestName: String): Int {
+        val canonicalContest = stateInput.matchCanonicalContest(county, contestName)!!
+        val info = infosByName[canonicalContest.contestName]!!
+        return info.id
     }
 }

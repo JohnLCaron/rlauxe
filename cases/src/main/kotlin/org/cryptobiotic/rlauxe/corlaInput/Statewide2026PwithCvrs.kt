@@ -18,6 +18,7 @@ class Statewide2026PwithCvrs(ac:String?=auditcenter): Statewide2026PMerged (ac) 
     val useCounties = setOf("Boulder", "La Plata", "Morgan", "Weld") // the counties we have cvrs for
     override fun skipCounties(countyName: String) = !useCounties.contains(countyName)
     override fun counties(): List<String> = useCounties.toList().sorted()
+    override fun skipCounties(): List<String> = counties().filter{ !useCounties.contains(it) }
 
     // should not be needed
     val countyPopulations = mapOf( "Boulder" to 100423, "La Plata" to 16146, "Morgan" to 5220,"Weld" to 69640)

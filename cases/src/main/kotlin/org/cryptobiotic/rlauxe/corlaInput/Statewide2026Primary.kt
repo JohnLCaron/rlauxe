@@ -19,7 +19,7 @@ open class Statewide2026Primary(val ac:String?=auditcenter): StatewideInput() {
 
     // TODO these are round specific
     override fun activityReportFile(round:Int?) = "$ac/2026/primary/finalReports/AuditActivityReport.xlsx"
-    override fun contestRoundFile(round:Int?)  = "$ac/2026/primary/finalReports/ContestsListRound1.csv"
+    override fun contestProgressFile(round:Int?)  = "$ac/2026/primary/finalReports/ContestsListRound1.csv"
     override fun mvrComparisonFile(round:Int?) = "$ac/2026/primary/finalReports/CVRtoAuditBoardInterpretationComparison.csv"
     override fun contestSelectionFile(round:Int?) = "$auditcenter/2026/primary/finalReports/ContestMarginAndContestCVR-IDs-Round1.csv"
     override fun resultsReportFile(round:Int?) = "$ac/2026/primary/finalReports/AuditResultsReport.xlsx"
@@ -72,7 +72,6 @@ open class Statewide2026Primary(val ac:String?=auditcenter): StatewideInput() {
     }
 
     //////////////////////////////////////////////////////
-    override fun skipCounties(countyName: String) = false
 
     override fun corlaCountyInput(countyName: String): CountyInput? {
         return when (countyName) {

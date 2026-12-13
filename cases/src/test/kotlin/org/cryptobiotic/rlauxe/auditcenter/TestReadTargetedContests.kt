@@ -124,7 +124,7 @@ class TestReadTargetedContests {
             "src/test/data/corla/2024audit/targetedContests.csv",
             { it })
 
-        val roundContests = input.roundContests()
+        val roundContests = input.contestProgress()
         val countyTabAllContests = input.countyTabsAllContests()
 
         println()

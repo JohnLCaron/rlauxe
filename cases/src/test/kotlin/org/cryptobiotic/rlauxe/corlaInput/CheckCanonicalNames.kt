@@ -161,7 +161,7 @@ class CheckCanonicalNames( val input: StatewideInput) {
 
     fun checkContestRoundHasCanonical() {
         println("\n-------------------------------- checkContestRoundHasCanonical")
-        val contestRounds = input.roundContests().values.map { it.contest_name }
+        val contestRounds = input.contestProgress().values.map { it.contest_name }
 
         compareLists(canonicalContestNames, contestRounds, "canonical", "ContestRoundCsv")
     }
@@ -187,7 +187,7 @@ class CheckCanonicalNames( val input: StatewideInput) {
             if (!inputCanonical.contains(it.key)) println("canonical missing '${it.key}' from contestTabsByCounty")
         }
 
-        input.roundContests().forEach {
+        input.contestProgress().forEach {
             if (!inputCanonical.contains(it.key)) println( "canonical missing '${it.key}' from roundContests")
         }
 
@@ -198,7 +198,7 @@ class CheckCanonicalNames( val input: StatewideInput) {
 
         inputCanonical.forEach { cc ->
             if (!input.contestTabsAllCounties().contains(cc.key)) println("contestTabsByCounty missing '${cc.key}' from canonical")
-            if (!input.roundContests().contains(cc.key))          println("      roundContests missing '${cc.key}' from canonical")
+            if (!input.contestProgress().contains(cc.key))          println("      roundContests missing '${cc.key}' from canonical")
         }
     }
 

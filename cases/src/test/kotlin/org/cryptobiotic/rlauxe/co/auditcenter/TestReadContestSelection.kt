@@ -40,14 +40,4 @@ class TestReadContestSelection {
         return Pair(mcs, dbSet.size)
     }
 
-    @Test
-    fun testMakeCountyStrata() {
-        val strata = makeCountyStrata(Co2020G())
-        println("\nCounty Stratum")
-        strata.forEach{ println(it) }
-        val stateTotal = strata.sumOf { it.stateMvrs }
-        val countyTotal = strata.sumOf { it.countyMvrs }
-        println("stateTotal = $stateTotal countyTotal = $countyTotal total = ${stateTotal + countyTotal}")
-    }
-
 }

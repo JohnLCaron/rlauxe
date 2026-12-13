@@ -1,15 +1,7 @@
 package org.cryptobiotic.rlauxe.corlaInput
 
 import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
-import org.cryptobiotic.rlauxe.auditcenter.CardComparisonResults
 // import org.cryptobiotic.rlauxe.auditcenter.ContestMvrCount
-import org.cryptobiotic.rlauxe.auditcenter.ContestTabAllCounties
-import org.cryptobiotic.rlauxe.auditcenter.CorlaContestRoundAccum
-import org.cryptobiotic.rlauxe.auditcenter.CorlaContestRoundCsv
-import org.cryptobiotic.rlauxe.auditcenter.CountyContestVotes
-import org.cryptobiotic.rlauxe.auditcenter.CountyStylesFromMvrs
-import org.cryptobiotic.rlauxe.auditcenter.CountyTabAllContests
-import org.cryptobiotic.rlauxe.co.auditcenter.ContestRound
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 
@@ -21,8 +13,6 @@ import kotlin.collections.forEach
 // we have La Plata, Morgan, Weld CVR_export files
 open class Statewide2026PMerged(ac:String?=auditcenter): Statewide2026Primary(ac) {
     override val year = "2026pm"
-
-    override fun skipCounties(countyName: String) = false
 
     // ?? override fun corlaCountyInput(countyName: String): CountyInput? = null
 

@@ -1,5 +1,7 @@
 package org.cryptobiotic.rlauxe.corlaInput
 
+import org.cryptobiotic.rlauxe.co.input.Co2020G
+import org.cryptobiotic.rlauxe.co.input.County2020InputNoCvrs
 import org.cryptobiotic.rlauxe.corla.ManifestEntries
 import org.cryptobiotic.rlauxe.corla.GarfieldManifestEntries
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
@@ -7,7 +9,7 @@ import org.cryptobiotic.rlauxe.util.Locations.cases
 
 class Statewide2020Redacted(
         ac:String?=auditcenter,
-    ): Statewide2020General() {
+    ): Co2020G() {
 
     override val year = "2020r"
 

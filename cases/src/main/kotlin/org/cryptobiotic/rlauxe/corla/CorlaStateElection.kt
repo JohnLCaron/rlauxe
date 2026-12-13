@@ -327,8 +327,8 @@ fun createCorlaStateElection(
  ) {
     val stopwatch = Stopwatch()
 
-    Logging.addFileAppender("cases", "$topdir/logs.log")
-    logger.info {"-------------- createCorlaStateElection ${stateInput.javaClass.name} in $topdir"}
+    Logging.addFileAppender("cases", "$topdir/logs.log") // TODO delete or rotate old one
+    logger.info {"-------------- createCorlaStateElection for ${stateInput.name()} in $topdir"}
 
     validateOutputDir(Path(topdir))
     if (!alreadyMadeCounties) {

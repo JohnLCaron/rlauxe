@@ -146,13 +146,12 @@ open class Co2020G(val ac:String?=auditcenter): StatewideInput() {
 }
 
 object Delegate {
-
     val MartinMendez = "Mart.{1,2}n Mendez".toRegex()
     val LisaEscarcega = "Lisa Esc.{1,2}rcega".toRegex() // "Lisa Escárcega" "Lisa EscÃ¡rcega'
     val CanonCity2A = "City of Ca.{1,2}on City - Question 2A".toRegex()
-    val Villasenor = "District Court Judge - 8th Judicial District - Villaseñor".toRegex()
+    val Villasenor = "District Court Judge - 8th Judicial District - Villase.{1,2}or".toRegex()
 
-        fun contestCleanup(county: String, exportContestName: String): String {
+    fun contestCleanup(county: String, exportContestName: String): String {
             val transform = when (county) {
                 "Adams" -> when (exportContestName) {
                     "Adams County Court - Flaum" -> "Adams County Court Judge - Flaum"

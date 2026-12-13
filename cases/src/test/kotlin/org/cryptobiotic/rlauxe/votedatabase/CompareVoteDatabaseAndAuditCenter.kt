@@ -1,6 +1,7 @@
 package org.cryptobiotic.rlauxe.votedatabase
 
 import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
+import org.cryptobiotic.rlauxe.co.input.Co2020G
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 import org.cryptobiotic.rlauxe.corlacvr.CorlaCountyCvrsIF
 import org.cryptobiotic.rlauxe.corlacvr.Garfield2020CountyCvrs
@@ -12,35 +13,34 @@ import kotlin.test.assertEquals
 import kotlin.text.split
 
 class CompareVoteDatabaseAndAuditCenter {
-    val testInput = Statewide2024General()
-    
+
     @Test
     fun testRedactionProblem() {
-        val errs = matchNames("Larimer", testInput)
+        val errs = matchNames("Larimer", Statewide2024General())
         assertEquals(0, errs)
     }
 
     @Test
-    fun testGarfield() { // also Roosevelt
-        val errs = matchNames("Garfield", testInput)
+    fun testCounty() { // also Roosevelt
+        val errs = matchNames("Jackson", Co2020G())
         assertEquals(0, errs)
     }
 
     @Test
     fun problem() { // redaction
-        matchNames("Douglas", testInput)
+        matchNames("Douglas", Statewide2024General())
     }
 
     @Test
     fun testSuggest() {
         val contest = "Candidates for Town Council"
-        val suggest = suggest("Eagle", contest, testInput)
+        val suggest = suggest("Eagle", contest, Statewide2024General())
         println("$contest -> $suggest")
     }
 
     @Test
     fun allColoradoCounties() {
-        val input = testInput
+        val input = Co2020G()
         var errs = 0
         input.counties().forEach { county ->
             errs += matchNames(county, input)

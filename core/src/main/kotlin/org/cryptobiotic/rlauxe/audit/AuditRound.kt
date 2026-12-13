@@ -51,7 +51,7 @@ data class AuditRound(
                 " ncontests=${contestRounds.size} ncontestsDone=${contestRounds.count { it.done }}"
 
     override fun createNextRound(): AuditRound {
-        val nextContests = contestRounds.filter { !it.status.complete && it.included }.map { contestRound ->   // remove !included 1/24/26
+        val nextContests = contestRounds.filter { !it.status.complete }.map { contestRound ->   // audit !included to measure risk limit 12/13/26 TODO filter on status?
             val prevContestRound = this.contestRounds.find { it.id == contestRound.id }
             contestRound.createNextRound(prevContestRound)
         }
@@ -70,24 +70,27 @@ fun List<AuditRoundIF>.previousSamplePrns(currentRoundIdx: Int): Set<Long> {
 }
 
 // Note: mutable
-// TODO so what happens if we add new AssertionRound at round > 1 (Dhondt) ?
 data class ContestRound(val contestUA: ContestWithAssertions, val assertionRounds: List<AssertionRound>, val roundIdx: Int) {
     val id = contestUA.id
     val name = contestUA.name
     val Npop = contestUA.Npop
 
-    var maxSampleAllowed: Int? = null // maximum index in this round's sample that you are allowed to use; only estMvrs are guarenteed to be there.
+    var auditorWantNewMvrs: Int? = null // should be auditorMaxNewMvrs ?? TODO not used ?? seems like it should be, eg Belgium ???
+    var auditorWantRisk: Double? = null
+
+    var done = false     // if done, exclude from durther auditing
+    var included = true  // if !included, does not drive what samples are picked, but still audited in order to measure risk
+    var status = contestUA.preAuditStatus
+
+    // set by EstimateAudit
     var estMvrs = 0    // Estimate of the mvrs required to confirm the contest
     var estNewMvrs = 0 // Estimate of the new mvrs required to confirm the contest
 
-    var done = false
-    var included = true  // if !included, audit it but dont continue to next round
-    var status = contestUA.preAuditStatus
-
+    // set by ConsistentSampling
     var haveSampleSize: Int = 0
     var haveNewSampleSize: Int = 0
-    var auditorWantNewMvrs: Int? = null // should be auditorMaxNewMvrs ?? TODO not used ?? seems like it should be, eg Belgium ???
-    var auditorWantRisk: Double? = null
+    var maxSampleAllowed: Int? = null // maximum index in this round's sample that you are allowed to use
+    var breakAt: Int? = null         // index of manifest that breaks the canonical sequence for this contest
 
     init {
         if (status.complete) {
@@ -105,7 +108,9 @@ data class ContestRound(val contestUA: ContestWithAssertions, val assertionRound
             val prevAssertionRound = prevContestRound?.assertionRounds?.find { it.assertion.assorter.hashcodeDesc() == assertion.assorter.hashcodeDesc() }
             AssertionRound(assertion, roundIdx + 1, prevAssertionRound)
         }
-        return ContestRound(contestUA, nextAssertions, roundIdx + 1)
+        val nextRound = ContestRound(contestUA, nextAssertions, roundIdx + 1)
+        if (prevContestRound != null) nextRound.included = prevContestRound!!.included
+        return nextRound
     }
 
     fun minAssertion(): AssertionRound? {
@@ -130,11 +135,13 @@ data class ContestRound(val contestUA: ContestWithAssertions, val assertionRound
     }
 
     fun measuredRisk(): Double {
-        return assertionRounds.maxOfOrNull { it.auditResult?.pmin ?: 1.0 } ?: 1.0
+        // find minimum assertion
+        // look through all the rounds for this contest, for min assertion Audit Round, and take the minimum pmin.
+        return assertionRounds.minOfOrNull { it.auditResult?.pmin ?: 1.0 } ?: 1.0
     }
 
     override fun toString(): String {
-        return "ContestRound(roundIdx=$roundIdx, id=$id, estMvrs=$estMvrs, estNewMvrs=$estNewMvrs, status=$status)"
+        return "ContestRound($id, need=$estMvrs, have=$haveSampleSize, status=$status)"
     }
 
     override fun equals(other: Any?): Boolean {

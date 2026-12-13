@@ -66,7 +66,7 @@ However once the number of targeted contests becomes larger, rlauxe does somewha
 * Rlauxe uses 6022 samples vs 8162 samples for Corla.
 * Rlauxe now has around 67% of the contests (348 contests, about 115 more than targeted) below the risk threshold.
 
-If you want to maximize the number of contests that are below the risk limit, then just choose the first N contests with the highest margins, unil the number of samples needed is comparable to what Corla uses. That works out to all contests with margin > 4%; 485 contests using 8189 samples:
+If you want to maximize the number of contests that are below the risk limit, then just choose the first N contests with the highest margins, until the number of samples needed is comparable to what Corla uses. That works out to all contests with margin > 4%; 485 contests using 8189 samples:
 
 <a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/First485.html" rel="First485">![First485](Corla20/First485.png)</a>
 

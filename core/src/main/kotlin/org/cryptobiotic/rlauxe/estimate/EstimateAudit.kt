@@ -40,7 +40,7 @@ private val logger = KotlinLogging.logger("EstimateAudit")
 private val showWork = false
 private val showBet = false
 
-// estimator of samples needed. CLosely mimic a real audit with betting strategy.
+// estimator of samples needed. Closely mimic a real audit with betting strategy.
 // puts estimation results into the contestRound.
 // this just runs until risk limit is satisfied, doesnt look at "samples wanted"
 
@@ -57,8 +57,8 @@ private val showBet = false
 //   useAssertionRound.estNewMvrs = newMvrs
 //   assertionRound.estimationResult = estimationResult
 
-// wont work whwen there are no CVRs
-// TODO fail if nsamples > contestSampleCutoff
+// wont work when there are no CVRs
+// TODO fail if nsamples > contestSampleCutoff ??
 class EstimateAudit(
     val topdir: String,
     val config: Config,
@@ -74,8 +74,8 @@ class EstimateAudit(
 
     // return contestId -> List<nmvrs>, ie distibution of estimated nmvrs. dist size controlled by config.round.simulation.nsimTrials
     fun run(): Map<Int, List<Int>> {
-        val contestsToAudit = if (contestOnly == null) contests.filter { !it.done && it.included } else
-            listOf( contests.find { it.id == contestOnly}!! )
+        val contestsToAudit = if (contestOnly == null) contests.filter { !it.done && it.included } // only use include?? but for first round, all have estimates...
+                              else listOf( contests.find { it.id == contestOnly}!! )
 
         if (contestsToAudit.isEmpty())
             return emptyMap()
@@ -83,7 +83,7 @@ class EstimateAudit(
         val stopwatch = Stopwatch()
         val tasks = mutableListOf<AuditTrialTask>()
 
-        // TODO use more simulations when the margin is low or calcNewMvrs are high ??
+        // TODO use errors for the simulations to get variance
 
         // each trial is running all the contests in the round (but only the minAssertion)
         // for OneAudit, cvr == mvr and the variation comes from which pool it comes from ??
@@ -95,6 +95,7 @@ class EstimateAudit(
 
         val trialResults: List<List<AssertionTrialIF>> = ConcurrentTaskRunner<List<AssertionTrialIF>>().run(tasks, nthreads)
 
+        // transfer info to trackerResults
         val trackerResults = mutableMapOf<Int, MutableList<AssertionTrialIF>>() // contestId -> list(trial)
         contestsToAudit.forEach { trackerResults[it.id] = mutableListOf() }
         trialResults.forEach { result ->
@@ -106,7 +107,8 @@ class EstimateAudit(
             val contestResults: List<AssertionTrialIF> = trackerResults[contestRound.id]!!.filter { !it.wantsMore() }
             if (contestResults.isEmpty()) {
                 trackerResults[contestRound.id]!!.forEach {
-                    if (it.wantsMore()) logger.warn{"wantsMore: $it" }
+                    if (it.wantsMore())
+                        logger.warn{"wantsMore: $it" }
                 }
                 continue
             }
@@ -149,7 +151,7 @@ class EstimateAudit(
                     startingTestStatistic = useTrial.startingTestStatistic(), // TODO
                     startingErrorRates = emptyMap(), // TODO capture nphantoms ?
                     estimatedDistribution = distribution,
-                    lastIndex = useTrial.maxIndex(),
+                    lastIndex = useTrial.maxIndex(), // why?
                     percentile = pct,
                     ntrials = ntrials,
                     simNewMvrsNeeded = newMvrs,

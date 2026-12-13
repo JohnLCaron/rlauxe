@@ -1,4 +1,4 @@
-package org.cryptobiotic.rlauxe.corla
+package org.cryptobiotic.rlauxe.co.corla
 
 import java.math.BigInteger
 import java.nio.charset.StandardCharsets

@@ -24,10 +24,10 @@ fun verifyMvrCardPairs(mvrCardPairs: List<Pair<AuditableCard, AuditableCard>>, e
                 }
             }
             if (card.hasExactContests()) {
-                card.possibleContests().forEach { batchContestId ->
-                    if (!votes.contains(batchContestId)) {
+                card.possibleContests().forEach { contestId ->
+                    if (!votes.contains(contestId)) {
                         hasError = true
-                        nested.add("*** batch contains contest ${batchContestId} not contained in Mvr")
+                        nested.add("*** batch contains contest ${contestId} not contained in Mvr")
                     }
                 }
             }

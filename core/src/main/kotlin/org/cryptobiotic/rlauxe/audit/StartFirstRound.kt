@@ -26,7 +26,6 @@ fun startFirstRound(topdir: String, onlyTask: OnlyTask? = null, auditorMaxNewMvr
         if (notExists(Path.of(topdir))) {
             return errs.add( "audit Directory $topdir does not exist" )
         }
-        // TODO should be working on Publisher.audit, not topdir
         // delete any roundX subdirectories
         val topdirFile = File(topdir)
         topdirFile.walkTopDown()

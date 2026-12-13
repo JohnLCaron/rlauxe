@@ -53,12 +53,12 @@ class CorlaCountyElection(
     val cardPools = mutableListOf<CardPool>()
     val poolMap = mapOf("AGGREGATED" to 1, "missing" to 2)
     val cardStyles: List<StyleIF>
-
     val contestsUA: List<ContestWithAssertions>
-
     val ncards: Int
 
     init {
+        // TODO add logging capture
+
         val countyCards = CountyCardsFromManifest(countyInput)
         corlaCvrs = countyCards.corlaCvrs
         val converter = CountyCardConverter(countyInput.countyName, countyCards, stateInput, stateContestInfoBuilder.infosByName)
@@ -89,12 +89,13 @@ class CorlaCountyElection(
         val npops = mutableMapOf<Int, Int>() // count contests' population size
         var index = 1
         countyCards.iterator().forEach { countyCard ->
+            val poolId = poolMap[countyCard.poolName]
             val card = AuditableCard.fromVotes(
                 countyCard.imprintedId,
                 county,
                 countyCard.location,
                 index++, 0, false,
-                styleId = cardStyleMap[countyCard.style] ?: throw RuntimeException(" cant find style name '${countyCard.style}'"),
+                styleId = poolId ?: cardStyleMap[countyCard.style] ?: throw RuntimeException(" cant find style name '${countyCard.style}'"),
                 votes = converter.convertCountyVotes(countyCard.votes),
                 poolId = poolMap[countyCard.poolName],
             )
@@ -263,6 +264,7 @@ fun createCorlaCountyElection(
     mvrSource: MvrSource = MvrSource.testPrivateMvrs,
     hasStyle: Boolean = true, // TODO wtf ??
     variant: ElectionVariantEnum,
+    startFirstRound: Boolean = false,
  ) {
     val stopwatch = Stopwatch()
 
@@ -270,16 +272,18 @@ fun createCorlaCountyElection(
     Logging.addFileAppender("cases", "$topdir/logs.log")
     logger.info {"-------------- createCorlaCountyElection ${countyInput.electionName} in $topdir"}
 
-    val stateContestBuilder = CorlaStateContestInfoBuilder(stateInput)
-    val election = CorlaCountyElection(countyInput, stateInput, stateContestBuilder, mvrSource = mvrSource, variant)
+    val contestInfoBuilder = CorlaStateContestInfoBuilder(stateInput)
+    val election = CorlaCountyElection(countyInput, stateInput, contestInfoBuilder, mvrSource = mvrSource, variant)
 
     createElectionRecord(election, topdir = topdir)
 
     val config = Config(election.electionInfo(), creation, roundConfig)
     createAuditRecord(config, election, topdir = topdir)
 
-    val result = startFirstRound(topdir)
-    if (result.isErr) logger.error{ result.toString() }
+    if (startFirstRound) {
+        val result = startFirstRound(topdir)
+        if (result.isErr) logger.error { result.toString() }
+    }
 
     logger.info{"createCorlaCountyElection took $stopwatch"}
 }

@@ -3,6 +3,7 @@ package org.cryptobiotic.rlauxe.corlaInput
 import org.cryptobiotic.rlauxe.co.input.Co2020G
 import org.cryptobiotic.rlauxe.co.input.Co2024G
 import org.cryptobiotic.rlauxe.co.input.makeCountyStrata
+import org.cryptobiotic.rlauxe.corla.CorlaStateContestInfoBuilder
 import kotlin.test.Test
 
 // check name consistency in StatewideInput
@@ -12,19 +13,32 @@ class ShowStatewideInput {
 
     @Test
     fun showCanonicalContests() {
-        canonical.forEach { println( it )}
+        println("---------- canonical contests")
+        canonical.forEach { println( it.key )}
         println("there are ${canonical.size} auditcenter contests\n")
 
+        println("---------- canonical contests in contestProgress file")
         var miss = 0
         val rounds = input.contestProgress()
         canonical.forEach {
             val round = rounds[it.key]
             if (round == null) {
-                println("canon ${it.key} missing round")
+                println("canon '${it.key}' missing in contestProgress file")
                 miss++
             }
         }
-        println(" missing total $miss" )
+        println(" missing $miss in contestProgress file\n" )
+
+        println("---------- canonical contests in mergedContestInfo")
+        var missInfo = 0
+        val infoBuilder = CorlaStateContestInfoBuilder(input)
+        canonical.forEach { (name, cc) ->
+            if (infoBuilder.infosByName[name] == null) {
+                println("canon '${name}' missing in infosByName (mergedContestInfo)")
+                missInfo++
+            }
+        }
+        println(" missing $missInfo in mergedContestInfo" )
     }
 
     @Test
@@ -37,7 +51,7 @@ class ShowStatewideInput {
     @Test
     fun showStrata() {
         val strata = input.countyStrataMap
-        strata.forEach { println( it ) }
+        strata.values.forEach { println( "  $it" ) }
         println("there are ${strata.size} strata")
     }
 

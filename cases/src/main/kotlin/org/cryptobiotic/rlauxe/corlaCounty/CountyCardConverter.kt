@@ -15,13 +15,14 @@ import kotlin.collections.set
 
 private val logger = KotlinLogging.logger("CountyCardConverter")
 
-// convert CorlaCountyCvrsIF from CVRs ids to canonical ids in statewideInput
-// each CorlaCountyCvrsIF is specific to a County.
+/// used by CorlaCountyElection
+// convert cardsFromManifest from CVRs ids to canonical ids
 // infosByName is from canonical contests
 class CountyCardConverter(val county: String,
                           val cardsFromManifest: CountyCardsFromManifest,
                           val stateInput: StatewideInput,
-                          val infosByName: Map<String, ContestInfo>) {
+                          val infosByName: Map<String, ContestInfo>, // from stateContestInfoBuilder
+) {
 
     // map schema contest to canon contest, then an array mapping schema cand id to canonical candidate id
     val schemaToCanonLookup = mutableMapOf<Int, ExportToCanonLookup>() // schema contestId -> ExportToCanonLookup
@@ -52,9 +53,7 @@ class CountyCardConverter(val county: String,
             } else {
                 val info = infosByName[canonicalContest.contestName]
                 if (null == info) {  // we have a canonicalContest that is not in infosByName
-                    // looks like  "County Court Judge - Gunnison County - Burgemeister" got coverted to
-                    //             "Gunnison County Court Judge - Burgemeister" -> null"
-                    // but neither are in infosByName
+                    // 'Gunnison County Commissioner - District 1'
                     logger.error { " infosByName doesnt have canonicalContest '${canonicalContest.contestName}'" }
                 } else {
                     // require(info != null)
@@ -119,8 +118,8 @@ class CountyCardConverter(val county: String,
                 val cannonCandidateIds = contestVote.votedFor.map { lookup.candLookup[it] }
                 votes[lookup.canonContestId] = cannonCandidateIds.toIntArray()
             } else {
-                // the contest was removed from canonical contests
-                logger.debug{"cant find county contest id=${contestVote.contestId}] in county '$county', presumed removed"}
+                // the contest was removed from canonical contests ??
+                logger.debug{"cant find county contest id=${contestVote.contestId} in county '$county', presumed removed"}
             }
         }
         return votes

@@ -23,10 +23,10 @@ class CorlaCountyElections {
 
     @Test
     fun createOne() {
-        val top2020dir2 = "$cases/corlaState2/2020"
-        val countydir2 = "$top2020dir2/county/Bent"
-        val stateInput = Statewide2020Redacted()
-        val countyInput = stateInput.corlaCountyInput("Bent")!!
+        val top2020dir2 = "$cases/corla/2020"
+        val countydir2 = "$top2020dir2/county/Jackson"
+        val stateInput = Co2020G()
+        val countyInput = stateInput.corlaCountyInput("Jackson")!!
 
         // fun createCorlaCountyElection(
         //    countyInput: CountyInput,
@@ -41,7 +41,7 @@ class CorlaCountyElections {
             countyInput,
             stateInput,
             topdir = countydir2,
-            creation = AuditCreationConfig(AuditType.ONEAUDIT, riskLimit = .03),
+            creation = AuditCreationConfig(AuditType.ONEAUDIT, riskLimit = .04),
             roundConfig = corlaRoundSettings(stateInput.year),
             variant = ElectionVariantEnum.OnePool,
         )

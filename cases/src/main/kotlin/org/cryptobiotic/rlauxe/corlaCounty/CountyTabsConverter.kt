@@ -12,7 +12,7 @@ import org.cryptobiotic.rlauxe.corlacvr.RedactedGroup
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import kotlin.collections.set
 
-private val logger = KotlinLogging.logger("CountyCardConverter")
+private val logger = KotlinLogging.logger("CountyTabsConverter")
 
 // data class CountyTabAllContests(val countyName: String) {
 //    val contests = Map<String, CountyContestVotes>() // contestName (canonical I think) -> CountyContestVotes
@@ -21,6 +21,13 @@ private val logger = KotlinLogging.logger("CountyCardConverter")
 //    val choices = Map<String, Int>() // choice name (not canonical) -> votes in this county and contest
 //    var ncards = 0
 // infosByName is from canonical contests
+
+// TODO how differ from CountyCardConverter ?? I think this is for the "no cvrs" case
+//  class CountyCardConverter(val county: String,
+//                          val cardsFromManifest: CountyCardsFromManifest,
+//                          val stateInput: StatewideInput,
+//                          val infosByName: Map<String, ContestInfo>) {
+// convert contestTabs: Map<String, TabulateCounty> to Map<Int, ContestTabulation>
 class CountyTabsConverter(val county: String,
                           val contestTabs: Map<String, TabulateCounty>, // make CorlaContestInfo from tabs
                           val stateInput: StatewideInput,

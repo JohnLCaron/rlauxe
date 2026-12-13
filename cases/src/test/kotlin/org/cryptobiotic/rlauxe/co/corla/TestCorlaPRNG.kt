@@ -1,4 +1,4 @@
-package org.cryptobiotic.rlauxe.corla
+package org.cryptobiotic.rlauxe.co.corla
 
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2026Primary
 import us.freeandfair.corla.crypto.PseudoRandomNumberGenerator

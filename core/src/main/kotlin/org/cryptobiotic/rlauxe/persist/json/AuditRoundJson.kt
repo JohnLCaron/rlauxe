@@ -143,6 +143,8 @@ data class ContestRoundJson(
     val haveNewSampleSize: Int = 0,
     val auditorWantNewMvrs: Int? = null,
     val auditorWantRisk: Double? = null,
+
+    val breakAt: Int? = null,
 )
 
 fun ContestRound.publishJson() : ContestRoundJson {
@@ -160,6 +162,8 @@ fun ContestRound.publishJson() : ContestRoundJson {
         this.haveNewSampleSize,
         this.auditorWantNewMvrs,
         this.auditorWantRisk,
+
+        this.breakAt,
     )
 }
 
@@ -176,18 +180,20 @@ fun ContestRoundJson.import(contestUA: ContestWithAssertions, prevContestRound: 
     }
     val contestRound = ContestRound(contestUA, assertionRounds, this.roundIdx)
 
-    contestRound.maxSampleAllowed = this.maxSampleAllowed
-    contestRound.estMvrs = this.estMvrs
-    contestRound.estNewMvrs = this.estNewMvrs
+    contestRound.auditorWantNewMvrs = this.auditorWantNewMvrs
+    contestRound.auditorWantRisk = this.auditorWantRisk
 
     contestRound.done = this.done
     contestRound.included = this.included
     contestRound.status = this.status
 
+    contestRound.estMvrs = this.estMvrs
+    contestRound.estNewMvrs = this.estNewMvrs
+
     contestRound.haveSampleSize = this.haveSampleSize
     contestRound.haveNewSampleSize = this.haveNewSampleSize
-    contestRound.auditorWantNewMvrs = this.auditorWantNewMvrs
-    contestRound.auditorWantRisk = this.auditorWantRisk
+    contestRound.maxSampleAllowed = this.maxSampleAllowed
+    contestRound.breakAt = this.breakAt
 
     return contestRound
 }

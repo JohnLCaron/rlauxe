@@ -49,7 +49,7 @@ data class CardPool(
     }
 
     override fun toString() = buildString {
-        append("CardPool(poolName='$poolName', poolId=$poolId, totalCards=$totalCards)")
+        append("CardPool($county:$poolName, poolId=$poolId, totalCards=$totalCards)")
     }
 }
 

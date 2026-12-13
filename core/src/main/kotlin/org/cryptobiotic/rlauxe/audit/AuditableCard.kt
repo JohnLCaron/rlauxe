@@ -21,7 +21,7 @@ data class AuditableCard (
     val index: Int,  // index into the original, canonical list of cards, aka manifest index
     val prn: Long,   // psuedo random number
     val phantom: Boolean,
-    val styleId: Int, // must have a styleId
+    val styleId: Int, // must have a styleId; if its in a pool, then must be the pool id
     val contestIds: IntArray,   // these 3 form the cvr.votes map. will be empty if no cvr.
     val contestStarts: IntArray,
     val candidates: IntArray,

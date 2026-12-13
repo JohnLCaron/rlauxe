@@ -137,7 +137,7 @@ class CorlaCountyCvrs(override val inputSource: String,
             redaction.groups().sortedBy{it.groupName}.forEach { println("  $it") }
         }
         if (mungedCount > 0) {
-            logger.warn { "$inputSource had $mungedCount munged imprintedIds out of $rowCount (now fixed)"}
+            logger.info { "$inputSource had $mungedCount munged imprintedIds out of $rowCount (now fixed)"}
         }
     }
 

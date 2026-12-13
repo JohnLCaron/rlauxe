@@ -320,7 +320,7 @@ data class ContestSampleControl(
         }
     }
 
-    fun removeMaxContests(): Int? {
+    /* fun removeMaxContests(): Int? {
         val stringValue = other[removeMaxContests] ?: return null
         try {
             val intValue = stringValue.toInt()
@@ -329,7 +329,7 @@ data class ContestSampleControl(
             logger.error { "removeMaxContests cant parse '$stringValue' as Int"}
             return null
         }
-    }
+    } */
 
     companion object {
         val removeMaxContests = "removeMaxContests"

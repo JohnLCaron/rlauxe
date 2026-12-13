@@ -74,11 +74,11 @@ fun makeCountyStrata(input: StatewideInput, countyMvrs: Map<String, List<Compari
     //)
     // val mvrResults = input.cardComparison()
 
-    // TODO dont know the number of samples yet
+    // TODO dont know the number of samples needed yet
     val stateSequence = CorlaPrngState2(input, statewideNmvrs = 300, false)
 
     countyMvrs.forEach { (county, mvrs) ->
-        // the numbre of county samples are <= mvrs
+        // the number of county samples are <= mvrs
         val countySequence = CorlaPrngCounty2(input, county, mvrs.size, false)
         mvrs.forEach { mvr ->
             val prnId= "$county: ${mvr.imprintedId()}"
@@ -101,7 +101,7 @@ class CorlaPrngState2(val stateInput: StatewideInput, val statewideNmvrs: Int, v
 
     init {
         val manifest = stateInput.statewideManifest()
-        println("  manifest.totalCards=${manifest.totalCards}")
+        // println("  manifest.totalCards=${manifest.totalCards}")
 
         val prng = CorlaPrng(stateInput.seed, true, 1, manifest.totalCards) // without replacement (!)
 

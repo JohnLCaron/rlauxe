@@ -10,6 +10,7 @@ import org.cryptobiotic.rlauxe.audit.AuditCreationConfig
 import org.cryptobiotic.rlauxe.audit.AuditRound
 import org.cryptobiotic.rlauxe.audit.AuditRoundConfig
 import org.cryptobiotic.rlauxe.audit.AuditRoundIF
+import org.cryptobiotic.rlauxe.audit.AuditRoundResult
 import org.cryptobiotic.rlauxe.audit.StyleIF
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.audit.CardPool
@@ -32,6 +33,7 @@ import org.cryptobiotic.rlauxe.util.ErrorMessages
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.Path
+import kotlin.collections.minOfOrNull
 import kotlin.io.path.Path
 
 interface AuditRecordIF {
@@ -130,7 +132,7 @@ open class AuditRecord(
 
     // for each contest, the last round that was used (optional filter on success) and total mvrs used
     fun contestRounds(successOnly: Boolean = false): Pair<Map<Int, ContestRound>, Int> {
-        val contestsMap = mutableMapOf<Int, ContestRound>()
+        val contestsMap = mutableMapOf<Int, ContestRound>() // Map<id, round>, nmvrs
         var nmvrs = 0
         rounds.forEach { auditRound ->
             auditRound.contestRounds.forEach { contestRound ->
@@ -140,6 +142,22 @@ open class AuditRecord(
             nmvrs += auditRound.newmvrs
         }
         return Pair(contestsMap, nmvrs)
+    }
+
+    // look through all the ContestRounds for this contest: for min assertion AuditResult, find the smallest pmin.
+    fun contestMeasuredRisk(contestUA: ContestWithAssertions): Double? {
+        val assertionId = contestUA.minAssertion()?.assorter?.hashcodeDesc() ?: return null
+        val auditResults = mutableListOf<AuditRoundResult>() // Map<id, round>, nmvrs
+        rounds.forEach { auditRound ->
+            auditRound.contestRounds.filter{ it.id == contestUA.id }.forEach { contestRound ->
+                contestRound.assertionRounds.filter{ it.assertion.assorter.hashcodeDesc() == assertionId }.forEach { assertionRound ->
+                    if (assertionRound.auditResult != null) auditResults.add(assertionRound.auditResult!!)
+                }
+            }
+        }
+        return if (auditResults.isEmpty()) null else {
+            auditResults.minOfOrNull { it.pmin }
+        }
     }
 
     fun showName(): String {

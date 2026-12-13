@@ -157,7 +157,7 @@ fun makeMergedInfo(input: StatewideInput): List<ContestMergedInfo> {
         }
     }
 
-    // all we want from contestMvrComparison is the error counts; TODO simplify
+    // all we want from MvrComparisons is the error counts; TODO simplify
     val contestMvrComparison: Map<String, ContestMvrErrors> = MvrComparisons(input, minfos = mergedContestInfos.associateBy{ it.contestName }, keepLines = false).mcontests
     val strata = input.countyStrataMap
     val statewideMvrCount: Map<String, Int> = strata.mapValues { it.value.stateMvrs }

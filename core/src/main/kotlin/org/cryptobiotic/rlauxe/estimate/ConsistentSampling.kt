@@ -4,8 +4,6 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.audit.*
 import org.cryptobiotic.rlauxe.betting.TestH0Status
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
-import org.cryptobiotic.rlauxe.strata.Stratum
-import org.cryptobiotic.rlauxe.strata.setHaveSampleSize
 import org.cryptobiotic.rlauxe.util.Stopwatch
 import org.cryptobiotic.rlauxe.util.CloseableIterable
 import kotlin.text.drop
@@ -23,7 +21,7 @@ fun removeContestsAndSample(
 ) {
     val stopwatch = Stopwatch()
 
-    // remove first "removeMaxContests" - to generate plot comparisions
+    /* remove first "removeMaxContests" - to generate plot comparisions
     val removeMaxContests: Int? = sampling.removeMaxContests()
     if (auditRound.roundIdx == 1 && removeMaxContests != null && removeMaxContests > 0) {
         val sortedByEstMvrs : List<ContestRound> = auditRound.contestRounds.sortedByDescending { it.estMvrs }
@@ -34,7 +32,7 @@ fun removeContestsAndSample(
             maxContest.done = true // this will remove from contestsNotDone
             logger.info{"*** removeMaxContests contest ${maxContest.id} estimated Mvrs ${maxContest.estMvrs}"}
         }
-    }
+    } */
 
     // var lastCardsUsed : List<AuditableCardIF> = emptyList()
     val contestsNotDone = auditRound.contestRounds.filter { !it.done }.toMutableList()
@@ -131,6 +129,8 @@ fun chooseSamples(
 //    auditRound.samplePrns = sampledCards.map { it.prn }
 //    contestRound.haveSampleSize = contest cards in sample
 //    contestRound.haveNewSampleSize = new contest cards in sample
+//    contestRound.maxSampleAllowed = new contest cards in sample
+//    contestRound.breakAt = new contest cards in sample
 // does no disk writing
 
 // reads contestRound.done, included, estMvrs; auditRound.auditorMaxNewMvrs
@@ -146,10 +146,11 @@ fun consistentSampling(
     val skippedContests = mutableListOf<ContestRound>()
 
     // included means these are included in the sampling
-    // we still want to estimate risks for not-done contests
+    // we still want to estimate risks for not-included contests
     val contestsNotDone = auditRound.contestRounds.filter { !it.done }.toMutableList()
     val contestsIncluded = auditRound.contestRounds.filter { !it.done && it.included }
     if (contestsIncluded.isEmpty()) return emptyList()
+    logger.debug {" consistentSampling contestIncluded = ${contestsIncluded.size}; contestsNotDone = ${contestsNotDone.size}" }
 
     // how many samples are wanted for each contest
     // contestsIncluded.forEach { if (it.auditorWantNewMvrs != null && it.auditorWantNewMvrs!! < 0) it.auditorWantNewMvrs = null } // TODO fix in viewerr
@@ -160,6 +161,7 @@ fun consistentSampling(
     auditRound.contestRounds.forEach {
         it.haveSampleSize = 0
         it.haveNewSampleSize = 0
+        it.maxSampleAllowed = 0
     }
 
     val sampledPrns = mutableListOf<Long>()
@@ -178,18 +180,18 @@ fun consistentSampling(
         val card = samplingCardIter.next()
 
         // do we want it ?
-        var include = false
+        var want = false
         contestsIncluded.forEach { contest ->
             // does this contest want this card ?
             if (card.hasContest(contest.id) && contest.haveSampleSize < contest.estMvrs) {
-                include = true
+                want = true
             }
         }
 
-        if (include) {
+        if (want) {
             sampledPrns.add(card.prn())
             //   If you assume that previousSamples had all contests audited, then previousSamples reflects ballots already audited,
-            //   (even if not used for this contest), so you dont need to sample them again, so theyre not new.
+            //   (even if not used for this contest), so you dont need to sample them again, so they're not new.
             // TODO do all at once at the end for speed ??
             if (!previousSamples.contains(card.prn()))
                 newMvrs++
@@ -198,7 +200,7 @@ fun consistentSampling(
         // track how many contiguous mvrs each not-done contest has
         contestsNotDone.forEach { contestRound ->
             if (card.hasContest(contestRound.id)) {
-                if (include) {
+                if (want) {
                     contestRound.haveSampleSize++
                     // TODO do all at once at the end for speed ??
                     if (!previousSamples.contains(card.prn())) {
@@ -206,9 +208,10 @@ fun consistentSampling(
                     }
                     // ok to use if we havent skipped any cards for this contest in its sequence
                     contestRound.maxSampleAllowed = sampledPrns.size
-                } else {
+                } else { // card is being skipped
                     // if card has contest but its not included in the sample, then continuity has been broken
                     skippedContests.add(contestRound)
+                    contestRound.breakAt = cardIndex // index of manifest that breaks the canonical sequence for this contest
                 }
             }
         }

@@ -144,7 +144,7 @@ open class Contest(
         require(info.choiceFunction != SocialChoiceFunction.IRV) {
             "contest $id: use IrvContest for SocialChoiceFunction.IRV"
         }
-        require(Ncast <= Nc) { "contest $id Ncast= $Ncast must be <= Nc= $Nc" }
+        require(Ncast <= Nc) { "contest $id Ncast= $Ncast must be <= Nc = $Nc" }
 
         // verify that the candidateIds match whats in the ContestInfo
         voteInput.forEach {

@@ -27,8 +27,8 @@ import org.cryptobiotic.rlauxe.util.Stopwatch
         val config = config()
         val auditRound = if (previousRound == null) {
             // first time, create the round
-            val contestRounds = contestsUA() // these have been filtered to InProgress only
-                .filter{ onlyTask == null || it.id == onlyTask.contestId }
+            val contestRounds = contestsUA() // these have been filtered to preAuditStatus=InProgress only
+                .filter { onlyTask == null || it.id == onlyTask.contestId }
                 .map { ContestRound(it, roundIdx) }
             AuditRound(roundIdx, contestRounds = contestRounds, /* countyStrata=strata() */ samplePrns = emptyList())
         } else {
@@ -43,7 +43,13 @@ import org.cryptobiotic.rlauxe.util.Stopwatch
 
         val mvrManager = mvrManager()
 
-        // estimate how many samples are needed for each contest, to satisfy the risk function,
+        // estimate how many samples are needed for each contest, to satisfy the risk function,// side effects:
+        ////   contestRound.estMvrs = estMvrs
+        ////   contestRound.estNewMvrs = newMvrs
+        ////
+        ////   useAssertionRound.estMvrs = estMvrs
+        ////   useAssertionRound.estNewMvrs = newMvrs
+        ////   assertionRound.estimationResult = estimationResult
         val estimate = EstimateAudit(
             topdir = mvrManager.topdir(),
             config,

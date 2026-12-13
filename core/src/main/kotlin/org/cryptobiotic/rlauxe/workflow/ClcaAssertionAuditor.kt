@@ -34,7 +34,7 @@ fun runClcaAuditRound(
         auditContestTasks.add( RunClcaContestTask(config, contest, cvrPairs, auditor, roundIdx, parameters, onlyTask) )
     }
 
-    val complete = if (auditContestTasks.size == 1) {
+    val completeList = if (auditContestTasks.size == 1) {
         // single contest - dont block
         listOf( auditContestTasks.first().run())
     } else {
@@ -61,7 +61,7 @@ fun runClcaAuditRound(
     auditRound.mvrsUnused =  countUnused
     auditRound.mvrsUsed =  countUsed
 
-    return if (complete.isEmpty()) true else complete.reduce { acc, b -> acc && b }
+    return if (completeList.isEmpty()) true else completeList.reduce { acc, b -> acc && b }
 }
 
 class RunClcaContestTask(
@@ -73,9 +73,6 @@ class RunClcaContestTask(
     val parameters: Map<String, Any>,
     val onlyTask: OnlyTask? = null,
 ): ConcurrentTask<Boolean> {
-    init {
-        print("")
-    }
 
     override fun name() = "RunClcaContestTask for ${contestRound.contestUA.name} round $roundIdx nassertions ${contestRound.assertionRounds.size}"
 
@@ -109,7 +106,9 @@ class RunClcaContestTask(
             contestRound.done = contestAssertionStatus.all { it.complete }
             contestRound.status = contestAssertionStatus.minBy { it.rank } // use lowest rank status.
         }
-        return contestRound.done
+
+        // also complete if not included
+        return contestRound.done || !contestRound.included
     }
 }
 

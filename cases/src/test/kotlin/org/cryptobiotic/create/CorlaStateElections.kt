@@ -6,6 +6,7 @@ import org.cryptobiotic.rlauxe.audit.AuditType
 import org.cryptobiotic.rlauxe.audit.ClcaConfig
 import org.cryptobiotic.rlauxe.audit.ContestSampleControl
 import org.cryptobiotic.rlauxe.audit.SimulationControl
+import org.cryptobiotic.rlauxe.audit.resampleAndSaveResults
 import org.cryptobiotic.rlauxe.cli.RunRlaRoundCli
 import org.cryptobiotic.rlauxe.cli.StartAuditFirstRoundCli
 import org.cryptobiotic.rlauxe.util.Locations.cases
@@ -15,11 +16,9 @@ import org.cryptobiotic.rlauxe.co.input.Co2020G
 import org.cryptobiotic.rlauxe.co.input.Co2020Gsim
 import org.cryptobiotic.rlauxe.co.input.Co2024G
 import org.cryptobiotic.rlauxe.co.input.Co2026G
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2020Redacted
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2024General
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2026General
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2026Primary
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2026PwithCvrs
+import org.cryptobiotic.rlauxe.util.Logging
 import kotlin.test.Test
 
 class CorlaStateElections {
@@ -83,20 +82,6 @@ class CorlaStateElections {
     }
 
     @Test
-    fun create2020r() {
-        val stateInput = Statewide2020Redacted()
-
-        createCorlaStateElection(
-            topdir = "$cases/corla/2020r",
-            stateInput=stateInput,
-            creation = AuditCreationConfig(AuditType.ONEAUDIT, riskLimit = .04),
-            roundConfig = corlaRoundSettings(stateInput.year),
-            variant = ElectionVariantEnum.OnePool,
-            alreadyMadeCounties = false,
-        )
-    }
-
-    @Test
     fun create2020sim() {
         val stateInput = Co2020Gsim()
 
@@ -125,9 +110,11 @@ class CorlaStateElections {
 
     @Test
     fun startFirstRound() {
+        val topdir = "$cases/corla/2020"
+        Logging.addFileAppender("cases", "$topdir/logs.log")
         StartAuditFirstRoundCli.main(
             arrayOf(
-                "-in", "$cases/corla/2024sim",
+                "-in", topdir,
                 // "--onlyTask", "172-test",
             )
         )
@@ -135,11 +122,20 @@ class CorlaStateElections {
 
     @Test
     fun runRound() {
+        val topdir = "$cases/corla/2020"
+        Logging.addFileAppender("cases", "$topdir/logs.log")
         RunRlaRoundCli.main(
             arrayOf(
-                "-in", "$cases/corla/2020",
+                "-in", topdir,
             )
         )
+    }
+
+    @Test
+    fun resample() {
+        val topdir = "$cases/corla/2020"
+        Logging.addFileAppender("cases", "$topdir/logs.log")
+        resampleAndSaveResults(topdir)
     }
 
     /*

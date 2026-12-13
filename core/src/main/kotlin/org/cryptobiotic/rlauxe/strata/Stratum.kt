@@ -26,6 +26,9 @@ data class Stratum(
     val countyMvrs: Int, // the number of mvrs drawn in this county that are from the county sampling
 ) {
     val stateMvrs = nmvrs - countyMvrs // the number of mvrs drawn in this county that are from the state sampling
+    override fun toString(): String {
+        return "$strataName: population=$population, countyMvrs=$countyMvrs, stateMvrs=$stateMvrs, nmvrs=$nmvrs, )"
+    }
 }
 
 //// calculate how many samples each contest has, using Neils algorithm for multicounty samples

@@ -104,9 +104,9 @@ fun Stratum.publishJson() = StrataJson(
 
 fun StrataJson.import() = Stratum(
     strataName,
-    nmvrs=nmvrs,
     population=population,
     countyMvrs=countyMvrs ?: 0,
+    stateMvrs = nmvrs - (countyMvrs  ?: 0),
 )
 
 // data class ContestRound(val contestUA: ContestWithAssertions, val assertionRounds: List<AssertionRound>, val roundIdx: Int) {

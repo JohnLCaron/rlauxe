@@ -117,11 +117,11 @@ class TestContestMvrErrors {
             println("ContestMvrMergedInfo for ${mcontest.minfo.contestName} maximumIndex=${mcontest.minfo.corlaPop} ")
             val prng = CorlaPrng(stateInput.seed, with_replacement = true, 1, mcontest.minfo.corlaPop)
             val mergedContest = stateInput.mergedContestInfo[mcontest.minfo.contestName]!!
-            println("ContestMergedInfo for ${mergedContest.contestName} strata = ${mergedContest.strata}")
+            println("ContestMergedInfo for ${mergedContest.contestName} strata = ${mergedContest.stratum}")
 
             // val prns = prng.getRandomNumbers(0, mcontest.dbList.size-1)
             val prns = mutableListOf<Int>()
-            repeat(mergedContest.strata!!.stateMvrs) { prns.add(prng.next()) }
+            repeat(mergedContest.stratum!!.stateMvrs) { prns.add(prng.next()) }
 
             /*
             val mvrMapPrn = mcontest.mvrs.associateBy { it.prn }

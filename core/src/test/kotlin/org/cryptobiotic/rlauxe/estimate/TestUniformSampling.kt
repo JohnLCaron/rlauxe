@@ -31,7 +31,7 @@ class TestUniformSampling {
         val contestRounds = contestsUAs.map{ contest -> ContestRound(contest, 1) }
         // contestRounds.forEach { it.estMvrs = it.Npop / 11 } // random
 
-        val countyStrata = listOf(Stratum("test", 42, 1287, 24))
+        val countyStrata = listOf(Stratum("test", 12087, 42, 24))
         val auditRound = AuditRound(1, contestRounds, /* countyStrata = countyStrata, */ samplePrns = emptyList())
         auditRound.auditorMaxNewMvrs = 1111
 
@@ -100,7 +100,7 @@ class TestUniformSampling {
             val contestRounds = contestsUAs.filter { it.preAuditStatus == TestH0Status.InProgress }
                 .map{ contest -> ContestRound(contest, 1) }
 
-            val countyStrata = listOf(Stratum("test", 42, 12087, 11))
+            val countyStrata = listOf(Stratum("test", 12087, 42, 11))
             val auditRound = AuditRound(1, contestRounds, /* countyStrata = countyStrata, */ samplePrns = emptyList())
 
             // TODO how does uniform sampling affect EstimateAudit ??

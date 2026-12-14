@@ -16,7 +16,7 @@ class TestStrataIO {
 
     @Test
     fun testStrataIO() {
-        val target = Stratum("Test1", 42, 1111,  0)
+        val target = Stratum("Test1", 1111, 42, 0)
         val json = target.publishJson()
         val roundtrip = json.import()
         assertTrue(roundtrip.equals(target))

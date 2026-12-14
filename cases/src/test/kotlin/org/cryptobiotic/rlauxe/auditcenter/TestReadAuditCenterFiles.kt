@@ -4,7 +4,6 @@ import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 import org.cryptobiotic.rlauxe.co.input.makeMergedInfo
 import org.cryptobiotic.rlauxe.co.input.Co2020G
 import org.cryptobiotic.rlauxe.util.nfn
-import org.cryptobiotic.rlauxe.util.sfn
 import org.cryptobiotic.rlauxe.util.trunc
 import kotlin.test.Test
 
@@ -205,7 +204,7 @@ class TestReadAuditCenterFiles {
         mergedContestInfo.forEach {
             print("${trunc(it.contestName, -50)} ")
             print(" ${nfn(it.corlaPop, 7)}, ${nfn(it.corlaNc, 7)},   ${nfn(it.marginInVotes, 7)},")
-            print("    ${nfn(it.strata!!.countyMvrs, 7)},  ${nfn(it.strata!!.stateMvrs, 7)}, ")
+            print("    ${nfn(it.stratum!!.countyMvrs, 7)},  ${nfn(it.stratum!!.stateMvrs, 7)}, ")
             println("        ${nfn(it.counties.size, 3)},   ${it.corlaReason}")
         }
         println()

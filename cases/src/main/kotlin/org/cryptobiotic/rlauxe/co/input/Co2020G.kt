@@ -102,8 +102,8 @@ open class Co2020G(val ac:String?=auditcenter): StatewideInput() {
     override val countyStrataMap: Map<String, Stratum> by lazy {
         val parent = super.countyStrataMap
         val amend = listOf(
-            Stratum("Gunnison", 34, 11332, 0),
-            Stratum("San Juan", 0, 571, 0),
+            Stratum("Gunnison", population=11332, countyMvrs = 34, stateMvrs = 0),
+            Stratum("San Juan", population=571, 0, 0),
         ).associateBy { it.strataName }
         parent + amend
     }

@@ -104,7 +104,7 @@ class CorlaStateElections {
             creation = AuditCreationConfig(AuditType.ONEAUDIT, riskLimit = .04),
             roundConfig = corlaRoundSettings(stateInput.year),
             variant = ElectionVariantEnum.OnePool,
-            alreadyMadeCounties = true,
+            alreadyMadeCounties = false,
         )
     }
 

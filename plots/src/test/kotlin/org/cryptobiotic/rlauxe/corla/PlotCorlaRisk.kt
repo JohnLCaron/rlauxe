@@ -31,7 +31,7 @@ class CompareCorlaRisk {
             val margin = mcontest.marginInVotes / mcontest.corlaPop.toDouble()
 
             pValueApproximation(
-                n = mcontest.strata!!.nmvrs, // n = auditedBallots the number of ballots audited for this strata
+                n = mcontest.stratum!!.nmvrs, // n = auditedBallots the number of ballots audited for this strata
                 dilutedMargin = margin, // probably minimum margin of the contest's assertions,
                 gamma = 1.03905,  // “inflator” γ > 1; same purpose as MaxRisk I think. Corla uses 1.03905.
                 pe[0], pe[1], pe[2], pe[3],
@@ -72,7 +72,7 @@ class CompareCorlaRisk {
             val margin = mcontest.marginInVotes / mcontest.corlaPop.toDouble()
 
             pValueApproximation(
-                n = mcontest.strata!!.nmvrs, // n = auditedBallots the number of ballots audited for this strata
+                n = mcontest.stratum!!.nmvrs, // n = auditedBallots the number of ballots audited for this strata
                 dilutedMargin = margin, // probably minimum margin of the contest's assertions,
                 gamma = 1.03905,  // “inflator” γ > 1; same purpose as MaxRisk I think. Corla uses 1.03905.
                 pe[0], pe[1], pe[2], pe[3],

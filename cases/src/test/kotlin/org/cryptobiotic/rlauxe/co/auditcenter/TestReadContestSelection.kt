@@ -1,7 +1,5 @@
 package org.cryptobiotic.rlauxe.co.auditcenter
 
-import org.cryptobiotic.rlauxe.co.input.makeCountyStrata
-import org.cryptobiotic.rlauxe.co.input.Co2020G
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import kotlin.test.Test
 

@@ -3,7 +3,6 @@ package org.cryptobiotic.rlauxe.co.input
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.auditcenter.AuditReason
 import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
-import org.cryptobiotic.rlauxe.auditcenter.ComparisonMvr
 import org.cryptobiotic.rlauxe.auditcenter.getAuditReason
 import org.cryptobiotic.rlauxe.betting.estSampleSizeStandardBet
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestProgress
@@ -38,20 +37,19 @@ data class ContestMergedInfo(
     // rlauxe style based
     val rlauxeEstSamples: Int,  // uses margin = marginInVotes / corlaNc
 ) {
-    var strata: Stratum? = null
+    var stratum: Stratum? = null
     var errors = emptyList<Int>()
 
-    fun addStrata(statewideMvrCount: Map<String, Int>, countyStrata: Map<String, Stratum>) {
-        strata = when {
+    fun addStrata(strata: Map<String, Stratum>) {
+        stratum = when {
             (counties.size == 1) -> {
-                val test = countyStrata[counties.first()]
+                val test = strata[counties.first()]
                 if (test == null) {
                     logger.warn{"no strata for counties ${counties} contest ${contestName}"}
                 }
                 test!!
             }
-            // fun computeStrataMinRate(strataName: String, contestCounties: Set<String>, statewideMvrCount: Map<String, Int>, strataMap: Map<String, Stratum>): Stratum {
-            else -> computeStrataMinRate(contestName, counties, statewideMvrCount, countyStrata)
+            else -> makeContestStrata(contestName, counties, strata)
         }
     }
 
@@ -60,12 +58,6 @@ data class ContestMergedInfo(
         errors = listOf(cmc.p2o, cmc.p1o, cmc.p1u, cmc.p2u)
     }
 }
-
-// data class MergedInfo(
-    // val mergedContestInfo: List<ContestMergedInfo>,
-    // val countyStrata: Map<String, Stratum>,
-    // val statewideContests: List<ContestRound>, // from contest round, not mvrs TODO NOT USED
-// )
 
 fun makeMergedInfo(input: StatewideInput): List<ContestMergedInfo> {
     val canonical: Map<String, CanonicalContest> = input.canonicalContests() // has the canonical name
@@ -159,10 +151,8 @@ fun makeMergedInfo(input: StatewideInput): List<ContestMergedInfo> {
 
     // all we want from MvrComparisons is the error counts; TODO simplify
     val contestMvrComparison: Map<String, ContestMvrErrors> = MvrComparisons(input, minfos = mergedContestInfos.associateBy{ it.contestName }, keepLines = false).mcontests
-    val strata = input.countyStrataMap
-    val statewideMvrCount: Map<String, Int> = strata.mapValues { it.value.stateMvrs }
     mergedContestInfos.forEach { mcontest ->
-        mcontest.addStrata(statewideMvrCount, strata)
+        mcontest.addStrata(input.countyStrataMap)
         mcontest.addErrors(contestMvrComparison[mcontest.contestName])
     }
     return mergedContestInfos

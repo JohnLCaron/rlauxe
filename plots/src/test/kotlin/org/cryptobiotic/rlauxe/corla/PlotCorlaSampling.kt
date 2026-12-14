@@ -1,6 +1,5 @@
 package org.cryptobiotic.rlauxe.corla
 
-import org.cryptobiotic.rlauxe.audit.ContestRound
 import org.cryptobiotic.rlauxe.betting.estRiskStandardBet
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.persist.validateOutputDir
@@ -18,11 +17,11 @@ import kotlin.test.assertNotNull
 
 class CompareCorlaSampling {
     val election = "Co2020"
-    val name = listOf("Targeted", "TargetImportant", "MatchSamples")
-    val rlauxeNmvrs = listOf(4222, 6218, 8117)
-    val rlauxeSuccess = listOf(355)
-    val rlauxeTarget = listOf(66, 233, 485)
-    val useIndex=2
+    val name = listOf("Targeted", "TargetImportant", "MatchSamples", "All")
+    val rlauxeNmvrs = listOf(4222, 6218, 8117, 16021)
+    val rlauxeSuccess = listOf(355, 513)
+    val rlauxeTarget = listOf(66, 233, 485, 525)
+    val useIndex=3
 
     val corlaNmvrs = 8162
     val corlaTarget = 66

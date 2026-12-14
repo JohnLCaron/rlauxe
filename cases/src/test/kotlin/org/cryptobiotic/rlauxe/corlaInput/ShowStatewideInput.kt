@@ -2,7 +2,6 @@ package org.cryptobiotic.rlauxe.corlaInput
 
 import org.cryptobiotic.rlauxe.co.input.Co2020G
 import org.cryptobiotic.rlauxe.co.input.Co2024G
-import org.cryptobiotic.rlauxe.co.input.makeCountyStrata
 import org.cryptobiotic.rlauxe.corla.CorlaStateContestInfoBuilder
 import kotlin.test.Test
 

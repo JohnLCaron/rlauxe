@@ -4,8 +4,6 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.auditcenter.AuditReason
 import org.cryptobiotic.rlauxe.auditcenter.ComparisonMvr
 import org.cryptobiotic.rlauxe.co.corla.CorlaPrng
-import org.cryptobiotic.rlauxe.corlaCounty.CountyManifest
-import org.cryptobiotic.rlauxe.corlaCounty.StateManifest
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.util.roundToClosest
@@ -13,73 +11,80 @@ import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.collections.forEach
 
-private val logger = KotlinLogging.logger("Stratum")
+private val logger = KotlinLogging.logger("MakeStrata")
 private val silent = true
 
-// TODO compare wuith Stratum.computeMulticountyStrata()
+//// calculate how many samples each contest has, using Neils algorithm for multicounty samples
+// this is used to measure the risk for ColoradoRLA uniform sampling
+
+/*
+For each county that the contest is in, calculate the county sample rate as
+
+    countySampleRate = (number of combined samples in the county) / (total ballot cards in the county)
+
+Find the minimum countySampleRate over all counties that the contest is in.
+For each county, randomly choose and discard extra samples, until all counties have the same sample rate.
+The number of remaining samples for each county = nsamples(county).
+
+The total cards in each county = ncards(county).
+The margin in votes of a contest in a county = voteMargin(contest, county)
+The set of counties that the contest is in = countySet(contest)
+
+The number of samples for a contest is then
+
+    nsamples(contest) = Sum(nsamples(county)) over counties in countySet(contest)
+
+A contest's diluted margin is:
+
+    dilutedMargin(contest) = (Sum(voteMargin(contest, county)) over counties in countySet(contest)) /
+                    (Sum (ncards(county)) over counties in countySet(contest))
+
+The estimated risk from the Kaplan-Markov formula:
+
+    payoff = 1.0 - dilutedMargin(contest)/(2*gamma)
+    risk = (1 / payoff) ^ nsamples(contest)
+ */
+
 // used in ContestMergedInfo
 // Neals algorithm: use the minimum rate across strata
 // depends only on the set of counties used by the contest and the Strata for those contests
-fun computeStrataMinRate(strataName: String, contestCounties: Set<String>, statewideMvrCount: Map<String, Int>, strataMap: Map<String, Stratum>): Stratum {
-    var npop = 0
-    var countyMvrCount = 0
-    var stateMvrCount = 0 // sum of mvrs in the counties that the contest is in
+// use the total samples in the county = stratum.nmvrs, do not distinguish between if they were county or state sampled
+fun makeContestStrata(strataName: String, contestCounties: Set<String>, strata: Map<String, Stratum>): Stratum {
     val rates = contestCounties.map {
-        stateMvrCount += statewideMvrCount[it] ?: 0
-        val strata = strataMap[it]
-
-        if (strata == null || strata.nmvrs == 0) 1.0 else {
-            npop += strata.population
-            countyMvrCount += strata.countyMvrs                              // includes both state and county samples that are in this county
-            strata.countyMvrs / strata.population.toDouble()        // but it does seem that the state samples should be added without scaling by min rate, at least for targeted contest ??
+        val stratum = strata[it]
+        if (stratum == null || stratum.nmvrs == 0) 1.0 else {
+            stratum.nmvrs / stratum.population.toDouble()
         }
     }
     val minRate = rates.min()
 
-    // reduuce the county cvrs to the minimum rate, so there is a uniform rate across the counties
-    var nmvrs = 0
+    // reduce the county cvrs to the minimum rate, so there is a uniform rate across the counties
+    var npop = 0
+    var sumSamplesForCounty = 0
     contestCounties.forEach {
-        val strata = strataMap[it]
-        if (strata != null && strata.countyMvrs != 0) {
-            val truncSamples = roundToClosest(strata.population * minRate)
-            nmvrs += truncSamples
+        val stratum = strata[it]
+        if (stratum != null && stratum.countyMvrs != 0) {
+            npop += stratum.population
+            val samplesForCounty = roundToClosest(stratum.population * minRate)
+            sumSamplesForCounty += samplesForCounty
         }
     }
-    return Stratum(strataName, nmvrs=nmvrs, npop, countyMvrs = (nmvrs - stateMvrCount))
+    return Stratum(strataName, population=npop, countyMvrs = sumSamplesForCounty, stateMvrs=0)
 }
+
 
 // if a contest is not in the ContestProgress file, its not a target.
 // side effect: countyMvrs are amended with the auditReason
 fun makeCountyStrata(input: StatewideInput, countyMvrs: Map<String, List<ComparisonMvr>>): List<Stratum> {
-    /*
-    val statewideContests = mutableListOf<ContestProgress>()
-    val countyContests = mutableListOf<ContestProgress>()
-
-    // find contest progress' "state_wide_contest" and "county_wide_contest" as proxies for "state sampled" and "county sampled"
-    val progress: Map<String, ContestProgress> = input.roundContests() // contestName -> ContestProgress
-    progress.values.forEach { contestp ->
-        if (getAuditReason(contestp.audit_reason) == AuditReason.state_wide_contest) statewideContests.add(contestp)
-        if (getAuditReason(contestp.audit_reason) == AuditReason.county_wide_contest) countyContests.add(contestp)
-        if (getAuditReason(contestp.audit_reason) == AuditReason.single_county) countyContests.add(contestp) // pretend
-    } */
-
     val strata = mutableListOf<Stratum>()
-
     val countyPopulation: Map<String, Int> = input.countyPopulation()
 
-    // data class CardComparisonResults(
-    //    val countyMvrs: Map<String, List<ComparisonMvr>>,
-    //    val mvrs: List<ComparisonMvr>, // lines are aggregated by dbid.
-    //    val stylesByCounty: List<CountyStylesFromMvrs>
-    //)
-    // val mvrResults = input.cardComparison()
-
-    // TODO dont know the number of samples needed yet
-    val stateSequence = CorlaPrngState2(input, statewideNmvrs = 300, false)
+    // TODO dont know the number of state samples, assume < 300
+    val stateSequence = CorlaPrngState(input, statewideNmvrs = 300, false)
 
     countyMvrs.forEach { (county, mvrs) ->
         // the number of county samples are <= mvrs
-        val countySequence = CorlaPrngCounty2(input, county, mvrs.size, false)
+        val countySequence = CorlaPrngCounty(input, county, mvrs.size, false)
         mvrs.forEach { mvr ->
             val prnId= "$county: ${mvr.imprintedId()}"
             if (countySequence.claims(prnId)) mvr.auditReason = AuditReason.county_wide_contest
@@ -88,14 +93,13 @@ fun makeCountyStrata(input: StatewideInput, countyMvrs: Map<String, List<Compari
         }
         val countyCount = mvrs.count { it.auditReason == AuditReason.county_wide_contest }
         val stateCount = mvrs.count { it.auditReason == AuditReason.state_wide_contest }
-        strata.add(Stratum(county, nmvrs = stateCount + countyCount, countyPopulation[county]!!, countyMvrs = countyCount))
+        strata.add(Stratum(county, population=countyPopulation[county]!!, countyMvrs = countyCount, stateMvrs=stateCount))
     }
 
     return strata
 }
 
-
-class CorlaPrngState2(val stateInput: StatewideInput, val statewideNmvrs: Int, val verbose: Boolean = false) {
+class CorlaPrngState(val stateInput: StatewideInput, val statewideNmvrs: Int, val verbose: Boolean = false) {
     val prnIdSequence: List<Pair<Int, String>>  // prn, Id
     val idSet: Set<String> // unique Ids, remove duplicates
 
@@ -122,7 +126,7 @@ class CorlaPrngState2(val stateInput: StatewideInput, val statewideNmvrs: Int, v
     }
 }
 
-class CorlaPrngCounty2(stateInput: StatewideInput, val county: String, val countyNmvrs: Int, verbose: Boolean = false) {
+class CorlaPrngCounty(stateInput: StatewideInput, val county: String, val countyNmvrs: Int, verbose: Boolean = false) {
     val prnIdSequence: List<String>
     val prnIdSet: Set<String>
 

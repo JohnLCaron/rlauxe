@@ -31,8 +31,11 @@ open class CorlaStateContestInfoBuilder(val statewideInput: StatewideInput) {
                 mcontest.voteForN
             )
 
-            val strata = mcontest.strata!!
-            info.metadata["StrataNmvrs"] = strata.nmvrs.toString()
+            if (mcontest.contestName.startsWith("President"))
+                print("")
+
+            val strata = mcontest.stratum!!
+            info.metadata["StrataNmvrs"] = strata.nmvrs.toString() // TODO
             info.metadata["CORLAstrataNcards"] = strata.population.toString()
             info.metadata["CORLAballotCardCount"] = mcontest.corlaPop.toString()
             info.metadata["CORLAcontestBallotCardCount"] = mcontest.corlaNc.toString()

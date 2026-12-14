@@ -14,7 +14,6 @@ import kotlin.collections.forEach
 private val logger = KotlinLogging.logger("MakeStrata")
 private val silent = true
 
-
 //// calculate how many samples each contest has, using Neils algorithm for multicounty samples
 // this is used to measure the risk for ColoradoRLA uniform sampling
 

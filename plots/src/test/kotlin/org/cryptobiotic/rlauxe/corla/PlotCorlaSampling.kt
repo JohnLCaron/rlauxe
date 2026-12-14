@@ -18,14 +18,14 @@ import kotlin.test.assertNotNull
 class CompareCorlaSampling {
     val election = "Co2020"
     val name = listOf("Targeted", "TargetImportant", "MatchSamples", "All")
-    val rlauxeNmvrs = listOf(4222, 6218, 8117, 16021)
-    val rlauxeSuccess = listOf(355, 513)
-    val rlauxeTarget = listOf(66, 233, 485, 525)
+    val rlauxeNmvrs = listOf(4279, 6218, 8185, 15931)
+    val rlauxeTarget = listOf(66, 233, 488, 525)
+    val rlauxeSuccess = listOf(229, 355, 479, 515)
     val useIndex=3
 
     val corlaNmvrs = 8162
     val corlaTarget = 66
-    val corlaSuccess = "326 out of 663" // ??
+    val corlaSuccess = 326
     val risk = .04
 
     @Test

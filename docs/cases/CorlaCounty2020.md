@@ -1,18 +1,21 @@
 # Colorado Statewide election by Counties 2020 General
-_last updated 12/10/2026_
+_last updated 12/14/2026_
 
 * 4,125,823 cards cast in 63 Counties.
 * 663 contests
      * 93 uncontested
      * 6 have margin < .005
      * 34 have population < 10 
-     * 6 have sample size > 50% of population
-= 524 auditable contests
+     * 5 have sample size > 50% of population
+= 525 auditable contests
 
 * Gunnison was left out of the audit, we added it back in from their CVRs  
 * no IRV
 * Corla targeted 66 contests, and sampled 8162 ballot cards over two rounds.
 * risk limit =  4%
+
+Also see [Corla 2020 Notes](../notes/Corla2020notes.md)
+
 
 ## CVRS were taken from votedatabase.com
 
@@ -52,27 +55,42 @@ Contests are sorted by descending margin (larger margins are on the left), then 
 
 Style-based auditing doesnt get as much opportunistic risk reduction as uniform sampling when the number of targeted contests is small. Here is a cumulative distribution of risk limits comparing Uniform and Style-Based samples when just the Corla contests are targeted:
 
-<a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/TargetOnly.html" rel="Corla20Targets">![Corla20Targets](Corla20/TargetOnly.png)</a>
+<a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/Targeted.html" rel="Corla20Targeted">![Corla20Targeted](Corla20/Targeted.png)</a>
 
 * lower is better
 * There are 66 targeted contests for both, out of 520 auditable contests.
-* Rlauxe uses 4165 samples vs 8162 samples for Corla.
-* Corla has around 55% of contests below the risk limit of 4%, while Rlauxe has 44%
+* Corla has around 54% of contests below the risk limit of 4%, while Rlauxe has 34%.
 
-However once the number of targeted contests becomes larger, rlauxe does somewhat better than Corla. Here, Rlauxe targets both Corla contests and "important" contest, for a total of 233 contests:
+However once the number of targeted contests becomes larger, rlauxe does almost as well as Corla. Here, Rlauxe targets both Corla contests and "important" contest, for a total of 233 contests:
 
-<a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/TargetPlus.html" rel="TargetsPlus">![TargetsPlus](Corla20/TargetPlus.png)</a>
+<a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/TargetImportant.html" rel="TargetImportant">![TargetImportant](Corla20/TargetImportant.png)</a>
 
-* Rlauxe uses 6022 samples vs 8162 samples for Corla.
-* Rlauxe now has around 67% of the contests (348 contests, about 115 more than targeted) below the risk threshold.
+* Rlauxe uses 6218 samples vs 8162 samples for Corla.
+* Both Rlauxe and Corla now have around 52% of the contests (355 contests, about 122 more than targeted) below the risk threshold.
 
-If you want to maximize the number of contests that are below the risk limit, then just choose the first N contests with the highest margins, until the number of samples needed is comparable to what Corla uses. That works out to all contests with margin > 4%; 485 contests using 8189 samples:
+If you want to maximize the number of contests that are below the risk limit, then just choose the first N contests with the highest margins, until the number of samples needed is comparable to what Corla uses. 
 
-<a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/First485.html" rel="First485">![First485](Corla20/First485.png)</a>
+<a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/MatchSamples.html" rel="MatchSamples">![MatchSamples](Corla20/MatchSamples.png)</a>
 
-* Rlauxe now has around 92% of the contests below risk, all targeted. 
+* Rlauxe now has around 72% of the contests (479 contests) below risk, all targeted.
 
-Style based sampling doesnt have much opportunistic risk reduction with a small number of target contests, or when most targets are targeted. In the middle there is significant opportunistic risk reduction, no doubt highly dependent on each election's ballot layouts.
+For completeness, here's the first round of targeting all contests:
 
-The advantage of style based sampling is that you choose exactly which contests to target. If the sample sizes are too large, you have the option of relaxing the risk limit on a contest-by-contest basis. Choosing contests by their margin is really a wrong way to do it. Measuring success with risk distributions like the three shown here will miss the close contests. Better to see what it will cost and decide if you are willing to pay it. The "Incremental Costs" plot above summarizes this point.
+<a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/All.html" rel="All">![All](Corla20/All.png)</a>
+
+* Rlauxe now has around 77% of the contests (515 contests) below risk, all targeted. 
+
+Style based sampling doesnt have much opportunistic risk reduction with a small number of target contests, or when most targets are targeted. In the middle there is opportunistic risk reduction comperable to Corla at the same number of samples, no doubt highly dependent on each election's ballot layouts.
+
+The advantage of style based sampling is that you choose exactly which contests to target. If the sample sizes are too large, you have the option of relaxing the risk limit on a contest-by-contest basis. Choosing contests by their margin is really a wrong way to do it. Measuring success with risk distributions like the first three shown here will miss the close contests. Better to see what it will cost and decide if you are willing to pay it. The first "Incremental Costs" plot above summarizes this point.
+
+### Other Colorado Elections
+
+The 2020 General Election is the only dataset we have reasonably complete CVRs.
+
+Other election years are still being studied, here are rough notes for them:
+
+* [Colorado 2024 Statewide Election](../cases/CorlaCounty2024.md)
+* [Colorado 2026 Primary Election](../cases/CorlaCounty2026P.md)
+* [Colorado 2026 General Election](../cases/Corla2026.md)
 

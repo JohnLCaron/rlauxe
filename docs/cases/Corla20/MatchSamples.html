@@ -1,0 +1,166 @@
+            <iframe src='about:blank' style='border:none !important;' width='600' height='400' srcdoc="&lt;html lang=&quot;en&quot;>
+   &lt;head>
+       &lt;meta charset=&quot;UTF-8&quot;>
+       &lt;style> html, body { margin: 0; padding: 0; overflow: hidden; } &lt;/style>
+       &lt;script type=&quot;text/javascript&quot; data-lets-plot-script=&quot;library&quot; src=&quot;https://cdn.jsdelivr.net/gh/JetBrains/lets-plot@v4.7.3/js-package/distr/lets-plot.min.js&quot;>&lt;/script>
+   &lt;/head>
+   &lt;body>
+          &lt;div id=&quot;JZC20v&quot;>&lt;/div>
+   &lt;script type=&quot;text/javascript&quot; data-lets-plot-script=&quot;plot&quot;>
+   
+   (function() {
+   // ----------
+   
+   const forceImmediateRender = false;
+   const responsive = false;
+   
+   let sizing = {
+       width_mode: &quot;FIXED&quot;,
+       height_mode: &quot;FIXED&quot;,
+       width: 600.0, 
+       height: 400.0 
+   };
+   
+   const preferredWidth = document.body.dataset.letsPlotPreferredWidth;
+   if (preferredWidth !== undefined) {
+       sizing = {
+           width_mode: 'FIXED',
+           height_mode: 'SCALED',
+           width: parseFloat(preferredWidth)
+       };
+   }
+   
+   const containerDiv = document.getElementById(&quot;JZC20v&quot;);
+   let fig = null;
+   
+   function renderPlot() {
+       if (fig === null) {
+           const plotSpec = {
+&quot;ggtitle&quot;:{
+&quot;text&quot;:&quot;Co2020 percentiles of contests' measured risk for varying targets&quot;,
+&quot;subtitle&quot;:&quot;Corla uses 8162 samples, Rlauxe uses 8174 samples&quot;
+},
+&quot;mapping&quot;:{
+},
+&quot;data&quot;:{
+},
+&quot;kind&quot;:&quot;plot&quot;,
+&quot;scales&quot;:[{
+&quot;aesthetic&quot;:&quot;x&quot;,
+&quot;limits&quot;:[null,null]
+},{
+&quot;aesthetic&quot;:&quot;y&quot;,
+&quot;limits&quot;:[null,null]
+},{
+&quot;aesthetic&quot;:&quot;color&quot;,
+&quot;discrete&quot;:true
+}],
+&quot;layers&quot;:[{
+&quot;mapping&quot;:{
+&quot;x&quot;:&quot;percentile&quot;,
+&quot;y&quot;:&quot;measured risk %&quot;,
+&quot;color&quot;:&quot;sampling&quot;,
+&quot;group&quot;:&quot;&amp;merged_groups&quot;
+},
+&quot;stat&quot;:&quot;identity&quot;,
+&quot;data&quot;:{
+&quot;measured risk %&quot;:[2.8272848742630333E-121,1.448728820327163E-107,7.020846687203852E-83,1.4406178406061003E-64,2.346674535469082E-47,3.5349981557171932E-34,1.1044241579941874E-29,1.3362130461466884E-28,2.246470992720193E-27,3.154397954544669E-24,6.7272259830404515E-18,3.0028016304644066E-17,1.5815655793821477E-16,1.9395665160420903E-15,6.399414878760802E-14,5.664327664326644E-13,4.013453448516671E-12,1.6218606199164674E-11,1.3599905428119442E-10,5.610195916455528E-10,4.103319057856292E-9,1.605219674926498E-8,8.075207599365305E-8,2.8282033730692275E-7,5.265593089668092E-7,1.017956746231126E-6,2.5845465582912477E-6,5.6563541284126255E-6,1.24611857777217E-5,1.6096506236788098E-5,3.0410091798551767E-5,6.901919653420292E-5,1.9006330018112556E-4,2.855755466426999E-4,4.641119216840725E-4,7.756930319770612E-4,0.0012196239770527625,0.0015662527915059252,0.0023251667917310506,0.0047914838445601605,0.008319862429016943,0.011548748820536902,0.013533829167491107,0.01680274640446784,0.020976001037568363,0.023697508971813087,0.02583729792642368,0.026914207239842825,0.0282356841256908,0.030251699095106277,0.03123050124065312,0.033087137653395805,0.03444211123580515,0.03757604801180858,0.04778924813473858,0.062419537136182514,0.08272632015809064,0.1181883684301309,0.14049514759718973,0.187345327078055,0.3051585254801155,0.4015640251942183,0.4676689814226022,0.5239932825201747,0.5823505300888422,0.6263915851867132,0.6636019787989691,0.7064129744731263,0.7370308675227804,0.7782085424459843,0.8092850553546466,0.8306192998391281,0.874353848272453,0.8962519674713174,0.9163932929158585,0.9469402669354765,0.9593954041310363,0.9748200666846293,0.9873519407503026,0.9931038765865243,0.9982654525037724,0.9982654525037724,0.9982654525037724,0.9982654525037724,0.9982654525037724,0.9988577875854375,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.020675956575904895,0.0286767756311507,0.030262071555799904,0.031091345793880606,0.031604166168201,0.032330933697695165,0.033207714345117496,0.03346070042675511,0.03365734818466435,0.03396663635832055,0.03411131309697846,0.03426244343126573,0.03445534940085097,0.03467953606768731,0.034975431263024735,0.035139517106956945,0.035279887336316956,0.035444005856865725,0.03559171162699544,0.035733591248961014,0.03579962403371848,0.03593522385613273,0.036020731361164536,0.03616626972728168,0.0363395160535121,0.036529430912485776,0.036667558359937624,0.03681300889536713,0.03693278303144174,0.03706964490615393,0.037277674728208414,0.037386836237194514,0.03745435737688927,0.03758513778781053,0.03769824293732625,0.03781687047714801,0.037911245160554725,0.03795319840178022,0.038048720539873196,0.03815603355807918,0.038262641537527724,0.038404036493024325,0.03844301571711158,0.03849651583491793,0.03852773683782531,0.03858045759206129,0.03865520263093286,0.03872077989249327,0.03877628731503853,0.038801981992874865,0.0388283860806178,0.038896848755641214,0.038985129674946585,0.039017808434876185,0.03910117200492064,0.03914534004698039,0.03916698027983503,0.03919831954873403,0.03927762722968361,0.039324147530271,0.039349300324148226,0.03942000410988629,0.039506244785268374,0.03955091528055313,0.03959788780591751,0.039625659737018114,0.03965675778876843,0.039734667337369106,0.03976524648322467,0.03983407345955004,0.03985731084052397,0.039914618525433425,0.03998852701147711,0.09224999420471397,0.23357058647421075,0.5848953826295428,0.7651440617250937,0.8470288036185252,0.974917515086017,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],
+&quot;&amp;merged_groups&quot;:[&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;],
+&quot;percentile&quot;:[0.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0,26.0,27.0,28.0,29.0,30.0,31.0,32.0,33.0,34.0,35.0,36.0,37.0,38.0,39.0,40.0,41.0,42.0,43.0,44.0,45.0,46.0,47.0,48.0,49.0,50.0,51.0,52.0,53.0,54.0,55.0,56.0,57.0,58.0,59.0,60.0,61.0,62.0,63.0,64.0,65.0,66.0,67.0,68.0,69.0,70.0,71.0,72.0,73.0,74.0,75.0,76.0,77.0,78.0,79.0,80.0,81.0,82.0,83.0,84.0,85.0,86.0,87.0,88.0,89.0,90.0,91.0,92.0,93.0,94.0,95.0,96.0,97.0,98.0,99.0,100.0,0.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.0,12.0,13.0,14.0,15.0,16.0,17.0,18.0,19.0,20.0,21.0,22.0,23.0,24.0,25.0,26.0,27.0,28.0,29.0,30.0,31.0,32.0,33.0,34.0,35.0,36.0,37.0,38.0,39.0,40.0,41.0,42.0,43.0,44.0,45.0,46.0,47.0,48.0,49.0,50.0,51.0,52.0,53.0,54.0,55.0,56.0,57.0,58.0,59.0,60.0,61.0,62.0,63.0,64.0,65.0,66.0,67.0,68.0,69.0,70.0,71.0,72.0,73.0,74.0,75.0,76.0,77.0,78.0,79.0,80.0,81.0,82.0,83.0,84.0,85.0,86.0,87.0,88.0,89.0,90.0,91.0,92.0,93.0,94.0,95.0,96.0,97.0,98.0,99.0,100.0],
+&quot;sampling&quot;:[&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;]
+},
+&quot;sampling&quot;:&quot;none&quot;,
+&quot;inherit_aes&quot;:false,
+&quot;position&quot;:&quot;identity&quot;,
+&quot;geom&quot;:&quot;line&quot;,
+&quot;data_meta&quot;:{
+&quot;series_annotations&quot;:[{
+&quot;type&quot;:&quot;str&quot;,
+&quot;column&quot;:&quot;sampling&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;percentile&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;measured risk %&quot;
+},{
+&quot;type&quot;:&quot;str&quot;,
+&quot;column&quot;:&quot;&amp;merged_groups&quot;
+}]
+}
+},{
+&quot;mapping&quot;:{
+&quot;group&quot;:&quot;&amp;merged_groups&quot;
+},
+&quot;stat&quot;:&quot;identity&quot;,
+&quot;yintercept&quot;:0.04,
+&quot;data&quot;:{
+&quot;&amp;merged_groups&quot;:[&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;corla&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;,&quot;MatchSamples&quot;]
+},
+&quot;color&quot;:&quot;#ee6666&quot;,
+&quot;size&quot;:0.3,
+&quot;sampling&quot;:&quot;none&quot;,
+&quot;inherit_aes&quot;:false,
+&quot;position&quot;:&quot;identity&quot;,
+&quot;geom&quot;:&quot;hline&quot;,
+&quot;data_meta&quot;:{
+&quot;series_annotations&quot;:[{
+&quot;type&quot;:&quot;str&quot;,
+&quot;column&quot;:&quot;sampling&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;percentile&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;measured risk %&quot;
+},{
+&quot;type&quot;:&quot;str&quot;,
+&quot;column&quot;:&quot;&amp;merged_groups&quot;
+}]
+}
+}],
+&quot;spec_id&quot;:&quot;3&quot;
+};
+           fig = LetsPlot.buildPlotFromProcessedSpecs(plotSpec, containerDiv, sizing);
+       } else {
+           fig.updateView({});
+       }
+   }
+   
+   const renderImmediately = 
+       forceImmediateRender || (
+           sizing.width_mode === 'FIXED' &amp;&amp; 
+           (sizing.height_mode === 'FIXED' || sizing.height_mode === 'SCALED')
+       );
+   
+   if (renderImmediately) {
+       renderPlot();
+   }
+   
+   if (!renderImmediately || responsive) {
+       // Set up observer for initial sizing or continuous monitoring
+       var observer = new ResizeObserver(function(entries) {
+           for (let entry of entries) {
+               if (entry.contentBoxSize &amp;&amp; 
+                   entry.contentBoxSize[0].inlineSize > 0) {
+                   if (!responsive &amp;&amp; observer) {
+                       observer.disconnect();
+                       observer = null;
+                   }
+                   renderPlot();
+                   if (!responsive) {
+                       break;
+                   }
+               }
+           }
+       });
+       
+       observer.observe(containerDiv);
+   }
+   
+   // ----------
+   })();
+   
+   &lt;/script>
+   &lt;/body>
+&lt;/html>"></iframe>    

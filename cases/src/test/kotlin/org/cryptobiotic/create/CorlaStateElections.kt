@@ -100,12 +100,12 @@ class CorlaStateElections {
     fun create2020() {
         val stateInput = Co2020G()
         createCorlaStateElection(
-            topdir = "$cases/corla/2020",
+            topdir = "$cases/corla/2020temp",
             stateInput=stateInput,
             creation = AuditCreationConfig(AuditType.ONEAUDIT, riskLimit = .04),
             roundConfig = corlaRoundSettings(stateInput.year),
             variant = ElectionVariantEnum.OnePool,
-            alreadyMadeCounties = false,
+            alreadyMadeCounties = true,
         )
     }
 

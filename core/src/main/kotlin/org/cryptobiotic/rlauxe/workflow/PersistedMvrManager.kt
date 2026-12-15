@@ -13,6 +13,7 @@ import org.cryptobiotic.rlauxe.util.CloseableIterator
 import org.cryptobiotic.rlauxe.persist.csv.readCardsCsvIterator
 import org.cryptobiotic.rlauxe.persist.csv.writeCardCsvFile
 import org.cryptobiotic.rlauxe.persist.json.readSamplePrnsJsonFile
+import org.cryptobiotic.rlauxe.persist.validateOutputDirOfFile
 import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.util.Closer
 import org.cryptobiotic.rlauxe.util.ErrorMessages
@@ -72,8 +73,8 @@ open class PersistedMvrManager(val auditRecord: AuditRecord, val mvrWrite: Boole
         }
 
         if (mvrWrite) {
-            val countCards = writeCardCsvFile(Closer(sampledCards.iterator()), publisher.sampleCardsFile(round)) // sampleCards
-            logger.info { "write ${countCards} cards to ${publisher.sampleCardsFile(round)}" }
+            val errs = writeCardCsvFile(Closer(sampledCards.iterator()), publisher.sampleCardsFile(round)) // sampleCards
+            logger.info { "write ${sampledCards.size} cards to ${publisher.sampleCardsFile(round)}" }
         }
 
         return mvrCardPairs
@@ -96,7 +97,9 @@ open class PersistedMvrManager(val auditRecord: AuditRecord, val mvrWrite: Boole
             require(mvr.prn() == sampleNumbers[index])
         }
 
-        return writeCardCsvFile(Closer(sampledMvrs.iterator()), publisher.sampleMvrsFile(round))
+        val errs = writeCardCsvFile(Closer(sampledMvrs.iterator()), publisher.sampleMvrsFile(round))
+        if (errs.hasErrors()) throw RuntimeException(errs.toString())
+        return sampledMvrs.size
     }
 
     // the sampleMvrsFile is added externally for real audits, and by MvrManagerTestFromRecord for test audits
@@ -128,7 +131,8 @@ open class PersistedMvrManager(val auditRecord: AuditRecord, val mvrWrite: Boole
         }
 
         // TODO NEXTASK is this all prns or just new? humans want just new
-        writeCardCsvFile(sampledMvrs , publisher.sampleMvrsFile(round))
+        val errs = writeCardCsvFile(sampledMvrs , publisher.sampleMvrsFile(round))
+        if (errs.hasErrors()) throw RuntimeException(errs.toString())
         logger.info{"enterMvrs write sampledMvrs to '${publisher.sampleMvrsFile(round)}' for round $round"}
 
         return true

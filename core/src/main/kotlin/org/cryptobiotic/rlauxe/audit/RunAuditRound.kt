@@ -12,6 +12,7 @@ import org.cryptobiotic.rlauxe.persist.AuditRecordIF
 import org.cryptobiotic.rlauxe.persist.Publisher
 import org.cryptobiotic.rlauxe.persist.json.writeAuditRoundJsonFile
 import org.cryptobiotic.rlauxe.persist.json.writeSamplePrnsJsonFile
+import org.cryptobiotic.rlauxe.persist.validateOutputDirOfFile
 import org.cryptobiotic.rlauxe.util.ErrorMessages
 import org.cryptobiotic.rlauxe.util.Stopwatch
 import org.cryptobiotic.rlauxe.verify.VerifyAuditRoundCommitment
@@ -156,11 +157,13 @@ fun resampleAndSaveResults(auditRecord: AuditRecord, lastRound: AuditRound): Boo
 
         // writeAuditState
         val publisher = auditRecord.publisher
-        writeAuditRoundJsonFile(lastRound, publisher.auditEstFile(lastRound.roundIdx))
+        val errs = writeAuditRoundJsonFile(lastRound, publisher.auditEstFile(lastRound.roundIdx))
+        if (errs.hasErrors()) throw RuntimeException(errs.toString())
         logger.info {"resampleAndSaveResults writeAuditEstimation to ${publisher.auditEstFile(lastRound.roundIdx)}"}
 
         // TODO maybe write prns as (prns, poolId/countyId)) ??
-        writeSamplePrnsJsonFile(lastRound.samplePrns, publisher.samplePrnsFile(lastRound.roundIdx))
+        val errs2 = writeSamplePrnsJsonFile(lastRound.samplePrns, publisher.samplePrnsFile(lastRound.roundIdx))
+        if (errs2.hasErrors()) throw RuntimeException(errs2.toString())
         logger.info {"resampleAndSaveResults wrote ${lastRound.samplePrns.size} samplePrns written to ${publisher.samplePrnsFile(lastRound.roundIdx)}"}
 
         // TODO move this back to workflow.runAuditRound (probably) to speed this up
@@ -181,13 +184,17 @@ fun resampleAndSaveResults(auditRecord: AuditRecord, lastRound: AuditRound): Boo
 // for viewer
 fun saveAuditRound(auditRecord: AuditRecordIF, lastRound: AuditRoundIF): Boolean {
     try {
-
         // writeAuditState
         val publisher = Publisher(auditRecord.topdir)
-        writeAuditRoundJsonFile(lastRound, publisher.auditEstFile(lastRound.roundIdx))
-        logger.info {"saveAuditRound to ${publisher.auditEstFile(lastRound.roundIdx)}"}
-
-        return true
+        val filename = publisher.auditEstFile(lastRound.roundIdx)
+        val errs = writeAuditRoundJsonFile(lastRound, filename)
+        if (errs.hasErrors()) {
+            logger.error { "saveAuditRound to ${filename} failed\n$errs" }
+            return false
+        } else {
+            logger.info { "saveAuditRound to ${filename}" }
+            return true
+        }
 
     } catch (t: Throwable) {
         logger.error(t) { "runRoundResult Exception" }

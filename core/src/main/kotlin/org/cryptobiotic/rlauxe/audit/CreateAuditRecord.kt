@@ -36,7 +36,8 @@ fun createAuditRecord(config: Config,
     writeAuditCreationConfigJsonFile(config.creation, publisher.auditCreationConfigFile())
     logger.info{"writeAuditCreationConfig to ${publisher.auditCreationConfigFile()}\n  ${config.creation}"}
 
-    writeAuditRoundConfigJsonFile(config.round, publisher.auditRoundProtoFile())
+    val errs = writeAuditRoundConfigJsonFile(config.round, publisher.auditRoundProtoFile())
+    if (errs.hasErrors()) throw RuntimeException(errs.toString())
     logger.info{"writeAuditRound to ${publisher.auditRoundProtoFile()}\n  ${config.round}"}
 
     if (sortManifest) { // sortManifest false for uniform sampling
@@ -129,13 +130,12 @@ fun makeFastCards(publisher: Publisher, styles: List<StyleIF>): Int {
     return ncards
 }
 
-fun transformSortedCvrsToMvrs(publisher: Publisher, transform: ((AuditableCard) -> AuditableCard)): Int {
-    val dir = publisher.unsortedMvrsDirectory()
-    validateOutputDir(Path(dir))
+fun transformSortedCvrsToMvrs(publisher: Publisher, transform: ((AuditableCard) -> AuditableCard)) {
+    logger.debug{"transformSortedCvrsToMvrs to ${publisher.sortedCardsFile()}" }
     val transformedIter = readCardsCsvIterator(publisher.sortedCardsFile(), transform = transform)
-    val countCards = writeCardCsvFile(Closer(transformedIter.iterator()), publisher.sortedMvrsFile())
-    logger.info{"transformCvrsToMvrs ${countCards} cards to ${publisher.sortedMvrsFile()}"}
-    return countCards
+    val errs = writeCardCsvFile(Closer(transformedIter.iterator()), publisher.sortedMvrsFile())
+    if (errs.hasErrors()) throw RuntimeException(errs.toString())
+    logger.info{"transformSortedCvrsToMvrs to ${publisher.sortedMvrsFile()}"}
 }
 
 fun externalSortAndWrite(topdir: String, outputFile: String, unsortedCards: CloseableIterator<AuditableCard>, prng: Prng) {

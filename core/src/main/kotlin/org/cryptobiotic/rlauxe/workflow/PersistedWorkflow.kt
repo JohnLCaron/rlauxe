@@ -64,13 +64,16 @@ class PersistedWorkflow(
         }
 
         val auditRoundConfig = config.round
-        writeAuditRoundConfigJsonFile(auditRoundConfig, publisher.auditRoundConfigFile(nextRound.roundIdx))
+        val errs = writeAuditRoundConfigJsonFile(auditRoundConfig, publisher.auditRoundConfigFile(nextRound.roundIdx))
+        if (errs.hasErrors()) throw RuntimeException(errs.toString())
         logger.info {"startNewRound writeAuditRoundConfig to ${publisher.auditRoundConfigFile(nextRound.roundIdx)}"}
 
-        writeAuditRoundJsonFile(nextRound, publisher.auditEstFile(nextRound.roundIdx))
+        val errs2 = writeAuditRoundJsonFile(nextRound, publisher.auditEstFile(nextRound.roundIdx))
+        if (errs2.hasErrors()) throw RuntimeException(errs2.toString())
         logger.info {"startNewRound writeAuditEstimation to ${publisher.auditEstFile(nextRound.roundIdx)}"}
 
-        writeSamplePrnsJsonFile(nextRound.samplePrns, publisher.samplePrnsFile(nextRound.roundIdx))
+        val errs3 = writeSamplePrnsJsonFile(nextRound.samplePrns, publisher.samplePrnsFile(nextRound.roundIdx))
+        if (errs3.hasErrors()) throw RuntimeException(errs.toString())
         logger.info {"startNewRound ${nextRound.samplePrns.size} samplePrns written to ${publisher.samplePrnsFile(nextRound.roundIdx)}"}
 
         // TODO what if we wrote mvrs as part of startNewRound instead of runAuditRound ??
@@ -105,10 +108,14 @@ class PersistedWorkflow(
         auditRound.auditWasDone = true
         auditRound.auditIsComplete = complete
 
-        writeAuditRoundJsonFile(auditRound, publisher.auditFile(roundIdx))
-        logger.info {"runAuditRound writeAuditState to '${publisher.auditFile(roundIdx)}'"}
-
-        return complete
+        val errs = writeAuditRoundJsonFile(auditRound, publisher.auditFile(roundIdx))
+        if (errs.hasErrors()) {
+            logger.error { "saveAuditRound to ${publisher.auditFile(roundIdx)} failed\n$errs" }
+            return false
+        } else {
+            logger.info { "runAuditRound writeAuditState to '${publisher.auditFile(roundIdx)}'"}
+            return complete
+        }
     }
 
     override fun toString(): String {

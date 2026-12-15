@@ -4,7 +4,6 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.auditcenter.CardComparisonResults
 import org.cryptobiotic.rlauxe.auditcenter.readContestComparisonCsv
-import org.cryptobiotic.rlauxe.auditcenter.readCountyManifestCsv
 import org.cryptobiotic.rlauxe.auditcenter.readGeneralCanonicalList
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestProgress
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateContest
@@ -73,30 +72,47 @@ abstract class StatewideInput {
     fun nuncontested() = canonicalContests().count() { it.value.choices.size < 2 } // TODO < nwinners
 
     //////////////////////////////////////////////////
-    abstract fun manifestFile(county: String): String
+    // TODO why do we have two ways of getting the county manifest ??
+    // 1) data class StateManifest(val manifests: List<CountyManifest>)
+    // data class CountyManifest(val county: String, val batches: List<ManifestBatch>)
+    // Find Manifest entries (imprinted_ids) from a PRN, using modulo ncvrs, to match ColoradoRLA PRNG
+    // used by MakeStrata
+
+    // 2) corlaCountyInput.readManifestEntries(): ManifestEntries
+    // abstracts Dominion and ClearBallot (Garfield 2020, others?)
+    // mostly just want the county population
+
+    // both use auditcenter.readCountyManifestCsv
+
+    // abstract fun manifestFile(county: String): String  defer to CountyInput
 
     open fun statewideManifest() = statewideManifest
     private val statewideManifest: StateManifest by lazy {
         val countyManifests = counties().map { county ->
-            val mainfestList = readCountyManifestCsv(manifestFile(county))
-            CountyManifest(county, mainfestList)
+            val countyInput = corlaCountyInput(county)!!
+            val manifestEntries = countyInput.readManifestEntries()
+            CountyManifest(county, manifestEntries.manifestBatches)
         }
         StateManifest(countyManifests)
     }
     fun countyManifest(countyName: String): CountyManifest? {
-        return statewideManifest().manifests.find { it.county == countyName }
+        // return statewideManifest().manifests.find { it.county == countyName }
+        val countyInput = corlaCountyInput(countyName) ?: return null
+        val manifestEntries = countyInput.readManifestEntries()
+        return CountyManifest(countyName, manifestEntries.manifestBatches)
     }
 
     //////////////////////////////////////////////////////
-    open fun skipCounties(countyName: String) = skipCounties().contains(countyName)
-    open fun skipCounties(): List<String> = emptyList()
     abstract fun corlaCountyInput(countyName: String): CountyInput? // not null if its a valid county name
+
+    open fun skipCounty(countyName: String) = skipCounties().contains(countyName)
+    open fun skipCounties(): List<String> = emptyList()
 
     // in canonical manifest order
     open fun counties(): List<String> {
         val alphaList = canonicalContests().values.map { it.counties }
             .flatten()
-            .filter { !skipCounties(it) }
+            .filter { !skipCounty(it) }
             .toSet()
             .sortedBy{ it.replace(" ", "").lowercase() } // canonical order has the blanks removed
             .toMutableList()
@@ -119,7 +135,7 @@ abstract class StatewideInput {
     abstract fun canonicalContests(): Map<String, CanonicalContest>
     fun initializeCanonicalContests(): MutableMap<String, CanonicalContest> {
         val result: List<CanonicalContest> = readGeneralCanonicalList(generalCanonicalFile, this)
-            .filter { it.counties.any{ !skipCounties(it) } }
+            .filter { it.counties.any{ !skipCounty(it) } }
         return result.associateBy { it.contestName }.toMutableMap()
     }
 
@@ -163,7 +179,8 @@ abstract class StatewideInput {
 
     // strata ~= county
     open val countyStrataMap: Map<String, Stratum> by lazy {
-        makeCountyStrata(this, cardComparison().countyMvrs).associateBy { it.strataName } // countyMvrs are annotated with auditReason
+        val onlyCounties = cardComparison().countyMvrs.filter { !skipCounty(it.key) }
+        makeCountyStrata(this, onlyCounties).associateBy { it.strataName } // countyMvrs are annotated with auditReason
     }
 
     ///////////////////

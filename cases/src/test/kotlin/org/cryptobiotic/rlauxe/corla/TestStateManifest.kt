@@ -13,7 +13,7 @@ class TestStateManifest {
     // @Test
     fun testAgainstManifestCompareFile() {
         val stateInput = Statewide2026Primary()
-        val stateManifest = stateInput.statewideManifest
+        val stateManifest = stateInput.statewideManifest()
         val stateBatches = stateManifest.batchInterator()
         val mcs: List<ManifestCompare> = ManifestCompare.readFromFile("$auditcenter/2026/primary/finalReports/CountyBallotManifestToCVRcomparison.csv")
         val mcsIter = mcs.iterator()

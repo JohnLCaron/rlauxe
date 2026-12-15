@@ -34,5 +34,5 @@
         <appender-ref ref="CONSOLE"/>
         <appender-ref ref="MONTHLY_LOG"/>
     </root>
-    <logger name="ch.qos.logback" level="INFO"/>
+    <logger name="ch.qos.logback" level="WARN"/>
 </configuration>

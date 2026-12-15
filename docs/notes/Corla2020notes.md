@@ -1,5 +1,5 @@
 # Corla2020 Using votedatabase for Cvrs
-11/08/26
+12/14/26
 
 We obtained the cvr data from https://votedatabase.com for the Colorado 2020 General elections, and used it to run
 a real audit. This is for testing purposes only: the data is not official.
@@ -42,10 +42,39 @@ a real audit. This is for testing purposes only: the data is not official.
 ## auditcenter
 
 * Gunnison, San Juan are missing from tabulate.cvs and tabulate_county.csv
-* Perhaps can use CVR data to substitute for Gunnison (TODO)?. Note github/nealmcb/auditcenter/2020/general/gunnison/GunnisonAuditReport.pdf
 * Grand,Town of Granby Board of Trustees, "Chris Michalowski, Natascha O'Flaherty, Kristie DeLay, Mary (Cathy) Tindle, Rebecca Quesada"
   but Natascha O'Flaherty is not listed in tabulate_county.csv. On purpose or accidental ? According to CVRs she has 496 votes.
 * countyTabs.csv has inconsistent candidate naming
+
+## Gunnison
+
+* Gunnison present in canonical contests, manifest, mvrComparison
+* Gunnison missing in tabulate.cvs and tabulate_county.csv
+* missing in mvrComparison, but why did I add 34 mvrs ??
+* added Gunnison counts to contestNc: Stratum("Gunnison", population=11332, countyMvrs = 34, stateMvrs = 0) where did i get this?
+* why does county-contained contests not equal 11332? eg:
+  |            name | Gunnison County Commissioner - District 1 |                                                                        contest name |
+  |            npop |                                     11316 |                                                population size (for diluted margin) |
+  |              nc |                                     11316 |                                      trusted upper bound on contest number of cards |
+  |           NCast |                                     11316 |                                                                number of votes cast |
+  |          nvotes |                                     10999 |                                                              total nvotes from CVRs |
+  |      voteMargin |                                      2309 |                                           (winner-loser) votes (smallest assertion) |
+  |          margin |                       0.20404736656062214 |                                   voteMargin / population size (smallest assertion) |
+  |   recountMargin |                        0.3470093177036369 |                                          (winner-loser)/winner (smallest assertion) |
+  |         estMvrs |                                        31 |                             estimated number of mvrs needed (contestRound.estMvrs)  |
+  |       samplePct |                       0.27394839165782964 |                                                             estMvrs/population size |
+  |        calcRisk |                       0.03990732030198086 |                                                            calculated attained risk |
+  |            risk |                                       0.0 |                                                              measured attained risk |
+  |       corlaRisk |                                       1.0 |                                                      calculated Corla attained risk |
+  | corlaVoteMargin |                                         0 |                            Corla margin in votes (from contestRoundFile min_margin) |
+  |    corlaEstMvrs |                                         0 |                  Corla estimated nmvrs from contest.csv estimated_samples_to_audit) |
+  |       corlaMvrs |                                        34 | single county: count mvrs in county (from comparison file), else min rate algorithm |
+
+
+* Note github/nealmcb/auditcenter/2020/general/gunnison/GunnisonAuditReport.pdf
+
+
+
 
 ### Final Report (from auditcenter)
 

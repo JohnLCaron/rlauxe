@@ -174,7 +174,7 @@ class MvrComparisons(val stateInput: StatewideInput, minfos: Map<String, Contest
                 if (ccname != null) {
                     val mcontest = mcontests[ccname]!!
                     activityList.forEach { activity ->
-                        if (!stateInput.skipCounties(activity.county)) {
+                        if (!stateInput.skipCounty(activity.county)) {
                             val mcounty = mcounties.getOrPut(activity.county) { CountyMvrs(activity.county) }
                             mcounty.addActivity(activity, mcontest.minfo.corlaReason)
                         }
@@ -189,7 +189,7 @@ class MvrComparisons(val stateInput: StatewideInput, minfos: Map<String, Contest
             val results = ResultsReport.readFromFile(stateInput.resultsReportFile()!!)
             results.forEach { (contestName, resultsList) ->
                 resultsList.forEach { result ->
-                    if (!stateInput.skipCounties(result.county)) {
+                    if (!stateInput.skipCounty(result.county)) {
                         val mcounty = mcounties.getOrPut(result.county) { CountyMvrs(result.county) }
                         mcounty.addResult(result)
                     }

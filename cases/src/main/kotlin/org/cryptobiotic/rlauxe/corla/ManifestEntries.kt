@@ -7,7 +7,7 @@ import org.cryptobiotic.rlauxe.corlacvr.CvrRow
 import org.cryptobiotic.rlauxe.util.nfz
 import kotlin.collections.forEach
 
-// Create ManifestEntries from the county manifest, use to match with CVRs
+// Create ManifestEntries from the county manifest, used to match with CVRs
 interface ManifestEntry: Comparable<ManifestEntry> {
     fun imprintedId(): String
     fun location(): String
@@ -38,6 +38,8 @@ data class GarfieldEntry(val tab: Int, val batch: String, val record: Int, val l
     }
 }
 
+// County,Device ID,Batch,# of Ballot Cards,Location
+// Garfield ,1,VBM-0001,50,1
 class GarfieldManifestEntries(manifestSource: String): ManifestEntries(manifestSource), Iterable<ManifestEntry> {
 
     override fun makeEntry(tab: Int, batch: String, record: Int, location: String) : ManifestEntry {

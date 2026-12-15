@@ -1,6 +1,5 @@
 package org.cryptobiotic.rlauxe.corlacvr
 
-import org.cryptobiotic.rlauxe.corlaInput.readCorlaCvrs
 import org.cryptobiotic.rlauxe.util.Locations.cases
 import kotlin.test.Test
 

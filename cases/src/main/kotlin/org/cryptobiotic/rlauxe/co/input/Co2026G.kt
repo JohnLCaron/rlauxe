@@ -4,6 +4,7 @@ import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.auditcenter.readCountyManifestCsv
 import org.cryptobiotic.rlauxe.corlaCounty.CountyManifest
 import org.cryptobiotic.rlauxe.corlaInput.CountyInput
+import org.cryptobiotic.rlauxe.corlaInput.CountyInputNoCvrs
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import kotlin.io.path.Path
@@ -51,7 +52,7 @@ open class Co2026G(val ac:String?=auditcenter): StatewideInput() {
         // counties = countyManifests.keys.toList().sorted()
     }
 
-    override fun manifestFile(county: String): String {
+    private fun manifestFile(county: String): String {
         val noblanks = county.replace("\\s".toRegex(), "")
         return "$manifestDir/${noblanks}Manifest.csv"
     }
@@ -59,8 +60,8 @@ open class Co2026G(val ac:String?=auditcenter): StatewideInput() {
     //////////////////////////////////////////////////////
     // override fun counties() = counties
     override fun corlaCountyInput(countyName: String): CountyInput? {
-        return if (countyName in cvrsPresent) CountyYearInput(cvrdir, manifestDir, year, countyName)
-          else CountyYearInputNoCvrs(manifestDir, year, countyName)
+        return if (countyName in cvrsPresent) CountyInput2026(cvrdir, manifestDir, year, countyName)
+          else CountyInputNoCvrs(countyName, manifestFile(countyName), year)
     }
 
     // canonical contests and choices
@@ -91,8 +92,6 @@ open class Co2026G(val ac:String?=auditcenter): StatewideInput() {
     //no canon for target contest County Court Judge - Moffat - Hesson
     //no canon for target contest City of Montrose Ballot Question 2B
     //no canon for target contest City of Holyoke Ballot Measure 2B
-
-
 
     override fun contestNameCleanup(county: String, exportContestName: String): String {
         when (county) {
@@ -130,7 +129,7 @@ open class Co2026G(val ac:String?=auditcenter): StatewideInput() {
     }
 }
 
-class CountyYearInput(
+class CountyInput2026(
     val cvrdir: String,
     val manifestdir: String,
     override val year: String,
@@ -160,26 +159,3 @@ class CountyYearInput(
     }
 }
 
-class CountyYearInputNoCvrs(
-    val manifestdir: String,
-    override val year: String,
-    override val countyName: String,
-): CountyInput {
-    val countyNameZ = countyName.replace(" ", "")
-    override val manifestSource = "$manifestdir/${countyNameZ}Manifest.csv"
-    override val electionName = "${countyName}$year"
-    override val cvrsSource = "NONE"
-    val countyManifest: CountyManifest
-
-    init {
-        val mainfestList = readCountyManifestCsv(manifestSource)
-        countyManifest = CountyManifest(countyName, mainfestList)
-    }
-
-    override fun hasCvrs() = false
-    override fun countyPopulation() = countyPopulation
-    private val countyPopulation by lazy {
-        readManifestEntries().totalCards
-    }
-
-}

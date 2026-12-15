@@ -126,7 +126,7 @@ class TestReadTabulateCounty {
     fun contestTabAllCounties() {
         val contestTabAllCounties = input.contestTabsAllCounties()
         contestTabAllCounties.forEach {
-            assertTrue(!input.skipCounties(it.key))
+            assertTrue(!input.skipCounty(it.key))
             println(it)
         }
     }

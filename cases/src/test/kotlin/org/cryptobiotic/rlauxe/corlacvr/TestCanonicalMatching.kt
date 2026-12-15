@@ -60,9 +60,7 @@ class TestCanonicalMatching {
                 }
             }
         }
-        //val failing = "Lookout Mounatin Water District Ballot Issue 6B"
-        //val canon = input.matchCanonicalContest(county, failing)
-        //println("$failing -> $canon")
+
     }
 
     @Test

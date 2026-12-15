@@ -21,9 +21,8 @@ open class Statewide2025Coordinated(val ac:String?=auditcenter): StatewideInput 
     override fun contestSelectionFile(round:Int?) = "$ac/2025/round${round ?: 2}/contestSelection.csv"
     override fun resultsReportFile(round:Int?) = "$ac/2025/finalReports/resultsReport.xlsx"
 
-    val manifestDir = "$ac/2025/files"
-
-    override fun manifestFile(county: String): String {
+    private val manifestDir = "$ac/2025/files"
+    private  fun manifestFile(county: String): String {
         val noblanks = county.replace("\\s".toRegex(), "")
         return "$manifestDir/${noblanks}Manifest.csv"
     }
@@ -32,7 +31,7 @@ open class Statewide2025Coordinated(val ac:String?=auditcenter): StatewideInput 
         return when (countyName) {
             "Boulder" -> Boulder25Input()
             "Broomfield", "Larimer" -> CountyInput2025(countyName)
-            else -> null
+            else -> CountyYearInputNoCvrs(manifestFile(countyName), year, countyName)
         }
     }
 

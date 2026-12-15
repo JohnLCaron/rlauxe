@@ -4,6 +4,7 @@ import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.boulder.BoulderInput
 import org.cryptobiotic.rlauxe.boulder.BoulderStatementOfVotes
 import org.cryptobiotic.rlauxe.boulder.readBoulderSOVfromResourcePath
+import org.cryptobiotic.rlauxe.co.input.County2020Input
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import org.cryptobiotic.rlauxe.corlacvr.RedactionBoulder
 import org.cryptobiotic.rlauxe.corlacvr.readCountyCvrs
@@ -23,19 +24,19 @@ open class Statewide2023Coordinated(val ac:String?=auditcenter): StatewideInput 
     override fun contestSelectionFile(round:Int?) = "$ac/2023/coordinated/round_${round ?: 2}/contestSelection.csv"
     override fun resultsReportFile(round:Int?) = "$ac/2023/coordinated/round_${round ?: 2}/AuditResultsReport.xlsx"
 
-    val manifestDir = "$ac/2023/coordinated/round_1" // 2023/coordinated/round_2/AuditResultsReport.xlsx
-
-    override fun manifestFile(county: String): String {
+    private val manifestDir = "$ac/2023/coordinated/round_1" // 2023/coordinated/round_2/AuditResultsReport.xlsx
+    private fun manifestFile(county: String): String {
         val noblanks = county.replace("\\s".toRegex(), "")
         return "$manifestDir/${noblanks}.csv"
     }
 
     override fun corlaCountyInput(countyName: String): CountyInput? {
         if (countyName == "Boulder") return Boulder23Input()
+        if (!skipCounty(countyName)) return CountyYearInputNoCvrs(manifestFile(countyName), year, countyName)
         return null
     }
     // missing manifests
-    override fun skipCounties() = listOf("Delta", "Douglas","Moffat","Phillips","Sedgwick","Summit")
+    override fun skipCounties() = listOf("Delta", "Douglas", "Moffat", "Phillips", "Sedgwick", "Summit")
 
     // canonical contests and choices
     override fun canonicalContests() = canonicalContests

@@ -277,7 +277,8 @@ class AuditTrialTask(
             // hmm on subsequent rounds, wont you get diffferent simulation on previous cards ?
             // yes but we skip cards already used using prevSamplesUsed ....
             val publisher = Publisher(topdir)
-            writeCardCsvFile(simMvrs , publisher.estMvrsFile(roundIdx, run))
+            val errs = writeCardCsvFile(simMvrs , publisher.estMvrsFile(roundIdx, run))
+            if (errs.hasErrors()) logger.warn{errs.toString()}
         }
 
         return contestTrials

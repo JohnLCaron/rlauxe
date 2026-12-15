@@ -3,8 +3,10 @@ package org.cryptobiotic.rlauxe.persist.csv
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.audit.StyleIF
+import org.cryptobiotic.rlauxe.persist.validateOutputDirOfFile
 import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.util.CloseableIterator
+import org.cryptobiotic.rlauxe.util.ErrorMessages
 import org.cryptobiotic.rlauxe.util.ZipReader
 import org.cryptobiotic.rlauxe.util.emptyCloseableIterator
 import java.io.*
@@ -32,16 +34,23 @@ fun writeCardCsv(card: AuditableCard) = buildString {
     appendLine()
 }
 
-fun writeCardCsvFile(cards: List<AuditableCard>, outputFilename: String) {
+fun writeCardCsvFile(cards: List<AuditableCard>, outputFilename: String): ErrorMessages {
+    val errs = validateOutputDirOfFile(outputFilename)
+    if (errs.hasErrors()) return errs
+
     val writer: OutputStreamWriter = FileOutputStream(outputFilename).writer()
     writer.write(CardHeader)
     cards.forEach {
         writer.write(writeCardCsv(it))
     }
     writer.close()
+    return errs
 }
 
-fun writeCardCsvFile(cards: CloseableIterator<AuditableCard>, outputFilename: String): Int {
+fun writeCardCsvFile(cards: CloseableIterator<AuditableCard>, outputFilename: String): ErrorMessages {
+    val errs = validateOutputDirOfFile(outputFilename)
+    if (errs.hasErrors()) return errs
+
     val writer: OutputStreamWriter = FileOutputStream(outputFilename).writer()
     writer.write(CardHeader)
     var count = 0
@@ -52,7 +61,7 @@ fun writeCardCsvFile(cards: CloseableIterator<AuditableCard>, outputFilename: St
         }
     }
     writer.close()
-    return count
+    return errs
 }
 
 class CardCsvWriter(outputFilename: String) {

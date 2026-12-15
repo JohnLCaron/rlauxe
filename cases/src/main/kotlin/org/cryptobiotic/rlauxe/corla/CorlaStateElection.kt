@@ -32,6 +32,7 @@ import java.io.OutputStreamWriter
 import kotlin.collections.forEach
 import kotlin.collections.map
 import kotlin.io.path.Path
+import kotlin.io.path.deleteIfExists
 import kotlin.random.Random
 
 private val logger = KotlinLogging.logger("CorlaStateElection")
@@ -175,11 +176,12 @@ class CorlaStateElection(
             } */
             // Nc should be from auditcenter, mcontest.nc = round.contestBallotCardCount
             var Nc = stateInput.contestNc[info.name]!!  // YES! but Ncast is bogus
-            if (Ncast > Nc) {
-                // why is Ncast > Nc ?? Because fir NoCvrs at least, we are using Ncast = county population size.
-                // logger.warn{"${info.name} (${info.id}): Ncast $Ncast > $Nc Nc; set Nc = Ncast for now"}
+            if (Ncast > Nc) { // why is Ncast > Nc ?? For 2020, Nc = CorlaNc doesnt include Gunnison votes.
+                val hasGunnison = counties.contains("Gunnison")
+                // off by one error somewhere
+                if (Ncast > Nc+1) logger.warn{"${info.name} (${info.id}): Ncast $Ncast > $Nc Nc; set Nc= Ncast; hasGunnison = $hasGunnison"}
                 // should actually be Ncast = Nc, but only if you exclude Gunnison
-                Ncast = Nc
+                Nc = Ncast
             }
             Contest(info, voteTabulation.votes, Nc, Ncast) // phantoms = Nc - Ncast
         }
@@ -274,6 +276,8 @@ fun makeCountyElections(
         val countyDir = "$topdir/county/$countyName"
         val countyInput = stateInput.corlaCountyInput(countyName)
         requireNotNull(countyInput)
+        Logging.addFileAppender("countyName", "$countyDir/logs.log")
+
         val countyElection = if (countyInput.hasCvrs()) {
             CorlaCountyElection(countyInput, stateInput, contestInfoBuilder, mvrSource, variantEnum)
         } else {
@@ -327,7 +331,9 @@ fun createCorlaStateElection(
  ) {
     val stopwatch = Stopwatch()
 
-    Logging.addFileAppender("cases", "$topdir/logs.log") // TODO delete or rotate old one
+    // delete previous logs (or rotate old one?)
+    if (!alreadyMadeCounties) Path("$topdir/logs.log").deleteIfExists()
+    Logging.addFileAppender("cases", "$topdir/logs.log")
     logger.info {"-------------- createCorlaStateElection for ${stateInput.name()} in $topdir"}
 
     validateOutputDir(Path(topdir))

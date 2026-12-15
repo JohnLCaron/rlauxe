@@ -7,6 +7,7 @@ import org.cryptobiotic.rlauxe.estimate.makeFuzzedCardFromCard
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.persist.csv.writeCardCsvFile
 import org.cryptobiotic.rlauxe.persist.json.readSamplePrns
+import org.cryptobiotic.rlauxe.persist.validateOutputDirOfFile
 
 private val logger = KotlinLogging.logger("PersistedMvrManagerTest")
 
@@ -84,7 +85,8 @@ class PersistedMvrManagerTest(auditRecord: AuditRecord): MvrManagerTestIF, Persi
             mvrs2
         }
 
-        writeCardCsvFile(sampledMvrs, publisher.sampleMvrsFile(round)) // test sampleMvrs
+        val errs = writeCardCsvFile(sampledMvrs, publisher.sampleMvrsFile(round)) // test sampleMvrs
+        if (errs.hasErrors()) throw RuntimeException(errs.toString())
         logger.info{"setMvrsBySampleNumber write sampledMvrs to '${publisher.sampleMvrsFile(round)}"}
         return sampledMvrs
     }

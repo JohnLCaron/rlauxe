@@ -11,6 +11,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.decodeFromStream
 import kotlinx.serialization.json.encodeToStream
+import org.cryptobiotic.rlauxe.persist.validateOutputDirOfFile
 import org.cryptobiotic.rlauxe.util.ErrorMessages
 
 import java.io.FileOutputStream
@@ -34,13 +35,17 @@ fun SamplePrnsJson.import(): List<Long> {
     return this.samplePrns.map{ it.toLong(radix=16) }
 }
 
-fun writeSamplePrnsJsonFile(samplePrns: List<Long>, filename: String) {
+fun writeSamplePrnsJsonFile(samplePrns: List<Long>, filename: String): ErrorMessages {
+    val errs = validateOutputDirOfFile(filename)
+    if (errs.hasErrors()) return errs
+
     val samplesj = samplePrns.publishJson()
     val jsonReader = Json { explicitNulls = false; ignoreUnknownKeys = true; prettyPrint = true }
     FileOutputStream(filename).use { out ->
         jsonReader.encodeToStream(samplesj, out)
         out.close()
     }
+    return errs
 }
 
 fun readSamplePrnsJsonFile(filename: String): Result<List<Long>, ErrorMessages> {

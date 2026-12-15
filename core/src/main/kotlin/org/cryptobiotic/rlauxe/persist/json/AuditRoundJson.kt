@@ -13,6 +13,7 @@ import org.cryptobiotic.rlauxe.audit.*
 import org.cryptobiotic.rlauxe.betting.ClcaErrorTracker
 import org.cryptobiotic.rlauxe.betting.TestH0Status
 import org.cryptobiotic.rlauxe.core.*
+import org.cryptobiotic.rlauxe.persist.validateOutputDirOfFile
 import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.util.ErrorMessages
 import org.cryptobiotic.rlauxe.util.Welford
@@ -393,13 +394,17 @@ fun ClcaErrorTrackerJson.import() = ClcaErrorTracker(
 
 /////////////////////////////////////////////////////////////////////////////////
 
-fun writeAuditRoundJsonFile(auditRound: AuditRoundIF, filename: String) {
+fun writeAuditRoundJsonFile(auditRound: AuditRoundIF, filename: String): ErrorMessages {
+    val errs = validateOutputDirOfFile(filename)
+    if (errs.hasErrors()) return errs
+
     val json = auditRound.publishJson()
     val jsonReader = Json { explicitNulls = false; ignoreUnknownKeys = true; prettyPrint = true }
     FileOutputStream(filename).use { out ->
         jsonReader.encodeToStream(json, out)
         out.close()
     }
+    return errs
 }
 
 fun readAuditRoundJsonFile(

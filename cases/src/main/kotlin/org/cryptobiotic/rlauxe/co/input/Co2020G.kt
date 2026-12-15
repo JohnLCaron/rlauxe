@@ -698,10 +698,6 @@ class County2020Input(
             return GarfieldManifestEntries(manifestSource)
         }
         val mainfestEntries: ManifestEntries = super.readManifestEntries()
-        if (countyName == "Teller after") {
-            println("Teller county ${mainfestEntries.totalCards}")
-            print("")
-        }
 
         val correctedEntries = when (countyName) {
             "Douglas" -> mainfestEntries.uppercase()
@@ -721,10 +717,6 @@ class County2020Input(
                 ))
 
             else -> mainfestEntries
-        }
-        if (countyName == "Teller") {
-            println("Teller county ${correctedEntries.totalCards}")
-            print("")
         }
         return correctedEntries
     }

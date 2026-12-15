@@ -70,44 +70,37 @@ class Publisher(val topdir: String) {
 
     fun auditRoundConfigFile(round: Int): String {
         val dir = "$audit/round$round"
-        validateOutputDir(Path.of(dir), ErrorMessages("auditStateFile"))
         return "$dir/auditRoundConfig$round.json"
     }
 
     fun auditEstFile(round: Int): String {
         val dir = "$audit/round$round"
-        validateOutputDir(Path.of(dir), ErrorMessages("auditStateFile"))
         return "$dir/auditEst$round.json"
     }
 
     fun auditFile(round: Int): String {
         val dir = "$audit/round$round"
-        validateOutputDir(Path.of(dir), ErrorMessages("auditStateFile"))
         return "$dir/auditState$round.json"
     }
 
     fun samplePrnsFile(round: Int): String {
         val dir = "$audit/round$round"
-        validateOutputDir(Path.of(dir), ErrorMessages("samplePrnsFile"))
         return "$dir/samplePrns$round.json"
     }
 
     fun sampleCardsFile(round: Int): String {
         val dir = "$audit/round$round"
-        validateOutputDir(Path.of(dir), ErrorMessages("sampleCards"))
         return "$dir/sampleCards$round.csv"
     }
 
     fun sampleMvrsFile(round: Int): String {
         val dir = "$audit/round$round"
-        validateOutputDir(Path.of(dir), ErrorMessages("sampleMvrsFile")) // TODO bad idea ?
         return "$dir/sampleMvrs$round.csv"
     }
 
     // debugging see "keepSimMvrs" flag
     fun estMvrsFile(round: Int, trial: Int): String {
         val dir = "$audit/round$round"
-        validateOutputDir(Path.of(dir), ErrorMessages("sampleMvrsFile"))
         return "$dir/estMvrs$trial.csv"
     }
 
@@ -125,6 +118,7 @@ class Publisher(val topdir: String) {
 fun clearDirectory(path: Path) {
     if (!Files.exists(path)) {
         Files.createDirectories(path)
+        logger.debug { "Files.clearDirectory $path" }
     } else {
         Files.walk(path)
             .sorted(Comparator.reverseOrder())
@@ -138,6 +132,7 @@ fun validateOutputDir(dirPath: Path, errs: ErrorMessages? = null): ErrorMessages
     val useErrors = errs ?: ErrorMessages("anon")
     if (!Files.exists(dirPath)) {
         Files.createDirectories(dirPath)
+        logger.debug { "Files.createDirectories $dirPath" }
     }
     if (!Files.isDirectory(dirPath)) {
         useErrors.add(" Output directory '$dirPath' is not a directory")
@@ -152,9 +147,9 @@ fun validateOutputDir(dirPath: Path, errs: ErrorMessages? = null): ErrorMessages
     return useErrors
 }
 
-fun validateOutputDirOfFile(filename: String) {
+fun validateOutputDirOfFile(filename: String): ErrorMessages {
     val parentDir = Path.of(filename).parent
-    validateOutputDir(parentDir, ErrorMessages("validateOutputDirOfFile"))
+    return validateOutputDir(parentDir, ErrorMessages("validateOutputDirOfFile"))
 }
 
 fun existsOrZip(filename: String) : Boolean {

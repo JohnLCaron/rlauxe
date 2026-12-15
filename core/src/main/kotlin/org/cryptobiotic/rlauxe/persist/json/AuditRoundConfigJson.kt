@@ -12,6 +12,7 @@ import kotlinx.serialization.json.decodeFromStream
 import kotlinx.serialization.json.encodeToStream
 import org.cryptobiotic.rlauxe.audit.*
 import org.cryptobiotic.rlauxe.betting.TausRates
+import org.cryptobiotic.rlauxe.persist.validateOutputDirOfFile
 import org.cryptobiotic.rlauxe.util.ErrorMessages
 
 import java.io.FileOutputStream
@@ -181,13 +182,17 @@ fun ClcaConfigJson.import() = ClcaConfig(
 
 /////////////////////////////////////////////////////////////////////////////////
 
-fun writeAuditRoundConfigJsonFile(auditConfig: AuditRoundConfig, filename: String) {
+fun writeAuditRoundConfigJsonFile(auditConfig: AuditRoundConfig, filename: String): ErrorMessages {
+    val errs = validateOutputDirOfFile(filename)
+    if (errs.hasErrors()) return errs
+
     val json = auditConfig.publishJson()
     val jsonReader = Json { explicitNulls = false; ignoreUnknownKeys = true; prettyPrint = true }
     FileOutputStream(filename).use { out ->
         jsonReader.encodeToStream(json, out)
         out.close()
     }
+    return errs
 }
 
 fun readAuditRoundConfigJsonFile(filename: String): Result<AuditRoundConfig, ErrorMessages> {

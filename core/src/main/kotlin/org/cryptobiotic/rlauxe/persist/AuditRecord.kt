@@ -59,6 +59,12 @@ open class AuditRecord(
 ): AuditRecordIF {
     val publisher = Publisher(topdir)
     val electionInfo = config.election
+    var isPartial = false
+
+    fun setPartial(): AuditRecord {
+        isPartial = true
+        return this
+    }
 
     override fun name() = electionInfo.electionName // it.location.substring(stateRecord.location.length)
 
@@ -408,7 +414,7 @@ open class AuditRecord(
 
             return if (errs.hasErrors()) Err(errs) else {
                 val config = Config(electionInfo!!, auditCreationConfig!!, roundConfig)
-                Ok(AuditRecord(topdir, config, contests!!, rounds, countMvrsUsed))
+                Ok(AuditRecord(topdir, config, contests!!, rounds, countMvrsUsed).setPartial())
             }
         }
     }

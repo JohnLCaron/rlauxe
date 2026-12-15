@@ -87,8 +87,8 @@ class SimMvrManager(auditRecord: AuditRecord, val input: StatewideInput): MvrMan
         val mvrCardPairs = mvrsForRound.zip(sampledCards)
 
         if (mvrWrite) {
-            val countCards = writeCardCsvFile(Closer(sampledCards.iterator()), publisher.sampleCardsFile(round)) // sampleCards
-            logger.info { "write ${countCards} cards to ${publisher.sampleCardsFile(round)}" }
+            val errs = writeCardCsvFile(Closer(sampledCards.iterator()), publisher.sampleCardsFile(round)) // sampleCards
+            logger.info { "write ${sampledCards.size} cards to ${publisher.sampleCardsFile(round)}" }
         }
         return mvrCardPairs
     }

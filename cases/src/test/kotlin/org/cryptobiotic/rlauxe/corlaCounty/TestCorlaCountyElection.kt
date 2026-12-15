@@ -17,6 +17,5 @@ class TestCorlaCountyElection {
         val pools = mvrManager.pools()
         if (pools != null)
             pools.forEach { println(it) }
-
     }
 }

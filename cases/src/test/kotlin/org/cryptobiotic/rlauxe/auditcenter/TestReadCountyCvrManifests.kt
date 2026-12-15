@@ -1,11 +1,16 @@
 package org.cryptobiotic.rlauxe.auditcenter
 
+import org.cryptobiotic.rlauxe.co.input.Co2020G
+import org.cryptobiotic.rlauxe.corla.GarfieldManifestEntries
+import org.cryptobiotic.rlauxe.corla.ManifestEntries
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2026General
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import org.cryptobiotic.rlauxe.util.nfn
 import org.cryptobiotic.rlauxe.util.sfn
+import kotlin.test.DefaultAsserter.assertNull
 import kotlin.test.Test
+import kotlin.test.assertTrue
 
 class TestReadCountyCvrManifests {
     val stateInput: StatewideInput = Statewide2026General()
@@ -48,6 +53,32 @@ class TestReadCountyCvrManifests {
         val sumCards = manifestBatches.sumOf{ it.nballotCards }
 
         println("$manifestFile: sumCards = $sumCards")
+    }
+
+    @Test
+    fun checkGunnisonManifests() {
+        val input = Co2020G()
+
+        val countyInput = input.corlaCountyInput("Gunnison")!!
+        val countyManifest = countyInput.readManifestEntries()
+        println("Gunnison corlaCountyInput manifest totalCards = ${countyManifest.totalCards}")
+        assertTrue ( countyManifest is ManifestEntries)
+
+        val manifest = input.countyManifest("Gunnison")!!
+        println("Gunnison countyManifest size = ${manifest.nballotCards}")
+    }
+
+    @Test
+    fun checkGarfieldManifests() {
+        val input = Co2020G()
+
+        val countyInput = input.corlaCountyInput("Garfield")!!
+        val countyManifest = countyInput.readManifestEntries()
+        println("Gunnison countyInput.readManifestEntries() totalCards = ${countyManifest.totalCards}")
+        assertTrue ( countyManifest is GarfieldManifestEntries)
+
+        val manifest = input.countyManifest("Garfield")!!
+        println("Gunnison input.countyManifest size = ${manifest.nballotCards}")
     }
 
 }

@@ -18,13 +18,17 @@ class Statewide2022Primary(val ac:String?=auditcenter): StatewideInput() {
     override fun contestSelectionFile(round:Int?) = "$ac/2022/primary/round_${round ?: 2}/contest_selection.csv"
     override fun resultsReportFile(round:Int?) = "$ac/2022/primary/round_${round ?: 2}/ResultsReport.xlsx"
 
-    val manifestDir = "$ac/2022/primary/round_1"
-    override fun manifestFile(county: String): String {
+    private val manifestDir = "$ac/2022/primary/round_1"
+    private fun manifestFile(county: String): String {
         val noblanks = county.replace("\\s".toRegex(), "")
         return "$manifestDir/${noblanks}.csv"
     }
 
-    override fun corlaCountyInput(countyName: String): CountyInput? = null
+    //     val manifestdir: String,
+    //    override val year: String,
+    //    override val countyName: String,
+    override fun corlaCountyInput(countyName: String): CountyInput =
+        CountyYearInputNoCvrs(manifestFile(countyName), year, countyName)
 
     // canonical contests and choices
     override fun canonicalContests() = canonicalContests

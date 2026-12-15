@@ -50,7 +50,7 @@ open class Statewide2026General(val ac:String?=auditcenter): StatewideInput() {
         // counties = countyManifests.keys.toList().sorted()
     }
 
-    override fun manifestFile(county: String): String {
+    private fun manifestFile(county: String): String {
         val noblanks = county.replace("\\s".toRegex(), "")
         return "$manifestDir/${noblanks}Manifest.csv"
     }
@@ -59,7 +59,7 @@ open class Statewide2026General(val ac:String?=auditcenter): StatewideInput() {
     // override fun counties() = counties
     override fun corlaCountyInput(countyName: String): CountyInput? {
         return if (countyName in cvrsPresent) CountyYearInput(cvrdir, manifestDir, year, countyName)
-          else CountyYearInputNoCvrs(manifestDir, year, countyName)
+          else CountyYearInputNoCvrs(manifestFile(countyName), year, countyName)
     }
 
     // canonical contests and choices
@@ -160,12 +160,10 @@ class CountyYearInput(
 }
 
 class CountyYearInputNoCvrs(
-    val manifestdir: String,
+    override val manifestSource: String,
     override val year: String,
     override val countyName: String,
 ): CountyInput {
-    val countyNameZ = countyName.replace(" ", "")
-    override val manifestSource = "$manifestdir/${countyNameZ}Manifest.csv"
     override val electionName = "${countyName}$year"
     override val cvrsSource = "NONE"
     val countyManifest: CountyManifest

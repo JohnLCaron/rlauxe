@@ -2,8 +2,6 @@ package org.cryptobiotic.rlauxe.co.input
 
 import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.boulder.BoulderInput
-import org.cryptobiotic.rlauxe.corla.GarfieldManifestEntries
-import org.cryptobiotic.rlauxe.corla.ManifestEntries
 import org.cryptobiotic.rlauxe.corlaInput.CountyInput
 import org.cryptobiotic.rlauxe.corlaInput.CountyInputNoCvrs
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
@@ -29,7 +27,7 @@ class Co2024G(val ac:String?=auditcenter): StatewideInput() {
 
     val manifestDir = "$ac/2024/general"
 
-    override fun manifestFile(county: String): String {
+    private fun manifestFile(county: String): String {
         val noblanks = county.replace("\\s".toRegex(), "")
         return "$manifestDir/${noblanks}BallotManifest.csv"
     }

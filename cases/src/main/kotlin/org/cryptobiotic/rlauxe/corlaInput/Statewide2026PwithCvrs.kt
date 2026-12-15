@@ -1,8 +1,6 @@
 package org.cryptobiotic.rlauxe.corlaInput
 
 import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
-import org.cryptobiotic.rlauxe.auditcenter.CorlaContestRoundAccum
-import org.cryptobiotic.rlauxe.auditcenter.CorlaContestRoundCsv
 import org.cryptobiotic.rlauxe.boulder.BoulderInput
 import org.cryptobiotic.rlauxe.corlacvr.RedactionBoulder
 import org.cryptobiotic.rlauxe.corlacvr.readCountyCvrs
@@ -16,7 +14,7 @@ class Statewide2026PwithCvrs(ac:String?=auditcenter): Statewide2026PMerged (ac) 
     override val year = "2026pc"
 
     val useCounties = setOf("Boulder", "La Plata", "Morgan", "Weld") // the counties we have cvrs for
-    override fun skipCounties(countyName: String) = !useCounties.contains(countyName)
+    override fun skipCounty(countyName: String) = !useCounties.contains(countyName)
     override fun counties(): List<String> = useCounties.toList().sorted()
     override fun skipCounties(): List<String> = counties().filter{ !useCounties.contains(it) }
 

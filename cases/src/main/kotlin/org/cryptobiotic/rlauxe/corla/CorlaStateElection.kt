@@ -268,7 +268,7 @@ fun makeCountyElections(
     mvrSource: MvrSource = MvrSource.testPrivateMvrs,
     variantEnum: ElectionVariantEnum,
 ) {
-    val estCountyCards = EstCountyStyleNcards(stateInput)
+    val estCountyCards = EstCountyStyleNcards(stateInput) // for simulation (not used yet)
     val contestInfoBuilder = CorlaStateContestInfoBuilder(stateInput)
     stateInput.counties().forEach { countyName ->
         val countyDir = "$topdir/county/$countyName"

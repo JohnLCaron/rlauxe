@@ -2,7 +2,6 @@ package org.cryptobiotic.rlauxe.corlaInput
 
 import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.auditcenter.ManifestBatch
-import org.cryptobiotic.rlauxe.auditcenter.readCountyManifestCsv
 import org.cryptobiotic.rlauxe.corlaCounty.CountyManifest
 import org.cryptobiotic.rlauxe.corlaCounty.StateManifest
 import org.cryptobiotic.rlauxe.auditcenter.ContestIDsByCounty
@@ -41,32 +40,17 @@ open class Statewide2026Primary(val ac:String?=auditcenter): StatewideInput() {
         countyContests = work
     }
 
-    override fun manifestFile(county: String): String {
+    private fun manifestFile(county: String): String {
         val noblanks = county.replace("\\s".toRegex(), "")
         return "$manifestDir/$noblanks.csv"
     }
 
     override fun statewideManifest() = statewideManifest
-    val statewideManifest: StateManifest by lazy {
+    private val statewideManifest: StateManifest by lazy {
         val countyManifests = counties().map { county ->
-            val mainfestList = readCountyManifestCsv(manifestFile(county))
-            val correctedList = if (county != "Alamosa") mainfestList else
-
-            // Our fresh recount of all 63 manifest CSVs 1,444,036
-            // Official ballot_card_count column, live ContestsListRound1.csv	1,444,047
-            // Alamosa: 3,464 ballots in the public Alamosa.csv download vs. 3,475 in CDOS’s own reconciliation. Every other county matches exactly.
-            // Alamosa,102,138,30,Box 1
-            // Tabulator 102, Batch 139, 11 ballots
-                // data class ManifestBatch(
-                //    val countyName: String,
-                //    val tabulatorNum: Int,
-                //    val batchId: String,
-                //    val nballotCards: Int,
-                //    val location: String,
-                //)
-                mainfestList + listOf(ManifestBatch(county, 102, "139", 11, "Box 1"))
-
-            CountyManifest(county, correctedList)
+            val countyInput = corlaCountyInput(county)!!
+            val manifestEntries = countyInput.readManifestEntries()
+            CountyManifest(county, manifestEntries.manifestBatches)
         }
         StateManifest(countyManifests)
     }
@@ -77,6 +61,10 @@ open class Statewide2026Primary(val ac:String?=auditcenter): StatewideInput() {
         return when (countyName) {
             "Boulder" -> Boulder26PInput()
             "La Plata", "Morgan", "Weld" -> CountyInput2026p(countyName)
+            "Alamosa" -> CountyInputNoCvrsAmended(
+                countyName, manifestFile(countyName), year,
+                listOf(ManifestBatch(countyName, 102, "139", 11, "Box 1"))
+            )
             else -> CountyInputNoCvrs(countyName, manifestFile(countyName), year)
         }
     }

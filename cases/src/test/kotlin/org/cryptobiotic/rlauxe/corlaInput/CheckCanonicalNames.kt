@@ -111,7 +111,7 @@ class CheckCanonicalNames( val input: StatewideInput) {
         var allOk = true
 
         // same as raw input; no mods
-        input.countyTabsAllContests().filter{ !input.skipCounties(it.key) }.forEach { (countyName, contestTabs) ->
+        input.countyTabsAllContests().filter{ !input.skipCounty(it.key) }.forEach { (countyName, contestTabs) ->
             // for each contest in each county; counties have the same contest
             contestTabs.forEach { (contestName, countyTabAllContests) ->
                 val cc = input.canonicalContests()[contestName]

@@ -1,4 +1,4 @@
-package org.cryptobiotic.rlauxe.votedatabase
+package org.cryptobiotic.rlauxe.co.verify
 
 import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.co.input.Co2020G

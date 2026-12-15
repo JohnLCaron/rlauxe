@@ -95,6 +95,7 @@ class CorlaStateElections {
         )
     }
 
+    // create from scratch: 16-32 min on HP
     @Test
     fun create2020() {
         val stateInput = Co2020G()

@@ -9,12 +9,12 @@ class TestReadManifests {
 
     @Test
     fun testReadOneManifest() {
-        testReadManifests(Statewide2026General())
+        testReadManifests(Statewide2023Coordinated())
     }
 
     @Test
     fun testReadAllManifests() {
-        testReadManifests(Co2020G())
+        testReadManifests(Co2020G(), 62, 4114491) // Gunnison is not in the stateManifest
         testReadManifests(Statewide2022Primary())
         testReadManifests(Statewide2023Coordinated())
         testReadManifests(Statewide2024General())
@@ -29,7 +29,6 @@ class TestReadManifests {
         println("----------------------------------------")
         println(input.name())
         val sm = input.statewideManifest()
-        val smmap = sm.manifests.associateBy{ it.county }
         assertNotNull(sm)
         println("  totalCards in statewideManifest = ${sm.totalCards} ncounties = ${sm.manifests.size}")
         var count = 0
@@ -44,8 +43,8 @@ class TestReadManifests {
             }
         }
         println("ncounties = ${input.counties().size}")
-        assertEquals(input.counties().size, expectCounties ?: sm.manifests.size)
-        assertEquals(count, expectCards ?: sm.totalCards)
+        assertEquals(expectCounties?: input.counties().size, sm.manifests.size)
+        assertEquals(expectCards ?: count, sm.totalCards)
     }
 
     @Test

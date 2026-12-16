@@ -32,7 +32,7 @@ class OneAuditRatesFromPools(val pools: List<CardPoolIF>) {
         val pairs = mutableListOf<Pair<Double, Double>>()
         var totalInPools = 0
         pools.filter { it.hasContest(contestUA.id) }.forEach { pool ->
-            val poolAvg = oaCassorter.poolAverages.assortAverage[pool.poolId]
+            val poolAvg = oaCassorter.poolAverages.assortAverage[pool.id()]
             if (poolAvg != null) {
                 val taus = TausOA(oaCassorter.assorter.upperBound(), poolAvg)
                 val tab = pool.contestTab(contestUA.id)!!

@@ -18,15 +18,15 @@ import kotlin.test.Test
 class CorlaMarginalPlot {
     val name = "Corla2020Marginal"
     val corlaNmvrs = 8162
-    val corlaSuccess = 335
+    val corlaSuccess = 353
     val risk = .04
 
     @Test
     fun makeCorlaMarginal() {
-        val dirName = "$plotsDir/corla/2020"
+        val dirName = "$plotsDir/corla/2020temp"
         validateOutputDir(Path(dirName))
 
-        val topdir = "$cases/corla/2020"
+        val topdir = "$cases/corla/2020temp"
         val corla = AuditRecord.read(topdir) as AuditRecord
         val round1: AuditRound = corla.rounds.first()
         val contests =

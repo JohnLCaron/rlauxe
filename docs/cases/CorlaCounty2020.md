@@ -50,36 +50,34 @@ Contests are sorted by descending margin (larger margins are on the left), then 
 
 ### Opportunistic Auditing
 
-Style-based auditing doesnt get as much opportunistic risk reduction as uniform sampling when the number of targeted contests is small. Here is a cumulative distribution of risk limits comparing Uniform and Style-Based samples when just the Corla contests are targeted:
+Here is a cumulative distribution of risk limits comparing Uniform and Style-Based samples when just the Corla contests are targeted:
 
 <a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/Targeted.html" rel="Corla20Targeted">![Corla20Targeted](Corla20/Targeted.png)</a>
 
 * lower is better
 * There are 66 targeted contests for both, out of 520 auditable contests.
-* Corla has around 54% of contests below the risk limit of 4%, while Rlauxe has 34%.
+* Corla has around 54% of contests below the risk limit of 4%, while Rlauxe has 34% (238 contests, 172 more than targeted)
 
-However once the number of targeted contests becomes larger, rlauxe does almost as well as Corla. Here, Rlauxe targets both Corla contests and "important" contest, for a total of 233 contests:
+Here, Rlauxe targets both Corla contests and "important" contest, for a total of 233 contests:
 
 <a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/TargetImportant.html" rel="TargetImportant">![TargetImportant](Corla20/TargetImportant.png)</a>
 
-* Rlauxe uses 6218 samples vs 8162 samples for Corla.
-* Both Rlauxe and Corla now have around 52% of the contests (355 contests, about 122 more than targeted) below the risk threshold.
+* Rlauxe uses 6402 samples vs 8162 samples for Corla.
+* Both Rlauxe and Corla now have around 54% of the contests (358 contests, about 128 more than targeted) below the risk threshold.
 
-If you want to maximize the number of contests that are below the risk limit, then just choose the first N contests with the highest margins, until the number of samples needed is comparable to what Corla uses:
+If you want to maximize the number of contests that are below the risk limit, then choose the first N contests with the highest margins, until the number of samples needed is comparable to what Corla uses:
 
 <a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/MatchSamples.html" rel="MatchSamples">![MatchSamples](Corla20/MatchSamples.png)</a>
 
-* Rlauxe now has around 72% of the contests (479 contests) below risk, all targeted.
+* Rlauxe now has around 72% of the contests (483 contests) below risk, all targeted.
 
-For completeness, here's the first round of targeting all contests:
+Here, Rlauxe targets all 523 contests, and succeeds on all of them with 17647 samples:
 
 <a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/All.html" rel="All">![All](Corla20/All.png)</a>
 
-* Rlauxe now has around 77% of the contests (515 contests) below risk, all targeted. 
+Style based sampling doesnt get as much opportunistic risk reduction with a small number of target contests. At higher values there is opportunistic risk reduction comparable to Corla at the same number of samples. At high levels of targeted contests, there are few contests available to "come aong for the ride". 
 
-Style based sampling doesnt have much opportunistic risk reduction with a small number of target contests, or when most targets are targeted. In the middle there is opportunistic risk reduction comparable to Corla at the same number of samples, no doubt highly dependent on each election's ballot layouts.
-
-The advantage of style based sampling is that you choose exactly which contests to target. If the sample sizes are too large, you have the option of relaxing the risk limit on a contest-by-contest basis. Choosing contests by their margin is really a wrong way to do it. Measuring success with risk distributions like the first three shown here will miss the close contests. Better to see what it will cost and decide if you are willing to pay it. The first "Incremental Costs" plot above summarizes this point.
+The advantage of style based sampling is that you choose exactly which contests to target. If the sample sizes are too large, you have the option of relaxing the risk limit on a contest-by-contest basis. Measuring success with risk distributions like those shown here will miss the close contests. Better to see what it will cost and decide if you are willing to pay it. The first "Incremental Costs" plot above summarizes this point.
 
 ### Other Colorado Elections
 

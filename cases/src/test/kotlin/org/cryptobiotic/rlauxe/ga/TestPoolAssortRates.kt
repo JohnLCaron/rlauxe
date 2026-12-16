@@ -53,11 +53,11 @@ class TestPoolAssortRates {
         assertPairs.forEach { (contest, assert) ->
             val oaAssorter = assert.cassorter as OneAuditClcaAssorter
 
-            val assortAverages = mutableMapOf<Int, Double>() // poolId -> average assort value
+            val assortAverages = mutableMapOf<Pair<String, Int>, Double>() // poolId -> average assort value
             pools.forEach { cardPool ->
                 val tab = cardPool.contestTab(contest.id)!! // Irv not done here
                 val poolMargin = assert.assorter.calcMarginFromRegVotes(tab.votes, cardPool.ncards())
-                assortAverages[cardPool.poolId] = margin2mean(poolMargin)
+                assortAverages[cardPool.id()] = margin2mean(poolMargin)
             }
 
             val calcOaAssorter =
@@ -90,7 +90,7 @@ class TestPoolAssortRates {
                 val poolMean = margin2mean(poolMargin)
                 println("contest ${contest.id} ${pool.poolId}: poolMargin $poolMargin poolMean=$poolMean")
 
-                val assortAverages = mapOf(pool.poolId to poolMean) // only one pool
+                val assortAverages = mapOf(pool.id() to poolMean) // only one pool
                 val calcOaAssorter = OneAuditClcaAssorter(assert.info, assert.assorter, poolAverages = AssortAvgsInPools(assortAverages))
 
                 val rates = OneAuditRatesFromPools(listOf(pool))

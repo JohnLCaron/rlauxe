@@ -47,7 +47,7 @@ fun setPoolAssorterAverages(
     oaContests.forEach { oaContest ->
         val contestId = oaContest.id
         val clcaAssertions = oaContest.assertions.map { assertion ->
-            val assortAverages = mutableMapOf<Int, Double>() // poolId -> average assort value
+            val assortAverages = mutableMapOf<Pair<String, Int>, Double>() // poolId -> average assort value
             pools.forEach { cardPool ->
                 if (cardPool.hasContest(contestId)) {
                     val tab = cardPool.contestTab(oaContest.id)!!
@@ -60,7 +60,7 @@ fun setPoolAssorterAverages(
                         } else {
                             assertion.assorter.calcMarginFromRegVotes(tab.votes, cardPool.ncards())
                         }
-                        assortAverages[cardPool.poolId] = margin2mean(poolMargin)
+                        assortAverages[cardPool.id()] = margin2mean(poolMargin)
                     }
                 }
             }

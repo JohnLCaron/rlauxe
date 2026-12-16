@@ -424,7 +424,7 @@ fun verifyOAassortAvg(
                         val assortAvg = avg.getOrPut(passorter.hashcodeDesc()) { AssortAvg() }
                         if (card.hasContest(contestUA.id)) { // TODO this is not diluted ??
                             val assortVal = if (card.poolId() != null)
-                                oaCassorter.poolAverages.assortAverage[card.poolId()!!.second]!!
+                                oaCassorter.poolAverages.assortAverage[card.poolId()!!]!!
                             else
                                 passorter.assort(card, usePhantoms = false) // TODO what about missing ??
                             assortAvg.totalAssort += assortVal
@@ -503,7 +503,7 @@ fun verifyOApools(
 
             // the pools
             cardPools.forEach { pool ->
-                val poolAvg = cassorter.poolAverages.assortAverage[pool.poolId]
+                val poolAvg = cassorter.poolAverages.assortAverage[pool.id()!!]
                 if (poolAvg != null) {
                     assortAvg.totalAssort += poolAvg * pool.ncards()
                     assortAvg.ncards += pool.ncards()

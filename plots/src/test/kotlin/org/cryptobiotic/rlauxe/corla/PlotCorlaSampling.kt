@@ -15,26 +15,123 @@ import kotlin.io.path.Path
 import kotlin.test.Test
 import kotlin.test.assertNotNull
 
+// All
+// Contest preAuditStatus 663 contests
+//  529 == InProgress
+//  93 == NoLosers
+//  7 == MinMargin
+//  34 == MinSize
+//
+//Contest Round 1 audited  569 contests
+//     6 == MinMargin
+//    34 == MinSize
+//     6 == MaxSamplePct
+//    20 == LimitReached
+//   503 == Success
+//Contest Round 2 audited  20 contests
+//    20 == Success
+//AuditRounds summary
+//  number of new Mvrs in round 1 = 16243
+//  extraBallots = 146
+//  number of new Mvrs in round 2 = 1404
+//  extraBallots = 143
+//  total extraBallotsUsed = 289
+//  total Mvrs = 17647
+//
+//    total contests = 663
+//auditable contests = 569
+// included contests = 523
+//  success contests = 523
+
+// SamplesMatch
+// Contest Round 1 audited  529 contests
+//     6 == MaxSamplePct
+//    55 == LimitReached
+//   468 == Success
+//
+//Contest Round 2 audited  55 contests
+//    40 == LimitReached
+//    15 == Success
+//
+//AuditRounds summary
+//  number of new Mvrs in round 1 = 8114
+//  extraBallots = 79
+//  number of new Mvrs in round 2 = 491
+//  extraBallots = 84
+//  total extraBallotsUsed = 163
+//  total Mvrs = 8605
+//
+//    total contests = 663
+//auditable contests = 529
+// included contests = 0
+//  success contests = 483
+
+// TargetsPlusImportant
+// Contest Round 1 audited  529 contests
+//     6 == MaxSamplePct
+//   172 == LimitReached
+//   351 == Success
+//
+//Contest Round 2 audited  172 contests
+//   165 == LimitReached
+//     7 == Success
+//
+//AuditRounds summary
+//  number of new Mvrs in round 1 = 6235
+//  extraBallots = 180
+//  number of new Mvrs in round 2 = 167
+//  extraBallots = 89
+//  total extraBallotsUsed = 269
+//  total Mvrs = 6402
+//
+//    total contests = 663
+//auditable contests = 529
+// included contests = 0
+//  success contests = 358
+
+// Targeted Only
+// Contest Round 1 audited  529 contests
+//     6 == MaxSamplePct
+//   289 == LimitReached
+//   234 == Success
+//
+//Contest Round 2 audited  289 contests
+//   285 == LimitReached
+//     4 == Success
+//
+//AuditRounds summary
+//  number of new Mvrs in round 1 = 4360
+//  extraBallots = 134
+//  number of new Mvrs in round 2 = 129
+//  extraBallots = 69
+//  total extraBallotsUsed = 203
+//  total Mvrs = 4489
+//
+//    total contests = 663
+//auditable contests = 529
+// included contests = 0
+//  success contests = 238
+
 class CompareCorlaSampling {
     val election = "Co2020"
     val name = listOf("Targeted", "TargetImportant", "MatchSamples", "All")
-    val rlauxeNmvrs = listOf(4279, 6218, 8185, 15931)
-    val rlauxeTarget = listOf(66, 233, 488, 525)
-    val rlauxeSuccess = listOf(229, 355, 479, 515)
-    val useIndex=3
+    val rlauxeNmvrs = listOf(4489, 6402, 8605, 17647)
+    val rlauxeTarget = listOf(66, 233, 483, 523)
+    val rlauxeSuccess = listOf(238, 358, 483, 0)
+    val useIndex=0
 
     val corlaNmvrs = 8162
     val corlaTarget = 66
-    val corlaSuccess = 326
+    val corlaSuccess = 353
     val risk = .04
 
     @Test
     fun corlaAttainedRisk() {
-        val dirName = "$plotsDir/corla/2020"
+        val dirName = "$plotsDir/corla/2020temp"
         validateOutputDir(Path(dirName))
 
-        val consistentData = calcRlauxeRisk("$cases/corla/2020", "style")
-        val uniformData = calcCorlaRisk("$cases/corla/2020", "corla")
+        val consistentData = calcRlauxeRisk("$cases/corla/2020temp", "style")
+        val uniformData = calcCorlaRisk("$cases/corla/2020temp", "corla")
         val uniformMap = uniformData.associateBy { it.contestId }
 
         val plotData = mutableListOf<PlotData>()

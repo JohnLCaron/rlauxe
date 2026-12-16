@@ -9,7 +9,6 @@ import org.cryptobiotic.rlauxe.util.roundUp
 import kotlin.collections.component1
 import kotlin.collections.component2
 
-import kotlin.collections.get
 import kotlin.math.ln
 
 /** See OneAudit Section 2.3.
@@ -91,7 +90,7 @@ null mean is 1/2 once again, which reproduces the original assorter, A:
 
 // for a specific assorter, all the averages in each pool
 data class AssortAvgsInPools (
-    val assortAverage: Map<Int, Double>, // poolId -> average assort value
+    val assortAverage: Map<Pair<String, Int>, Double>, // poolId -> average assort value
 )
 
 class OneAuditClcaAssorter(
@@ -106,7 +105,7 @@ class OneAuditClcaAssorter(
     // TODO may be very large, may not want to serialize to Json, perhaps rehydrate from cardPool.csv ?
     var oaAssortRates = OneAuditAssortValueRates(emptyMap(), 0)
 
-    fun poolAverage(poolId: Int?) = poolAverages.assortAverage[poolId]
+    fun poolAverage(poolId: Pair<String, Int>) = poolAverages.assortAverage[poolId]
 
     // B(bi, ci)
     override fun bassort(mvr: CvrIF, cvr: CvrIF): Double {
@@ -116,7 +115,7 @@ class OneAuditClcaAssorter(
         }
 
         // TODO add verifier of poolAvg existence
-        val poolAverage = poolAverage(cvr.poolId()!!.second)
+        val poolAverage = poolAverage(cvr.poolId()!!)
         if (poolAverage == null) {
             logger.error{"OneAuditClcaAssorter couldnt find pool Avg for pool ${cvr.poolId()}"}
             return 0.0
@@ -208,7 +207,7 @@ class OneAuditClcaAssorter(
     }
 
     // for Viewer: loser, other, winner
-    fun assortValuesForPool(poolId: Int): String {
+    fun assortValuesForPool(poolId: Pair<String, Int>): String {
         val poolAvg = poolAverages.assortAverage[poolId]
         if (poolAvg == null) return "pool $poolId not found"
 

@@ -106,7 +106,7 @@ class CorlaStateElections {
             roundConfig = corlaRoundSettings(stateInput.year),
             variant = ElectionVariantEnum.OnePool,
             startFirstRound = true,
-            alreadyMadeCounties = true,
+            alreadyMadeCounties = false,
         )
     }
 
@@ -117,7 +117,7 @@ class CorlaStateElections {
         StartAuditFirstRoundCli.main(
             arrayOf(
                 "-in", topdir,
-                "--onlyTask", "472-test",
+                // "--onlyTask", "472-test",
             )
         )
     }

@@ -420,7 +420,7 @@ class ContestClcaTrial(val run: Int,
             print("$countUsed, ${dfn(assortValue, 8)}, ${dfn(bet, 8)}")
             print(", ${dfn(oaTerm, 8)}")
             print(", ${dfn(payoff, 8)}, ${dfn(testStatistic, 8)}, ${sfn(card.location(), locWidth)}, ${mvrVotes}")
-            if (card.poolId() != null) print(", pool=${card.poolId()}, poolAvg=${df(oaAssorter?.poolAverage(card.poolId()?.second))}")
+            if (card.poolId() != null) print(", pool=${card.poolId()}, poolAvg=${df(oaAssorter?.poolAverage(card.poolId()!!))}")
             else print(", votes=${cardVotes}")
             println()
         }

@@ -201,13 +201,28 @@ fun AssorterIFJson.import(info: ContestInfo): AssorterIF {
 
 @Serializable
 data class AssortAvgsInPoolsJson(
-    val assortAverage: Map<Int, Double>,
+    val assortAverage: List<Pair<PoolIdJson, Double>>
+)
+
+@Serializable
+data class PoolIdJson(
+    val county: String,
+    val poolId: Int,
 )
 
 fun AssortAvgsInPools.publishJson() = AssortAvgsInPoolsJson(
-    assortAverage,
+    assortAverage.map {
+        val poolIdJson = PoolIdJson(it.key.first, it.key.second)
+        Pair(poolIdJson, it.value)
+    }
 )
 
-fun AssortAvgsInPoolsJson.import() = AssortAvgsInPools(
-    assortAverage,
-)
+//     val assortAverage: Map<Pair<String, Int>, Double>, // poolId -> average assort value
+fun AssortAvgsInPoolsJson.import(): AssortAvgsInPools {
+    val pairs = assortAverage.map { it: Pair<PoolIdJson, Double> ->
+        val poolId = Pair(it.first.county, it.first.poolId)
+        Pair(poolId, it.second)
+    }
+    return AssortAvgsInPools(pairs.toMap())
+}
+

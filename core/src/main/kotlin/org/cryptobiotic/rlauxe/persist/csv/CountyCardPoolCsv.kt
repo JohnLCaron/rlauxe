@@ -21,7 +21,7 @@ private val logger = KotlinLogging.logger("CountyCardPoolCsv")
 val CountyCardPoolHeader = "countyPoolId, countyName, totalCards, cardStyles, contestId, voteForN, cands, ncards, novote, undervotes, overvotes, nphantoms, isIrv, votes:count ... \n"
 
 fun writeCountyCardPoolCsv(pool: CountyPools) = buildString {
-    val styleIds = pool.styles.map{ it.id() }.joinToString(" ")
+    val styleIds = pool.styles.map{ it.id().second }.joinToString(" ")
     append("${pool.countyPoolId}, ${pool.countyName}, ${pool.cardCount}, $styleIds, ")
     pool.contestTabs.values.forEachIndexed { index, contestTab ->
         if (index > 0) { append("${pool.countyPoolId},,,, ") }
@@ -47,12 +47,12 @@ fun readCountyCardPoolCsv(line: String): CountyPoolBuilder {
 
     var idx = 0
     val poolId = ttokens[idx++].toInt()
-    val poolName = ttokens[idx++]
+    val countyName = ttokens[idx++]
     val totalCards = ttokens[idx++].toInt()
     val cardStyles = ttokens[idx++]
 
     try {
-        return CountyPoolBuilder(poolName, poolId, totalCards, cardStyles)
+        return CountyPoolBuilder(countyName, poolId, totalCards, cardStyles)
     } catch (e:Throwable) {
         println("whu")
         throw e
@@ -105,7 +105,7 @@ fun readCountyPoolsCsvFile(filename: String, styles: List<StyleIF>): List<County
 }
 
 class CountyPoolBuilder(
-    val poolName: String,
+    val countyName: String,
     val poolId: Int,
     val totalCards: Int,
     val cardStyless: String
@@ -121,11 +121,10 @@ class CountyPoolBuilder(
     //    // val cardStylesCount: List<Int>, // or CardStyleWithNCards ??
     //)
 
-    fun build(styleMap: Map<Int, StyleIF>): CountyPools {
-        val cardStyleIds =
-            if (cardStyless.isEmpty()) emptyList() else cardStyless.split(" ").map { it.trim().toInt() }
-        val cardStyles = cardStyleIds.map { styleMap[it]!! }
-        return CountyPools(poolName, poolId, contestTabs, totalCards, cardStyles, )
+    fun build(styleMap: Map<Pair<String, Int>, StyleIF>): CountyPools {
+        val cardStyleIds = if (cardStyless.isEmpty()) emptyList() else cardStyless.split(" ").map { it.trim().toInt() }
+        val cardStyles = cardStyleIds.map { styleMap[Pair(countyName, it)]!! }
+        return CountyPools(countyName, poolId, contestTabs, totalCards, cardStyles, )
     }
 }
 

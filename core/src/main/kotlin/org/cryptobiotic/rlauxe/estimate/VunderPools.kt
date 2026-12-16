@@ -12,14 +12,15 @@ import kotlin.collections.get
 
 // for all pools, multiple contests
 class VunderPools(pools: List<CardPool>) {
-    val vunderPools: Map<Int, VunderPool>  // poolId -> VunderPool
+    // val vunderPools: Map<Int, VunderPool>  // poolId -> VunderPool
+    val vunderPools: Map<Pair<String, Int>, VunderPool> // = pools.associate{ it.id() to it }
 
     init {
         vunderPools = pools.map { pool ->
             val vunders = pool.possibleContests().associate { contestId ->
                 Pair( contestId, pool.votesAndUndervotes(contestId))
             }
-            VunderPool(vunders, pool.poolName, pool.poolId, pool.hasExactContests)
+            VunderPool(vunders, pool.id(), pool.hasExactContests)
         }.associateBy { it.poolId }
     }
 
@@ -34,13 +35,13 @@ class VunderPools(pools: List<CardPool>) {
 // vunders: Contest id -> Vunder
 // set Vunder.missing to 0 for hasExactContests=true
 // create it for each use or reset something
-class VunderPool(val vunders: Map<Int, Vunder>, val poolName: String, val poolId: Int, val hasExactContests: Boolean) {
+class VunderPool(val vunders: Map<Int, Vunder>, val poolId: Pair<String, Int>, val hasExactContests: Boolean) {
     var vunderPickers = vunders.mapValues { VunderPicker(it.value) } // Contest id -> VunderPicker
 
     // pass in a card from the manifest, and generate an Mvr from it with votes constrained by the contest tabs in Vunder
     // used in Estimation
     fun simulatePooledCard(card: AuditableCard): AuditableCard {
-        require (poolName == "all" || card.poolId() == poolId) // TODO
+        require (card.poolId() == poolId)
         val cardb = AuditableCardBuilder.fromCard(card)
 
         card.possibleContests().forEach { contestId ->
@@ -104,9 +105,9 @@ class VunderPool(val vunders: Map<Int, Vunder>, val poolName: String, val poolId
     }
 
     companion object {
-        fun fromContests(contests:List<ContestWithAssertions>, poolId: Int): VunderPool {
+        fun fromContests(contests:List<ContestWithAssertions>, poolId: Pair<String, Int>): VunderPool {
             val vunders = contests.associate { it.id to Vunder.fromContest(it, poolId) }
-            return VunderPool(vunders, "all", poolId, true)
+            return VunderPool(vunders, poolId, true)
         }
     }
 }
@@ -155,7 +156,7 @@ fun makeCvrsForOnePoolSame(vunders: Map<Int, Vunder>, poolName: String, poolId: 
 //)
 
 
-
+// TODO remove
 // for viewer: ContestPoolsTable.showSimulatedCards.
 fun makeCvrsForVunderPool(pool: CardPool, vunderpool: VunderPool): List<Cvr> {
     vunderpool.reset()
@@ -163,7 +164,7 @@ fun makeCvrsForVunderPool(pool: CardPool, vunderpool: VunderPool): List<Cvr> {
     var count = 1
     while (!vunderpool.done()) {
         val cvrId = "${pool.name()}-${count}"
-        val cvb2 = CvrBuilder2(cvrId, phantom = false, poolId = pool.poolId)
+        val cvb2 = CvrBuilder2(cvrId, phantom = false, poolId = pool.id())
         vunderpool.simulatePooledCvr(cvb2)
         rcvrs.add(cvb2.build())
         count++

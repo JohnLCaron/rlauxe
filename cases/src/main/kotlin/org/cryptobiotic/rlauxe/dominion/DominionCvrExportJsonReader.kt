@@ -22,6 +22,7 @@ import java.nio.file.Path
 import java.nio.file.StandardOpenOption
 
 const val cvrExportCsvFile = "cvrExport.csv"
+const val COUNTY = "sf"
 
 // this reads CvrExport_xxxxx.json files exported by Dominion.
 // we are getting these files from san francisco (SF2024).
@@ -78,12 +79,12 @@ data class CvrExport(
         val poolId = if (pools == null || group != 1) null else pools[ poolKey() ]  // TODO not general
         // TODO if you want to delete the votes, add an adapter
         val useVotes = if (poolId == null || showPoolVotes) votes else null
-        return AuditableCard.fromVotes(id, "county", "", index, prn, phantom, styleId=ballotStyleId, poolId=poolId, votes=useVotes)
+        return AuditableCard.fromVotes(id, COUNTY, "", index, prn, phantom, styleId=ballotStyleId, poolId=poolId, votes=useVotes)
     }
 
     fun toCvr(pools: Map<String, Int>? = null , convertId: String) : Cvr {
         val poolId = if (pools == null || group != 1) null else pools[ poolKey() ] // TODO not general
-        return Cvr(convertId, votes, phantom=false, poolId)
+        return Cvr(convertId, votes, phantom=false, if (poolId==null) null else Pair(COUNTY, poolId))
     }
 
     override fun equals(other: Any?): Boolean {

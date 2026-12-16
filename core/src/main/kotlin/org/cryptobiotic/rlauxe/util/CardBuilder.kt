@@ -26,7 +26,7 @@ class AuditableCardBuilder(
             this(id, county, location, index, 0L, false, styleId, poolId, null)
 
     constructor(id: String, county: String, location: String, poolId: Int?, style: StyleIF):
-            this(id, county, location, 0, 0L, false, style.id(), poolId, null, style=style)
+            this(id, county, location, 0, 0L, false, style.id().second, poolId, null, style=style)
 
     //              id = manifestEntry.imprintedId(),
     //                location = manifestEntry.location(),
@@ -63,7 +63,7 @@ class AuditableCardBuilder(
             card.prn(),
             card.phantom(),
             card.styleId,
-            card.poolId(),
+            card.poolId,
             card.votes(),
             style=card.style,  // dont use style()
         )

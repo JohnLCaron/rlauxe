@@ -13,9 +13,9 @@ import kotlin.collections.forEach
  * batch.hasExactContests = true if all cards in the batch have a single known CardStyle = "we know exactly what contests are on each card".
  */
 interface StyleIF {
-    fun county(): String
+    // fun county(): String
     fun name(): String
-    fun id(): Int
+    fun id(): Pair<String, Int> // county, id
     fun possibleContests(): IntArray // the set of contests that might be on any card in the batch
     fun hasExactContests(): Boolean // aka hasStyle: if all cards have exactly the contests in possibleContests()
     fun hasContest(contestId: Int): Boolean // "is in possibleContests()"
@@ -51,9 +51,9 @@ data class CardStyle(
         return this
     }
 
-    override fun county() = county
+    // override fun county() = county
     override fun name() = name
-    override fun id() = id
+    override fun id() = Pair(county, id)
     override fun hasExactContests() = hasExactContests
     override fun hasContest(contestId: Int) = bitset.get(contestId) // optimize bottleneck
     override fun possibleContests() = possibleContests
@@ -98,7 +98,7 @@ data class CardStyle(
         // val unknown = CardStyle("unknown", -1, intArrayOf(), true) // kludge
 
         //  assumes cvrsContainUndervotes, use regular batch if not.
-        val fromCvrStyle = CardStyle("", fromCvr, -1, intArrayOf(), true)
+        val fromCvrStyle = CardStyle("", fromCvr, -1, intArrayOf(), true) // TODO get rid of
         val phantomStyle = CardStyle("", phantoms, -2, intArrayOf(), true)
 
         // card must contain votes if fromCvrStyle or phantomStyle

@@ -54,7 +54,7 @@ class TestAuditableCard {
             card2.toString())
 
         assertEquals("""AuditableCard(id='99', county='', index=0, prn=0, styleId=678, phantom=true, votes=null)""",
-            AuditableCard.empty("99", true, styleId=678).toString())
+            AuditableCard.empty("99", true, styleId=Pair("", 678)).toString())
     }
 
     @Test
@@ -72,7 +72,7 @@ class TestAuditableCard {
 }
 
 fun makeCvr(id: Int, ncontests: Int, ncandidates: Int, poolId:Int?=null): Cvr {
-    val cvrb = CvrBuilder2(id.toString(),  false, poolId=poolId)
+    val cvrb = CvrBuilder2(id.toString(),  false, poolId=if (poolId == null) null else Pair(COUNTY, poolId))
     repeat(ncontests) {
         val contestId = Random.nextInt(ncontests)
         val votesForN = Random.nextInt(ncandidates)

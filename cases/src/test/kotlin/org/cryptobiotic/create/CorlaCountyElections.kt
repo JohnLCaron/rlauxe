@@ -23,10 +23,10 @@ class CorlaCountyElections {
 
     @Test
     fun createOne() {
-        val top2020dir2 = "$cases/corla/2020"
-        val countydir2 = "$top2020dir2/county/Jackson"
+        val top2020dir2 = "$cases/corla/2020temp"
+        val countydir2 = "$top2020dir2/county/Baca"
         val stateInput = Co2020G()
-        val countyInput = stateInput.corlaCountyInput("Jackson")!!
+        val countyInput = stateInput.corlaCountyInput("Baca")!!
 
         // fun createCorlaCountyElection(
         //    countyInput: CountyInput,

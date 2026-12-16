@@ -147,9 +147,9 @@ data class EstMvrStyle(
         return this
     }
 
-    override fun county() = county
+    // override fun county() = county
     override fun name() = name
-    override fun id() = id
+    override fun id() = Pair(county, id)
     override fun possibleContests() = possibleContests
     override fun hasExactContests() = hasExactContests
     override fun ncards() = ncards

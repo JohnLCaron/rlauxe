@@ -29,13 +29,12 @@ data class CardPool(
     override val poolName: String,
     override val poolId: Int,
     val hasExactContests: Boolean,    // aka single style
-    // val infos: Map<Int, ContestInfo>, // do we really need this ??
     val contestTabs: Map<Int, ContestTabulationIF>,  // contestId -> ContestTabulation
     val totalCards: Int,
 ): CardPoolIF {
-    override fun county() = county
+    // override fun county() = county
     override fun name() = poolName
-    override fun id() = poolId
+    override fun id() = Pair(county, poolId)
     override fun hasExactContests() = hasExactContests
     override fun ncards() = totalCards
 
@@ -45,7 +44,7 @@ data class CardPool(
 
     override fun votesAndUndervotes(contestId: Int): Vunder {
         val contestTab = contestTabs[contestId]!!
-        return contestTab.votesAndUndervotes(poolId, ncards(), hasExactContests)
+        return contestTab.votesAndUndervotes(id(), ncards(), hasExactContests)
     }
 
     override fun toString() = buildString {

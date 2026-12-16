@@ -140,7 +140,7 @@ fun makeContestsWithUndervotesAndPhantoms(
         contestVotes[idx] = Vunder.fromCandVotes(idx, candVotes, undervotes[idx], missing=missing, voteForN = voteForN)
     }
 
-    val cvrs = makeCvrsForOnePoolV(contestVotes, "ballot", poolId=42, hasExactContests = false)
+    val cvrs = makeCvrsForOnePoolV(contestVotes, Pair("ballot", 42), hasExactContests = false)
 
     // make the infos
     val tabVotes: Map<Int, Map<Int, Int>> = tabulateVotesFromCvrs(cvrs.iterator())

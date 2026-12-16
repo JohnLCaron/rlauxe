@@ -33,7 +33,7 @@ class ShowIrvContests {
         }
 
         val cvrCsv = "$topDir/$cvrExportCsvFile"
-        val cardIter = CvrExportToCardAdapter(cvrExportCsvIterator(cvrCsv), null, null, false)
+        val cardIter = CvrExportToCardAdapter(cvrExportCsvIterator(cvrCsv), null, emptyMap(), false)
         var count = 0
         while (cardIter.hasNext()) {
             irvCounters.forEach { it.addCvr(cardIter.next())}

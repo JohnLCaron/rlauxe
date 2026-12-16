@@ -47,21 +47,21 @@ class TestOneAuditFuzzers {
         assertFalse(cardPool.hasContest(42))
         assertEquals(2, cardPool.possibleContests().size) // when extraPct > 0
 
-        val countPoolCards = cards.count { it.poolId() == cardPool.poolId }
+        val countPoolCards = cards.count { it.poolId() == cardPool.id() }
         assertEquals(countPoolCards, cardPool.ncards())
 
         val vunderFuzz = VunderPoolsFuzzer(pools, infos, fuzzPct, cards)
         val oaFuzzedPairs: List<Pair<AuditableCard, AuditableCard>> = vunderFuzz.mvrCvrPairs
         assertEquals(cards.size, oaFuzzedPairs.size)
 
-        val countPoolCards2 = oaFuzzedPairs.count { it.second.poolId() == cardPool.poolId }
+        val countPoolCards2 = oaFuzzedPairs.count { it.second.poolId() == cardPool.id() }
         assertEquals(countPoolCards, countPoolCards2)
 
         val fuzzedMvrs = oaFuzzedPairs.map { it.first }
         val fuzzedMvrTab = tabulateCards(fuzzedMvrs.iterator(), infos)
         println("fuzzedMvrTab= ${fuzzedMvrTab[info.id]}")
 
-        val countPoolCards3 = fuzzedMvrs.count { it.poolId() == cardPool.poolId }
+        val countPoolCards3 = fuzzedMvrs.count { it.poolId() == cardPool.id() }
         assertEquals(countPoolCards, countPoolCards3)
 
         val fuzzedPool = calcOneAuditPoolsFromMvrs(

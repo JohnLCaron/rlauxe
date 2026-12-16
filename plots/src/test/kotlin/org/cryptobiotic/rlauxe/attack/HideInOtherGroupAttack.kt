@@ -240,7 +240,7 @@ class CardsWithStylesAttack(
         val votes = if (hasCvr) org.votes() else null
 
         return AuditableCard.fromVotes(org.id(), COUNTY, org.location(), cardIndex++, 0, phantom=org.phantom(),
-            poolId=org.poolId(),
+            poolId=org.poolId()!!.second,
             votes=votes,
             styleId=org.styleId,
         ).setStyle(org.style()!!)

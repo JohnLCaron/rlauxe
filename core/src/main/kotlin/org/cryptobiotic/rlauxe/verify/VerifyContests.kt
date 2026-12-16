@@ -12,7 +12,6 @@ import org.cryptobiotic.rlauxe.irv.RaireAssorter
 import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.util.CloseableIterator
 import org.cryptobiotic.rlauxe.util.ContestTabulation
-import org.cryptobiotic.rlauxe.util.Prng
 import org.cryptobiotic.rlauxe.util.doubleIsClose
 import org.cryptobiotic.rlauxe.util.margin2mean
 import org.cryptobiotic.rlauxe.util.mean2margin
@@ -425,7 +424,7 @@ fun verifyOAassortAvg(
                         val assortAvg = avg.getOrPut(passorter.hashcodeDesc()) { AssortAvg() }
                         if (card.hasContest(contestUA.id)) { // TODO this is not diluted ??
                             val assortVal = if (card.poolId() != null)
-                                oaCassorter.poolAverages.assortAverage[card.poolId()]!!
+                                oaCassorter.poolAverages.assortAverage[card.poolId()!!.second]!!
                             else
                                 passorter.assort(card, usePhantoms = false) // TODO what about missing ??
                             assortAvg.totalAssort += assortVal

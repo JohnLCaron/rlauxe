@@ -27,9 +27,9 @@ data class BallotStyle(
     init {
         cardStyles.forEach { cs -> cs.possibleContests.forEach { contests.add(it) } }
     }
-    override fun county() = county
+    // override fun county() = county
     override fun name() = name
-    override fun id() = id
+    override fun id() = Pair(county, id)
     override fun hasExactContests() = hasExactContests
     override fun hasContest(contestId: Int) = contests.contains(contestId)
     override fun possibleContests() = contests.toList().sorted().toIntArray()
@@ -43,9 +43,9 @@ data class BallotPool(
     val contestTabs: Map<Int, ContestTabulation>,  // all contests
     val nballots: Int,
 ): CardPoolIF {
-    override fun county() = ballotStyle.county
+    // override fun county() = ballotStyle.county
     override fun name() = ballotStyle.name
-    override fun id() = ballotStyle.id
+    override fun id() = ballotStyle.id()
     override fun hasExactContests() = ballotStyle.hasExactContests
     override fun ncards() = nballots * ballotStyle.ncards()
 
@@ -71,7 +71,7 @@ data class BallotPool(
     override fun contestTab(contestId: Int) = contestTabs[contestId]
     override fun votesAndUndervotes(contestId: Int): Vunder {
         val contestTab = contestTabs[contestId]!!
-        return contestTab.votesAndUndervotes(poolId, ncards(), hasExactContests())
+        return contestTab.votesAndUndervotes(id(), ncards(), hasExactContests())
     }
 
     // one for each CardPool
@@ -83,7 +83,7 @@ data class BallotPool(
         val vunders = cardPool.possibleContests().associate { contestId ->
             Pair( contestId, cardPool.votesAndUndervotes(contestId))
         }
-        return VunderPool(vunders, cardPool.poolName, cardPool.poolId, cardPool.hasExactContests)
+        return VunderPool(vunders, cardPool.id(), cardPool.hasExactContests)
     }
 }
 

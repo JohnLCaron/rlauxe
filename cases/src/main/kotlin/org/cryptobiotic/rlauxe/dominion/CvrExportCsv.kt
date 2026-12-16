@@ -1,8 +1,8 @@
 package org.cryptobiotic.rlauxe.dominion
 
 import org.cryptobiotic.rlauxe.audit.AuditableCard
-import org.cryptobiotic.rlauxe.audit.CardStyle
 import org.cryptobiotic.rlauxe.audit.CardPoolIF
+import org.cryptobiotic.rlauxe.audit.CardStyle
 import org.cryptobiotic.rlauxe.audit.StyleIF
 import org.cryptobiotic.rlauxe.util.CloseableIterator
 import org.cryptobiotic.rlauxe.util.ZipReader
@@ -105,7 +105,7 @@ fun CvrExport.toCsv() = buildString {
 class CvrExportToCardAdapter(
     val cvrExportIterator: CloseableIterator<CvrExport>,
     val oapools: List<CardPoolIF>?, // name must be the cvrExport.poolKey()
-    val styleMap: Map<Set<Int>, StyleIF>?, // use IdSet to assign styles
+    val styleMap: Map<Set<Int>, StyleIF>, // use IdSet to assign styles
     val convertPoolIds: Boolean
 ) : CloseableIterator<AuditableCard> {
 
@@ -117,7 +117,8 @@ class CvrExportToCardAdapter(
     override fun next(): AuditableCard {
         val cvrExport = cvrExportIterator.next()
         val pool = if (oapools == null || cvrExport.group != 1) null else poolMap[ cvrExport.poolKey() ]
-        val style = if (styleMap == null) null else styleMap[ cvrExport.contestIdSet() ]
+        val style: StyleIF? = styleMap[ cvrExport.contestIdSet() ]
+        val styleId = if (style == null) CardStyle.fromCvrStyle.id else style.id().second
 
         // TODO this is location. Perhaps we need to also store original id ?? So maybe output card ?
         val location = if (!convertPoolIds || pool == null) "" else {
@@ -133,7 +134,7 @@ class CvrExportToCardAdapter(
             countIndex,
             0,
             phantom = false,
-            styleId = style?.id() ?: CardStyle.fromCvrStyle.id,
+            styleId = styleId,
             votes = cvrExport.votes,
             poolId = pool?.poolId,
         )

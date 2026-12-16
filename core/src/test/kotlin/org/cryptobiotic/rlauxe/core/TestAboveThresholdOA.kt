@@ -230,7 +230,7 @@ class TestAboveThresholdOA {
                 val cardVotes = cvr.votes(wantId)?.contentToString() ?: "N/A"
                 print("$countUsed, ${dfn(assortValue, 8)}, ${dfn(bet, 8)}, ${dfn(payoff, 8)}, ${dfn(testStatistic, 8)}, " +
                         "${sfn(cvr.location(), locWidth)}, ${mvrVotes}")
-                if (cvr.poolId() != null) print(", pool=${cvr.poolId()}, poolAvg=${df(oaAssorter.poolAverage(cvr.poolId()))}")
+                if (cvr.poolId() != null) print(", pool=${cvr.poolId()}, poolAvg=${df(oaAssorter.poolAverage(cvr.poolId()!!.second))}")
                 else print(", votes=${cardVotes}")
                 println()
             }
@@ -252,7 +252,7 @@ fun makeMvrsFromPools(cardPools: List<CardPoolIF>) : List<AuditableCard> { // co
     cardPools.forEach { cardPool ->
         var poolIndex = 0
         val poolVunders = cardPool.possibleContests().map {  Pair(it, cardPool.votesAndUndervotes(it)) }.toMap()
-        val vunderPool = VunderPool(poolVunders, cardPool.poolName, cardPool.poolId, cardPool.hasExactContests())
+        val vunderPool = VunderPool(poolVunders, cardPool.id(), cardPool.hasExactContests())
         val poolCards = vunderPool.makeCardsForOneAuditPool {
             poolIndex++
             val cvrId = "${cardPool.poolName}-${poolIndex}"

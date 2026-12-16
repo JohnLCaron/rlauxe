@@ -181,7 +181,7 @@ data class MultiContestTestData(
     private fun makeCvr(cvrbs: CvrBuilders, fcontests: List<ContestTestDataBuilder>, poolId: Int?): Cvr {
         val cvrb = cvrbs.addCvr()
         fcontests.forEach { fcontest -> fcontest.addContestToCvr(cvrb) }
-        return cvrb.build(poolId)
+        return cvrb.build(if (poolId==null) null else Pair(COUNTY, poolId))
     }
 
     fun makeCardsFromContests(startCvrId : Int = 0): List<AuditableCard> {

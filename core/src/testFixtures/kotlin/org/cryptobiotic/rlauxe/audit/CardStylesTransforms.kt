@@ -36,9 +36,9 @@ fun mvrsToAuditableCardsList(
             cardIndex++,
             0,
             phantom = org.phantom,
-            styleId = styleId,
+            styleId = styleId.second,
             contestIds, contestStarts, candidates,
-            poolId = org.poolId,
+            poolId = org.poolId?.second,
         )
     }
 }
@@ -88,11 +88,11 @@ class CvrsToCardStylesIterator(
             index = cardIndex++,
             prn = 0,
             phantom=org.phantom,
-            styleId = styleId,
+            styleId = styleId.second,
             contestIds = contestIds,
             contestStarts = contestStarts,
             candidates = candidates,
-            poolId = if (type.isClca()) null else org.poolId,
+            poolId = if (type.isClca()) null else org.poolId?.second,
         )
         if (style != null) cardm.setStyle(style)
         return cardm

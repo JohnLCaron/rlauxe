@@ -130,7 +130,7 @@ class TestSimulateOneAuditRaire {
         cvrs.forEach { cvr ->
             if (cvr.hasContest(rcontestUA.id)) {
                 val assortVal = if (cvr.poolId != null)
-                    cassorter.poolAverages.assortAverage[cvr.poolId]!!
+                    cassorter.poolAverages.assortAverage[cvr.poolId!!.second]!!
                 else
                     rassorter.assort(cvr, usePhantoms = false)
                 avgWithPool.totalAssort += assortVal

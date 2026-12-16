@@ -22,7 +22,7 @@ fun writeCardCsv(card: AuditableCard) = buildString {
     if (card.id() == card.location()) append(", ") else append("${card.location()}, ")
     append("${card.index()}, ${card.prn().toString(radix=16)}, ${if(card.phantom()) "yes," else ","} ")
     append("${card.styleId}, ")
-    if (card.poolId() == null) append(", ") else append("${card.poolId()}, ")
+    if (card.poolId() == null) append(", ") else append("${card.poolId}, ")
 
     if (card.votes() != null) {
         val votes = card.votes()!!
@@ -208,9 +208,9 @@ fun readCardsAndMergeToList(filename: String, styles: List<StyleIF>): List<Audit
 }
 
 class AddStyles(val styles: List<StyleIF>): (AuditableCard) -> AuditableCard {
-    val styleMap: Map<Pair<String, Int>, StyleIF> = styles.associate{ Pair(it.county(), it.id()) to it }
+    val styleMap: Map<Pair<String, Int>, StyleIF> = styles.associate{ it.id() to it }
     override fun invoke(card: AuditableCard): AuditableCard {
-        val style = styleMap[Pair(card.county, card.styleId)]
+        val style = styleMap[card.styleId()]
         return if (style == null) card else card.setStyle(style)
     }
 }

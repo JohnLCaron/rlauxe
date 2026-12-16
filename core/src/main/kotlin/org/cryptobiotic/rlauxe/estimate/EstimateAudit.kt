@@ -216,7 +216,8 @@ class AuditTrialTask(
         val vunderPools = if (pools != null && !config.isClca) VunderPools(pools) else null
 
         // Polling without pools, generate one VunderPool based on contest totals
-        val onePool = if (vunderPools == null && config.isPolling) VunderPool.fromContests(contestsToAudit.map { it.contestUA }, 42) else null
+        val onePool = if (vunderPools == null && config.isPolling)
+            VunderPool.fromContests(contestsToAudit.map { it.contestUA }, Pair("",42)) else null // TODO
 
         // Use Batches if available
         val vunderBatches = if (onePool != null && styles != null && config.election.pollingMode?.withBatches() == true)
@@ -419,7 +420,7 @@ class ContestClcaTrial(val run: Int,
             print("$countUsed, ${dfn(assortValue, 8)}, ${dfn(bet, 8)}")
             print(", ${dfn(oaTerm, 8)}")
             print(", ${dfn(payoff, 8)}, ${dfn(testStatistic, 8)}, ${sfn(card.location(), locWidth)}, ${mvrVotes}")
-            if (card.poolId() != null) print(", pool=${card.poolId()}, poolAvg=${df(oaAssorter?.poolAverage(card.poolId()))}")
+            if (card.poolId() != null) print(", pool=${card.poolId()}, poolAvg=${df(oaAssorter?.poolAverage(card.poolId()?.second))}")
             else print(", votes=${cardVotes}")
             println()
         }

@@ -84,7 +84,7 @@ fun makeVunderCvrs(vunder: Vunder, nphantoms: Int, prefix: String, limit: Int, p
     var done = false
     while (!done && count < limit) {
         val cvrId = "${prefix}-${count + 1}"
-        val cvb2 = CvrBuilder2(cvrId, phantom = false, poolId = poolId)
+        val cvb2 = CvrBuilder2(cvrId, phantom = false, poolId = if (poolId==null) null else Pair(COUNTY, poolId))
         if (vunderPicker.isNotEmpty()) {
             // pick random candidates for the contest
             val useCandidates = vunderPicker.pickRandomCandidatesAndDecrement()

@@ -24,8 +24,8 @@ private val logger = KotlinLogging.logger("Vunder")
 // vunder = "votes and undervotes and missing votes"
 // missing votes = the cards in the population that dont contain the contest
 // voteCounts: Pair(candsVoteFor, count); candsVoteFor is immutable
-// poolId is apparently for debugging.
-data class Vunder(val contestId: Int, val poolId: Int?, val voteCounts: List<Pair<IntArray, Int>>, val undervotes: Int, val missing: Int, val voteForN: Int) {
+// poolId is apparently for debugging?
+data class Vunder(val contestId: Int, val poolId: Pair<String, Int>?, val voteCounts: List<Pair<IntArray, Int>>, val undervotes: Int, val missing: Int, val voteForN: Int) {
     val nvotes = voteCounts.sumOf { it.second } // candVotes.values.sum()
     val ncards = missing + (undervotes + nvotes) / voteForN
 
@@ -61,16 +61,16 @@ data class Vunder(val contestId: Int, val poolId: Int?, val voteCounts: List<Pai
         fun fromNpop(contestId: Int, undervotes: Int, npop: Int, candVotes: Map<Int, Int>, voteForN: Int): Vunder {
             val missing = npop - (undervotes + candVotes.values.sum()) / voteForN
             val voteCounts = candVotes.map { Pair(intArrayOf(it.key), it.value) }
-            return Vunder(contestId, -1, voteCounts, undervotes, missing, voteForN)
+            return Vunder(contestId, null, voteCounts, undervotes, missing, voteForN)
         }
 
         // data class Vunder(val contestId: Int, val candVotes: Map<Int, Int>, val undervotes: Int, val missing: Int, val voteForN: Int) {
         fun fromCandVotes(contestId: Int, candVotes: Map<Int, Int>, undervotes: Int, missing: Int, voteForN: Int): Vunder {
             val voteCounts = candVotes.map { Pair(intArrayOf(it.key), it.value) }
-            return Vunder(contestId, -1, voteCounts, undervotes, missing, voteForN)
+            return Vunder(contestId, null, voteCounts, undervotes, missing, voteForN)
         }
 
-        fun fromContest(contestUA: ContestWithAssertions, poolId: Int): Vunder {
+        fun fromContest(contestUA: ContestWithAssertions, poolId: Pair<String, Int>): Vunder {
             val contest = contestUA.contest as Contest
             val sumVotes = contest.votes.map{ it.value }.sum()
             val voteCounts = contest.votes.map { Pair(intArrayOf(it.key), it.value) }
@@ -226,15 +226,16 @@ class VunderPicker(val vunder: Vunder) {
     }
 }
 
+// TODO use makeCardsForOnePoolV
 // multiple contests, one pool
 // set Vunder.missing to 0 when hasExactContests=true
-fun makeCvrsForOnePoolV(vunders: Map<Int, Vunder>, poolName: String, poolId: Int?, hasExactContests: Boolean): List<Cvr> {
-    val vunderpool = VunderPool(vunders, poolName, poolId ?: -1, hasExactContests)
+fun makeCvrsForOnePoolV(vunders: Map<Int, Vunder>, poolId: Pair<String, Int>, hasExactContests: Boolean): List<Cvr> {
+    val vunderpool = VunderPool(vunders, poolId, hasExactContests)
 
     val rcvrs = mutableListOf<Cvr>()
     var count = 1
     while (!vunderpool.done()) {
-        val cvrId = "${poolName}.index-${count}"
+        val cvrId = "${poolId.second}.index-${count}"
         val cvb2 = CvrBuilder2(cvrId, phantom = false, poolId = poolId)
         vunderpool.simulatePooledCvr(cvb2)
         rcvrs.add(cvb2.build())
@@ -246,7 +247,7 @@ fun makeCvrsForOnePoolV(vunders: Map<Int, Vunder>, poolName: String, poolId: Int
 }
 
 fun makeCardsForOnePoolV(vunders: Map<Int, Vunder>, county: String, pool: CardPool, visit: ((AuditableCardBuilder) -> Unit)? = null): List<AuditableCard> {
-    val vunderpool = VunderPool(vunders, pool.poolName, pool.poolId, pool.hasExactContests)
+    val vunderpool = VunderPool(vunders, pool.id(), pool.hasExactContests)
 
     val rcvrs = mutableListOf<AuditableCard>()
     var count = 1

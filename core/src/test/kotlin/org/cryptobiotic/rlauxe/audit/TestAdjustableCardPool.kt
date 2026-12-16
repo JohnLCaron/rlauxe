@@ -28,7 +28,7 @@ class TestAdjustableCardPool {
             contestVotes[contestUA.id] = Vunder.fromNpop(contestUA.id, underVotes, contestUA.contest.Ncast(), candVotes, voteForN)
         }
 
-        val cvrs = makeCvrsForOnePoolV(contestVotes, "poolName", poolId = 42, hasExactContests = false)
+        val cvrs = makeCvrsForOnePoolV(contestVotes, Pair("poolName", 42), hasExactContests = false)
         val infos = contestsUAs.associate { Pair(it.id, it.contest.info()) }
         val cvrTabs = tabulateCvrs(cvrs.iterator(), infos)
 

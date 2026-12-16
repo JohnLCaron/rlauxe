@@ -66,9 +66,6 @@ class TestCountyCardPoolCsv {
         infos.putAll(myinfos)
 
         poolId++
-        return CountyPools(
-            "testRegVotes", poolId, tabs, 42,
-            listOf(style)
-        )
+        return CountyPools(COUNTY, poolId, tabs, 42, listOf(style))
     }
 }

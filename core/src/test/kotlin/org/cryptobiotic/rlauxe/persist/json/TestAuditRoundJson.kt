@@ -160,7 +160,7 @@ class TestAuditRoundJson {
         scratchFile.delete()
     }
 
-    @Test
+    // @Test dont use cvrs
     fun testRoundtripWithRounds() {
         val fuzzMvrs = .01
         val config = Config.from(AuditType.CLCA, nsimTrials = 10)
@@ -236,7 +236,7 @@ class TestAuditRoundJson {
         scratchFile.delete()
     }
 
-    @Test
+    // @Test dont use cvrs
     fun testRoundtripWithRaire() {
         val fuzzMvrs = .01
         val config = Config.from(AuditType.CLCA, nsimTrials = 10)

@@ -58,7 +58,7 @@ fun AuditableCard.publishProto() : ProtoCard {
         }
 
         return ProtoCard(
-            this.id(),
+            this.id,
             this.county,
             this.location(),
             this.index(),
@@ -72,7 +72,7 @@ fun AuditableCard.publishProto() : ProtoCard {
         )
     } else {
         return ProtoCard(
-            this.id(),
+            this.id,
             this.county,
             this.location(),
             this.index(),
@@ -93,7 +93,7 @@ fun ProtoCard.import(styleMap: Map<Pair<String, Int>, StyleIF> ): AuditableCard 
     if (style == null) {
         if (this.phantom)
             style = CardStyle.phantomStyle
-        else if (this.styleId == CardStyle.fromCvrStyle.id())
+        else if (this.styleId == CardStyle.fromCvrStyle.id) // TODO get rid of
             style = CardStyle.fromCvrStyle
         else {
             logger.warn { "cant find ProtoCard.styleId = '${this.styleId}'"}
@@ -169,7 +169,7 @@ class ProtoCardIterable(val protoFilename: String, val bufferSize: Int = 100_000
 }
 
 class ProtoCardIterator(val filename: String, bufferSize: Int = 100_000, val styles: List<StyleIF>): CloseableIterator<AuditableCard> {
-    val styleMap: Map<Pair<String, Int>, StyleIF> = styles.associate{ Pair(it.county(), it.id()) to it }
+    val styleMap: Map<Pair<String, Int>, StyleIF> = styles.associate{ it.id() to it }
     val inputStream: InputStream
     var nextMessageSize = -1
 

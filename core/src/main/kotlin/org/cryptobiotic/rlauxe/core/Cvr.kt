@@ -3,7 +3,8 @@ package org.cryptobiotic.rlauxe.core
 interface CvrIF {
     fun id(): String
     fun phantom(): Boolean
-    fun poolId(): Int?
+    fun poolId(): Pair<String, Int>?
+    // fun styleId(): Pair<String, Int>?
     fun hasContest(contestId: Int): Boolean // Cvr: "has contest"; AuditableCard: "may have contest"
     fun hasStyle(): Boolean // for bassort
 
@@ -18,7 +19,7 @@ data class Cvr(
     val id: String, // ballot identifier
     val votes: Map<Int, IntArray>, // contest -> list of candidates voted for; for IRV, ranked first to last
     val phantom: Boolean = false,
-    val poolId: Int? = null,
+    val poolId: Pair<String, Int>? = null, // need to pass county name in here
     var hasStyle: Boolean = true
 ): CvrIF {
 
@@ -28,6 +29,8 @@ data class Cvr(
 
     constructor(oldCvr: Cvr, votes: Map<Int, IntArray>) : this(oldCvr.id, votes, oldCvr.phantom)
     constructor(contest: Int, ranks: List<Int>): this( "testing", mapOf(contest to ranks.toIntArray())) // for quick testing
+
+    val poolIdInt: Int? = if (poolId == null) null else poolId.second
 
     override fun id() = id
     override fun phantom() = phantom

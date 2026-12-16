@@ -172,7 +172,7 @@ fun makeMvrsFromPools(cardPools: List<CardPool>) : List<AuditableCard> { // cont
     cardPools.forEach { cardPool ->
         var poolIndex = 0
         val poolVunders = cardPool.possibleContests().map {  Pair(it, cardPool.votesAndUndervotes(it)) }.toMap()
-        val vunderPool = VunderPool(poolVunders, cardPool.poolName, cardPool.poolId, cardPool.hasExactContests)
+        val vunderPool = VunderPool(poolVunders, cardPool.id(), cardPool.hasExactContests)
         val poolCards = vunderPool.makeCardsForOneAuditPool {
             poolIndex++
             val cvrId = "${cardPool.poolName}-${poolIndex}"

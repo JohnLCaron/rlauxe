@@ -58,7 +58,7 @@ class CorlaStateElection(
     val countyAcPools = mutableListOf<CountyPools>()
 
     // val countyCvrPools = mutableListOf<CountyPools>()
-    val vunderPoolMap: Map<Int, VunderPool>
+    val vunderPoolMap: Map<Pair<String, Int>, VunderPool>
     val countyPops = mutableMapOf<String, MutableMap<Int, Int>>() // county -> contest -> population
 
     val contestsUA: List<ContestWithAssertions>
@@ -106,9 +106,9 @@ class CorlaStateElection(
             val countyCardsIter = readCardsCsvIterator(countyPublisher.cardManifestFile()) { org ->
 
                 // convenient to count population here; pools can make pop > ncards
-                if (countyStyleMap[org.styleId] == null)
+                if (countyStyleMap[org.styleId()] == null)
                     logger.error { "cant find ${org.styleId} in countyStyleMap" }
-                val style = countyStyleMap[org.styleId]!!
+                val style = countyStyleMap[org.styleId()]!!
                 style.possibleContests().forEach { contestId ->
                     val accum = countyPop.getOrDefault(contestId, 0)
                     countyPop[contestId] = accum + 1
@@ -159,6 +159,9 @@ class CorlaStateElection(
             // TODO track down where they differ ....
 
             val info = countyList.first().second.info // all infos are identical
+            if (info.name.startsWith("Springfield"))
+                print("Springfield has id ${info.id} expect 472")
+
             val voteTabulation = ContestTabulation(info)
             countyList.forEach { (countyName, contest) ->
                 Ncast += contest.Ncast // TODO I dont think this is believable for NoCvrs
@@ -175,7 +178,11 @@ class CorlaStateElection(
                 info.metadata["PhantomPct"] = if (Nc == 0) "" else (100.0 * phantomsForContest / Nc).toInt().toString()
             } */
             // Nc should be from auditcenter, mcontest.nc = round.contestBallotCardCount
-            var Nc = stateInput.contestNc[info.name]!!  // YES! but Ncast is bogus
+            var Nc = stateInput.contestNc[info.name]!!
+            if (countyList.size == 1) {
+                Ncast = Nc
+            }
+
             if (Ncast > Nc) { // why is Ncast > Nc ?? For 2020, Nc = CorlaNc doesnt include Gunnison votes.
                 val hasGunnison = counties.contains("Gunnison")
                 // off by one error somewhere
@@ -188,20 +195,21 @@ class CorlaStateElection(
 
         // sum over counties
         // TODO IRV need Irv tabs
-        // val npopMap = tabulateNpops(countyPops)
+        val npopMap = tabulateNpops(countyPops)
+        val c472= npopMap[472]
 
-        contestsUA = makeContestWAs(contests, emptyMap(), emptyMap(), statePools, variant)
+        contestsUA = makeContestWAs(contests, npopMap, emptyMap(), statePools, variant)
 
         // stick all the phantoms at the end? or put them by county ??
         // if (variant.phantoms) println("phantomsByContest = ${statePhantoms}")
         require(totalCvrCardCount == stateCardIndex - 1)
         this.ncards = totalCvrCardCount // or totalPoolCardCount? */
 
-        stateStyleMap = stateStyles.associate { Pair(it.county(), it.id()) to it }
-        // this can only be use once, else must be reinitialized....
+        stateStyleMap = stateStyles.associate { it.id() to it }
+        // this can only be used once, else must be reinitialized....
         vunderPoolMap = statePools.map { cardPool ->
             val vunders = cardPool.possibleContests().associate { Pair(it, cardPool.votesAndUndervotes(it)) }.toMap()
-            VunderPool(vunders, cardPool.poolName, cardPool.poolId, cardPool.hasExactContests)
+            VunderPool(vunders, cardPool.id(), cardPool.hasExactContests)
         }.associateBy { it.poolId }
 
         contestCandIds = contestsUA.associate { it.id to it.contest.info().candidateIds.toIntArray() }
@@ -215,7 +223,6 @@ class CorlaStateElection(
     override fun cardPools() = statePools
 
     override fun countyAcPools(): List<CountyPools> = countyAcPools // used by viewer
-    override fun countyCvrPools() = null // countyCvrPools
 
     // these are the mvrs, we need to simulate the cvrs when they dont exist...
     override fun unsortedMvrsInternal() = null
@@ -227,9 +234,9 @@ class CorlaStateElection(
             if (card.poolId == null) {
                 if (errorRate != null) flipChoices(card) else card
             } else {
-                val style = stateStyleMap[Pair(card.county, card.styleId)]!!
+                val style = stateStyleMap[card.styleId()]!!
                 card.setStyle(style)
-                val vunderPool = vunderPoolMap[card.poolId]!! // the poolId should match a VunderPool
+                val vunderPool = vunderPoolMap[card.poolId()]!! // the poolId should match a VunderPool
                 vunderPool.simulatePooledCard(card)
             }
         }

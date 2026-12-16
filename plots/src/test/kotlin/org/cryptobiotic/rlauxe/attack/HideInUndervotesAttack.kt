@@ -132,8 +132,8 @@ class ClcaSingleRoundWorkflowTaskGeneratorU(
         val contests = listOf(contestB, contestS)
         val infos = contests.map { it.info }.associateBy { it.id }
 
-        val poolId = if (hasStyle) null else 1
-        val testData = MultiContestCombineData(listOf(contestB, contestS), contestB.Nc, poolId = poolId)
+        val poolId = if (hasStyle) null else Pair(COUNTY, 1)
+        val testData = MultiContestCombineData(listOf(contestB, contestS), contestB.Nc, poolId = 1)
 
         // so this has to be the cards
         val (cards, _) = testData.makeCardsFromContests()
@@ -152,7 +152,7 @@ class ClcaSingleRoundWorkflowTaskGeneratorU(
                 countFlips++
                 val flippedVotes = cardVotes.toMutableMap()
                 flippedVotes[1] = intArrayOf(1)
-                Cvr(card.id, flippedVotes, false, poolId)
+                Cvr(card.id, flippedVotes, false, poolId=poolId)
             } else {
                 card.toCvr()
             }

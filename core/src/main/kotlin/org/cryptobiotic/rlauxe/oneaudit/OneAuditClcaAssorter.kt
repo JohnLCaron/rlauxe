@@ -116,7 +116,7 @@ class OneAuditClcaAssorter(
         }
 
         // TODO add verifier of poolAvg existence
-        val poolAverage = poolAverage(cvr.poolId())
+        val poolAverage = poolAverage(cvr.poolId()!!.second)
         if (poolAverage == null) {
             logger.error{"OneAuditClcaAssorter couldnt find pool Avg for pool ${cvr.poolId()}"}
             return 0.0

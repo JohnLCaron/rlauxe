@@ -42,9 +42,9 @@ class CardStyleJson(
 )
 
 fun StyleIF.publishJson() = CardStyleJson(
-    this.county(),
+    this.id().first,
     this.name(),
-    this.id(),
+    this.id().second,
     this.possibleContests(),
     this.hasExactContests(),
     this.ncards(),

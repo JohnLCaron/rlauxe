@@ -27,7 +27,7 @@ fun makeCvrsByExactCount(candCounts : List<Int>) : List<Cvr> {
 fun makeCvr(candId: Int, name:String?=null, poolId:Int?=null, contestId:Int=0): Cvr {
     val votes = mutableMapOf<Int, IntArray>()
     votes[contestId] = intArrayOf(candId)
-    return Cvr(name?:"card", votes, poolId=poolId)
+    return Cvr(name?:"card", votes, poolId=if (poolId==null) null else Pair(COUNTY, poolId))
 }
 
 /** make a Cvr undervote (no votes) for contest contestId */

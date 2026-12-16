@@ -76,7 +76,7 @@ class TestCardPool {
         }
 
         //  TODO val cvrs2 = makeCvrsFromPopulations(test.populations)
-        val cvrs = makeCvrsForOnePoolV(contestVotes, "poolName", poolId = 42, test.hasExactContests)
+        val cvrs = makeCvrsForOnePoolV(contestVotes, Pair("poolName", 42), test.hasExactContests)
         val infos = contestsUAs.associate { Pair(it.id, it.contest.info()) }
 
         val cardPools = calcOneAuditPoolsFromMvrs(infos, test.cardStyles, cvrs)

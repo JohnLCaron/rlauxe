@@ -1,5 +1,3 @@
-package org.cryptobiotic.rlauxe.workflow
-
 import org.cryptobiotic.rlauxe.audit.AuditType
 import org.cryptobiotic.rlauxe.audit.Config
 import org.cryptobiotic.rlauxe.betting.TestH0Status

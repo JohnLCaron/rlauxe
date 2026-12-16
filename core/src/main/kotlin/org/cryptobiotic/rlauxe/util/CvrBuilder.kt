@@ -2,7 +2,7 @@ package org.cryptobiotic.rlauxe.util
 
 import org.cryptobiotic.rlauxe.core.*
 
-// TODO replace with CvrBuilder2
+// TODO replace with Cards
 class CvrBuilders(startCvrId: Int = 0) {
     val builders = mutableListOf<CvrBuilder>()
     var nextCvrId = startCvrId
@@ -28,7 +28,7 @@ class CvrBuilders(startCvrId: Int = 0) {
     }
 
     // add a new CvrBuilder
-    fun addCvr(poolId: Int? = null): CvrBuilder {
+    fun addCvr(poolId: Pair<String, Int>? = null): CvrBuilder {
         this.nextCvrId++
         val cb = CvrBuilder(this, "card${nextCvrId}", poolId = poolId)
         builders.add(cb)
@@ -42,7 +42,7 @@ class CvrBuilders(startCvrId: Int = 0) {
         return cb
     }
 
-    fun addCvr(cvrId: String, poolId: Int?): CvrBuilder {
+    fun addCvr(cvrId: String, poolId: Pair<String, Int>?): CvrBuilder {
         val cb = CvrBuilder(this, cvrId, poolId = poolId)
         builders.add(cb)
         return cb
@@ -67,7 +67,7 @@ class CvrBuilder(
     val builders: CvrBuilders,
     val id: String,
     val phantom: Boolean = false,
-    val poolId: Int? = null,
+    val poolId: Pair<String, Int>? = null,
 ) {
     val contests = mutableMapOf<Int, ContestVoteBuilder>() // contestId -> ContestVoteBuilder
 
@@ -106,9 +106,9 @@ class CvrBuilder(
 
     fun done() = builders
 
-    fun build(poolId: Int?=null) : Cvr {
+    fun build(usePoolId: Pair<String, Int>?=null) : Cvr {
         val votes: Map<Int, IntArray> = contests.values.map { it.build() }.toMap()
-        return Cvr(id, votes, phantom, poolId = poolId?: this.poolId)
+        return Cvr(id, votes, phantom, poolId = usePoolId?: this.poolId)
     }
 
     companion object {
@@ -161,7 +161,7 @@ class ContestVoteBuilder(
 class CvrBuilder2(
     val id: String,
     val phantom: Boolean = false,
-    val poolId: Int? = null,
+    val poolId: Pair<String, Int>? = null,
 ) {
     val allVotes = mutableMapOf<Int, IntArray>()
 

@@ -351,7 +351,7 @@ class TimeCardReading {
 
         val stopwatch = Stopwatch()
         val welford = Welford()
-        var accum = 0
+        var accum = 0L
 
         val ntrials = 20
         repeat(ntrials) {
@@ -361,7 +361,7 @@ class TimeCardReading {
             val cardIter = FastSamplingCardIterator(publisher.fastSamplingFile(), styles, 100_000)
             while (cardIter.hasNext()) { //  && ncards < 1000_000) {
                 val card = cardIter.next()
-                accum += card.style.id() // prevent optimization
+                accum += card.prn // prevent optimization
                 ncards++
             }
 

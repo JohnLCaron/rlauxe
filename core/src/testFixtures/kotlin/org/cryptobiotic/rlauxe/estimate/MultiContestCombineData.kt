@@ -49,7 +49,7 @@ data class MultiContestCombineData(
     private fun makeCard(nextCardId: Int, fcontests: List<ContestVoteTracker>, cardStyle:String?): AuditableCard {
         //         constructor(location: String, index: Int, poolId: Int?, cardStyle: String?):
         val cardBuilder = AuditableCardBuilder(COUNTY, "card${nextCardId}", "", nextCardId, 0, false,
-            styleId=style.id(), poolId=poolId, votesIn = null, style=style)
+            styleId=style.id, poolId=poolId, votesIn = null, style=style)
         fcontests.forEach { fcontest -> fcontest.addContestToCard(cardBuilder) }
         return cardBuilder.build()
     }
@@ -139,9 +139,9 @@ data class MultiContestCombinePools(
         val vunders = pool.possibleContests().associate { contestId ->
             Pair( contestId, pool.votesAndUndervotes(contestId))
         }
-        VunderPool(vunders, pool.poolName, pool.poolId, pool.hasExactContests)
+        VunderPool(vunders, pool.id(), pool.hasExactContests)
     }
-    val poolMap = pools.associateBy { it.poolId }
+    val poolMap = pools.associateBy { it.id() }
 
     // multicontest cards
     fun makeCardsFromContests(): Pair<List<AuditableCard>, List<StyleIF>> {
@@ -166,7 +166,7 @@ data class MultiContestCombinePools(
         vunderPool.simulatePooledCvr(cvrb2)
         val cvr = cvrb2.build()
         return AuditableCard.fromVotes("card${nextCardId}", COUNTY, "", nextCardId, 0L, false,
-            styleId=pool.id(), poolId=pool.poolId, votes=cvr.votes).setStyle(pool)
+            styleId=pool.poolId, poolId=pool.poolId, votes=cvr.votes).setStyle(pool)
 
     }
 }
@@ -271,6 +271,6 @@ data class MultiContestFromBallotStyles(
         vunderPool.simulatePooledCvr(cvrb2)
         val cvr = cvrb2.build()
         return AuditableCard.fromVotes(cardName, COUNTY, "", cardId, 0L, false,
-            styleId=cardStyle.id(), poolId=null, votes=cvr.votes).setStyle(cardStyle)
+            styleId=cardStyle.id().second, poolId=null, votes=cvr.votes).setStyle(cardStyle)
     }
 }

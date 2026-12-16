@@ -19,13 +19,13 @@ import org.cryptobiotic.rlauxe.util.AuditableCardBuilder
 // for multiple styles, multiple contests and one "pool" of subtotaled votes
 // used for estimation for OneAudit; generating cards for CorlaCountyElectionSimCvrs; genererating cards for redacted pools
 class VunderBatches(val name: String, styles: List<StyleIF>, val onePool: VunderPool) {
-    val styleMap: Map<Pair<String, Int>, StyleIF> = styles.associate{ Pair(it.county(), it.id()) to it }
+    val styleMap: Map<Pair<String, Int>, StyleIF> = styles.associate{ it.id() to it }
 
     // for the given pooled card with no votes, simulate one with votes, using card.styleName
     fun simulatePooledCard(card: AuditableCard): AuditableCard {
         if (card.phantom()) return card
 
-        val style = styleMap[Pair(card.county, card.styleId)]
+        val style = styleMap[card.styleId()]
         val cardb = AuditableCardBuilder.fromCard(card)
 
         if (style == null) {
@@ -54,7 +54,7 @@ class VunderBatches(val name: String, styles: List<StyleIF>, val onePool: Vunder
     }
 }
 
-// from CountyElectionSansCvrs
+// from CountyElectionSansCvrs TODO not used
 // use VunderBatches to constrain the votes to the CountyPools' Tabulation
 // does all of one style first, you better be permuting ...
 class CreateCardIteratorForCountyPools(val countyPool: CountyPools, val startCardno: Int) : Iterator<AuditableCard> {
@@ -67,7 +67,7 @@ class CreateCardIteratorForCountyPools(val countyPool: CountyPools, val startCar
         // use tabulation ncards as npop
         val vunders =
             countyPool.contestTabs.mapValues { it.value.votesAndUndervotes(null, it.value.ncards(), true) }
-        val onePool = VunderPool(vunders, countyPool.countyName, countyPool.countyPoolId, true)
+        val onePool = VunderPool(vunders, Pair(countyPool.countyName, countyPool.countyPoolId), true)
         vunderBatches = VunderBatches(countyPool.countyName, countyPool.styles, onePool)
     }
 
@@ -136,7 +136,7 @@ class CvrIteratorFromCardPool(val cardPool: CardPool, startCardno: Int) : Iterat
         // use tab ncards as npop
         val vunders =
             cardPool.contestTabs.mapValues { it.value.votesAndUndervotes(null, it.value.ncards(), true) }
-        val onePool = VunderPool(vunders, cardPool.poolName, cardPool.poolId, true)
+        val onePool = VunderPool(vunders, cardPool.id(), true)
         vunderBatches = VunderBatches(cardPool.poolName, listOf(cardPool), onePool)
     }
 

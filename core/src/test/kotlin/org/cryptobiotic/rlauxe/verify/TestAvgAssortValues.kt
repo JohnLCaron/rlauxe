@@ -1,9 +1,8 @@
 package org.cryptobiotic.rlauxe.verify
 
-import org.cryptobiotic.rlauxe.audit.AuditType
 import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.audit.MergeStylesIntoCards
-import org.cryptobiotic.rlauxe.audit.mvrsToAuditableCardsTestM
+import org.cryptobiotic.rlauxe.audit.mvrsToAuditableCardsList
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
 import org.cryptobiotic.rlauxe.estimate.MultiContestTestData
 import org.cryptobiotic.rlauxe.estimate.simulateCvrsFromMargin
@@ -32,7 +31,7 @@ class TestAvgAssortValues {
         if (showCvrs) testCvrs.subList(0, 10).forEach { println("  $it") }
 
         val cardIterable: CloseableIterable<AuditableCard> = CloseableIterable {
-            mvrsToAuditableCardsTestM( AuditType.CLCA, testCvrs, null).iterator()
+            mvrsToAuditableCardsList( testCvrs, null).iterator()
         }
 
         if (showCvrs) {
@@ -76,7 +75,7 @@ class TestAvgAssortValues {
         if (showCvrs) testCvrs.subList(0, 10).forEach { println("  $it") }
 
         val cardIterable: CloseableIterable<AuditableCard> = CloseableIterable {
-            mvrsToAuditableCardsTestM( AuditType.CLCA, testCvrs, null).iterator()
+            mvrsToAuditableCardsList( testCvrs, null).iterator()
         }
 
         if (showCvrs) {
@@ -117,7 +116,7 @@ class TestAvgAssortValues {
 
         // TODO this looks wrong. use makeCardsFromContests ?
         val cardIterable: CloseableIterable<AuditableCard> = CloseableIterable {
-            mvrsToAuditableCardsTestM( AuditType.CLCA, testCvrs, null).iterator()
+            mvrsToAuditableCardsList( testCvrs, null).iterator()
         }
 
         if (showCvrs) {

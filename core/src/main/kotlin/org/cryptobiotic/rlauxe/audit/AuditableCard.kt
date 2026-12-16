@@ -35,20 +35,13 @@ data class AuditableCard (
     // you can change the style but not null it; could also prevent changing altogether after its set
     var style: StyleIF? = null
     fun setStyle(style: StyleIF): AuditableCard {
-        if (styleId != style.id())
+        if (styleId() != style.id())
             logger.warn{"AuditableCard.setStyle $styleId != ${style.id()}"}
-        require(styleId == style.id()) //  || style.name() == "unknown")
+        require(styleId() == style.id()) //  || style.name() == "unknown")
         this.style = style
         return this
     }
-
-    /* deprecated, use hasContest()
-    fun style(): StyleIF? {
-        return if (style != null) style
-        else if (styleId == -1) CardStyle.fromCvrStyle
-        else if (styleId == -2) CardStyle.phantomStyle
-        else null
-    } // could work harder so its not null */
+    fun styleId() = Pair(county, styleId)
 
     private val votes: Map<Int, IntArray>? by lazy {
         if (contestIds.isEmpty()) null else {
@@ -76,7 +69,9 @@ data class AuditableCard (
     // CvrIF
     override fun id() = id
     override fun phantom() = phantom
-    override fun poolId(): Int? = poolId
+    override fun poolId() = if (poolId != null) Pair(county, poolId) else null
+
+    // TODO rename
     override fun hasStyle(): Boolean = if (contestIds.isNotEmpty()) true else style?.hasExactContests() ?: true /// TODO
 
     override fun votes(contestId: Int): IntArray? = votes?.get(contestId) // use instead of votes()
@@ -171,10 +166,11 @@ data class AuditableCard (
     companion object {
         private val logger = KotlinLogging.logger("AuditableCard")
 
-        // DO NOT USE only used in testing
+        // DO NOT USE only used in testing TODO get rid of
         fun fromCvr(cvr: Cvr, index: Int, prn: Long): AuditableCard {
-            return fromVotes(cvr.id, "", "", index, prn, cvr.phantom, styleId = CardStyle.fromCvrStyle.id(),
-                votes=cvr.votes, poolId=cvr.poolId, ).setStyle(CardStyle.fromCvrStyle)
+            val county = if (cvr.poolId != null)  cvr.poolId!!.first else CardStyle.fromCvrStyle.county
+            return fromVotes(cvr.id, county, "", index, prn, cvr.phantom, styleId = CardStyle.fromCvrStyle.id,
+                votes=cvr.votes, poolId=cvr.poolId?.second, ).setStyle(CardStyle.fromCvrStyle)
         }
 
         fun fromVotes(id: String, // enough info to find the card for a manual audit.
@@ -191,8 +187,8 @@ data class AuditableCard (
             return AuditableCard(id, county, location, index, prn, phantom, styleId, contestIds, contestStarts, candidates, poolId)
         }
 
-        fun empty(id: String, phantom: Boolean, styleId: Int): AuditableCard {
-            return fromVotes(id, "", "", 0, 0, phantom, styleId, null, null)
+        fun empty(id: String, phantom: Boolean, styleId: Pair<String, Int>): AuditableCard {
+            return fromVotes(id, "", styleId.first, 0, 0, phantom, styleId.second, null, null)
         }
 
         fun removeVotes(org: AuditableCard): AuditableCard {

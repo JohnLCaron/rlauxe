@@ -20,6 +20,6 @@ interface ContestTabulationIF {
     // for summing multiple tabs into this one
     fun sum(other: ContestTabulationIF)
 
-    fun votesAndUndervotes(poolId: Int?, npop: Int, hasExactContests: Boolean): Vunder
-    fun votesAndUndervotesIrv(poolId: Int?, npop: Int, hasExactContests: Boolean): Vunder
+    fun votesAndUndervotes(poolId: Pair<String, Int>?, npop: Int, hasExactContests: Boolean): Vunder
+    fun votesAndUndervotesIrv(poolId: Pair<String, Int>?, npop: Int, hasExactContests: Boolean): Vunder
 }

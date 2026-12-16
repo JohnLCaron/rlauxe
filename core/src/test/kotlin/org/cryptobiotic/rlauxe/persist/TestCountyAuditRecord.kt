@@ -19,10 +19,10 @@ class TestCountyAuditRecord {
         val manager = workflow.mvrManager()
         val manifest = manager.sortedManifest()
 
-        assertEquals(18, manager.pools()?.size ?: 0)
-        assertEquals(953, manager.styles()?.size ?: 0)
+        assertEquals(19, manager.pools()?.size ?: 0)
+        assertEquals(954, manager.styles()?.size ?: 0)
         println("manifest.ncards = ${manifest.ncards}")
-        assertEquals(4125823, manifest.ncards)
+        assertEquals(4125914, manifest.ncards)
 
         val countyPools = manager.countyAcPools()
         println("countyPools size = ${ countyPools?.size ?: 0 }")

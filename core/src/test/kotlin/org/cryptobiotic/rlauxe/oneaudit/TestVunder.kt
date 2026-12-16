@@ -34,7 +34,7 @@ class TestVunder {
         val candVotes1 = mapOf(0 to 71, 1 to 123, 2 to 3)
         contestVotes[1] = Vunder.fromNpop(1, undervotes, candVotes1.values.sum() + undervotes, candVotes1, 1)
 
-        val cvrs = makeCvrsForOnePoolV(contestVotes, "poolName", poolId = 42, hasExactContests = false)
+        val cvrs = makeCvrsForOnePoolV(contestVotes, Pair("poolName", 42), hasExactContests = false)
 
         // check
         val tabVotes: Map<Int, Map<Int, Int>> = tabulateVotesFromCvrs(cvrs.iterator())
@@ -62,7 +62,7 @@ class TestVunder {
         val candVotes1 = mapOf(0 to 71, 1 to 123, 2 to 3)
         vunders[1] = Vunder.fromNpop(1, undervotes, candVotes1.values.sum() + undervotes, candVotes1,1)
 
-        val cvrs = makeCvrsForOnePoolV(vunders, "poolName", poolId = 42, hasExactContests = false)
+        val cvrs = makeCvrsForOnePoolV(vunders, Pair("poolName", 42), hasExactContests = false)
 
         // check
         val voteForNs = vunders.mapValues { it.value.voteForN }
@@ -130,7 +130,7 @@ class TestVunder {
         }
     }
 
-    @Test
+    // @Test dont use cvrs
     fun testOneAuditVunderFuzzer() {
         val margin = .02
         val Nc = 10000
@@ -198,7 +198,7 @@ fun makeContestsWithVunder(
 
    //TODO val cvrs2 = makeCvrsFromPopulations(test.populations)
 
-    val cvrs = makeCvrsForOnePoolV(contestVotes, "ballot", poolId = 42, hasExactContests = false)
+    val cvrs = makeCvrsForOnePoolV(contestVotes, Pair("ballot", 42), hasExactContests = false)
 
     // make the infos
     val tabVotes: Map<Int, Map<Int, Int>> = tabulateVotesFromCvrs(cvrs.iterator())

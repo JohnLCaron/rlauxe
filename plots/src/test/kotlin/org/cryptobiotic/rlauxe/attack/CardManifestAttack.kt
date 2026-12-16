@@ -58,15 +58,15 @@ class CardManifestAttack {
         // group B
         var poolCount=0
         repeat(50) {
-            mvrs.add(Cvr("Pool1-$poolCount", mapOf(1 to intArrayOf(1)), poolId = 1)) // Alice
+            mvrs.add(Cvr("Pool1-$poolCount", mapOf(1 to intArrayOf(1)), poolId = Pair("", 1))) // Alice
             poolCount++
         }
         repeat(25) {
-            mvrs.add(Cvr("Pool1-$poolCount", mapOf(1 to intArrayOf(2)), poolId = 1)) // Bob
+            mvrs.add(Cvr("Pool1-$poolCount", mapOf(1 to intArrayOf(2)), poolId = Pair("", 1))) // Bob
             poolCount++
         }
         repeat(25) {
-            mvrs.add(Cvr("Pool1-$poolCount", mapOf(2 to intArrayOf(2)), poolId = 1)) // doesnt contain contest 1
+            mvrs.add(Cvr("Pool1-$poolCount", mapOf(2 to intArrayOf(2)), poolId = Pair("", 1))) // doesnt contain contest 1
             poolCount++
         }
 
@@ -287,9 +287,9 @@ fun ContestWithAssertions.showSimple() = buildString {
 // TODO get rid of
 data class OneAuditPoolForAttack(override val poolName: String, override val poolId: Int, val hasExactContests: Boolean,
                         val ncards: Int, val regVotes: Map<Int, ContestVotes>) : CardPoolIF {
-    override fun county() = COUNTY
+    // override fun county() = COUNTY
     override fun name() = poolName
-    override fun id() = poolId
+    override fun id() = Pair(COUNTY, poolId)
     override fun hasExactContests() = hasExactContests
 
     override fun hasContest(contestId: Int) = regVotes[contestId] != null

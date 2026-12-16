@@ -26,9 +26,9 @@ data class OneAuditPoolFromCvrs(
     val contestTabs = mutableMapOf<Int, ContestTabulation>()  // contestId -> ContestTabulation
     var totalCards = 0
 
-    override fun county() = county
+    // override fun county() = county
     override fun name() = poolName
-    override fun id() = poolId
+    override fun id() = Pair(county, poolId)
     override fun hasExactContests() = hasExactContests
 
     override fun hasContest(contestId: Int) = contestTabs.contains(contestId)
@@ -51,7 +51,7 @@ data class OneAuditPoolFromCvrs(
 
     override fun votesAndUndervotes(contestId: Int): Vunder {
         val contestTab = contestTabs[contestId]!!
-        return contestTab.votesAndUndervotes(poolId, ncards(), hasExactContests) // good reason for cardPool to always have contestTabs
+        return contestTab.votesAndUndervotes(id(), ncards(), hasExactContests) // good reason for cardPool to always have contestTabs
     }
 
     // every cvr has to have every contest in the pool

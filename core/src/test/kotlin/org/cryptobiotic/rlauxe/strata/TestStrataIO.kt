@@ -24,7 +24,7 @@ class TestStrataIO {
 
     @Test
     fun testRoundtripIO() {
-        val strata = List(1111) { Stratum("Test2", Random.nextInt(), Random.nextInt(), Random.nextInt()) }
+        val strata = List(1111) { Stratum("Test2", 1111, 42, 11) }
         validateOutputDir(Path(topdir))
         writeStrataData(topdir, strata)
         val roundtrip = readStrataData(topdir)

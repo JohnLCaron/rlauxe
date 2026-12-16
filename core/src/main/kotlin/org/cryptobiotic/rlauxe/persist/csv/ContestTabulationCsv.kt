@@ -66,61 +66,63 @@ fun writeContestTabulationCsvFile(tabs: List<ContestTabulation>, outputFilename:
 ////////////////////////////////////////////////////////////////////////////
 
 fun readContestTabulationCsv(ttokens: List<String>): ContestTabulation {
-    if (ttokens.size < 9)
-        print("")
-    var idx = 0
-    val contestId = ttokens[idx++].toInt()
-    val voteForN = ttokens[idx++].toInt()
-    val candsToken = ttokens[idx++]
-    val ncards = ttokens[idx++].toInt()
-    val novote = ttokens[idx++].toInt()
-    val undervotes = ttokens[idx++].toInt()
-    val overvotes = ttokens[idx++].toInt()
-    val nphantoms = ttokens[idx++].toInt()
-    val isIrv = ttokens[idx++] == "yes"
+    try {
+        var idx = 0
+        val contestId = ttokens[idx++].toInt()
+        val voteForN = ttokens[idx++].toInt()
+        val candsToken = ttokens[idx++]
+        val ncards = ttokens[idx++].toInt()
+        val novote = ttokens[idx++].toInt()
+        val undervotes = ttokens[idx++].toInt()
+        val overvotes = ttokens[idx++].toInt()
+        val nphantoms = ttokens[idx++].toInt()
+        val isIrv = ttokens[idx++] == "yes"
 
-    val candidateIds = if (!isIrv) emptyList() else {
-        candsToken.split(" ").map { it.trim().toInt() }
-    }
-
-    val tab = ContestTabulation(contestId, voteForN, isIrv, candidateIds)
-    tab.ncardsTabulated = ncards
-    tab.novote = novote
-    tab.undervotes = undervotes
-    tab.overvotes = overvotes
-    tab.nphantoms = nphantoms
-
-    if (!isIrv) {
-        val votes = mutableMapOf<Int, Int>()
-        while (idx < ttokens.size) {
-            val tokens = ttokens[idx]
-            if (tokens.isEmpty()) break
-            val vtokens = tokens.split(":")
-            val cand = vtokens[0].toInt()
-            val vote = vtokens[1].toInt()
-            votes[cand] = vote
-            idx++
+        val candidateIds = if (!isIrv) emptyList() else {
+            candsToken.split(" ").map { it.trim().toInt() }
         }
-        tab.votes.putAll(votes)
 
-    } else {
-        val vc = tab.irvVotes
-        while (idx < ttokens.size) {
-            val tokens = ttokens[idx]
-            if (tokens.isEmpty()) break
-            val vtokens = tokens.split(":")
-            val candsToken = vtokens[0] // .remove("[]")
-            val candArray =
-                if (candsToken.isEmpty()) intArrayOf() else candsToken.split(" ").map { it.trim().toInt() }
-                    .toIntArray()
-            val count = vtokens[1].toInt()
-            vc.addVotes(candArray, count)
-            idx++
+        val tab = ContestTabulation(contestId, voteForN, isIrv, candidateIds)
+        tab.ncardsTabulated = ncards
+        tab.novote = novote
+        tab.undervotes = undervotes
+        tab.overvotes = overvotes
+        tab.nphantoms = nphantoms
+
+        if (!isIrv) {
+            val votes = mutableMapOf<Int, Int>()
+            while (idx < ttokens.size) {
+                val tokens = ttokens[idx]
+                if (tokens.isEmpty()) break
+                val vtokens = tokens.split(":")
+                val cand = vtokens[0].toInt()
+                val vote = vtokens[1].toInt()
+                votes[cand] = vote
+                idx++
+            }
+            tab.votes.putAll(votes)
+
+        } else {
+            val vc = tab.irvVotes
+            while (idx < ttokens.size) {
+                val tokens = ttokens[idx]
+                if (tokens.isEmpty()) break
+                val vtokens = tokens.split(":")
+                val candsToken = vtokens[0] // .remove("[]")
+                val candArray =
+                    if (candsToken.isEmpty()) intArrayOf() else candsToken.split(" ").map { it.trim().toInt() }
+                        .toIntArray()
+                val count = vtokens[1].toInt()
+                vc.addVotes(candArray, count)
+                idx++
+            }
+            tab.irvVotes
         }
-        tab.irvVotes
-    }
 
-    return tab
+        return tab
+    } catch (e: Exception) {
+        throw e
+    }
 }
 
 fun readContestTabulationCsv(line: String): ContestTabulation {

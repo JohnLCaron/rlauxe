@@ -18,7 +18,7 @@ fun simulateOneAuditRaire(N: Int, contestId: Int, ncands:Int, minMargin: Double,
     // change poolPct of cvrs
     val cvrsWithPools = cvrs.map { cvr ->
         val random = Random.nextInt(100)
-        if (random < poolPct) cvr.copy( poolId = 42) else cvr
+        if (random < poolPct) cvr.copy( poolId = Pair(COUNTY, 42)) else cvr
     }
 
 

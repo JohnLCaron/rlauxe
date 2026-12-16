@@ -105,18 +105,19 @@ class CorlaStateElections {
             creation = AuditCreationConfig(AuditType.ONEAUDIT, riskLimit = .04),
             roundConfig = corlaRoundSettings(stateInput.year),
             variant = ElectionVariantEnum.OnePool,
+            startFirstRound = true,
             alreadyMadeCounties = true,
         )
     }
 
     @Test
     fun startFirstRound() {
-        val topdir = "$cases/corla/2020"
+        val topdir = "$cases/corla/2020temp"
         Logging.addFileAppender("cases", "$topdir/logs.log")
         StartAuditFirstRoundCli.main(
             arrayOf(
                 "-in", topdir,
-                // "--onlyTask", "172-test",
+                "--onlyTask", "472-test",
             )
         )
     }

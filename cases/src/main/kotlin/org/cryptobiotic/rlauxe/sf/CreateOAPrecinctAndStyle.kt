@@ -126,7 +126,7 @@ class CreatePrecinctAndStyle(
         return PrecinctData(precinctPools, allCvrTabs, cardStyles, unpool)
     }
 
-    fun poolName(precinctPortionId: Int, cardStyle: CardStyle) = "precinct${nfz(precinctPortionId, 3)}-style${nfz(cardStyle.id(),2)}"
+    fun poolName(precinctPortionId: Int, cardStyle: CardStyle) = "precinct${nfz(precinctPortionId, 3)}-style${nfz(cardStyle.id().second,2)}"
 
     data class PrecinctAndStyle(val precinctId: Int, val cardStyle: Set<Int>)
 
@@ -162,6 +162,7 @@ class CreatePrecinctAndStyle(
                 cardPoolMapByName[poolName]!!
             }
             val poolId = pool?.poolId
+            val styleId = pool?.poolId ?: CardStyle.fromCvrStyle.id
 
             val hasCvr = auditType.isClca() || (auditType.isOA() && poolId == null)
             val votes = if (hasCvr) cvrExport.votes else null  // removes votes for pooled data
@@ -185,7 +186,7 @@ class CreatePrecinctAndStyle(
                 countIndex++,
                 0,
                 phantom = false,
-                styleId = pool?.id() ?: CardStyle.fromCvrStyle.id,
+                styleId = styleId,
                 contestIds, contestStarts, candidates,
                 poolId = poolId,
             ).setStyle(cardStyle)

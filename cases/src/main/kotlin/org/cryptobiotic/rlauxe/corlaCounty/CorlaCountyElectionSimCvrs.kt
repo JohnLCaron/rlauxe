@@ -22,7 +22,7 @@ class CorlaCountyElectionSimCvrs(
     val stateContestInfoBuilder: CorlaStateContestInfoBuilder, // infos consistent across counties
     val mvrSource: MvrSource = MvrSource.testPrivateMvrs,
     val contestNcards: Map<Int,Int>,
-    val countyStyles: List<StyleIF>
+    val styles: List<StyleIF>
 ): ElectionBuilder {
     val variant = ElectionVariant(ElectionVariantEnum.Sim)
 
@@ -51,7 +51,7 @@ class CorlaCountyElectionSimCvrs(
             countyPoolId = countyPoolId++, // ??
             contestTabs = convertedCountyAcTabs,
             cardCount = countyInput.countyPopulation(),
-            styles = countyStyles,  // CardPool or CardStyle ??
+            styles = styles,  // CardPool or CardStyle ??
         )
 
         val vunders = countyPool.contestTabs.mapValues {
@@ -59,7 +59,7 @@ class CorlaCountyElectionSimCvrs(
                 print("")
             it.value.votesAndUndervotes(null, it.value.ncards(), true)
         }
-        val onePool = VunderPool(vunders, countyPool.countyName, countyPool.countyPoolId, true)
+        val onePool = VunderPool(vunders, Pair(countyPool.countyName, countyPool.countyPoolId), true)
         val vunderBatches = VunderBatches(countyPool.countyName, countyPool.styles, onePool)
 
         // use
@@ -74,7 +74,7 @@ class CorlaCountyElectionSimCvrs(
         //                )
 
         // check how manifest size compares to sub style ncards ....
-        val styleIter = countyStyles.iterator()
+        val styleIter = styles.iterator()
         var currentStyle = styleIter.next()
         var styleCount = 0
         var index = 1
@@ -107,7 +107,7 @@ class CorlaCountyElectionSimCvrs(
                 index++, 0, false,
                 // counts on having the styleId already set ...
                 //         val style = styleMap[Pair(card.county, card.styleId)]
-                styleId = currentStyle.id(),
+                styleId = currentStyle.id().second,
                 IntArray(0), IntArray(0),IntArray(0),
                 poolId = null, // ??
             )
@@ -137,7 +137,7 @@ class CorlaCountyElectionSimCvrs(
         )
 
     override fun contestsUA() = contestsUA
-    override fun cardStyles() = countyStyles // cardPools are also styleIFs
+    override fun cardStyles() = styles // cardPools are also styleIFs
     override fun cardPools() = null
     override fun unsortedMvrsInternal() = null
     override fun unsortedMvrsExternal() = null

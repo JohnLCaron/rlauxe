@@ -64,7 +64,7 @@ class TestFastSamplingCards {
     fun testPhantomCards() {
         val votes = mapOf( 42 to intArrayOf() )
 
-        val phantomCard = AuditableCard.fromVotes(id = "testing123", COUNTY, location = "", index = 0, prn = 666L, phantom = true,
+        val phantomCard = AuditableCard.fromVotes(id = "testing123", CardStyle.phantomStyle.county, location = "", index = 0, prn = 666L, phantom = true,
             styleId=CardStyle.phantomStyle.id, poolId = null, votes=votes).setStyle(CardStyle.phantomStyle)
         val cards = listOf(phantomCard)
 

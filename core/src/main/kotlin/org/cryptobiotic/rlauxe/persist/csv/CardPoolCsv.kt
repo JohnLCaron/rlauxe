@@ -21,9 +21,9 @@ private val logger = KotlinLogging.logger("CardPoolCsv")
 val CardPoolHeader = "county, poolId, poolName, hasExactContests, totalCards, contestId, voteForN, cands, ncards, novote, undervotes, overvotes, nphantoms, isIrv, votes:count ... \n"
 
 fun writeCardPoolCsv(pool: CardPoolIF) = buildString {
-    append("${pool.county()}, ${pool.poolId}, ${pool.poolName}, ${pool.hasExactContests()}, ${pool.ncards()}, ")
+    append("${pool.id().first}, ${pool.poolId}, ${pool.poolName}, ${pool.hasExactContests()}, ${pool.ncards()}, ")
     pool.possibleContests().forEachIndexed { index, contestId ->
-        if (index > 0) { append("${pool.county()},${pool.poolId},,,, ") }
+        if (index > 0) { append("${pool.id().first},${pool.poolId},,,, ") }
         val tab = pool.contestTab(contestId)!!
         if (tab is ContestTabulation)
             append(writeContestTabulationCsv(tab))

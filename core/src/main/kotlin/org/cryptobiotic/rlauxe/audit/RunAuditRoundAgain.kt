@@ -91,7 +91,7 @@ fun runRoundAgain(topdir: String, contestRound: ContestRound, assertionRound: As
                     append(", ${trunc(seq.testStatistics[it].toString(), 8)}, ${trunc(pvalues[it].toString(), 8)}")
                     append(", ${sfn(pair.first.id(), 25)}")
                     append(", ${sfn(mvrVotes, 10)}")
-                    if (card.poolId() != null) append(", pool=${card.poolId()}, poolAvg=${df(oaAssorter?.poolAverage(card.poolId()))}")
+                    if (card.poolId() != null) append(", pool=${card.poolId()}, poolAvg=${df(oaAssorter?.poolAverage(card.poolId()!!.second))}")
                         else append(", votes=${cardVotes}")
                     appendLine()
                     if (!card.hasContest(contestId))

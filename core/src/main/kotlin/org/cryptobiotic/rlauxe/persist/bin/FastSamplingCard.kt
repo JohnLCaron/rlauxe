@@ -16,6 +16,7 @@ data class FastSamplingCard(val prn : Long, val style: StyleIF) : SamplingCardIF
     override fun hasContest(contestId: Int) = style.hasContest( contestId)
 }
 
+// reading from file: style list is in the same order when writing; max Short.MAX_VALUE styles
 class FastSamplingCardIterator(inputFile: String, val styles: List<StyleIF>, bufferSize: Int): CloseableIterator<SamplingCardIF> {
     val binputStream = BufferedInputStream( FileInputStream(inputFile), bufferSize)
     val dos = DataInputStream(binputStream)
@@ -32,8 +33,7 @@ class FastSamplingCardIterator(inputFile: String, val styles: List<StyleIF>, buf
             nextCard = null
             return false
         }
-        // TODO
-        val style = if (styleIdx < 0) PhantomStyle(-styleIdx) else styles[styleIdx.toInt()]
+        val style = if (styleIdx < 0) PhantomStyle(-styleIdx.toInt()) else styles[styleIdx.toInt()]
         nextCard = FastSamplingCard(prn, style)
         return true
     }
@@ -45,9 +45,9 @@ class FastSamplingCardIterator(inputFile: String, val styles: List<StyleIF>, buf
 }
 
 data class PhantomStyle(val contestId: Int): StyleIF {
-    override fun county() = ""
+    // override fun county() = ""
     override fun name() = "PhantomForContest$contestId"
-    override fun id() = -contestId
+    override fun id() = Pair("", -contestId)
     override fun possibleContests() = intArrayOf(contestId)
     override fun hasExactContests() = true
     override fun hasContest(contestId: Int) = (contestId == this.contestId)
@@ -55,8 +55,9 @@ data class PhantomStyle(val contestId: Int): StyleIF {
 }
 
 // could use varint encoding
+// this requres that the style list is in the same order when reading, since we are storing the index into that list.
 fun writeFastSamplingCards(cards: CloseableIterator<AuditableCard>, styles: List<StyleIF>, filenameOut: String, limit: Int? = null): Int {
-    val stylePairs: List<Pair<String, Int>> = styles.map { Pair(it.county(), it.id()) }
+    val stylePairs: List<Pair<String, Int>> = styles.map { it.id() }
     val styleMap: Map<Pair<String, Int>, Int> = stylePairs.mapIndexed { idx, pair -> Pair(pair, idx) }.toMap()
 
     val outputStream: OutputStream = FileOutputStream(filenameOut)
@@ -66,12 +67,12 @@ fun writeFastSamplingCards(cards: CloseableIterator<AuditableCard>, styles: List
         while (cards.hasNext() && (limit == null || count < limit)) {
             val card = cards.next()
             dos.writeLong(card.prn()) // 8 bytes; might switch to normalized bytearray, see electionguard
-            if (card.phantom && (card.styleId < 0)) {
-                dos.writeShort(-card.contestIds[0]) // phantom has a single contest // TODO ??
+            if (card.phantom && (card.styleId < 0)) { // card.styleId = phantomStyle.id = -2; TODO dont need this check
+                dos.writeShort(-card.contestIds[0]) // phantom has a single contest
             } else {
                 if (styleMap[Pair(card.county, card.styleId)] == null)
-                    print("")
-                dos.writeShort(styleMap[Pair(card.county, card.styleId)]!! )  // 2 bytes
+                    throw RuntimeException("No styles for card.county, card.styleId")
+                dos.writeShort(styleMap[card.styleId()]!! )  // 2 bytes
             }
             count++
         }

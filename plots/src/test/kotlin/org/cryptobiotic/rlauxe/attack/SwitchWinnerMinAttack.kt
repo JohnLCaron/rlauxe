@@ -140,8 +140,8 @@ class ClcaSingleRoundWorkflowTaskGenerator(
         val contests = listOf(contestB, contestS)
         val infos = contests.map { it.info }.associateBy { it.id }
 
-        val poolId = if (hasStyle) null else 1
-        val testData = MultiContestCombineData(listOf(contestB, contestS), contestB.Nc, poolId = poolId)
+        val poolId = if (hasStyle) null else Pair(COUNTY, 1)
+        val testData = MultiContestCombineData(listOf(contestB, contestS), contestB.Nc, poolId = 1)
 
         // so this has to be the cards
         val (cards, _) = testData.makeCardsFromContests()

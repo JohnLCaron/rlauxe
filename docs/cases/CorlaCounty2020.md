@@ -1,5 +1,5 @@
 # Colorado Statewide election by Counties 2020 General
-_last updated 12/14/2026_
+_last updated 12/16/2026_
 
 * 4,125,823 cards cast in 63 Counties.
 * 663 contests
@@ -75,15 +75,15 @@ Here, Rlauxe targets all 523 contests, and succeeds on all of them with 17647 sa
 
 <a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/All.html" rel="All">![All](Corla20/All.png)</a>
 
-Style based sampling doesnt get as much opportunistic risk reduction with a small number of target contests. At higher values there is opportunistic risk reduction comparable to Corla at the same number of samples. At high levels of targeted contests, there are few contests available to "come aong for the ride". 
+Style based sampling doesnt get as much opportunistic risk reduction with a small number of target contests. At higher values there is opportunistic risk reduction comparable to Corla at the same number of samples. At high levels of targeted contests, there are few contests available to "come along for the ride". 
 
 The advantage of style based sampling is that you choose exactly which contests to target. If the sample sizes are too large, you have the option of relaxing the risk limit on a contest-by-contest basis. Measuring success with risk distributions like those shown here will miss the close contests. Better to see what it will cost and decide if you are willing to pay it. The first "Incremental Costs" plot above summarizes this point.
 
 ### Other Colorado Elections
 
-The 2020 General Election is the only dataset we have reasonably complete CVRs.
+The 2020 General Election is the only dataset for which we have reasonably complete CVRs.
 
-Other election years are still being studied, here are rough notes for them:
+Other election years are still being studied, here are rough notes for a few of them:
 
 * [Colorado 2024 Statewide Election](../cases/CorlaCounty2024.md)
 * [Colorado 2026 Primary Election](../cases/CorlaCounty2026P.md)

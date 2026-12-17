@@ -1,0 +1,6 @@
+contest name, contest id, mvrLimit
+Anvers, 1, 1884
+Bruxelles, 2, 450
+FlandreEast, 4, 800
+Hainut, 5, 1500
+Liege, 6, 640

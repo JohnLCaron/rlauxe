@@ -3,7 +3,7 @@
 
 1. Rivest's paper is about "Consistent Sampling with Replacement" (as distinguished from "Consistent Sampling without replacement".)
 
-2. I am using "without replacement" because its slightly more efficient. (Footnote: Perhaps there was a lot of interest in "with replacement" because thats what the Kaplon-Markov test called for, but more recent papers eg from Philip use tests "without replacement".
+2. I am using "without replacement" because its slightly more efficient. (Footnote: Perhaps there was a lot of interest in "with replacement" because thats what the Kaplon-Markov risk test called for, but more recent papers eg from Philip use risk tests "without replacement".
 
 3. On page 2, section 1.2 of Rivest paper is the explanation of assigning a ticket to each "item" aka a ballot card. A ticket is just a random number.
 

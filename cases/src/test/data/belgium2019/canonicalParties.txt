@@ -1,0 +1,32 @@
+1,N-VA
+2,VLAAMS BELANG
+3,PS
+4,CD&V
+5,PVDA
+6,open vld
+7,MR
+8,SP.A
+9,ECOLO
+10,GROEN
+11,CDH
+12,DéFI
+13,Parti Populaire
+14,DierAnimal
+15,LISTES DESTEXHE
+16,COLLECTIF CITOYEN
+17,LA DROITE
+18,NATION
+19,LES BELGES D'ABORD
+20,AGIR
+21,Piratenpartij
+22,D-SA
+23,Lutte Ouvrière
+24,PRO
+25,WALLONIE INSOUMISE
+26,BUB Belgische Unie
+27,PV&S
+28,B.U.B
+29,de coöperatie
+30,Volt
+31,PCB
+32,Turquoise

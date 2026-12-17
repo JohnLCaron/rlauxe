@@ -3,6 +3,7 @@ package org.cryptobiotic.rlauxe.co.input
 import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.auditcenter.ManifestBatch
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
+import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty.Companion.readFromFile
 import org.cryptobiotic.rlauxe.corla.GarfieldManifestEntries
 import org.cryptobiotic.rlauxe.corla.ManifestEntries
 import org.cryptobiotic.rlauxe.corlaCounty.CountyManifest
@@ -13,6 +14,9 @@ import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import org.cryptobiotic.rlauxe.util.Locations.cases
+import org.cryptobiotic.rlauxe.util.Locations.home
+import org.cryptobiotic.rlauxe.util.Locations.rlauxe
+import org.cryptobiotic.rlauxe.util.Locations.user
 import kotlin.collections.plus
 
 open class Co2020G(val ac:String?=auditcenter): StatewideInput() {
@@ -84,10 +88,8 @@ open class Co2020G(val ac:String?=auditcenter): StatewideInput() {
     private val countyTabsAllContests: Map<String, Map<String, TabulateCounty>> by lazy {
         // TODO where did we get this ?? I think Lori found it on Gunnison website ?? Should be added to auditcenter
         // Gunnison not in round file; hack in from the cvrs and merge
-        // resources/resources/data/cases/corla/augmentedData/GunnisonTabs.csv
-        val gunnisonTabs = TabulateCounty.readFromFile(
-            // "/home/stormy/dev/github/rla/rlauxe/cases/src/main/resources/resources/data/cases/corla/augmentedData/GunnisonTabs.csv",
-            "/home/joncifer/IdeaProjects/rlauxe/cases/src/main/resources/resources/data/cases/corla/augmentedData/GunnisonTabs.csv",
+        val gunnisonTabs = readFromFile(
+            "$rlauxe/cases/src/main/resources/resources/data/cases/corla/augmentedData/GunnisonTabs.csv",
             this
         ) // TODO
         val otherTabs = super.countyTabsAllContests()

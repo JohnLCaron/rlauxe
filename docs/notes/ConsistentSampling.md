@@ -1,4 +1,5 @@
 # Consistent Sampling
+12/16/2026
 
 1. Rivest's paper is about "Consistent Sampling with Replacement" (as distinguished from "Consistent Sampling without replacement".)
 

@@ -5,25 +5,27 @@
 
 This algorithm does not try to minimimize the seat spread, does not try to control how many ballots any Constituency will need to sample, and has no bias about any party's results.
 
-As assertions are relaxed, the possible range of party seat assignments grows. These are calculated from the latest draft of the paper [Feasible Risk Limiting Audits for Belgium](papers/FeasibleBelgiumRLA.1107.pdf). Each time another assertion is "failed", we run the complete _RelaxedAssertions_ algorithm to calculate bounds on all partys' winning seat count. These bounds are what can be "proved" to within 5% probability.
+As assertions are relaxed, the possible range of party seat assignments grows. These are calculated from the latest draft of the paper [Feasible Risk Limiting Audits for Belgium](papers/FeasibleBelgium.1216.pdf). Each time another assertion is "failed", we run the complete _RelaxedAssertions_ algorithm to calculate bounds on all partys' winning seat count. These bounds are what can be "proved" to within 5% probability.
 
-Note that these are the "best case" scenario where no discrepencies are found between the sampled ballots and the CVRs.
+Note that these are the "best case" scenarios where no discrepencies are found between the sampled ballots and the CVRs.
 In the presence of discrepencies, the sample sizes will be higher.
 
-The **Party Seat Ranges** plots show the bounds on the seats each Party will get. Starting at the **rightmost** column which has no failing assertions, the effect on each party of successively failing the next largest-impact assertion is shown, as you move **left** across the plot. The range of seats are displayed as error bars, with the reported number of seats as points.
+The **Party Seat Ranges** plots below show the bounds on the seats each Party will get. Starting at the **rightmost** column which has no failing assertions, the effect on each party of successively failing the next largest-impact assertion is shown, as you move **left** across the plot. The range of seats are displayed as error bars, with the reported number of seats as points. (click on the image to get an interactive html graph)
 
 The **Constituency Sample Sizes** plots show how many ballots each Constituency (aka Contest) needs to sample. Starting at the **leftmost** column which has no failing assertions, the effect on each Constituency of successively failing the next largest-impact assertion is shown, as you move **right** across the plot. Note the scale is log-linear.
 
-The **After 6 assertion relaxations** tables show the initial and final samples needed by each constituency after removing the first six most-impact assertions. The number of samples needed is reduced to 10,116 and 9,210 in 2024 and 2019 respectively.
+The **After 6 assertion relaxations** tables show the initial and final samples needed by each constituency after removing the first six most-impact assertions. The number of samples needed is reduced to 10,116 and 9,210 in 2024 and 2019 respectively. (Removing the first 6 assertions is an arbitrary choice)
 
 The **After each step** tables show the sample reduction at each relaxation step for each constituency. The starred cell shows which Constituency had a relaxed assertion at that step.
 
+The idea of these graphs is to allow the Election Authorities to choose the number of relaxations and to see what that "costs" in sample sizes needed.
 
-## 2024
+
+## Belgium 2024 Election
 
 <a href="https://johnlcaron.github.io/rlauxe/docs/cases/Belgium/RelaxedSeats2024.html" rel="RelaxedSeats2024">![RelaxedSeats2024](cases/Belgium/RelaxedSeats2024.png)</a>
 
-_(click on image to get interactive html graph)_
+_(click on the image to get an interactive html graph)_
 
 <a href="https://johnlcaron.github.io/rlauxe/docs/cases/Belgium/RelaxedContests2024.html" rel="RelaxedSeats2024">![RelaxedSeats2024](cases/Belgium/RelaxedContests2024.png)</a>
 
@@ -64,7 +66,7 @@ After each step (the starred cell shows where the relaxed assertion was):
 | Total          | 44184  | 34284  | 28134  | 22079  | 16805  | 13767  | 10987  | 10042  | 9171   | 8871   | 8626    | 8384    | 8154    | 7058    | 6861    | 6682    | 6513    | 6356    | 6097    | 5959    | 5235    |
 
 
-## 2019
+## Belgium 2019 Election
 
 <a href="https://johnlcaron.github.io/rlauxe/docs/cases/Belgium/RelaxedSeats2019.html" rel="RelaxedSeats2019">![RelaxedSeats2019](cases/Belgium/RelaxedSeats2019.png)</a>
 

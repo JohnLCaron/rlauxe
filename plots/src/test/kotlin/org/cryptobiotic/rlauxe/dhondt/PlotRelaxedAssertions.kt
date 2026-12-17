@@ -172,7 +172,7 @@ class PlotRelaxedAssertions {
         makeRelaxedContestsPlot(
             writeFile = "$dirName2/$name2",
             title="Belgium $year Relaxed Assertions at 5% risk",
-            subtitle="Number of samples vs number of Relaxed assertions",
+            subtitle="Constituency Sample Sizes",
             data = data,
             scaleType=ScaleType.LogLinear,
         )

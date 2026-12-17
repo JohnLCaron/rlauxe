@@ -8,7 +8,7 @@ object Locations {
     // /home/stormy/dev/github/rla/rlauxe/cases/src/test/data/Boulder2024
 
     // TODO allow setting an environment variable for external developers
-    val library = if (user == "joncifer") "$home/IdeaProjects/rlauxe/cases/build/libs" else "$home/dev/github/rla/rlauxe/cases/build/libs"
+    val rlauxe = if (user == "joncifer") "$home/IdeaProjects/rlauxe" else "$home/dev/github/rla/rlauxe"
     val auditcenter = if (user == "joncifer") "$home/IdeaProjects/nealmcb/auditcenter" else "$home/datadrive/github/nealmcb/auditcenter"
     val testdataDir = "$home/rla/test"
     val plotsDir = "$home/rla/plots"

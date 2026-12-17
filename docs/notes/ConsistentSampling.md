@@ -1,5 +1,5 @@
 # Consistent Sampling
-12/16/2026
+12/17/2026
 
 1. Rivest's paper is about "Consistent Sampling with Replacement" (as distinguished from "Consistent Sampling without replacement".)
 
@@ -19,7 +19,9 @@ To summarize the sampling algorithm:
 
 4. The only real complication is to do a single sampling for more than one contest at the same time. That way, when multiple wanted contests are on the same ballot, we can audit them all with that single ballot. You would lose most of that if you did independent samplings for each contest.
 
-Most RLA papers tend to simplify things by working with one contest only. The paper "Stylish Risk-Limiting Audits in Practice" 
+Most RLA papers tend to simplify things by working with one contest only. (The Copilot comparison between SHANGRLA and Rlauxe claims "- **SHANGRLA**: Basic sample-by-index utility; no explicit multi-contest consistent sampling", but Im not sure if thats true. The Stylish paper says "An open-source Python implementation of the method is available at https://github.com/pbstark/SHANGRLA/tree/main/shangrla." Howver I do remember looking for code in SHANGRLA and not finding it). 
+
+The paper "Stylish Risk-Limiting Audits in Practice" 
 describes in detail how to do multi-contest audits. Starting halfway down p 5, the algorithm is described, which I excerpt from:
 
 3c: Assign independent uniform pseudo-random numbers to CVRs that contain one
@@ -39,7 +41,7 @@ the largest of those probabilities: 𝑝𝑖 := max𝑐∈ C∩C𝑖 𝑓𝑐 , 
 4d: Retrieve any of the corresponding ballot cards that have not yet been audited and inspect them manually to generate MVRs.
 
 
-**Note: I dont understand what the section in bold is needed for; it appears to be superfluous? But maybe Im wrong??**
+**Note: I dont understand what the section in bold is needed for; it appears to be superfluous?**
 
 I distilled the multicontest sampling as follows:
 

@@ -17,7 +17,7 @@ class TestCardBuilders {
     fun testOneBuilder() {
         val card = AuditableCard.fromVotes ("cvr$42", COUNTY, "", 42, 4422L, false, // intArrayOf(1,2,3),
             poolId=null, votes=mapOf(1 to intArrayOf(1,2,3), 2 to intArrayOf(4,5,6), 3 to intArrayOf(0,1)), styleId=CardStyle.fromCvrStyle.id)
-        val cb = AuditableCardBuilder.fromCard(card)
+        val cb = CardBuilder.fromCard(card)
         val back = cb.build()
         assertEquals(card, back)
     }
@@ -26,7 +26,7 @@ class TestCardBuilders {
     fun testReplaceContestVotes() {
         val card = AuditableCard.fromVotes ("cvr$42", COUNTY, "", 42, 4422L, false, // intArrayOf(1,2,3),
             poolId=null, votes=mapOf(1 to intArrayOf(1,2,3), 2 to intArrayOf(4,5,6), 3 to intArrayOf(0,1)), styleId=CardStyle.fromCvrStyle.id)
-        val cb = AuditableCardBuilder.fromCard(card)
+        val cb = CardBuilder.fromCard(card)
         card.votes()!!.forEach { (contestId, votes) -> cb.replaceContestVotes(contestId, votes) }
         val back = cb.build()
         assertEquals(card, back)
@@ -47,9 +47,9 @@ class TestCardBuilders {
         }
         // cards.associateBy { it.id }
 
-        val cardbs = mutableListOf<AuditableCardBuilder>()
+        val cardbs = mutableListOf<CardBuilder>()
         cards.forEach {
-            val cb = AuditableCardBuilder.fromCard(it)
+            val cb = CardBuilder.fromCard(it)
             cardbs.add( cb)
         }
 

@@ -1,6 +1,6 @@
 package org.cryptobiotic.rlauxe.oneaudit
 
-import org.cryptobiotic.rlauxe.util.tabulateCvrs
+import org.cryptobiotic.rlauxe.core.tabulateCvrs
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
 import org.cryptobiotic.rlauxe.estimate.MultiContestTestData
 import org.cryptobiotic.rlauxe.estimate.Vunder
@@ -11,6 +11,8 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlin.test.Test
 import kotlin.test.assertEquals
+
+const val COUNTY = "county"
 
 class TestCardPool {
 
@@ -79,7 +81,7 @@ class TestCardPool {
         val cvrs = makeCvrsForOnePoolV(contestVotes, Pair("poolName", 42), test.hasExactContests)
         val infos = contestsUAs.associate { Pair(it.id, it.contest.info()) }
 
-        val cardPools = calcOneAuditPoolsFromMvrs(infos, test.cardStyles, cvrs)
+        val cardPools = calcOneAuditPoolsFromMvrs(COUNTY, infos, test.cardStyles, cvrs)
         // was val cardPools = CardPoolFromCvrs.makeCardPools(cvrs.iterator(), infos)
         val cardPool = cardPools.first()
 

@@ -28,7 +28,7 @@ import org.cryptobiotic.rlauxe.oneaudit.makeOneAuditContests
 import org.cryptobiotic.rlauxe.util.makeContestsFromCvrs
 import org.cryptobiotic.rlauxe.util.sumContestTabulations
 import org.cryptobiotic.rlauxe.util.tabulateAuditableCards
-import org.cryptobiotic.rlauxe.util.tabulateCvrs
+import org.cryptobiotic.rlauxe.core.tabulateCvrs
 import org.cryptobiotic.rlauxe.util.tabulateOneAuditPools
 import kotlin.test.Test
 
@@ -187,7 +187,7 @@ class CardManifestAttack {
         realcontestUA.forEach { contestUA -> println(contestUA.showSimple())}
 
         val cardStyle = CardStyle(COUNTY, "groupB", 1, groupBcontests, false)
-        val realPools = calcOneAuditPoolsFromMvrs(infos, listOf(cardStyle), mvrs)
+        val realPools = calcOneAuditPoolsFromMvrs(COUNTY, infos, listOf(cardStyle), mvrs)
         realPools.forEach{ println(it) }
         println("--------------------- end truth")
         ////
@@ -238,7 +238,7 @@ class CardManifestAttack {
         //// create a peristent audit
         val election = CreateElectionForAttack(listOf(contestUA), mcards, mvrs, cardPools, null)
 
-        val topdir = "$topdir"
+        val topdir = topdir
         val config = Config.from(election.electionInfo(), nsimTrials = 10, contestSampleCutoff = 20000)
 
         createAuditRecord(config, election, topdir = topdir, externalSortDir=topdir)

@@ -5,12 +5,6 @@ import kotlinx.cli.ArgType
 import kotlinx.cli.default
 import kotlinx.cli.required
 import org.cryptobiotic.rlauxe.belgium.makeAllBelgiumContests
-//import org.cryptobiotic.rlauxe.boulder.makeBoulderElectionClca
-//import org.cryptobiotic.rlauxe.boulder.makeBoulderElectionOA
-import org.cryptobiotic.rlauxe.ga.makeGa2026
-import org.cryptobiotic.rlauxe.sf.createCvrExportCsvFile
-import org.cryptobiotic.rlauxe.sf.makeSFElectionClca
-import org.cryptobiotic.rlauxe.sf.makeSFElectionOA
 import org.cryptobiotic.rlauxe.util.Logging
 
 object CreateCaseData {
@@ -152,6 +146,7 @@ object CreateCaseData {
                     }
                 } */
 
+                /*
                 "ga26p" -> {
                     makeGa2026(toptopdir, input!!, auditType)
                 }
@@ -172,7 +167,7 @@ object CreateCaseData {
                             }
                         }
                     }
-                }
+                } */
             }
         } catch (t: Throwable) {
             println(t.message)

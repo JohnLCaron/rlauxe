@@ -2,7 +2,6 @@ package org.cryptobiotic.rlauxe.util
 
 import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.core.ContestInfo
-import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.audit.CardPoolIF
 import org.cryptobiotic.rlauxe.estimate.Vunder
 import org.cryptobiotic.rlauxe.irv.VoteConsolidator
@@ -300,29 +299,6 @@ fun tabulateOneAuditPools(cardPools: List<CardPoolIF>, infos: Map<Int, ContestIn
         }
     }
     return poolSums
-}
-
-// return contestId -> ContestTabulation
-fun tabulateCvrs(cvrs: Iterator<Cvr>, infos: Map<Int, ContestInfo>): Map<Int, ContestTabulation> {
-    return tabulateCloseableCvrs(Closer(cvrs), infos)
-}
-
-// tabulates both regular and IRV over everything in the cvrs
-fun tabulateCloseableCvrs(cvrs: CloseableIterator<Cvr>, infos: Map<Int, ContestInfo>): Map<Int, ContestTabulation> {
-    val votes = mutableMapOf<Int, ContestTabulation>()
-    cvrs.use { cvrIter ->
-        while (cvrIter.hasNext()) {
-            val cvr = cvrIter.next()
-            for ((contestId, conVotes) in cvr.votes) {
-                val info = infos[contestId]
-                if (info != null) {
-                    val tab = votes.getOrPut(contestId) { ContestTabulation(info) }
-                    tab.addVotes(conVotes, cvr.phantom)
-                }
-            }
-        }
-    }
-    return votes
 }
 
 fun tabulateCards(cards: Iterator<AuditableCard>, infos: Map<Int, ContestInfo>): Map<Int, ContestTabulation> {

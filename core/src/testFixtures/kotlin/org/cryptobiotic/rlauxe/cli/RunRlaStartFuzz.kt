@@ -18,7 +18,7 @@ import org.cryptobiotic.rlauxe.irv.simulateRaireTestContest
 import org.cryptobiotic.rlauxe.util.CloseableIterator
 import org.cryptobiotic.rlauxe.util.Closer
 import org.cryptobiotic.rlauxe.oneaudit.makeOneAuditTest
-import org.cryptobiotic.rlauxe.util.tabulateCvrs
+import org.cryptobiotic.rlauxe.core.tabulateCvrs
 import kotlin.math.min
 
 private val logger = KotlinLogging.logger("RunRlaStartFuzz")

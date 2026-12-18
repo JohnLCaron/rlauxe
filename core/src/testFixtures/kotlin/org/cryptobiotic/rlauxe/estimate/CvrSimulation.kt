@@ -7,7 +7,7 @@ import org.cryptobiotic.rlauxe.core.ContestInfo
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
 import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.core.SocialChoiceFunction
-import org.cryptobiotic.rlauxe.util.CvrBuilder2
+import org.cryptobiotic.rlauxe.core.CvrBuilder2
 import org.cryptobiotic.rlauxe.util.roundToClosest
 import kotlin.math.min
 import kotlin.math.round

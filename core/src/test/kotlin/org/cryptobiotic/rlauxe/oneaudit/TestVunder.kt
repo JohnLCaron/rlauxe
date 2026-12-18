@@ -3,7 +3,7 @@ package org.cryptobiotic.rlauxe.oneaudit
 import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.audit.CardStyle
 import org.cryptobiotic.rlauxe.core.COUNTY
-import org.cryptobiotic.rlauxe.util.makePhantomCvrs
+import org.cryptobiotic.rlauxe.core.makePhantomCvrs
 import org.cryptobiotic.rlauxe.core.Contest
 import org.cryptobiotic.rlauxe.core.ContestInfo
 import org.cryptobiotic.rlauxe.core.Cvr
@@ -15,7 +15,8 @@ import org.cryptobiotic.rlauxe.estimate.tabulateCvrsWithVoteForNs
 import org.cryptobiotic.rlauxe.estimate.tabulateVotesFromCvrs
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import org.cryptobiotic.rlauxe.verify.checkEquivilentVotes
-import org.cryptobiotic.rlauxe.util.tabulateCvrs
+import org.cryptobiotic.rlauxe.core.tabulateCvrs
+import org.cryptobiotic.rlauxe.core.toCvr
 import org.cryptobiotic.rlauxe.util.tabulateCards
 import kotlin.test.assertTrue
 import kotlin.collections.List
@@ -153,6 +154,7 @@ class TestVunder {
         println("fuzzedMvrTab= ${fuzzedMvrTab[contestOA.id]}")
 
         val fuzzedPool = calcOneAuditPoolsFromMvrs(
+            COUNTY,
             infos,
             listOf(CardStyle( COUNTY,"pool42", 42, intArrayOf(1, 2), false)),
             fuzzedMvrs.map { it.toCvr() },
@@ -172,6 +174,7 @@ class TestVunder {
         println("cardlimit=$limit limitedMvrTab= ${limitedMvrTab[contestOA.id]}")
 
         val limitedPool = calcOneAuditPoolsFromMvrs(
+            COUNTY,
             infos,
             listOf(CardStyle( COUNTY,cardPool.name(), cardPool.poolId, intArrayOf(1,2), false )),
             limitedMvrs.map { it.toCvr() },

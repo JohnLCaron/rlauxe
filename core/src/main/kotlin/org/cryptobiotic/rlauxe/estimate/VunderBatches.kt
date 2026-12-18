@@ -5,7 +5,7 @@ import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.audit.CardPool
 import org.cryptobiotic.rlauxe.audit.CountyPools
 import org.cryptobiotic.rlauxe.audit.StyleIF
-import org.cryptobiotic.rlauxe.util.AuditableCardBuilder
+import org.cryptobiotic.rlauxe.util.CardBuilder
 
 // Vunder: One Contest, one pool
 // data class Vunder(val contestId: Int, val poolId: Int?, val voteCounts: List<Pair<IntArray, Int>>, val undervotes: Int, val missing: Int, val voteForN: Int) {
@@ -26,7 +26,7 @@ class VunderBatches(val name: String, styles: List<StyleIF>, val onePool: Vunder
         if (card.phantom()) return card
 
         val style = styleMap[card.styleId()]
-        val cardb = AuditableCardBuilder.fromCard(card)
+        val cardb = CardBuilder.fromCard(card)
 
         if (style == null) {
             logger.warn{"style ${card.styleId} not found"}

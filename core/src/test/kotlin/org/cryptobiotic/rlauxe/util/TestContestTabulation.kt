@@ -1,6 +1,7 @@
 package org.cryptobiotic.rlauxe.util
 
 
+import org.cryptobiotic.rlauxe.core.tabulateCvrs
 import org.cryptobiotic.rlauxe.estimate.MultiContestTestData
 import org.cryptobiotic.rlauxe.verify.checkEquivilentVotes
 import kotlin.collections.component1

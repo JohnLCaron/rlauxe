@@ -4,7 +4,7 @@ import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.audit.StyleIF
 
 // builds one AuditableCard
-class AuditableCardBuilder(
+class CardBuilder(
     var id: String,         // corla imprintedId
     var county: String,
     var location: String,
@@ -33,7 +33,7 @@ class AuditableCardBuilder(
     //                poolId = null,
     //                style = cardStyle
 
-    fun replaceContestVotes(contestId: Int, contestVotes: IntArray): AuditableCardBuilder  {
+    fun replaceContestVotes(contestId: Int, contestVotes: IntArray): CardBuilder  {
         votes[contestId] = contestVotes
         return this
     }
@@ -55,7 +55,7 @@ class AuditableCardBuilder(
     }
 
     companion object {
-        fun fromCard(card: AuditableCard) = AuditableCardBuilder(
+        fun fromCard(card: AuditableCard) = CardBuilder(
             card.id(),
             card.county,
             card.location(),

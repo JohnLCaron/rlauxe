@@ -550,4 +550,4 @@ fun ClcaAssorter.calcClcaAssorterMargin(cvrPairs: Iterable<Pair<Cvr, Cvr>>): Dou
     return mean2margin(mean)
 }
 
-fun Cvr.nostyle() = this.copy(hasStyle = false)
+fun Cvr.nostyle() = this.copy(styleIsExact = false)

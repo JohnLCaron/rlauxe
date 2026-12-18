@@ -121,7 +121,7 @@ class OneAuditClcaAssorter(
             return 0.0
         }
 
-        val overstatement = overstatementPoolError(mvr, poolAverage, cvr.hasStyle()) // ωi
+        val overstatement = overstatementPoolError(mvr, poolAverage, cvr.styleIsExact()) // ωi
         val tau = (1.0 - overstatement / this.assorter.upperBound()) // τi eq (6)
 
         val result =  tau * noerror()  // Bi eq (7)

@@ -1,7 +1,8 @@
 package org.cryptobiotic.rlauxe.audit
 
 import org.cryptobiotic.rlauxe.core.Cvr
-import org.cryptobiotic.rlauxe.util.CvrBuilder2
+import org.cryptobiotic.rlauxe.core.CvrBuilder2
+import org.cryptobiotic.rlauxe.core.toCvr
 import kotlin.test.Test
 import kotlin.random.Random
 import kotlin.test.assertEquals
@@ -28,7 +29,7 @@ class TestAuditableCard {
         repeat(1000) {
             val id = Random.nextInt()
             val cvr = makeCvr(id, 11, 15)
-            val card = AuditableCard.fromCvr(cvr, it, it.toLong())
+            val card = cvr.toCard(it, it.toLong())
             assertEquals(cvr, card.toCvr())
             assertEquals(id.toString(), card.id)
             assertEquals(it, card.index)
@@ -72,7 +73,7 @@ class TestAuditableCard {
 }
 
 fun makeCvr(id: Int, ncontests: Int, ncandidates: Int, poolId:Int?=null): Cvr {
-    val cvrb = CvrBuilder2(id.toString(),  false, poolId=if (poolId == null) null else Pair(COUNTY, poolId))
+    val cvrb = CvrBuilder2(id.toString(), false, poolId = if (poolId == null) null else Pair(COUNTY, poolId))
     repeat(ncontests) {
         val contestId = Random.nextInt(ncontests)
         val votesForN = Random.nextInt(ncandidates)

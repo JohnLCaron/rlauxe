@@ -1,7 +1,6 @@
 package org.cryptobiotic.rlauxe.audit
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.core.CvrIF
 import kotlin.collections.component1
 import kotlin.collections.component2
@@ -35,9 +34,9 @@ data class AuditableCard (
     // you can change the style but not null it; could also prevent changing altogether after its set
     var style: StyleIF? = null
     fun setStyle(style: StyleIF): AuditableCard {
-        if (styleId() != style.id())
+        if (styleId() != style.id() && !phantom)
             logger.warn{"AuditableCard.setStyle $styleId != ${style.id()}"}
-        require(styleId() == style.id()) //  || style.name() == "unknown")
+        require(styleId() == style.id() || phantom) //  || style.name() == "unknown")
         this.style = style
         return this
     }
@@ -72,7 +71,7 @@ data class AuditableCard (
     override fun poolId() = if (poolId != null) Pair(county, poolId) else null
 
     // TODO rename
-    override fun hasStyle(): Boolean = if (contestIds.isNotEmpty()) true else style?.hasExactContests() ?: true /// TODO
+    override fun styleIsExact(): Boolean = if (contestIds.isNotEmpty()) true else style?.hasExactContests() ?: true /// TODO wtf contestIds.isNotEmpty() ?
 
     override fun votes(contestId: Int): IntArray? = votes?.get(contestId) // use instead of votes()
 
@@ -103,7 +102,6 @@ data class AuditableCard (
     fun votes(): Map<Int, IntArray>? = votes  // TODO is this needed?
     // TODO fun sumVotes(): Int = if (votes == null) 0 else votes!!.values.map { it.sum() }.sum()
     fun hasExactContests() = style?.hasExactContests() ?: false  // TODO is this needed?
-    fun toCvr() = Cvr(id, votes!!, phantom, poolId())
 
     override fun toString() = buildString {
         append("AuditableCard(id='$id', county='$county',")
@@ -165,13 +163,6 @@ data class AuditableCard (
 
     companion object {
         private val logger = KotlinLogging.logger("AuditableCard")
-
-        // DO NOT USE only used in testing TODO get rid of
-        fun fromCvr(cvr: Cvr, index: Int, prn: Long): AuditableCard {
-            val county = if (cvr.poolId != null)  cvr.poolId!!.first else CardStyle.fromCvrStyle.county
-            return fromVotes(cvr.id, county, "", index, prn, cvr.phantom, styleId = CardStyle.fromCvrStyle.id,
-                votes=cvr.votes, poolId=cvr.poolId?.second, ).setStyle(CardStyle.fromCvrStyle)
-        }
 
         fun fromVotes(id: String, // enough info to find the card for a manual audit.
                       county: String, // enough info to find the card for a manual audit.

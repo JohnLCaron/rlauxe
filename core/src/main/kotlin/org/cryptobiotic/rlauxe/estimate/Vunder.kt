@@ -5,13 +5,8 @@ import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.audit.CardPool
 import org.cryptobiotic.rlauxe.core.Contest
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
-import org.cryptobiotic.rlauxe.core.Cvr
-import org.cryptobiotic.rlauxe.util.AuditableCardBuilder
-import org.cryptobiotic.rlauxe.util.ContestTabulation
-import org.cryptobiotic.rlauxe.util.CvrBuilder2
+import org.cryptobiotic.rlauxe.util.CardBuilder
 import kotlin.Int
-import kotlin.collections.component1
-import kotlin.collections.component2
 import kotlin.collections.iterator
 import kotlin.random.Random
 
@@ -226,31 +221,12 @@ class VunderPicker(val vunder: Vunder) {
     }
 }
 
-// TODO use makeCardsForOnePoolV
-// multiple contests, one pool
-// set Vunder.missing to 0 when hasExactContests=true
-fun makeCvrsForOnePoolV(vunders: Map<Int, Vunder>, poolId: Pair<String, Int>, hasExactContests: Boolean): List<Cvr> {
-    val vunderpool = VunderPool(vunders, poolId, hasExactContests)
-
-    val rcvrs = mutableListOf<Cvr>()
-    var count = 1
-    while (!vunderpool.done()) {
-        val cvrId = "${poolId.second}.index-${count}"
-        val cvb2 = CvrBuilder2(cvrId, phantom = false, poolId = poolId)
-        vunderpool.simulatePooledCvr(cvb2)
-        rcvrs.add(cvb2.build())
-        count++
-    }
-
-    rcvrs.shuffle()
-    return rcvrs
-}
-
-fun makeCardsForOnePoolV(vunders: Map<Int, Vunder>, county: String, pool: CardPool, visit: ((AuditableCardBuilder) -> Unit)? = null): List<AuditableCard> {
+// does this duplicate VunderPool ?? or its the same but doesnt add a poolId ??
+fun makeCardsForOnePoolV(vunders: Map<Int, Vunder>, pool: CardPool, startIdx: Int = 1, visit: ((CardBuilder) -> Unit)? = null): List<AuditableCard> {
     val vunderpool = VunderPool(vunders, pool.id(), pool.hasExactContests)
 
     val rcvrs = mutableListOf<AuditableCard>()
-    var count = 1
+    var count = startIdx
     while (!vunderpool.done()) {
         val cardId = "${pool.poolName}.index-${count}"
         //     val id: String,
@@ -262,7 +238,7 @@ fun makeCardsForOnePoolV(vunders: Map<Int, Vunder>, county: String, pool: CardPo
         //    val poolId: Int? = null,
         //    votesIn: Map<Int, IntArray>?,
         //    val style: StyleIF? = null,
-        val cvb2 = AuditableCardBuilder(cardId, county, location="", index=count, prn=0L, phantom=false,
+        val cvb2 = CardBuilder(cardId, pool.county, location="", index=count, prn=0L, phantom=false,
             styleId = pool.poolId, poolId=pool.poolId, votesIn=null, style=pool)
         vunderpool.simulatePooledCard(cvb2)
         if (visit != null) visit(cvb2)
@@ -277,33 +253,17 @@ fun makeCardsForOnePoolV(vunders: Map<Int, Vunder>, county: String, pool: CardPo
 /////////////////////////////////////////////
 //// use this when you dont have ContestInfo yet
 
-// Number of votes in each contest, return contestId -> candidateId -> nvotes
-fun tabulateVotesFromCvrs(cvrs: Iterator<Cvr>): Map<Int, Map<Int, Int>> {
+fun tabulateVotesFromCards(cvrs: Iterator<AuditableCard>): Map<Int, Map<Int, Int>> {
     val votes = mutableMapOf<Int, MutableMap<Int, Int>>()
-    for (cvr in cvrs) {
-        for ((contestId, conVotes) in cvr.votes) {
-            val accumVotes = votes.getOrPut(contestId) { mutableMapOf() }
-            for (cand in conVotes) {
-                val accum = accumVotes.getOrPut(cand) { 0 }
-                accumVotes[cand] = accum + 1
-            }
-        }
-    }
-    return votes
-}
-
-// non IRV
-// return contestId -> ContestTabulation
-fun tabulateCvrsWithVoteForNs(cvrIter: Iterator<Cvr>, voteForNs: Map<Int, Int>): Map<Int, ContestTabulation> {
-    val votes = mutableMapOf<Int, ContestTabulation>()
-    while (cvrIter.hasNext()) {
-        val cvr = cvrIter.next()
-        for ((contestId, conVotes) in cvr.votes) {
-            val voteForN = voteForNs[contestId]
-            if (voteForN != null) {
-                // class ContestTabulation(val contestId: Int, val voteForN: Int, val isIrv: Boolean, val candidateIdToIndex: Map<Int, Int>): RegVotesIF {
-                val tab = votes.getOrPut(contestId) { ContestTabulation(contestId, voteForN, false, emptyList()) }
-                tab.addVotes(conVotes, cvr.phantom)
+    for (card in cvrs) {
+        card.contestIds.forEach { contestId ->
+            val cands = card.votes(contestId)
+            if (cands != null) {
+                val accumVotes = votes.getOrPut(contestId) { mutableMapOf() }
+                for (cand in cands) {
+                    val accum = accumVotes.getOrPut(cand) { 0 }
+                    accumVotes[cand] = accum + 1
+                }
             }
         }
     }

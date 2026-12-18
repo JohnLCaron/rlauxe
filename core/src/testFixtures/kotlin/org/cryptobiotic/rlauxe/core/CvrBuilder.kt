@@ -1,4 +1,4 @@
-package org.cryptobiotic.rlauxe.util
+package org.cryptobiotic.rlauxe.core
 
 import org.cryptobiotic.rlauxe.core.*
 

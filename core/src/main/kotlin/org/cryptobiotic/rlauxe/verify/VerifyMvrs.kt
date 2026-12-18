@@ -23,7 +23,7 @@ fun verifyMvrCardPairs(mvrCardPairs: List<Pair<AuditableCard, AuditableCard>>, e
                     nested.add("*** Mvr contains contest ${mvrContestId} not contained in card $card")
                 }
             }
-            if (card.hasExactContests()) {
+            if (card.styleIsExact()) {
                 card.possibleContests().forEach { contestId ->
                     if (!votes.contains(contestId)) {
                         hasError = true

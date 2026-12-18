@@ -5,7 +5,7 @@ import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.audit.CardPool
 import org.cryptobiotic.rlauxe.estimate.COUNTY
 import org.cryptobiotic.rlauxe.oneaudit.calcOneAuditPoolsFromMvrs
-import org.cryptobiotic.rlauxe.util.tabulateCvrs
+import org.cryptobiotic.rlauxe.core.tabulateCvrs
 import kotlin.random.Random
 
 // Try using in San Francisco, since we could generate the VoteConsolidators from the cvrs in the pool
@@ -35,6 +35,7 @@ fun simulateOneAuditRaire(N: Int, contestId: Int, ncands:Int, minMargin: Double,
     //)
     val pop = CardStyle(COUNTY, "simulateOneAuditRaire", 42, intArrayOf(contestId), true)
     val pools = calcOneAuditPoolsFromMvrs(
+        COUNTY,
         infos,
         listOf(pop),
         cvrsWithPools,

@@ -109,7 +109,7 @@ fun makeOneAuditTest(
         )
     pool.adjustCards = poolUnderVotes */
 
-    val poolb = CardPoolBuilder.fromMinVotesNeeded(CardStyle.fromCvrStyle.county, "pool42", 42, /* poolId */ hasExactContests = false, infos = infos,
+    val poolb = CardPoolBuilder.fromMinVotesNeeded(COUNTY, "pool42", 42, /* poolId */ hasExactContests = false, infos = infos,
         contestTabs = mapOf(1 to ContestTabulation(info1, votesNoCvr, ncards=noCvrSize)),
         )
     poolb.adjustCards = poolUnderVotes
@@ -128,17 +128,18 @@ fun makeOneAuditTest(
     val contest = Contest(info1, mapOf(0 to winnerVotes, 1 to loserVotes), Nc = Nc, Ncast = Nc - Np)
     info1.metadata["PoolPct"] = (100.0 * poolNcards / Nc).toString()
 
-    val mvrs = makeMvrs(contest, cvrNc, cvrVotes, cvrUndervotes, pool, extraInPool)
+    val mvrs = makeMvrs(COUNTY, contest, cvrNc, cvrVotes, cvrUndervotes, pool, extraInPool)
     val cardManifest = makeCardManifest2(infos, mvrs, pool)
 
     // switch to OneAuditPoolFromCvrs; why ? they appear to be identical
-    val (oaUA, cardPools) = makeOneAuditTestContests(infos, listOf(contest), listOf(pool), cardManifest, mvrs)
+    val (oaUA, cardPools) = makeOneAuditTestContests(COUNTY, infos, listOf(contest), listOf(pool), cardManifest, mvrs)
 
     return ContestMvrCardAndPops(oaUA.first(), mvrs, cardManifest, cardPools.map { it.toOneAuditPool() })
 }
 
 // these are the mvr truth
 fun makeMvrs(
+    county: String,
     contest: Contest,
     cvrNcards: Int,
     cvrVotes:Map<Int, Int>,
@@ -153,8 +154,7 @@ fun makeMvrs(
     // add the regular cvrs
     if (cvrNcards > 0) {
         val vunderCvrs = Vunder.fromNpop(contest.id, cvrUndervotes, cvrNcards, cvrVotes, info.voteForN)
-        val cvrCvrs =
-            makeCvrsForOnePoolV(mapOf(info.id to vunderCvrs), Pair(CardStyle.fromCvrStyle.county, 42), pool.hasExactContests())
+        val cvrCvrs = makeCvrsForOnePoolV(mapOf(info.id to vunderCvrs), pool.id(), pool.hasExactContests())
         mvrs.addAll(cvrCvrs) // makes a new, independent set of simulated Cvrs with the contest's votes, undervotes, and phantoms.
     }
 
@@ -198,6 +198,7 @@ private fun makeCardManifest2(infos: Map<Int, ContestInfo>, mvrs: List<Cvr>, poo
 ////////////////////////////////////////////////////////////////////////////////////////////////
 
 fun makeOneAuditTestContests(
+    county: String,
     infos: Map<Int, ContestInfo>, // all the contests in the pools
     contestsToAudit: List<Contest>, // the contests you want to audit
     cardStyles: List<StyleIF>,
@@ -210,7 +211,7 @@ fun makeOneAuditTestContests(
     val npopMap = manifestTabs.mapValues { it.value.ncardsTabulated }
 
     // create pools from cardStyles and populate the pool counts from the mvrs
-    val poolsFromCvrs = calcOneAuditPoolsFromMvrs(infos, cardStyles, mvrs)
+    val poolsFromCvrs = calcOneAuditPoolsFromMvrs(county, infos, cardStyles, mvrs)
 
     // create the OneAudit contests
     val contestsUA = makeOneAuditContests(contestsToAudit, npopMap, poolsFromCvrs, hasStyle = false)
@@ -219,6 +220,7 @@ fun makeOneAuditTestContests(
 }
 
 fun calcOneAuditPoolsFromMvrs(
+    county: String,
     infos: Map<Int, ContestInfo>,
     populations: List<StyleIF>,
     mvrs: List<Cvr>,
@@ -226,7 +228,7 @@ fun calcOneAuditPoolsFromMvrs(
 
     // The styles have the name, poolId, and contest list
     val poolsFromCvrs = populations.map { style ->
-        val poolFromCvr = OneAuditPoolFromCvrs(CardStyle.fromCvrStyle.county, style.name(), style.id().second, style.hasExactContests(), infos)
+        val poolFromCvr = OneAuditPoolFromCvrs(county, style.name(), style.id().second, style.hasExactContests(), infos)
         style.possibleContests().forEach { poolFromCvr.contestTabs[it]  = ContestTabulation( infos[it]!!) }
         poolFromCvr
     }.associateBy { it.poolId }

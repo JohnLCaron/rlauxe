@@ -3,8 +3,8 @@ package org.cryptobiotic.rlauxe.irv
 import org.cryptobiotic.rlauxe.core.ContestInfo
 import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.core.SocialChoiceFunction
+import org.cryptobiotic.rlauxe.core.tabulateCvrs
 import org.cryptobiotic.rlauxe.util.mean2margin
-import org.cryptobiotic.rlauxe.util.tabulateCvrs
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertNotNull

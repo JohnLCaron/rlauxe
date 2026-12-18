@@ -3,7 +3,10 @@ package org.cryptobiotic.rlauxe.util
 import org.cryptobiotic.rlauxe.core.Contest
 import org.cryptobiotic.rlauxe.core.ContestInfo
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
+import org.cryptobiotic.rlauxe.core.CvrBuilder2
+import org.cryptobiotic.rlauxe.core.CvrBuilders
 import org.cryptobiotic.rlauxe.core.SocialChoiceFunction
+import org.cryptobiotic.rlauxe.core.tabulateCvrs
 import org.cryptobiotic.rlauxe.estimate.makeCvrsByExactMean
 import org.cryptobiotic.rlauxe.estimate.tabulateVotesFromCvrs
 import kotlin.test.Test

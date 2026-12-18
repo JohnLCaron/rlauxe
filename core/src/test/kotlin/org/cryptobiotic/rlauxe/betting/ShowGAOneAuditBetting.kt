@@ -46,7 +46,7 @@ class ShowGAOneAuditBetting {
 
         val oaFromPools = OneAuditRatesFromPools(cardPools)
         val oaErrorRates = oaFromPools.oaErrorRates(oaContest, minCassorter)
-        val poolAvg = minCassorter.poolAverages.assortAverage[cardPool.poolId]!!
+        val poolAvg = minCassorter.poolAverages.assortAverage[cardPool.id()]!!
         val taus = TausOA(upper, poolAvg)
 
         val noerror: Double = 1.0 / (2.0 - margin / upper)

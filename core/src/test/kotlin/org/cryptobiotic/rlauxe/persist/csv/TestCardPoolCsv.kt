@@ -11,7 +11,7 @@ import org.cryptobiotic.rlauxe.irv.RaireContestTestData
 import org.cryptobiotic.rlauxe.util.Locations.testdataDir
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import org.cryptobiotic.rlauxe.util.makeContestsWithUndervotesAndPhantoms
-import org.cryptobiotic.rlauxe.util.tabulateCvrs
+import org.cryptobiotic.rlauxe.core.tabulateCvrs
 import kotlin.collections.forEach
 
 class TestCardPoolCsv {

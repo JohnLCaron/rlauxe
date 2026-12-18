@@ -40,8 +40,8 @@ class MvrManagerForTesting(
 
     init {
         // the order of the sortedCards cannot be changed once set.
-        sortedCards = cvrs.mapIndexed { idx, it -> AuditableCard.fromCvr(it, idx, prng.next()) }.sortedBy { it.prn }
-        sortedMvrs = sortedCards.map { AuditableCard.fromCvr(mvrs[it.index], it.index, it.prn) }
+        sortedCards = cvrs.mapIndexed { idx, it -> it.toCard(idx, prng.next()) }.sortedBy { it.prn }
+        sortedMvrs = sortedCards.map { mvrs[it.index].toCard(it.index, it.prn) }
     }
 
     override fun sortedManifest(): SortedManifest {

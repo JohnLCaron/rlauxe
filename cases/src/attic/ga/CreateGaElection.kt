@@ -24,7 +24,7 @@ import org.cryptobiotic.rlauxe.core.SocialChoiceFunction
 import org.cryptobiotic.rlauxe.estimate.VunderPool
 import org.cryptobiotic.rlauxe.oneaudit.makeOneAuditContests
 import org.cryptobiotic.rlauxe.persist.validateOutputDir
-import org.cryptobiotic.rlauxe.util.AuditableCardBuilder
+import org.cryptobiotic.rlauxe.util.CardBuilder
 import org.cryptobiotic.rlauxe.util.CloseableIterator
 import org.cryptobiotic.rlauxe.util.Closer
 import org.cryptobiotic.rlauxe.util.ContestTabulation
@@ -176,7 +176,7 @@ fun makeMvrsFromPools(cardPools: List<CardPool>) : List<AuditableCard> { // cont
         val poolCards = vunderPool.makeCardsForOneAuditPool {
             poolIndex++
             val cvrId = "${cardPool.poolName}-${poolIndex}"
-            AuditableCardBuilder(cvrId, GEORGIA, "", cardIndex++, 0, phantom = false, styleId=cardPool.poolId, poolId=cardPool.poolId, votesIn=null)
+            CardBuilder(cvrId, GEORGIA, "", cardIndex++, 0, phantom = false, styleId=cardPool.poolId, poolId=cardPool.poolId, votesIn=null)
         }
         cards.addAll( poolCards)
     }

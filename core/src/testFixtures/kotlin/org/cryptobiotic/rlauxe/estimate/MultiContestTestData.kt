@@ -5,7 +5,6 @@ import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.util.*
 import org.cryptobiotic.rlauxe.audit.StyleIF
-import org.cryptobiotic.rlauxe.util.makePhantomCvrs
 import org.cryptobiotic.rlauxe.audit.CardPoolIF
 import org.cryptobiotic.rlauxe.audit.CardStyle
 import org.cryptobiotic.rlauxe.audit.CvrsToCardStylesIterator
@@ -203,7 +202,7 @@ data class MultiContestTestData(
     }
 
     private fun makeCard(nextCardId: Int, fcontests: List<ContestTestDataBuilder>, poolId: Int?, styleId: Int): AuditableCard {
-        val cardBuilder = AuditableCardBuilder("card${nextCardId}", COUNTY, "", nextCardId, poolId=poolId, styleId=styleId)
+        val cardBuilder = CardBuilder("card${nextCardId}", COUNTY, "", nextCardId, poolId=poolId, styleId=styleId)
         fcontests.forEach { fcontest -> fcontest.addContestToCard(cardBuilder) }
         return cardBuilder.build()
     }
@@ -278,7 +277,7 @@ data class ContestTestDataBuilder(
     }
 
     // choose Candidate, add contest, including undervote
-    fun addContestToCard(cvrb: AuditableCardBuilder) {
+    fun addContestToCard(cvrb: CardBuilder) {
         val candidateIdx = chooseCandidate(Random.nextInt(votesLeft))
         if (candidateIdx == ncands) {
             cvrb.replaceContestVote(info.id, null) // undervote

@@ -15,7 +15,7 @@ import org.cryptobiotic.rlauxe.estimate.makeUndervoteForContest
 import org.cryptobiotic.rlauxe.oneaudit.OneAuditClcaAssorter
 import org.cryptobiotic.rlauxe.oneaudit.TausOA
 import org.cryptobiotic.rlauxe.oneaudit.makeOneAuditContests
-import org.cryptobiotic.rlauxe.util.AuditableCardBuilder
+import org.cryptobiotic.rlauxe.util.CardBuilder
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import org.cryptobiotic.rlauxe.util.Welford
 import org.cryptobiotic.rlauxe.util.df
@@ -110,14 +110,14 @@ class TestAboveThresholdOA {
             println("  no contest on ballot = ${assorter.assort(makeUndervoteForContest(99))}")
             println()
 
-            val taus1 = TausOA(assorter.upperBound(), oaAssorter.poolAverage(1)!!)
-            val taus2 = TausOA(assorter.upperBound(), oaAssorter.poolAverage(2)!!)
-            val taus3 = TausOA(assorter.upperBound(), oaAssorter.poolAverage(3)!!)
+            val taus1 = TausOA(assorter.upperBound(), oaAssorter.poolAverage(cardPool1.id())!!)
+            val taus2 = TausOA(assorter.upperBound(), oaAssorter.poolAverage(cardPool2.id())!!)
+            val taus3 = TausOA(assorter.upperBound(), oaAssorter.poolAverage(cardPool3.id())!!)
 
             val oaAssorter = it.cassorter as OneAuditClcaAssorter
-            println("pool1 avg = ${oaAssorter.poolAverage(1)} TausOA = $taus1")
-            println("pool2 avg = ${oaAssorter.poolAverage(2)} TausOA = $taus2")
-            println("pool3 avg = ${oaAssorter.poolAverage(3)} TausOA = $taus3")
+            println("pool1 avg = ${oaAssorter.poolAverage(cardPool1.id())} TausOA = $taus1")
+            println("pool2 avg = ${oaAssorter.poolAverage(cardPool2.id())} TausOA = $taus2")
+            println("pool3 avg = ${oaAssorter.poolAverage(cardPool3.id())} TausOA = $taus3")
 
             // "The loser term here is always larger than the winner term in absolute value" ??
             // is it true that payoff(loser) > payoff(winner) in absolute value ??
@@ -139,7 +139,7 @@ class TestAboveThresholdOA {
             var wAvg = 0.0
             pools.forEach {
                 val ncards = it.ncards()
-                val avg = oaAssorter.poolAverage(it.poolId)!!
+                val avg = oaAssorter.poolAverage(it.id())!!
                 sumCards += ncards
                 wAvg += ncards * avg
             }
@@ -152,7 +152,7 @@ class TestAboveThresholdOA {
         println("\nbassort")
             pools.forEach { pool ->
                 repeat(3) { cand ->
-                val mvr = AuditableCardBuilder(
+                val mvr = CardBuilder(
                     "cvrId", COUNTY, "", 42, 0, phantom = false, styleId = pool.poolId, poolId = pool.poolId,
                     votesIn = if (cand == 2) mapOf(0 to intArrayOf()) else mapOf(0 to intArrayOf(cand))
                 ).build()
@@ -168,8 +168,8 @@ class TestAboveThresholdOA {
     @Test
     fun runAudit() {
         println("\naudit")
-        val mvrs = makeMvrsFromPools(pools)
-        val cvrs = makeCvrsFromMvrs(mvrs)
+        val mvrs: List<AuditableCard> = makeMvrsFromPools(pools)
+        val cvrs: List<AuditableCard> = makeCvrsFromMvrs(mvrs)
         val pairs = mvrs.zip(cvrs)
 
         val welford = Welford()
@@ -230,7 +230,7 @@ class TestAboveThresholdOA {
                 val cardVotes = cvr.votes(wantId)?.contentToString() ?: "N/A"
                 print("$countUsed, ${dfn(assortValue, 8)}, ${dfn(bet, 8)}, ${dfn(payoff, 8)}, ${dfn(testStatistic, 8)}, " +
                         "${sfn(cvr.location(), locWidth)}, ${mvrVotes}")
-                if (cvr.poolId() != null) print(", pool=${cvr.poolId()}, poolAvg=${df(oaAssorter.poolAverage(cvr.poolId()!!.second))}")
+                if (cvr.poolId() != null) print(", pool=${cvr.poolId()}, poolAvg=${df(oaAssorter.poolAverage(cvr.poolId()!!))}")
                 else print(", votes=${cardVotes}")
                 println()
             }
@@ -256,7 +256,7 @@ fun makeMvrsFromPools(cardPools: List<CardPoolIF>) : List<AuditableCard> { // co
         val poolCards = vunderPool.makeCardsForOneAuditPool {
             poolIndex++
             val cvrId = "${cardPool.poolName}-${poolIndex}"
-            AuditableCardBuilder(cvrId, COUNTY, "", cardIndex++, 0, phantom = false, styleId=cardPool.poolId, poolId=cardPool.poolId, votesIn=null)
+            CardBuilder(cvrId, COUNTY, "", cardIndex++, 0, phantom = false, styleId=cardPool.poolId, poolId=cardPool.poolId, votesIn=null)
         }
         cards.addAll( poolCards)
     }

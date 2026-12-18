@@ -1,6 +1,8 @@
 package org.cryptobiotic.rlauxe.estimate
 
+import org.cryptobiotic.rlauxe.audit.CardPool
 import org.cryptobiotic.rlauxe.core.*
+import org.cryptobiotic.rlauxe.util.ContestTabulation
 import org.cryptobiotic.rlauxe.util.mean2margin
 import org.cryptobiotic.rlauxe.util.roundUp
 import kotlin.math.roundToInt
@@ -155,6 +157,87 @@ fun AssorterIF.calcAssorterMargin(contestId: Int, cvrs: Iterable<Cvr>, usePhanto
 
 fun AssorterIF.calcAssortAvgFromCvrs(contestId: Int, cvrs: Iterable<Cvr>, usePhantoms: Boolean = false): Double {
     return cvrs.filter{ it.hasContest(contestId) }.map { assort(it, usePhantoms = usePhantoms) }.average()
+}
+
+// multiple contests, one pool
+// set Vunder.missing to 0 when hasExactContests=true
+fun makeCvrsForOnePoolV(vunders: Map<Int, Vunder>, poolId: Pair<String, Int>, hasExactContests: Boolean): List<Cvr> {
+    val vunderpool = VunderPool(vunders, poolId, hasExactContests)
+
+    val rcvrs = mutableListOf<Cvr>()
+    var count = 1
+    while (!vunderpool.done()) {
+        val cvrId = "${poolId.second}.index-${count}"
+        val cvb2 = CvrBuilder2(cvrId, phantom = false, poolId = poolId)
+        vunderpool.simulatePooledCvr(cvb2)
+        rcvrs.add(cvb2.build())
+        count++
+    }
+
+    rcvrs.shuffle()
+    return rcvrs
+}
+
+// for viewer: ContestPoolsTable.showSimulatedCards.
+fun makeCvrsForVunderPool(pool: CardPool, vunderpool: VunderPool): List<Cvr> {
+    vunderpool.reset()
+    val rcvrs = mutableListOf<Cvr>()
+    var count = 1
+    while (!vunderpool.done()) {
+        val cvrId = "${pool.name()}-${count}"
+        val cvb2 = CvrBuilder2(cvrId, phantom = false, poolId = pool.id())
+        vunderpool.simulatePooledCvr(cvb2)
+        rcvrs.add(cvb2.build())
+        count++
+    }
+
+    rcvrs.shuffle()
+    return rcvrs
+}
+
+fun VunderPool.simulatePooledCvr(cvb2: CvrBuilder2) {
+    vunderPickers.forEach { (contestId, vunderPicker) ->
+        if (vunderPicker.isEmpty()) {
+            if (hasExactContests) cvb2.replaceContestVotes(contestId, intArrayOf()) // cant be missing so add an undervote
+        } else {
+            val cands = vunderPicker.pickRandomCandidatesAndDecrement()
+            if (cands != null) {
+                cvb2.replaceContestVotes(contestId, cands) // ok if no contests on it ??
+            }
+        }
+    }
+}
+
+// Number of votes in each contest, return contestId -> candidateId -> nvotes
+fun tabulateVotesFromCvrs(cvrs: Iterator<Cvr>): Map<Int, Map<Int, Int>> {
+    val votes = mutableMapOf<Int, MutableMap<Int, Int>>()
+    for (cvr in cvrs) {
+        for ((contestId, conVotes) in cvr.votes) {
+            val accumVotes = votes.getOrPut(contestId) { mutableMapOf() }
+            for (cand in conVotes) {
+                val accum = accumVotes.getOrPut(cand) { 0 }
+                accumVotes[cand] = accum + 1
+            }
+        }
+    }
+    return votes
+}
+
+// return contestId -> ContestTabulation
+fun tabulateCvrsWithVoteForNs(cvrIter: Iterator<Cvr>, voteForNs: Map<Int, Int>): Map<Int, ContestTabulation> {
+    val votes = mutableMapOf<Int, ContestTabulation>()
+    while (cvrIter.hasNext()) {
+        val cvr = cvrIter.next()
+        for ((contestId, conVotes) in cvr.votes) {
+            val voteForN = voteForNs[contestId]
+            if (voteForN != null) {
+                // class ContestTabulation(val contestId: Int, val voteForN: Int, val isIrv: Boolean, val candidateIdToIndex: Map<Int, Int>): RegVotesIF {
+                val tab = votes.getOrPut(contestId) { ContestTabulation(contestId, voteForN, false, emptyList()) }
+                tab.addVotes(conVotes, cvr.phantom)
+            }
+        }
+    }
+    return votes
 }
 
 

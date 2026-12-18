@@ -68,7 +68,7 @@ class TestSf2024OneAuditIrv() {
 
             val wlvotes = rassorter.winnerLoserVotes(poolTab.irvVotes.makeVotes(rcontestUA.ncandidates))
             println("   and ${wlvotes.first} winners and ${wlvotes.second} loser votes in pool $poolId")
-            println("   and ${cassorter.assortValuesForPool(poolId)}")
+            println("   and ${cassorter.assortValuesForPool(cardPool.id())}")
 
             val assortValues = mvrs.map { rassorter.assort(it) }
             println("   average assort value = ${assortValues.average()}")

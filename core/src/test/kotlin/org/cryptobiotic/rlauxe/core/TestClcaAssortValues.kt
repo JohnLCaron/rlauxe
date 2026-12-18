@@ -172,7 +172,7 @@ class TestClcaAssortValues {
         val triples = mutableListOf<Triple<Double, Cvr, Cvr>>()
         cvrs.forEach { cvr ->
             cvrs.forEach { mvr ->
-                val bassort = cassorter.bassort(mvr=mvr, cvr=cvr.copy(hasStyle=hasStyle))
+                val bassort = cassorter.bassort(mvr=mvr, cvr=cvr.copy(styleIsExact=hasStyle))
                 triples.add(Triple(bassort, cvr, mvr))
             }
         }
@@ -195,13 +195,13 @@ class TestClcaAssortValues {
             else cassorter.assorter.assort(mvr, usePhantoms = false)
 
         val expect = expectV(cvrAssort=cvrValue, mvrAssort=mvrValue, cassorter.assorter().upperBound())
-        val actual = cassorter.bassort(mvr=mvr, cvr=cvr.copy(hasStyle=hasStyle)) / cassorter.noerror() // hasStyle ??
+        val actual = cassorter.bassort(mvr=mvr, cvr=cvr.copy(styleIsExact=hasStyle)) / cassorter.noerror() // hasStyle ??
         val tauName = taus.nameOf(expect)
         println("  ${sfn(what, 15)} tau= ${df(actual)} '${sfn(tauName,7)}')")
 
         if (expect.isNaN() && actual.isNaN()) return
         if (expect != actual) {
-            cassorter.bassort(mvr=mvr, cvr=cvr.copy(hasStyle=hasStyle)) / cassorter.noerror() // hasStyle ??
+            cassorter.bassort(mvr=mvr, cvr=cvr.copy(styleIsExact=hasStyle)) / cassorter.noerror() // hasStyle ??
         }
         assertEquals( expect, actual)
     }

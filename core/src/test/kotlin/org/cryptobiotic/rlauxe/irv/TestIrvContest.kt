@@ -1,6 +1,5 @@
 package org.cryptobiotic.rlauxe.irv
 
-import org.cryptobiotic.rlauxe.util.tabulateCvrs
 import org.cryptobiotic.rlauxe.core.*
 import kotlin.test.Test
 import kotlin.test.assertEquals

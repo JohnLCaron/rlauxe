@@ -14,7 +14,8 @@ import org.cryptobiotic.rlauxe.util.OurPrng
 import org.cryptobiotic.rlauxe.util.Stopwatch
 import org.cryptobiotic.rlauxe.util.roundToClosest
 import org.cryptobiotic.rlauxe.util.tabulateAuditableCards
-import org.cryptobiotic.rlauxe.util.tabulateCloseableCvrs
+import org.cryptobiotic.rlauxe.core.tabulateCloseableCvrs
+import org.cryptobiotic.rlauxe.core.toCvr
 import org.cryptobiotic.rlauxe.workflow.*
 
 import kotlin.random.Random

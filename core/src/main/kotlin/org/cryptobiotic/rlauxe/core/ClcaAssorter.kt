@@ -207,7 +207,7 @@ open class ClcaAssorter(
         //      f"use_style==True but {cvr=} does not contain contest {self.contest.id}"
         //    )
         // if hasStyle, we use the cvr as the populations, so how did this happen?
-        if (cvr.hasStyle() and !cvr.hasContest(info.id)) {
+        if (cvr.styleIsExact() and !cvr.hasContest(info.id)) {
             //val trace = Throwable().stackTraceToString()
             //logger.error { "hasCompleteCvrs==True but cvr=${cvr} does not contain contest ${info.name} (${info.id})\n$trace" }
             // TODO if we were using hasStyle in assorter.assort(), it would return 0.0 for cvr_assort, see Issue#552
@@ -227,7 +227,7 @@ open class ClcaAssorter(
         val mvr_assort =
             if (mvr.phantom()) 0.0
             else if (!mvr.hasContest(info.id)) {
-                if (cvr.hasStyle()) 0.0 else 0.5
+                if (cvr.styleIsExact()) 0.0 else 0.5
             }
             else this.assorter.assort(mvr, usePhantoms = false)
 

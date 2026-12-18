@@ -70,7 +70,7 @@ class TestClcaDilutedVsReportedMargins {
             val assorter = it.assorter
             val cassorter = it.cassorter
             showAverage(plusOtherCvrs, cassorter)
-            val assortAvg = plusOtherCvrs.map { cvr -> cassorter.bassort(cvr, cvr.copy(hasStyle=hasStyle)) }.average()
+            val assortAvg = plusOtherCvrs.map { cvr -> cassorter.bassort(cvr, cvr.copy(styleIsExact=hasStyle)) }.average()
             println("${cassorter.shortName()}: cvrMean=${assortAvg} noerror = ${cassorter.noerror}")
             assertEquals(assortAvg, cassorter.noerror, doublePrecision)
         }

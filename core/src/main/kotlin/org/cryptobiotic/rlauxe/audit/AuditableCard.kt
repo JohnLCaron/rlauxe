@@ -70,8 +70,19 @@ data class AuditableCard (
     override fun phantom() = phantom
     override fun poolId() = if (poolId != null) Pair(county, poolId) else null
 
-    // TODO rename
-    override fun styleIsExact(): Boolean = if (contestIds.isNotEmpty()) true else style?.hasExactContests() ?: true /// TODO wtf contestIds.isNotEmpty() ?
+    // override fun styleIsExact(): Boolean = if (contestIds.isNotEmpty()) true else style?.hasExactContests() ?: true /// TODO wtf contestIds.isNotEmpty() ?
+    // maybe means possibleContests == actual contests in votes
+    override fun styleIsExact(): Boolean {
+      return style?.hasExactContests() ?: false  // could fail on no style ??
+    }
+    fun possibleContests() : IntArray { // could fail on no style ??
+        return style?.possibleContests() ?: votes!!.keys.toList().sorted().toIntArray()
+
+        //return when {
+        //    (!useCvr && style != null) -> style!!.possibleContests()
+        //    else -> votes!!.keys.toList().sorted().toIntArray() // assumes cvrsContainUndervotes, set style if not.
+        //}
+    }
 
     override fun votes(contestId: Int): IntArray? = votes?.get(contestId) // use instead of votes()
 
@@ -90,18 +101,9 @@ data class AuditableCard (
 
     fun location() = location
     fun index() = index
-    fun possibleContests() : IntArray {
-        if (style == null)
-            print("") // TODO
-        return when {
-            (!useCvr && style != null) -> style!!.possibleContests()
-            else -> votes!!.keys.toList().sorted().toIntArray() // assumes cvrsContainUndervotes, set style if not.
-        }
-    }
 
-    fun votes(): Map<Int, IntArray>? = votes  // TODO is this needed?
+    fun votes(): Map<Int, IntArray>? = votes
     // TODO fun sumVotes(): Int = if (votes == null) 0 else votes!!.values.map { it.sum() }.sum()
-    fun hasExactContests() = style?.hasExactContests() ?: false  // TODO is this needed?
 
     override fun toString() = buildString {
         append("AuditableCard(id='$id', county='$county',")

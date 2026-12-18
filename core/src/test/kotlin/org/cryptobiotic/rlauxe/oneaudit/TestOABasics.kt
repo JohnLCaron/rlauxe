@@ -1,11 +1,12 @@
 package org.cryptobiotic.rlauxe.oneaudit
 
+import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.betting.ClcaErrorRates
 import org.cryptobiotic.rlauxe.core.Contest
-import org.cryptobiotic.rlauxe.core.Cvr
+// import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.util.doublePrecision
-import org.cryptobiotic.rlauxe.estimate.calcAssortAvgFromCvrs
-import org.cryptobiotic.rlauxe.estimate.tabulateVotesFromCvrs
+import org.cryptobiotic.rlauxe.estimate.calcAssortAvgFromCards
+import org.cryptobiotic.rlauxe.estimate.tabulateVotesFromCards
 import org.cryptobiotic.rlauxe.util.*
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -46,7 +47,7 @@ class TestOABasics {
         val contestId = contestUA.id
         val poolId = cardPools.first().poolId
 
-        val cvrVotes = tabulateVotesFromCvrs(mvrs.iterator())
+        val cvrVotes = tabulateVotesFromCards(mvrs.iterator())
         showPct("  cvrVotes", cvrVotes[contestId]!!, contestUA.Nc)
 
         val contest = contestUA.contest as Contest
@@ -57,7 +58,7 @@ class TestOABasics {
         val oaAssorter = contestUA.minClcaAssertion()!!.cassorter as OneAuditClcaAssorter
         println(oaAssorter)
         val assorter = oaAssorter.assorter
-        val assortAvgFromCvrs = assorter.calcAssortAvgFromCvrs(contestUA.id, mvrs)
+        val assortAvgFromCvrs = assorter.calcAssortAvgFromCards(contestUA.id, mvrs)
         val assorterMargin = mean2margin(assortAvgFromCvrs)
 
         val dilutedMargin = oaAssorter.assorterMargin
@@ -67,9 +68,9 @@ class TestOABasics {
 
         val pools = oaAssorter.poolAverages
         pools.assortAverage.forEach{ println(" avg for pool $it") }
-        val poolAverage = pools.assortAverage[poolId]!!
+        val poolAverage = pools.assortAverage[Pair("", poolId)]!!
 
-        val poolAvgFromCvrs = assorter.calcAssortAvgFromCvrs(contestUA.id, mvrs.filter { it.poolIdInt == 1})
+        val poolAvgFromCvrs = assorter.calcAssortAvgFromCards(contestUA.id, mvrs.filter { it.poolId == 1})
         println("poolAvgFromCvrs = $poolAvgFromCvrs avgFromPools=$poolAverage")
         println()
 
@@ -88,11 +89,11 @@ class TestOABasics {
         println()
 
         val poolIdPair = Pair("COUNTY", poolId)
-        val winnerPool = Cvr("winner", mapOf(contestId to intArrayOf(0)), poolId=poolIdPair)
-        val loserPool = Cvr("loser", mapOf(contestId to intArrayOf(1)), poolId=poolIdPair)
-        val otherPool = Cvr("other", mapOf(contestId to intArrayOf(2)), poolId=poolIdPair)
-        val underPool = Cvr("under", mapOf(contestId to intArrayOf()), poolId=poolIdPair)
-        val missingContest = Cvr("under", mapOf(99 to intArrayOf(2)), poolId=poolIdPair)
+        val winnerPool = AuditableCard.fromCvr("winner", mapOf(contestId to intArrayOf(0)), poolId=poolId)
+        val loserPool = AuditableCard.fromCvr("loser", mapOf(contestId to intArrayOf(1)), poolId=poolId)
+        val otherPool = AuditableCard.fromCvr("other", mapOf(contestId to intArrayOf(2)), poolId=poolId)
+        val underPool = AuditableCard.fromCvr("under", mapOf(contestId to intArrayOf()), poolId=poolId)
+        val missingContest = AuditableCard.fromCvr("under", mapOf(99 to intArrayOf(2)), poolId=poolId)
 
         // it doesnt matter what the cvr is, it just matters that its in the pool, so cvr_assort always = poolAverage
         // bassort(mvr: Cvr, cvr: Cvr)
@@ -119,9 +120,9 @@ class TestOABasics {
 
         //////////
 
-        val winnerCvr = Cvr("winner", mapOf(contestId to intArrayOf(0)))
-        val loserCvr = Cvr("loser", mapOf(contestId to intArrayOf(1)))
-        val otherCvr = Cvr("other", mapOf(contestId to intArrayOf(2)))
+        val winnerCvr = AuditableCard.fromCvr("winner", mapOf(contestId to intArrayOf(0)))
+        val loserCvr = AuditableCard.fromCvr("loser", mapOf(contestId to intArrayOf(1)))
+        val otherCvr = AuditableCard.fromCvr("other", mapOf(contestId to intArrayOf(2)))
 
         println("CVR pool")
         println(" bassort(winnerCvr, winnerCvr)=${oaAssorter.bassort(winnerCvr, winnerCvr)} ")  // noerror
@@ -163,7 +164,7 @@ class TestOABasics {
     fun testMakeContestOAwithAffine() {
         val (contestUA, cvrs) = makeOneContestUA(20000, 18000, cvrPercent = .66, undervotePercent = .0, phantomPercent = .0, skewPct = .03)
         println(contestUA)
-        val cvrVotes =  tabulateVotesFromCvrs(cvrs.iterator())
+        val cvrVotes =  tabulateVotesFromCards(cvrs.iterator())
         showPct("  cvrVotes", cvrVotes[0]!!, contestUA.Nc)
 
         val contest = contestUA.contest as Contest
@@ -174,7 +175,7 @@ class TestOABasics {
         val oaAssorter = contestUA.minClcaAssertion()!!.cassorter as OneAuditClcaAssorter
         println(oaAssorter)
         val assorter = oaAssorter.assorter
-        val assortAvgFromCvrs = assorter.calcAssortAvgFromCvrs(0, cvrs)
+        val assortAvgFromCvrs = assorter.calcAssortAvgFromCards(0, cvrs)
         val assorterMargin = mean2margin(assortAvgFromCvrs)
 
         val reportedMargin = oaAssorter.cvrAssortMargin

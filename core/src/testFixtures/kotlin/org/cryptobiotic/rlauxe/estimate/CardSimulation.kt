@@ -2,24 +2,25 @@ package org.cryptobiotic.rlauxe.estimate
 
 import org.cryptobiotic.rlauxe.audit.Config
 import org.cryptobiotic.rlauxe.audit.AuditType
+import org.cryptobiotic.rlauxe.audit.AuditableCard
+import org.cryptobiotic.rlauxe.audit.CardStyle
+import org.cryptobiotic.rlauxe.audit.StyleIF
+import org.cryptobiotic.rlauxe.audit.makeFromVotes
 import org.cryptobiotic.rlauxe.core.Contest
 import org.cryptobiotic.rlauxe.core.ContestInfo
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
-import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.core.SocialChoiceFunction
-import org.cryptobiotic.rlauxe.util.CvrBuilder2
+import org.cryptobiotic.rlauxe.util.CardBuilder
+import org.cryptobiotic.rlauxe.util.CloseableIterator
+import org.cryptobiotic.rlauxe.util.makePhantoms
 import org.cryptobiotic.rlauxe.util.roundToClosest
 import kotlin.math.min
 import kotlin.math.round
-
-// TODO obsolete if estimateSampleSizes() is ?? Move to textFixtures ??
-
-// val sim = ContestSimulation.make2wayTestContest(Nc=Nc, margin, undervotePct=underVotePct, phantomPct=phantomPct)
-//var testCvrs = sim.makeCvrs() // includes undervotes and phantoms
+import kotlin.sequences.plus
 
 //// used by estimateSampleSizes; for a single contest
 fun simulateCvrsFromMargin(Nc: Int, margin: Double, undervotePct: Double, phantomPct: Double, Npop: Int = Nc,
-                           limit: Int? = null): Pair<ContestWithAssertions, List<Cvr>> {
+                           limit: Int? = null): Pair<ContestWithAssertions, List<AuditableCard>> {
     val nvotes = round(Nc * (1.0 - undervotePct - phantomPct))
     val winner = roundToClosest((margin * Nc + nvotes) / 2)
     val loser = roundToClosest(nvotes - winner)
@@ -38,7 +39,7 @@ fun simulateCvrsFromMargin(Nc: Int, margin: Double, undervotePct: Double, phanto
 
 // simulate the polling mvrs once, for all the assertions for this contest
 // scale number of cvrs to config.contestSampleCutoff if that exists
-fun simulateCvrsForContest(contestUA: ContestWithAssertions, config: Config): List<Cvr> {
+private fun simulateCvrsForContest(contestUA: ContestWithAssertions, config: Config): List<AuditableCard> {
     val contest = contestUA.contest as Contest
     val ncvrs = min( contest.Nc, config.round.sampling.contestSampleCutoff ?: Int.MAX_VALUE)
     val pct = ncvrs/contestUA.Npop.toDouble()
@@ -75,16 +76,17 @@ fun ContestWithAssertions.votesAndUndervotes(hasExactContests: Boolean): Vunder 
     return result
 } */
 
-fun makeVunderCvrs(vunder: Vunder, nphantoms: Int, prefix: String, limit: Int, poolId: Int?): List<Cvr> {
+private fun makeVunderCvrs(vunder: Vunder, nphantoms: Int, prefix: String, limit: Int, poolId: Int?): List<AuditableCard> {
     val vunderPicker = VunderPicker(vunder)
     val contestId = vunder.contestId
 
-    val rcvrs = mutableListOf<Cvr>()
+    val rcvrs = mutableListOf<AuditableCard>()
     var count = 0
     var done = false
     while (!done && count < limit) {
         val cvrId = "${prefix}-${count + 1}"
-        val cvb2 = CvrBuilder2(cvrId, phantom = false, poolId = if (poolId==null) null else Pair(COUNTY, poolId))
+        //     constructor(id: String, county: String, location: String, index: Int, poolId: Int?, styleId: Int):
+        val cvb2 = CardBuilder(cvrId, COUNTY, location="", index=count, poolId = poolId, styleId=poolId ?: 1) // fake style apparently?
         if (vunderPicker.isNotEmpty()) {
             // pick random candidates for the contest
             val useCandidates = vunderPicker.pickRandomCandidatesAndDecrement()
@@ -100,12 +102,68 @@ fun makeVunderCvrs(vunder: Vunder, nphantoms: Int, prefix: String, limit: Int, p
         done = vunderPicker.isEmpty()
     }
 
-    repeat(nphantoms) {
-        val cvrb = CvrBuilder2("$prefix-${count++}", phantom=true)
-        cvrb.replaceContestVotes(contestId, intArrayOf())
-        rcvrs.add(cvrb.build())
-    }
-
+    // fun makePhantoms(
+    //    county: String,
+    //    contestNphantoms: Map<Int, Int>,  // contestId -> nphantoms
+    //    startIdx: Int = 0,
+    //    prefix: String = "phantom-",
+    //)
+    rcvrs.addAll( makePhantoms(COUNTY, mapOf(vunder.contestId to nphantoms), count))
     rcvrs.shuffle()
     return rcvrs
 }
+
+/* Add index, styles on the fly
+class CvrsToCardStylesIterator(
+    val cvrs: CloseableIterator<AuditableCard>,
+    phantomCvrs : List<AuditableCard>?,
+    styles: List<StyleIF>?,
+): CloseableIterator<AuditableCard> {
+
+    val styleMap = styles?.associateBy{ it.contestIdSet() } ?: emptyMap()
+    val allCvrs: Iterator<AuditableCard>
+    var cardIndex = 0 // 0 based index
+
+    init {
+        allCvrs = if (phantomCvrs == null) {
+            cvrs
+        } else {
+            val cardSeq = cvrs.iterator().asSequence()
+            val phantomSeq = phantomCvrs.asSequence()
+            (cardSeq + phantomSeq).iterator()
+        }
+    }
+
+    override fun hasNext() = allCvrs.hasNext()
+
+    override fun next(): AuditableCard {
+        val org = allCvrs.next()
+        val style = styleMap[org.votes.keys]
+        val hasCvr = true
+        val votes = if (hasCvr) org.votes else null  // removes votes for pooled data
+
+        val styleId = when {
+            (style != null) -> style.id()
+            org.phantom() -> CardStyle.phantomStyle.id()
+            else -> CardStyle.fromCvrStyle.id()
+        }
+        val (contestIds, contestStarts, candidates) = makeFromVotes(votes)
+        val cardm = AuditableCard(
+            id = org.id,
+            county = COUNTY,
+            location = "",
+            index = cardIndex++,
+            prn = 0,
+            phantom=org.phantom,
+            styleId = styleId.second,
+            contestIds = contestIds,
+            contestStarts = contestStarts,
+            candidates = candidates,
+            poolId = null
+        )
+        if (style != null) cardm.setStyle(style)
+        return cardm
+    }
+
+    override fun close() = cvrs.close()
+} */

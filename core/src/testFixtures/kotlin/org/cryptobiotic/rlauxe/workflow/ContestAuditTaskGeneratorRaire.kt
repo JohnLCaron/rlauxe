@@ -1,6 +1,7 @@
 package org.cryptobiotic.rlauxe.workflow
 
 import org.cryptobiotic.rlauxe.audit.*
+import org.cryptobiotic.rlauxe.estimate.makeFuzzedCardsForClca
 import org.cryptobiotic.rlauxe.irv.simulateRaireTestContest
 
 class RaireContestAuditTaskGenerator(
@@ -28,7 +29,7 @@ class RaireContestAuditTaskGenerator(
             phantomPct = phantomPct,
             quiet = true,
         )
-        val testMvrs = makeFuzzedCvrsForClca(listOf(rcontest.contest.info()), testCvrs, mvrsFuzzPct) // this will fail
+        val testMvrs = makeFuzzedCardsForClca(listOf(rcontest.contest.info()), testCvrs, mvrsFuzzPct) // this will fail
 
         val clca = WorkflowTesterClca(
             useConfig, emptyList(), listOf(rcontest),
@@ -69,7 +70,7 @@ class RaireSingleRoundAuditTaskGenerator(
             phantomPct = phantomPct,
             quiet = true,
         )
-        val testMvrs = makeFuzzedCvrsForClca(listOf(rcontest.contest.info()), testCvrs, mvrsFuzzPct) // this will fail
+        val testMvrs = makeFuzzedCardsForClca(listOf(rcontest.contest.info()), testCvrs, mvrsFuzzPct) // this will fail
 
         val raireAudit = WorkflowTesterClca(
             useConfig, emptyList(), listOf(rcontest),

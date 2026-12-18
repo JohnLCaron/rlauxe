@@ -1,14 +1,15 @@
 package org.cryptobiotic.rlauxe.irv
 
+import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.core.ContestInfo
-import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.verify.AssortAvg
 import org.cryptobiotic.rlauxe.oneaudit.OneAuditClcaAssorter
 import org.cryptobiotic.rlauxe.audit.CardPool
+import org.cryptobiotic.rlauxe.core.COUNTY
 import org.cryptobiotic.rlauxe.oneaudit.TausOA
 import org.cryptobiotic.rlauxe.util.doublePrecision
 import org.cryptobiotic.rlauxe.util.mean2margin
-import org.cryptobiotic.rlauxe.util.tabulateCvrs
+import org.cryptobiotic.rlauxe.util.tabulateCards
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -23,7 +24,7 @@ class TestSimulateOneAuditRaire {
 
     val rcontestUA: RaireContestWithAssertions
     val rcontest: IrvContest
-    val cvrs: List<Cvr>
+    val cards: List<AuditableCard>
     val infos: Map<Int, ContestInfo>
     val pools: List<CardPool>
 
@@ -35,7 +36,7 @@ class TestSimulateOneAuditRaire {
             poolPct = 11, quiet = true
         )
         rcontestUA = makeRaireContestResult.first
-        cvrs = makeRaireContestResult.second
+        cards = makeRaireContestResult.second
         pools = makeRaireContestResult.third
         rcontest = rcontestUA.contest as IrvContest
         infos = mapOf(rcontest.id to rcontest.info())
@@ -44,9 +45,9 @@ class TestSimulateOneAuditRaire {
     @Test
     fun testBasics() {
         assertEquals(N, rcontestUA.Nc)
-        assertEquals(N, cvrs.size)
+        assertEquals(N, cards.size)
 
-        val np = cvrs.count { it.phantom }
+        val np = cards.count { it.phantom }
         assertEquals(rcontestUA.Nphantoms, np)
 
         assertEquals(listOf(0), rcontest.winners)
@@ -58,19 +59,19 @@ class TestSimulateOneAuditRaire {
     @Test
     fun testCvrs() {
         assertEquals(N, rcontestUA.Nc)
-        assertEquals(N, cvrs.size)
+        assertEquals(N, cards.size)
 
-        val np = cvrs.count { it.phantom }
+        val np = cards.count { it.phantom }
         assertEquals(np, rcontestUA.Nphantoms)
 
-        val cvrTab = tabulateCvrs(cvrs.iterator(), infos).values.first()
+        val cvrTab = tabulateCards(cards.iterator(), infos).values.first()
         println(cvrTab)
 
         pools.forEach { println(it) }
 
         var countPool = 0
         var countCvr = 0
-        cvrs.forEach { cvr ->
+        cards.forEach { cvr ->
             if (cvr.hasContest(rcontestUA.id)) {
                 if (cvr.poolId != null) countPool++ else countCvr++
             }
@@ -92,7 +93,7 @@ class TestSimulateOneAuditRaire {
         val rassorter = minAssertion.assorter as RaireAssorter
         println("rassorter dilutedMargin = ${mean2margin(rassorter.dilutedMean())}")
 
-        val cvrTab = tabulateCvrs(cvrs.iterator(), infos).values.first()
+        val cvrTab = tabulateCards(cards.iterator(), infos).values.first()
         val irvVotes = cvrTab.irvVotes.makeVotes(rcontestUA.ncandidates)
         println("rassorter calcMargin = ${rassorter.calcMarginFromVotes(irvVotes, N)}")
     }
@@ -109,13 +110,13 @@ class TestSimulateOneAuditRaire {
         val rassorter = minAssertion.assorter as RaireAssorter
         println("rassorter dilutedMargin = ${mean2margin(rassorter.dilutedMean())}")
 
-        val cvrTab = tabulateCvrs(cvrs.iterator(), infos).values.first()
+        val cvrTab = tabulateCards(cards.iterator(), infos).values.first()
         val irvVotes = cvrTab.irvVotes.makeVotes(rcontestUA.ncandidates)
         println("rassorter calcMargin = ${rassorter.calcMarginFromVotes(irvVotes, N)}")
 
         // cvrs ignore pools
         val avgIgnorePool = AssortAvg()
-        cvrs.forEach { cvr ->
+        cards.forEach { cvr ->
             if (cvr.hasContest(rcontestUA.id)) {
                val assortVal = rassorter.assort(cvr, usePhantoms = false)
                 avgIgnorePool.totalAssort += assortVal
@@ -127,12 +128,12 @@ class TestSimulateOneAuditRaire {
 
         // use pool Avg
         val avgWithPool = AssortAvg()
-        cvrs.forEach { cvr ->
-            if (cvr.hasContest(rcontestUA.id)) {
-                val assortVal = if (cvr.poolId != null)
-                    cassorter.poolAverages.assortAverage[cvr.poolId!!.second]!!
+        cards.forEach { card ->
+            if (card.hasContest(rcontestUA.id)) {
+                val assortVal = if (card.poolId() != null)
+                    cassorter.poolAverages.assortAverage[card.poolId()]!!
                 else
-                    rassorter.assort(cvr, usePhantoms = false)
+                    rassorter.assort(card, usePhantoms = false)
                 avgWithPool.totalAssort += assortVal
                 avgWithPool.ncards++
             }
@@ -146,8 +147,8 @@ class TestSimulateOneAuditRaire {
         assertEquals(cassorter.assorterMargin, avgWithPool.margin(), doublePrecision)
 
         // pool margin
-        println("cassorter.poolAverages.assortAverage = ${cassorter.poolAverages.assortAverage[42]}")
-        val cassorterPoolMargin = mean2margin(cassorter.poolAverages.assortAverage[42]!!)
+        println("cassorter.poolAverages.assortAverage = ${cassorter.poolAverages.assortAverage[Pair(COUNTY, 42)]}")
+        val cassorterPoolMargin = mean2margin(cassorter.poolAverages.assortAverage[Pair(COUNTY, 42)]!!)
         println("cassorter.poolAverages.assortMargin = ${cassorterPoolMargin}")
 
         val pool = pools.first()
@@ -171,7 +172,7 @@ class TestSimulateOneAuditRaire {
             val pool = pools.first()
             assertEquals(pool.ncards(), target.ncardsInPools)
 
-            val poolAvg = oaCassorter.poolAverages.assortAverage[pool.poolId]
+            val poolAvg = oaCassorter.poolAverages.assortAverage[Pair(COUNTY, pool.poolId)]
             assertNotNull(poolAvg)
 
             val taus = TausOA(oaCassorter.assorter.upperBound(), poolAvg)

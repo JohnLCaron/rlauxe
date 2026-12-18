@@ -1,7 +1,6 @@
 package org.cryptobiotic.rlauxe.audit
 
-import org.cryptobiotic.rlauxe.core.Cvr
-import org.cryptobiotic.rlauxe.util.CvrBuilder2
+import org.junit.jupiter.api.Assertions.assertTrue
 import kotlin.test.Test
 import kotlin.random.Random
 import kotlin.test.assertEquals
@@ -23,7 +22,7 @@ const val COUNTY = "county"
 //)
 class TestAuditableCard {
 
-    @Test
+    /* @Test
     fun testFromCvr() {
         repeat(1000) {
             val id = Random.nextInt()
@@ -38,7 +37,18 @@ class TestAuditableCard {
             assertNotNull(card.votes())
             assertNull(card.poolId())
         }
+
+        fun makeCvr(id: Int, ncontests: Int, ncandidates: Int, poolId:Int?=null): Cvr {
+    val cvrb = CvrBuilder2(id.toString(),  false, poolId=if (poolId == null) null else Pair(COUNTY, poolId))
+    repeat(ncontests) {
+        val contestId = Random.nextInt(ncontests)
+        val votesForN = Random.nextInt(ncandidates)
+        val candidates = IntArray(votesForN) { Random.nextInt(ncandidates) }
+        cvrb.replaceContestVotes(contestId, candidates)
     }
+    return cvrb.build()
+}
+    } */
 
     @Test
     fun testString() {
@@ -64,20 +74,9 @@ class TestAuditableCard {
             votes=mapOf(1 to intArrayOf(1,2,3), 2 to intArrayOf(4,5,6), 3 to intArrayOf(0,1)), poolId=1, styleId=678)
         val card2 = AuditableCard.fromVotes ("cvr$id", COUNTY, "", 42, 4422L, false, // intArrayOf(1,2,3),
             votes=mapOf(1 to intArrayOf(1,2,3), 2 to intArrayOf(4,5,6), 3 to intArrayOf(0,1)), poolId=1, styleId=678)
-        assertEquals(card1.toCvr(), card2.toCvr())
+        assertTrue(card1.equals(card2))
         assertEquals(card1.hashCode(), card2.hashCode())
         assertEquals(card1, card2)
         assertEquals(card1.toString(), card2.toString())
     }
-}
-
-fun makeCvr(id: Int, ncontests: Int, ncandidates: Int, poolId:Int?=null): Cvr {
-    val cvrb = CvrBuilder2(id.toString(),  false, poolId=if (poolId == null) null else Pair(COUNTY, poolId))
-    repeat(ncontests) {
-        val contestId = Random.nextInt(ncontests)
-        val votesForN = Random.nextInt(ncandidates)
-        val candidates = IntArray(votesForN) { Random.nextInt(ncandidates) }
-        cvrb.replaceContestVotes(contestId, candidates)
-    }
-    return cvrb.build()
 }

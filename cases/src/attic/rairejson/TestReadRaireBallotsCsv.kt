@@ -1,6 +1,5 @@
 package org.cryptobiotic.rlauxe.irv
 
-import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.rairejson.RaireCvrs
 import org.cryptobiotic.rlauxe.rairejson.import
 import org.cryptobiotic.rlauxe.rairejson.readRaireBallotsCsv

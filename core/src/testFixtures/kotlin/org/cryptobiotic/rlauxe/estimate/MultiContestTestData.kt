@@ -5,10 +5,10 @@ import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.util.*
 import org.cryptobiotic.rlauxe.audit.StyleIF
-import org.cryptobiotic.rlauxe.util.makePhantomCvrs
 import org.cryptobiotic.rlauxe.audit.CardPoolIF
 import org.cryptobiotic.rlauxe.audit.CardStyle
-import org.cryptobiotic.rlauxe.audit.CvrsToCardStylesIterator
+import org.cryptobiotic.rlauxe.audit.makeFromVotes
+import org.cryptobiotic.rlauxe.persist.csv.AddStyles
 import kotlin.Int
 import kotlin.String
 import kotlin.math.abs
@@ -19,14 +19,15 @@ import kotlin.random.Random
 private const val debugAdjust = false
 
 // (mvrs, cards, pools, styles)
-data class MvrCardAndPops(val mvrs: List<Cvr>, val cards: List<AuditableCard>, val pools: List<CardPoolIF>, val batches: List<StyleIF>)
+data class MvrCardAndPops(val mvrs: List<AuditableCard>, val cards: List<AuditableCard>, val pools: List<CardPoolIF>, val cardStyles: List<StyleIF>)
+
+// TODO convert to using Vunder, which also models contests missing on a card
 
 /**
  * Creates a set of contests and populations, with randomly chosen candidates and margins.
  * It can create cvrs that reflect the contests' exact votes.
  * TODO Not for OneAudit, use makeOneAuditTest()
  * TODO use Vunder, which also models contests missing on a card
- * TODO rewrite
  */
 data class MultiContestTestData(
     val ncontest: Int,
@@ -112,7 +113,7 @@ data class MultiContestTestData(
     // (mvrs, cards, pools, styles)
     fun makeMvrCardAndPops(): MvrCardAndPops {
         // these are the mvr truth
-        val mvrs: List<Cvr> = makeCvrsFromContests()
+        val mvrs: List<AuditableCard> = makeCvrsFromContests()
 
         // the union of the first two styles TODO wtf
 
@@ -125,9 +126,8 @@ data class MultiContestTestData(
 
         // convert MVRS to cardWithBatchName
         val cardIter = CvrsToCardStylesIterator(
-            auditType,
-            cvrs = Closer(mvrs.iterator()),  // hmmm fishy
-            phantomCvrs = null, // mvrs already have the phantoms
+            type=auditType,
+            allCvrs = Closer(mvrs.iterator()),
             styles = cardStyles,
         )
 
@@ -146,6 +146,9 @@ data class MultiContestTestData(
             if (mvr.poolId == 1) pool.accumulateVotes(mvr)
         } */
 
+        //val addStyles = AddStyles(cardStyles)
+        //val mvrsWithStyles = mvrs.map{ addStyles(it) }
+
         return MvrCardAndPops(mvrs, cards, emptyList(), cardStyles)
     }
 
@@ -161,10 +164,10 @@ data class MultiContestTestData(
         cardStyles.forEach { appendLine("  $it") }
     }
 
-    fun makeCvrsFromContests(): List<Cvr> {
+    fun makeCvrsFromContests(): List<AuditableCard> {
         contestTestBuilders.forEach { it.resetTracker() } // startFresh
-        val cvrbs = CvrBuilders().addContests(contestTestBuilders.map { it.info })
-        val result = mutableListOf<Cvr>()
+        val cvrbs = CardBuilders().addContests(contestTestBuilders.map { it.info })
+        val result = mutableListOf<AuditableCard>()
         cardStyles.forEach { cardStyle ->
             val fcontests = contestTestBuilders.filter { cardStyle.hasContest(it.info.id) }
             repeat(cardStyle.ncards) {
@@ -173,15 +176,20 @@ data class MultiContestTestData(
             }
         }
 
-        result.addAll(makePhantomCvrs(contests))
+        // fun makePhantoms(
+        //    county: String,
+        //    contests: List<ContestIF>, // use contest.Nphantoms()
+        //    startIdx: Int = 0,
+        //    prefix: String = "phantom-",
+        result.addAll(makePhantoms(COUNTY, contests, startIdx = cvrbs.nextCvrId))
         result.shuffle(Random)
         return result
     }
 
-    private fun makeCvr(cvrbs: CvrBuilders, fcontests: List<ContestTestDataBuilder>, poolId: Int?): Cvr {
+    private fun makeCvr(cvrbs: CardBuilders, fcontests: List<ContestTestDataBuilder>, poolId: Int?): AuditableCard {
         val cvrb = cvrbs.addCvr()
         fcontests.forEach { fcontest -> fcontest.addContestToCvr(cvrb) }
-        return cvrb.build(if (poolId==null) null else Pair(COUNTY, poolId))
+        return cvrb.build(poolId)
     }
 
     fun makeCardsFromContests(startCvrId : Int = 0): List<AuditableCard> {
@@ -197,13 +205,13 @@ data class MultiContestTestData(
             }
         }
 
-        result.addAll(makePhantomCards(COUNTY, contests, startIdx = result.size))
+        result.addAll(makePhantoms(COUNTY, contests, startIdx = result.size))
         result.shuffle(Random)
         return result
     }
 
     private fun makeCard(nextCardId: Int, fcontests: List<ContestTestDataBuilder>, poolId: Int?, styleId: Int): AuditableCard {
-        val cardBuilder = AuditableCardBuilder("card${nextCardId}", COUNTY, "", nextCardId, poolId=poolId, styleId=styleId)
+        val cardBuilder = CardBuilder("card${nextCardId}", COUNTY, "", nextCardId, poolId=poolId, styleId=styleId)
         fcontests.forEach { fcontest -> fcontest.addContestToCard(cardBuilder) }
         return cardBuilder.build()
     }
@@ -278,7 +286,7 @@ data class ContestTestDataBuilder(
     }
 
     // choose Candidate, add contest, including undervote
-    fun addContestToCard(cvrb: AuditableCardBuilder) {
+    fun addContestToCard(cvrb: CardBuilder) {
         val candidateIdx = chooseCandidate(Random.nextInt(votesLeft))
         if (candidateIdx == ncands) {
             cvrb.replaceContestVote(info.id, null) // undervote
@@ -288,7 +296,7 @@ data class ContestTestDataBuilder(
     }
 
     // choose Candidate, add contest, including undervote
-    fun addContestToCvr(cvrb: CvrBuilder) {
+    fun addContestToCvr(cvrb: CardBuilder2) {
         val candidateIdx = chooseCandidate(Random.nextInt(votesLeft))
         if (candidateIdx == ncands) {
             cvrb.addContest(info.name) // undervote
@@ -364,4 +372,210 @@ fun partitionWithPool(nthings: Int, npartitions: Int, poolPct: Double): List<Pai
         last = ps.second
     }
     return partition
+}
+
+class CvrsToCardStylesIterator(
+    val type: AuditType,
+    val allCvrs: CloseableIterator<AuditableCard>,
+    styles: List<StyleIF>?,  //  either CardPool or CardStyle
+): CloseableIterator<AuditableCard> {
+
+    val styleMap = styles?.associateBy{ it.contestIdSet() } ?: emptyMap()
+    var cardIndex = 0 // 0 based index
+
+    override fun hasNext() = allCvrs.hasNext()
+
+    override fun next(): AuditableCard {
+        val org = allCvrs.next()
+        val style = styleMap[org.contestIds.toSet()]
+        val hasCvr = type.isClca() || (type.isOA() && org.poolId == null)
+        val votes = if (hasCvr) org.votes()!! else null  // removes votes for pooled data
+
+        val styleId = when {
+            (style != null) -> style.id()
+            org.phantom() -> CardStyle.phantomStyle.id()
+            else -> CardStyle.fromCvrStyle.id()
+        }
+        val (contestIds, contestStarts, candidates) = makeFromVotes(votes)
+        val cardm = AuditableCard(
+            id = org.id,
+            county = COUNTY,
+            location = "",
+            index = cardIndex++,
+            prn = 0,
+            phantom=org.phantom,
+            styleId = styleId.second,
+            contestIds = contestIds,
+            contestStarts = contestStarts,
+            candidates = candidates,
+            poolId = if (type.isClca()) null else org.poolId,
+        )
+        if (style != null) cardm.setStyle(style)
+        return cardm
+    }
+
+    override fun close() = allCvrs.close()
+}
+
+// TODO replace with Cards
+class CardBuilders(startCvrId: Int = 0) {
+    val builders = mutableListOf<CardBuilder2>()
+    var COUNTY = startCvrId
+    val contests = mutableMapOf<String, ContestBuilder>()
+    var contestId = 0
+    var nextCvrId = 1
+
+    // possible contests
+    fun addContests(rcontests: List<ContestInfo>): CardBuilders {
+        rcontests.forEach {
+            val c = ContestBuilder(it.name, it.id)
+            c.candidates.putAll(it.candidateNames)
+            contests[it.name] = c
+        }
+        return this
+    }
+
+    fun getContest(contestName: String): ContestBuilder {
+        return contests.getOrPut(contestName) { ContestBuilder( contestName, contestId++) }
+    }
+
+    fun getContest(contestId: Int): ContestBuilder? {
+        return contests.values.find { it.id == contestId }
+    }
+
+    // add a new CvrBuilder
+    fun addCvr(poolId: Pair<String, Int>? = null): CardBuilder2 {
+        this.nextCvrId++
+        val cb = CardBuilder2(this, "card${nextCvrId}", poolId = poolId)
+        builders.add(cb)
+        return cb
+    }
+
+    fun addPhantomCvr(cvrId: String? = null): CardBuilder2 {
+        val useId = cvrId?: "card${this.nextCvrId++}"
+        val cb = CardBuilder2(this, useId, phantom=true)
+        builders.add(cb)
+        return cb
+    }
+
+    fun addCvr(cvrId: String, poolId: Pair<String, Int>?): CardBuilder2 {
+        val cb = CardBuilder2(this, cvrId, poolId = poolId)
+        builders.add(cb)
+        return cb
+    }
+
+    fun build(): List<AuditableCard> {
+        return builders.map { it.build() }
+    }
+
+    /*
+    companion object {
+        fun convertCvrsToBuilders(contests:List<ContestInfo>, cvrs: List<AuditableCard>): List<CardBuilder2> {
+            val cvrsbs = CardBuilders()
+            cvrsbs.addContests( contests)
+            cvrs.forEach { CardBuilder2.fromCvr(cvrsbs, it) }
+            return cvrsbs.builders
+        }
+    } */
+}
+
+// builds one card
+class CardBuilder2(
+    val builders: CardBuilders,
+    val id: String,
+    val phantom: Boolean = false,
+    val poolId: Pair<String, Int>? = null,
+) {
+    val contests = mutableMapOf<Int, ContestVoteBuilder>() // contestId -> ContestVoteBuilder
+
+    fun addContest(contestName: String): ContestVoteBuilder {
+        val contest = builders.getContest(contestName)
+        return contests.getOrPut(contest.id) { ContestVoteBuilder(this, contest) }
+    }
+
+    fun addContest(contestName: String, candidateId: Int?): ContestVoteBuilder {
+        val contest = builders.getContest(contestName)
+        val cb = contests.getOrPut(contest.id) { ContestVoteBuilder(this, contest) }
+        if (candidateId != null) {
+            cb.addCandidate(candidateId)
+        }
+        return cb
+    }
+
+    fun addContest(contestName: String, candidateName: String?): ContestVoteBuilder {
+        val contest = builders.getContest(contestName)
+        val cb = contests.getOrPut(contest.id) { ContestVoteBuilder(this, contest) }
+        if (candidateName != null) {
+            cb.addCandidate(candidateName)
+        }
+        return cb
+    }
+
+    fun addContest(contestId: Int, votes: IntArray): CardBuilder2  {
+        val contest: ContestBuilder? = builders.getContest(contestId)
+        // if contest not present, just skip
+        if (contest != null) {
+            val cvb: ContestVoteBuilder = contests.getOrPut(contest.id) { ContestVoteBuilder(this, contest) }
+            votes.forEach { cvb.votes.add(it) }
+        }
+        return this
+    }
+
+    fun done() = builders
+
+    fun build(usePoolId: Int?=null) : AuditableCard {
+        val votes: Map<Int, IntArray> = contests.values.map { it.build() }.toMap()
+        //         fun fromCvr(id: String, votes: Map<Int, IntArray>, poolId:Int?=null, phantom: Boolean = false): AuditableCard {
+        //            return fromVotes(id, "", "", 0, 0, phantom, styleId = CardStyle.fromCvrStyle.id,
+        //                votes=votes, poolId=poolId, )
+        //        }
+        return AuditableCard.fromCvr(id, votes, poolId = usePoolId?: this.poolId?.second, phantom = phantom, )
+    }
+
+    /*
+    companion object {
+        fun fromCvr(builders: CvrBuilders, cvr: Cvr): CvrBuilder {
+            val cvrb: CvrBuilder = if (cvr.phantom) builders.addPhantomCvr(cvr.id) else builders.addCvr(cvr.id, cvr.poolId)
+            cvr.votes.forEach { contestId, votes ->
+                cvrb.addContest(contestId, votes)
+            }
+            return cvrb
+        }
+    } */
+}
+
+class ContestBuilder(val name: String, val id: Int) {
+    val candidates = mutableMapOf<String, Int>()
+    var candidateId = 0
+
+    val candidateIds: List<Int> by lazy { candidates.values.toList() }
+
+    fun getCandidateIdx(name: String): Int {
+        return candidates.getOrPut(name) { candidateId++ }
+    }
+}
+
+class ContestVoteBuilder(
+    val builder: CardBuilder2,
+    val contest: ContestBuilder,
+) {
+    val votes = mutableListOf<Int>() // List(candidateId))
+
+    fun addCandidate(candName: String, addVote: Int = 1): ContestVoteBuilder {
+        val candIdx =  contest.getCandidateIdx(candName)
+        if (addVote == 1) votes.add(candIdx)
+        return this
+    }
+
+    fun addCandidate(candId: Int, addVote: Int = 1): ContestVoteBuilder {
+        if (addVote == 1) votes.add(candId) // assumes vote = 1, only need track the candidates who got one vote
+        return this
+    }
+
+    fun build(): Pair<Int, IntArray> {
+        return Pair(contest.id, votes.toIntArray())
+    }
+
+    fun done() = builder
+    fun ddone() = builder.builders
 }

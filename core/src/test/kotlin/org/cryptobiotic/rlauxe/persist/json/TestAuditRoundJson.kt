@@ -9,12 +9,11 @@ import org.cryptobiotic.rlauxe.dhondt.DhondtContest
 import org.cryptobiotic.rlauxe.dhondt.DhondtPartyBuilder
 import org.cryptobiotic.rlauxe.dhondt.makeDhondtContest
 import org.cryptobiotic.rlauxe.estimate.MultiContestTestData
-import org.cryptobiotic.rlauxe.workflow.makeFuzzedCvrsForClca
+import org.cryptobiotic.rlauxe.estimate.makeFuzzedCardsForClca
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.irv.RaireContestWithAssertions
 import org.cryptobiotic.rlauxe.irv.simulateRaireTestContest
 import org.cryptobiotic.rlauxe.persist.CompositeAuditRecord
-import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.workflow.*
 import kotlin.io.path.createTempFile
 import kotlin.test.Test
@@ -176,7 +175,7 @@ class TestAuditRoundJson {
         val testCvrs = testData.makeCvrsFromContests()
         val testMvrs = if (fuzzMvrs == 0.0) testCvrs
             // fuzzPct of the Mvrs have their votes randomly changed ("fuzzed")
-            else makeFuzzedCvrsForClca(contests.map { it.info }, testCvrs, fuzzMvrs)
+            else makeFuzzedCardsForClca(contests.map { it.info }, testCvrs, fuzzMvrs)
 
         val clcaWorkflow = WorkflowTesterClca(config, contests, emptyList(),
             MvrManagerForTesting(testCvrs, testMvrs, config.createPrng()))
@@ -255,7 +254,7 @@ class TestAuditRoundJson {
         val testCvrs = testData.makeCvrsFromContests() + rcvrs
 
         val testMvrs = if (fuzzMvrs == 0.0) testCvrs
-            else makeFuzzedCvrsForClca(contests.map { it.info }, testCvrs, fuzzMvrs)
+            else makeFuzzedCardsForClca(contests.map { it.info }, testCvrs, fuzzMvrs)
 
         val clcaWorkflow = WorkflowTesterClca(config, contests, listOf(rcontest),
             MvrManagerForTesting(testCvrs, testMvrs, config.createPrng()))

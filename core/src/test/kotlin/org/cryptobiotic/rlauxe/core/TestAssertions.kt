@@ -1,7 +1,8 @@
 package org.cryptobiotic.rlauxe.core
 
+import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.util.doublePrecision
-import org.cryptobiotic.rlauxe.estimate.makeCvrsByExactCount
+import org.cryptobiotic.rlauxe.estimate.makeCardsByExactCount
 import org.cryptobiotic.rlauxe.util.*
 import kotlin.test.assertNotEquals
 import kotlin.test.Test
@@ -113,8 +114,8 @@ class TestAssertions {
             nwinners = 2,
         )
         val counts = listOf(1000, 980, 3000, 50, 3001)
-        val cvrs: List<Cvr> = makeCvrsByExactCount(counts)
-        val contest = makeContestFromCvrs(info, cvrs)
+        val cvrs: List<AuditableCard> = makeCardsByExactCount(counts)
+        val contest = makeContestFromCards(info, cvrs)
         val contestUA = ContestWithAssertions(contest, isClca = true).addStandardAssertions()
 
         val assertions = contestUA.clcaAssertions
@@ -153,8 +154,8 @@ class TestAssertions {
             minFraction = .33,
         )
         val counts = listOf(1000, 980, 3000, 50, 3001)
-        val cvrs: List<Cvr> = makeCvrsByExactCount(counts)
-        val contest = makeContestFromCvrs(info, cvrs)
+        val cvrs: List<AuditableCard> = makeCardsByExactCount(counts)
+        val contest = makeContestFromCards(info, cvrs)
         val contestUA = ContestWithAssertions(contest, isClca = true).addStandardAssertions()
 
         val assertions = contestUA.clcaAssertions
@@ -179,8 +180,8 @@ class TestAssertions {
             minFraction = .66,
         )
         val counts = listOf(1000, 980, 3000, 50, 3001)
-        val cvrs: List<Cvr> = makeCvrsByExactCount(counts)
-        val contest = makeContestFromCvrs(info, cvrs)
+        val cvrs: List<AuditableCard> = makeCardsByExactCount(counts)
+        val contest = makeContestFromCards(info, cvrs)
 
         // TODO: no winners have minFraction = .66, where do we test that ?
         //val exception = assertFailsWith<RuntimeException> {

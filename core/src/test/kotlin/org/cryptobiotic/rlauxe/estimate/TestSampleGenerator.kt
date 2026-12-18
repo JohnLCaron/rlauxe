@@ -18,14 +18,14 @@ class TestSampleGenerator {
     }
 
     fun testSampleMeans(N: Int, theta: Double, silent: Boolean = false, showContests: Boolean = true) {
-        val cvrs = makeCvrsByExactMean(N, theta)
+        val cvrs = makeCardsByExactMean(N, theta)
         val checkAvotes = cvrs.map { it.hasMarkFor(0, 0) }.sum()
         assertEquals((N * theta).toInt(), checkAvotes)
 
         if (!silent) println(" N=${cvrs.size} theta=$theta withoutReplacement")
 
         // count actual votes
-        val votes: Map<Int, Map<Int, Int>> = tabulateVotesFromCvrs(cvrs.iterator()) // contest -> candidate -> count
+        val votes: Map<Int, Map<Int, Int>> = tabulateVotesFromCards(cvrs.iterator()) // contest -> candidate -> count
         if (!silent && showContests) {
             votes.forEach { key, cands ->
                 println("contest ${key} ")
@@ -34,14 +34,14 @@ class TestSampleGenerator {
         }
 
         // make contests from cvrs
-        val contests: List<Contest> = makeContestsFromCvrs(cvrs)
+        val contests: List<Contest> = makeContestsFromCards(cvrs)
         if (!silent && showContests) {
             println("Contests")
             contests.forEach { println("  ${it}") }
         }
         contests.forEach { contest ->
             if (contest.winners != listOf(0)) {
-                makeContestsFromCvrs(votes, cardsPerContest(cvrs))
+                makeContestsFromCards(votes, cardsPerContest(cvrs))
             }
             assertEquals(contest.winners, listOf(0))
         }
@@ -62,9 +62,9 @@ class TestSampleGenerator {
     }
 
     @Test
-    fun testMakeCvrsByExactMean() {
+    fun testmakeCardsByExactMean() {
         repeat(20) {
-            val cvrs = makeCvrsByExactMean(100, .573)
+            val cvrs = makeCardsByExactMean(100, .573)
             val actual = cvrs.sumOf { it.hasMarkFor(0, 0) }
             assertEquals(57, actual)
         }

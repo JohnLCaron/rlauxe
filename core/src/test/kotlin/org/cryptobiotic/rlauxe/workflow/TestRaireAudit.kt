@@ -2,7 +2,7 @@ package org.cryptobiotic.rlauxe.workflow
 
 import org.cryptobiotic.rlauxe.audit.AuditType
 import org.cryptobiotic.rlauxe.audit.Config
-import org.cryptobiotic.rlauxe.core.Cvr
+import org.cryptobiotic.rlauxe.estimate.makeFuzzedCardsForClca
 import org.cryptobiotic.rlauxe.irv.*
 import kotlin.test.Test
 
@@ -26,7 +26,7 @@ class TestRaireAudit {
         val config = Config.from(AuditType.CLCA, nsimTrials=10, simFuzzPct = mvrFuzzPct, fuzzMvrs = mvrFuzzPct)
 
         val (rcontest: RaireContestWithAssertions, testCvrs: List<Cvr>) = simulateRaireTestContest(N=20000, contestId=111, ncands=4, minMargin=.04, quiet = true)
-        val testMvrs =  makeFuzzedCvrsForClca(listOf(rcontest.contest.info()) , testCvrs, mvrFuzzPct)
+        val testMvrs =  makeFuzzedCardsForClca(listOf(rcontest.contest.info()) , testCvrs, mvrFuzzPct)
         val workflow = WorkflowTesterClca(config, emptyList(), listOf(rcontest),
             MvrManagerForTesting(testCvrs, testMvrs, config.createPrng()))
         runTestAuditToCompletion("testRaireWorkflow", workflow)

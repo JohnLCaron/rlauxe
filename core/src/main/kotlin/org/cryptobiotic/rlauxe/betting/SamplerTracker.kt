@@ -2,6 +2,7 @@ package org.cryptobiotic.rlauxe.betting
 
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.audit.AuditableCard
+import org.cryptobiotic.rlauxe.audit.CvrIF
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.util.Welford
 import java.io.FileOutputStream

@@ -29,12 +29,12 @@ class TestContestTabulation {
         val undervotes = listOf(15, 120, 3)
         val phantoms = listOf(2, 7, 0)
         val voteForNs = listOf(1, 2, 1)
-        val (contests, cvrs) = makeContestsWithUndervotesAndPhantoms(candVotes,
+        val (contests, cvrs) = makeContestsWithUndervotesAndPhantomsCards(candVotes,
             undervotes=undervotes, phantoms=phantoms, voteForNs = voteForNs)
 
         val contestMap = contests.associate { Pair(it.id, it) }
         val infos = contests.associate { Pair(it.id, it.info) }
-        val contestTabs: Map<Int, ContestTabulation> = tabulateCvrs(cvrs.iterator(), infos)
+        val contestTabs: Map<Int, ContestTabulation> = tabulateCards(cvrs.iterator(), infos)
 
         assertEquals(3, contestTabs.size)
         contestTabs.forEach { (id, tab) ->
@@ -53,11 +53,11 @@ class TestContestTabulation {
         }
 
         val cvrsTrunc = cvrs.subList(0, 100)
-        val tabTrunc: Map<Int, ContestTabulation> = tabulateCvrs(cvrsTrunc.iterator(), infos)
+        val tabTrunc: Map<Int, ContestTabulation> = tabulateCards(cvrsTrunc.iterator(), infos)
         assertNotEquals(tabTrunc, contestTabs)
         assertNotEquals(tabTrunc.hashCode(), contestTabs.hashCode())
 
-        val contestTabs2: Map<Int, ContestTabulation> = tabulateCvrs(cvrs.iterator(), infos)
+        val contestTabs2: Map<Int, ContestTabulation> = tabulateCards(cvrs.iterator(), infos)
         assertEquals(contestTabs2, contestTabs)
         assertEquals(contestTabs2.hashCode(), contestTabs.hashCode())
     }
@@ -73,14 +73,14 @@ class TestContestTabulation {
         val phantoms = listOf(2, 7, 0)
         val voteForNs = listOf(1, 2, 1)
         val missings = listOf(11, 211, 111)
-        val (contests, cvrs) = makeContestsWithUndervotesAndPhantoms(
+        val (contests, cvrs) = makeContestsWithUndervotesAndPhantomsCards(
             candVotes,
             undervotes = undervotes, phantoms = phantoms, voteForNs = voteForNs, missings = missings
         )
 
         val contestMap = contests.associate { Pair(it.id, it) }
         val infos = contests.associate { Pair(it.id, it.info) }
-        val contestTabs: Map<Int, ContestTabulation> = tabulateCvrs(cvrs.iterator(), infos)
+        val contestTabs: Map<Int, ContestTabulation> = tabulateCards(cvrs.iterator(), infos)
 
         assertEquals(3, contestTabs.size)
         contestTabs.forEach { (id, tab) ->
@@ -99,11 +99,11 @@ class TestContestTabulation {
         }
 
         val cvrsTrunc = cvrs.subList(0, 100)
-        val tabTrunc: Map<Int, ContestTabulation> = tabulateCvrs(cvrsTrunc.iterator(), infos)
+        val tabTrunc: Map<Int, ContestTabulation> = tabulateCards(cvrsTrunc.iterator(), infos)
         assertNotEquals(tabTrunc, contestTabs)
         assertNotEquals(tabTrunc.hashCode(), contestTabs.hashCode())
 
-        val contestTabs2: Map<Int, ContestTabulation> = tabulateCvrs(cvrs.iterator(), infos)
+        val contestTabs2: Map<Int, ContestTabulation> = tabulateCards(cvrs.iterator(), infos)
         assertEquals(contestTabs2, contestTabs)
         assertEquals(contestTabs2.hashCode(), contestTabs.hashCode())
 
@@ -132,7 +132,7 @@ class TestContestTabulation {
         val infos = test.contests.associate { it.id to it.info }
 
         val ( mvrs, cards, pools, styles) = test.makeMvrCardAndPops()
-        val cvrTabs =  tabulateCvrs(mvrs.iterator(), infos)
+        val cvrTabs =  tabulateCards(mvrs.iterator(), infos)
 
         val cardTabulation = CardTabulation( Closer(cards.iterator()), infos) { }
         val cardTabs = cardTabulation.tabs

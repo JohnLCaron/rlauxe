@@ -6,19 +6,18 @@ import org.cryptobiotic.rlauxe.audit.CardPool
 import org.cryptobiotic.rlauxe.audit.CardPoolBuilder
 import org.cryptobiotic.rlauxe.audit.CardPoolIF
 import org.cryptobiotic.rlauxe.audit.StyleIF
-import org.cryptobiotic.rlauxe.audit.mvrsToAuditableCardsList
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.estimate.COUNTY
 import org.cryptobiotic.rlauxe.estimate.Vunder
-import org.cryptobiotic.rlauxe.estimate.makeCvrsForOnePoolV
+import org.cryptobiotic.rlauxe.estimate.makeCardsForOnePoolV
 import org.cryptobiotic.rlauxe.util.*
 import kotlin.Int
 
 // TODO must stop using CVRs
 data class ContestMvrCardAndPops(
     val contestUA: ContestWithAssertions,
-    val mvrs: List<Cvr>,
+    val mvrs: List<AuditableCard>,
     val cards: List<AuditableCard>,
     val pools: List<CardPool>,
 )
@@ -143,56 +142,55 @@ fun makeMvrs(
     cvrNcards: Int,
     cvrVotes:Map<Int, Int>,
     cvrUndervotes: Int,
-    pool: CardPoolIF,
+    pool: CardPool,
     extraInPool: Int,
-): List<Cvr> {
+): List<AuditableCard> {
 
-    val mvrs = mutableListOf<Cvr>()
+    val mvrs = mutableListOf<AuditableCard>()
     val info = contest.info()
+    var startIdx = 1
 
     // add the regular cvrs
     if (cvrNcards > 0) {
         val vunderCvrs = Vunder.fromNpop(contest.id, cvrUndervotes, cvrNcards, cvrVotes, info.voteForN)
-        val cvrCvrs =
-            makeCvrsForOnePoolV(mapOf(info.id to vunderCvrs), Pair(CardStyle.fromCvrStyle.county, 42), pool.hasExactContests())
-        mvrs.addAll(cvrCvrs) // makes a new, independent set of simulated Cvrs with the contest's votes, undervotes, and phantoms.
+        // fun makeCardsForOnePoolV(vunders: Map<Int, Vunder>, county: String, pool: CardPool, visit: ((CardBuilder) -> Unit)? = null): List<AuditableCard> {
+        val regCards = makeCardsForOnePoolV(mapOf(info.id to vunderCvrs), pool) { cardb -> cardb.poolId = null }
+        mvrs.addAll(regCards) // makes a new, independent set of simulated Cvrs with the contest's votes, undervotes, and phantoms.
+        startIdx += regCards.size
     }
 
     // add the pooled cvrs
     pool.possibleContests().forEach { contestId ->
         val vunderPool = pool.votesAndUndervotes(contestId)
-        val poolCvrs = makeCvrsForOnePoolV(
-            mapOf(info.id to vunderPool),
-            poolId = pool.id(),
-            pool.hasExactContests()
-        )
-        require(pool.ncards() == poolCvrs.size)
-        mvrs.addAll(poolCvrs)
+        val poolCards = makeCardsForOnePoolV(mapOf(info.id to vunderPool), pool, startIdx)
+        require(pool.ncards() == poolCards.size)
+        mvrs.addAll(poolCards)
+        startIdx += poolCards.size
     }
 
     // add phantoms
-    repeat(contest.Nphantoms()) {
-        mvrs.add(Cvr("phantom$it", mapOf(contest.info().id to intArrayOf()), phantom = true))
-    }
+    mvrs.addAll(makePhantoms(COUNTY, listOf(contest), startIdx=startIdx))
+    startIdx += contest.Nphantoms()
     require(contest.Nc() == mvrs.size)
 
     // add the extra cvrs: these are also in the pool, and they cause the margin to be diluted
     val extraContestId = contest.id+1
     repeat(extraInPool) {
-        mvrs.add( Cvr("extra$it", mapOf(extraContestId to intArrayOf()), false, poolId=pool.id()))
+        mvrs.add( AuditableCard.undervote(id="extra$it", index=startIdx++, styleId=pool.id(), contestId=extraContestId, poolId=pool.poolId))
     }
 
     mvrs.shuffle()
     return mvrs
 }
 
-private fun makeCardManifest2(infos: Map<Int, ContestInfo>, mvrs: List<Cvr>, pool: CardPool): List<AuditableCard> {
+private fun makeCardManifest2(infos: Map<Int, ContestInfo>, mvrs: List<AuditableCard>, pool: CardPool): List<AuditableCard> {
     // the union of the first two styles
     val expandedContestIds = infos.keys.toList().toIntArray()
     val expanded = CardStyle(CardStyle.fromCvrStyle.county, "expanded", 42, expandedContestIds, false)
 
-    // make the cards with the expanded card style
-    return mvrsToAuditableCardsList(mvrs, listOf(expanded))
+    // change mvrs to use the expanded card style
+    // return mvrsToAuditableCardsList(mvrs, listOf(expanded))
+    return mvrs // TODO
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
@@ -202,7 +200,7 @@ fun makeOneAuditTestContests(
     contestsToAudit: List<Contest>, // the contests you want to audit
     cardStyles: List<StyleIF>,
     cardManifest: List<AuditableCard>,
-    mvrs: List<Cvr>, // this must be just for tests
+    mvrs: List<AuditableCard>, // this must be just for tests
 ): Pair<List<ContestWithAssertions>, List<OneAuditPoolFromCvrs>> {
 
     val cards = Closer(cardManifest.iterator())
@@ -221,7 +219,7 @@ fun makeOneAuditTestContests(
 fun calcOneAuditPoolsFromMvrs(
     infos: Map<Int, ContestInfo>,
     populations: List<StyleIF>,
-    mvrs: List<Cvr>,
+    mvrs: List<AuditableCard>,
 ): List<OneAuditPoolFromCvrs> {  // poolId -> CardPoolFromCvrs
 
     // The styles have the name, poolId, and contest list
@@ -233,7 +231,7 @@ fun calcOneAuditPoolsFromMvrs(
 
     // populate the pool counts from the mvrs
     mvrs.filter{ it.poolId != null }.forEach {
-        val pool = poolsFromCvrs[it.poolId!!.second]
+        val pool = poolsFromCvrs[it.poolId]
         if (pool != null) pool.accumulateVotes(it)
     }
 

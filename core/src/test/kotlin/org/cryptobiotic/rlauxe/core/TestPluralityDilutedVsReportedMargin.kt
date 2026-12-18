@@ -1,10 +1,8 @@
 package org.cryptobiotic.rlauxe.core
 
 import org.cryptobiotic.rlauxe.estimate.calcAssorterMargin
-import org.cryptobiotic.rlauxe.util.tabulateCvrs
 import org.cryptobiotic.rlauxe.util.doublePrecision
-import org.cryptobiotic.rlauxe.estimate.makeCvrsByExactMean
-import org.cryptobiotic.rlauxe.util.makePhantomCvrs
+import org.cryptobiotic.rlauxe.estimate.makeCardsByExactMean
 import org.cryptobiotic.rlauxe.util.*
 import kotlin.random.Random
 import kotlin.test.Test
@@ -43,7 +41,7 @@ class TestPluralityDilutedVsReportedMargins {
             choiceFunction = SocialChoiceFunction.PLURALITY,
             candidateNames = listToMap( "0", "1", "2", "3", "4"),
         )
-        val contest = makeContestFromCvrs(contestInfo, cvrs) // Nc is set as number of cvrs with that contest
+        val contest = makeContestFromCards(contestInfo, cvrs) // Nc is set as number of cvrs with that contest
         println(contest)
         assertEquals(cvrs.size, contest.Nc)
         // make dilutedMargin different than reportedMargin by setting NpopIn != contest.Nc
@@ -86,12 +84,6 @@ class TestPluralityDilutedVsReportedMargins {
         }
     }
 
-    fun showAverage(cvrs: List<Cvr>, assorter: AssorterIF) {
-        cvrs.forEach {
-            println("cvr=$it, assort= ${assorter.assort(it)}")
-        }
-    }
-
     @Test
     fun testPluralityAssorterWithPhantoms() {
         val cvrs = CvrBuilders()
@@ -116,7 +108,7 @@ class TestPluralityDilutedVsReportedMargins {
             choiceFunction = SocialChoiceFunction.PLURALITY,
             candidateNames = listToMap( "0", "1", "2", "3", "4"),
         )
-        val contest = makeContestFromCvrs(contestInfo, cvrs)
+        val contest = makeContestFromCards(contestInfo, cvrs)
         val contestUA = ContestWithAssertions(contest, isClca = false).addStandardAssertions()
 
         val assertions = contestUA.assertions
@@ -206,7 +198,7 @@ class TestPluralityDilutedVsReportedMargins {
         val info = ContestInfo("standard", 0, listToMap("A", "B"),
             choiceFunction = SocialChoiceFunction.PLURALITY)
 
-        val cvrs = makeCvrsByExactMean(N, cvrMean)
+        val cvrs = makeCardsByExactMean(N, cvrMean)
         val contest = makeContestFromCvrs(info, cvrs)
         println("\n$contest")
 
@@ -221,7 +213,7 @@ class TestPluralityDilutedVsReportedMargins {
         val info = ContestInfo("standard", 0, listToMap("A", "B"),
             choiceFunction = SocialChoiceFunction.THRESHOLD, minFraction = .56)
 
-        val cvrs = makeCvrsByExactMean(N, cvrMean)
+        val cvrs = makeCardsByExactMean(N, cvrMean)
         val contest = makeContestFromCvrs(info, cvrs)
         println("\n$contest winners=${contest.winners} losers=${contest.losers}")
 
@@ -314,7 +306,7 @@ private data class ContestTestDataNWinners(
         val cvrVoteTracker = PartitionTracker(votesByCandIds.toMutableList())
         val cvrs = makeCvrs(cvrVoteTracker, ncands) // last candidate is the undervote
         println("  Number of cvrs = ${cvrs.size}")
-        val tabs = tabulateCvrs(cvrs.iterator(), mapOf(info.id to info))
+        val tabs = tabulateCards(cvrs.iterator(), mapOf(info.id to info))
         assert(tabs.size == 1)
         val contestTab = tabs[0]!!
         println("  contestTab= $contestTab")

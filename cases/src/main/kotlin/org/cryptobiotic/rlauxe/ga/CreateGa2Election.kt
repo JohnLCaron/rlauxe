@@ -23,13 +23,12 @@ import org.cryptobiotic.rlauxe.util.Closer
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import org.cryptobiotic.rlauxe.util.Stopwatch
 import org.cryptobiotic.rlauxe.util.TransformingIterator
-import org.cryptobiotic.rlauxe.util.makePhantomCvrs
+import org.cryptobiotic.rlauxe.util.makePhantoms
 import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.collections.forEach
 
 private val logger = KotlinLogging.logger("CreateGaElection")
-
 // Ga2026Primary from ballotImageAudit file
 
 class CreateGa2Election(
@@ -55,7 +54,7 @@ class CreateGa2Election(
 
         // only one CardStyle NO
         // this.cardStyles = listOf(CardStyle(1, infos.keys.toSet()))
-        val phantoms = makePhantomCvrs(contests) // i dont think there are any
+        val phantoms = makePhantoms("PHANTOMS", contests) // i dont think there are any
 
         // each county is a pool
         var poolid = 0

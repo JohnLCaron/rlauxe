@@ -1,5 +1,6 @@
 package org.cryptobiotic.rlauxe.core
 
+import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.util.doublePrecision
 import org.cryptobiotic.rlauxe.util.*
 import kotlin.test.Test
@@ -19,7 +20,7 @@ class TestClcaDilutedVsReportedMargins {
 
     @Test
     fun testClcaAssorterAverage() {
-        val cvrBuilder = CvrBuilders()
+        val cvrBuilder = CardBuilders()
         val cvrs = cvrBuilder
             .addCvr().addContest("AvB", "0").ddone()
             .addCvr().addContest("AvB", "1").ddone()
@@ -41,7 +42,7 @@ class TestClcaDilutedVsReportedMargins {
             choiceFunction = SocialChoiceFunction.PLURALITY,
             candidateNames = listToMap("0", "1", "2", "3", "4"),
         )
-        val contest = makeContestFromCvrs(contestInfo, cvrs) // Nc is set as number of cvrs with that contest
+        val contest = makeContestFromCards(contestInfo, cvrs) // Nc is set as number of cvrs with that contest
         println(contest)
         assertEquals(cvrs.size, contest.Nc)
         // make dilutedMargin different than reportedMargin by setting NpopIn != contest.Nc
@@ -60,7 +61,7 @@ class TestClcaDilutedVsReportedMargins {
 
         // as long as haveStyle = false, the non-contests return noerror also. so average is noerror.
         println()
-        val plusOtherCvrs = cvrBuilder
+        val plusOtherCvrs = cardBuilder
             .addCvr().addContest("other", "0").ddone()
             .addCvr().addContest("other", "1").ddone()
             .build()
@@ -76,7 +77,7 @@ class TestClcaDilutedVsReportedMargins {
         }
     }
 
-    fun showAverage(cvrs: List<Cvr>, cassorter: ClcaAssorter) {
+    fun showAverage(cvrs: List<AuditableCard>, cassorter: ClcaAssorter) {
         cvrs.forEach {
             println("cvr=$it, bassort= ${cassorter.bassort(it, it)}")
         }

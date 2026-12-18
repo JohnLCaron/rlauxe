@@ -10,6 +10,7 @@ import au.org.democracydevelopers.raire.assertions.NotEliminatedNext
 import au.org.democracydevelopers.raire.audittype.BallotComparisonOneOnDilutedMargin
 import au.org.democracydevelopers.raire.irv.IRVResult
 import au.org.democracydevelopers.raire.time.TimeOut
+import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.core.*
 
 import org.cryptobiotic.rlauxe.util.df
@@ -21,7 +22,7 @@ import kotlin.random.Random
 // used for testing only
 fun simulateRaireTestContest(N: Int, contestId: Int, ncands:Int, minMargin: Double,
                              undervotePct: Double = .05, phantomPct: Double = .005, quiet: Boolean = true)
-: Pair<RaireContestWithAssertions, List<Cvr>> {
+: Pair<RaireContestWithAssertions, List<AuditableCard>> {
 
     repeat(11) {
         val result = trytoMakeRaireContest(N, contestId, ncands, minMargin, undervotePct, phantomPct, quiet)
@@ -31,7 +32,7 @@ fun simulateRaireTestContest(N: Int, contestId: Int, ncands:Int, minMargin: Doub
 }
 
 private fun trytoMakeRaireContest(N: Int, contestId: Int, ncands:Int, minMargin: Double, undervotePct: Double, phantomPct: Double,
-                                  quiet: Boolean = false): Pair<RaireContestWithAssertions, List<Cvr>>? {
+                                  quiet: Boolean = false): Pair<RaireContestWithAssertions, List<AuditableCard>>? {
     val testContest = RaireContestTestData(contestId, ncands=ncands, ncards=N, minMargin=minMargin, undervotePct = undervotePct, phantomPct = phantomPct)
     val testCvrs = testContest.makeCvrs()
 
@@ -77,7 +78,7 @@ private fun trytoMakeRaireContest(N: Int, contestId: Int, ncands:Int, minMargin:
 
     val vc = VoteConsolidator()
     testCvrs.forEach {cvr ->
-        val votes = cvr.votes[testContest.info.id]
+        val votes = cvr.votes()!![testContest.info.id]
         if (votes != null) {
             vc.addVote(votes)
         }
@@ -153,9 +154,9 @@ data class RaireContestTestData(
     val Nc = this.ncards
 
     // same as SimulateIrvTestData
-    fun makeCvrs(): List<Cvr> {
+    fun makeCvrs(): List<AuditableCard> {
         var count = 0
-        val cvrs = mutableListOf<Cvr>()
+        val cvrs = mutableListOf<AuditableCard>()
 
         val excess = excessVotes ?: (this.ncards * minMargin).toInt()
         repeat(excess) {
@@ -165,7 +166,7 @@ data class RaireContestTestData(
             cvrs.add(makeCvr(count++))
         }
         repeat(this.phantomCount) {
-            val pcvr = Cvr("pcvr$count", mapOf(contestId to IntArray(0)), phantom = true)
+            val pcvr = AuditableCard.fromCvr("pcvr$count", mapOf(contestId to IntArray(0)), phantom = true)
             count++
             cvrs.add(pcvr)
         }
@@ -175,7 +176,7 @@ data class RaireContestTestData(
     }
 
     // same as SimulateIrvTestData
-    private fun makeCvrWithLeading0(cvrIdx: Int): Cvr {
+    private fun makeCvrWithLeading0(cvrIdx: Int): AuditableCard {
         // vote for a random number of candidates, including 0
         val nprefs = 1 + Random.nextInt(ncands - 1)
         val prefs = mutableListOf<Int>()
@@ -184,11 +185,11 @@ data class RaireContestTestData(
             val voteFor = Random.nextInt(ncands)
             if (!prefs.contains(voteFor)) prefs.add(voteFor)
         }
-        return Cvr("cvr$cvrIdx", mapOf(contestId to prefs.toIntArray()))
+        return AuditableCard.fromCvr("cvr$cvrIdx", mapOf(contestId to prefs.toIntArray()))
     }
 
     // same as SimulateIrvTestData
-    private fun makeCvr(cvrIdx: Int): Cvr {
+    private fun makeCvr(cvrIdx: Int): AuditableCard {
         // vote for a random number of candidates, including 0
         val nprefs = Random.nextInt(ncands)
         val prefs = mutableListOf<Int>()
@@ -196,17 +197,17 @@ data class RaireContestTestData(
             val voteFor = Random.nextInt(ncands)
             if (!prefs.contains(voteFor)) prefs.add(voteFor)
         }
-        return Cvr("cvr$cvrIdx", mapOf(contestId to prefs.toIntArray()))
+        return AuditableCard.fromCvr("cvr$cvrIdx", mapOf(contestId to prefs.toIntArray()))
     }
 
-    fun adjustRanks(testCvrs: List<Cvr>, margin: Int, winner: Int, loser: Int) {
+    fun adjustRanks(testCvrs: List<AuditableCard>, margin: Int, winner: Int, loser: Int) {
         var have = margin
         val want = this.minMargin * this.ncards
         var cvrIdx = 0
         // println("have=$have, want = $want")
         while (have < want && cvrIdx < testCvrs.size) {
             val cvr = testCvrs[cvrIdx]
-            val votes: IntArray = cvr.votes[contestId]!!
+            val votes: IntArray = cvr.votes()!![contestId]!!
             if (votes.contains(winner) && votes.contains(loser)) {
                 val rank_winner = raire_get_rank(cvr, contestId, winner)
                 val rank_loser = raire_get_rank(cvr, contestId, loser)
@@ -231,12 +232,12 @@ data class RaireContestTestData(
 // return Triple(winner, solution.solution.Ok, minAssertion)
 fun solveForMinAssertion(
     info: ContestInfo,
-    testCvrs: List<Cvr>,
+    testCvrs: List<AuditableCard>,
     quiet: Boolean
 ): Triple<Int, RaireResult, AssertionAndDifficulty>? {
     val vc = VoteConsolidator()
     testCvrs.forEach { cvr ->
-        val votes = cvr.votes[info.id]
+        val votes = cvr.votes()!![info.id]
         if (votes != null) {
             vc.addVote(votes)
         }

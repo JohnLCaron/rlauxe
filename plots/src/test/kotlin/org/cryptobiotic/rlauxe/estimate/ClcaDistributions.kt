@@ -4,12 +4,11 @@ import org.cryptobiotic.rlauxe.util.Locations.testdataDir
 import org.cryptobiotic.rlauxe.audit.*
 import org.cryptobiotic.rlauxe.betting.ClcaSamplerErrorTracker
 import org.cryptobiotic.rlauxe.core.ClcaAssertion
-import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.rlaplots.genericPlotter
-import org.cryptobiotic.rlauxe.util.makeContestsFromCvrs
 import org.cryptobiotic.rlauxe.util.margin2mean
 import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.audit.MvrSource
+import org.cryptobiotic.rlauxe.util.makeContestsFromCards
 import kotlin.test.Test
 
 // show distribution of Clca samplesNeeded estimation vs actual audits
@@ -74,8 +73,8 @@ class ClcaDistributions {
         val undervotePct = 0.0
         val phantomPct = 0.0
 
-        val testCvrs = makeCvrsByExactMean(Nc, margin2mean(margin))
-        val contest = makeContestsFromCvrs(testCvrs).first()
+        val testCvrs = makeCardsByExactMean(Nc, margin2mean(margin))
+        val contest = makeContestsFromCards(testCvrs).first()
 
         val mvrManager = MvrManagerForTesting(testCvrs, testCvrs, config.createPrng()) // not using the mvrs here
         val workflow = WorkflowTesterClca(config, listOf(contest), emptyList(), mvrManager)
@@ -113,7 +112,7 @@ class ClcaDistributions {
                 undervotePct = undervotePct,
                 phantomPct = phantomPct
             )
-            val testMvrs = makeFuzzedCvrsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct)
+            val testMvrs = makeFuzzedCardsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct)
 
             val ballotCards = MvrManagerForTesting(testCvrs, testMvrs, auditConfig.createPrng())
             val workflow = WorkflowTesterClca(auditConfig, listOf(cu.contest), emptyList(), ballotCards)
@@ -121,10 +120,10 @@ class ClcaDistributions {
             // heres the ConsistentSample permutation
             //             val sortedIndices = cvrsUA.indices.sortedBy { cvrsUA[it].sampleNumber() }
             val sortedIndices = ballotCards.sortedCards.indices.sortedBy { ballotCards.sortedCards[it].prn() } // TODO?
-            val sortedCards = sortedIndices.map { AuditableCard.fromCvr(testCvrs[it], it, 0) }
+            val sortedCards = sortedIndices.map { AuditableCard.fromCvr("", testCvrs[it].votes()!!, 0) }
             val sortedMvrs = sortedIndices.map { testMvrs[it] }
 
-            val sortedPairs: List<Pair<Cvr, AuditableCard>> = sortedMvrs.zip(sortedCards)
+            val sortedPairs: List<Pair<AuditableCard, AuditableCard>> = sortedMvrs.zip(sortedCards)
 
             // "oracle" audit
             val contestUA = workflow.contestsUA().first()

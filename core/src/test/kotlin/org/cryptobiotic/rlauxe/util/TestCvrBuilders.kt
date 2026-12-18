@@ -4,7 +4,7 @@ import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.corla.PluralityErrorRates
 import org.cryptobiotic.rlauxe.corla.PluralityErrorTracker
 import org.cryptobiotic.rlauxe.estimate.MultiContestTestData
-import org.cryptobiotic.rlauxe.workflow.makeFuzzedCvrsForClca
+import org.cryptobiotic.rlauxe.estimate.makeFuzzedCardsForClca
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -53,7 +53,7 @@ class TestCvrBuilders {
         val ntrials = 1
         val fuzzPcts = listOf(0.001, .002, .003)
         fuzzPcts.forEach { fuzzPct ->
-            val fcvrs = makeFuzzedCvrsForClca(contests.map { it.info() }, cvrs, fuzzPct)
+            val fcvrs = makeFuzzedCardsForClca(contests.map { it.info() }, cvrs, fuzzPct)
             println("fuzzPct = $fuzzPct")
             val allErrorRates = mutableListOf<PluralityErrorRates>()
             contests.forEach { contest ->
@@ -92,7 +92,7 @@ class TestCvrBuilders {
 
             //////////////////////////////////////////////////////////////
             val infoList = contests.map { it.info() }
-            val cvrsForClca = makeFuzzedCvrsForClca(infoList, cvrs, fuzzPct)
+            val cvrsForClca = makeFuzzedCardsForClca(infoList, cvrs, fuzzPct)
             val allErrorRates2 = mutableListOf<PluralityErrorRates>()
             contests.forEach { contest ->
                 val contestUA = makeContestUAfromCvrs(contest.info, cvrsForClca)

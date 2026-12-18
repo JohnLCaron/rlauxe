@@ -4,7 +4,6 @@ import org.cryptobiotic.rlauxe.audit.*
 import org.cryptobiotic.rlauxe.betting.TestH0Status
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.estimate.*
-import org.cryptobiotic.rlauxe.estimate.simulateCvrsFromMargin
 import org.cryptobiotic.rlauxe.util.ConcurrentTask
 import kotlin.math.max
 
@@ -32,12 +31,12 @@ class ClcaContestAuditTaskGenerator(
             undervotePct = underVotePct,
             phantomPct = phantomPct
         )
-        var testMvrs = makeFuzzedCvrsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct)
+        var testMvrs = makeFuzzedCardsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct)
 
         // was if (!useConfig.hasStyle && Npop > Nc) {
         if (Npop > Nc) { // TODO test this
             val otherContestId = 42
-            val otherCvrs = List<Cvr>(Npop - Nc) { makeUndervoteForContest(otherContestId) }
+            val otherCvrs = List<AuditableCard>(Npop - Nc) { makeUndervoteForContest(otherContestId) }
             testCvrs = testCvrs + otherCvrs
             testMvrs = testMvrs + otherCvrs
         }
@@ -51,6 +50,13 @@ class ClcaContestAuditTaskGenerator(
             parameters
         )
     }
+}
+
+/** make a Cvr undervote (no votes) for contest contestId */
+fun makeUndervoteForContest(contestId: Int, name:String?=null): AuditableCard {
+    val votes = mutableMapOf<Int, IntArray>()
+    votes[contestId] = IntArray(0)
+    return AuditableCard.fromCvr(name?:"other", votes)
 }
 
 // Simulate single Contest, do one-round CLCA audit
@@ -82,7 +88,7 @@ class ClcaSingleRoundAuditTaskGenerator(
         val testMvrs =  if (p2flips != null || p1flips != null) {
             makeFlippedMvrs(testCvrs, Nc, p2flips, p1flips)
         } else {
-            makeFuzzedCvrsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct)
+            makeFuzzedCardsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct ?: 0.0)
         }
 
         //val nphantoms = testCvrs.count { it.phantom }
@@ -119,7 +125,7 @@ class ClcaSingleRoundWorkflowTask(
     val name: String,
     val workflow: AuditWorkflow,
     val auditor: ClcaAssertionAuditorIF, // can be used for both Clca and OneAudit
-    val testMvrs: List<Cvr>, // needed for tracking the true margin of the mvrs, for plotting
+    val testMvrs: List<AuditableCard>, // needed for tracking the true margin of the mvrs, for plotting
     val parameters: Map<String, Any> = emptyMap(),
 ) : ConcurrentTask<WorkflowResult> {
 

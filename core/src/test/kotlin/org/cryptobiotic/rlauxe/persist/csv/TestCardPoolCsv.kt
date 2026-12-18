@@ -10,8 +10,8 @@ import org.cryptobiotic.rlauxe.oneaudit.OneAuditPoolFromCvrs
 import org.cryptobiotic.rlauxe.irv.RaireContestTestData
 import org.cryptobiotic.rlauxe.util.Locations.testdataDir
 import org.cryptobiotic.rlauxe.util.ContestTabulation
-import org.cryptobiotic.rlauxe.util.makeContestsWithUndervotesAndPhantoms
-import org.cryptobiotic.rlauxe.util.tabulateCvrs
+import org.cryptobiotic.rlauxe.util.makeContestsWithUndervotesAndPhantomsCards
+import org.cryptobiotic.rlauxe.util.tabulateCards
 import kotlin.collections.forEach
 
 class TestCardPoolCsv {
@@ -54,11 +54,11 @@ class TestCardPoolCsv {
         val undervotes = listOf(15, 123, 3)
         val phantoms = listOf(2, 7, 0)
         val voteForNs = listOf(1, 2, 1)
-        val (contests, cvrs) = makeContestsWithUndervotesAndPhantoms(candVotes,
+        val (contests, cvrs) = makeContestsWithUndervotesAndPhantomsCards(candVotes,
             undervotes=undervotes, phantoms=phantoms, voteForNs = voteForNs)
 
         val myinfos = contests.associate { Pair(it.id, it.info) }
-        val tabs: Map<Int, ContestTabulation> = tabulateCvrs(cvrs.iterator(), myinfos)
+        val tabs: Map<Int, ContestTabulation> = tabulateCards(cvrs.iterator(), myinfos)
         infos.putAll(myinfos)
 
         // data class OneAuditPoolFromCvrs(
@@ -95,7 +95,7 @@ class TestCardPoolCsv {
         val myinfos = mapOf( 0 to testContest.info)
         infos.putAll(myinfos)
 
-        val tabs: Map<Int, ContestTabulation> = tabulateCvrs(cvrs.iterator(), infos)
+        val tabs: Map<Int, ContestTabulation> = tabulateCards(cvrs.iterator(), infos)
         val pool = OneAuditPoolFromCvrs( COUNTY, "testIrvVotes", 2, true, infos)
         pool.totalCards = 99
         pool.contestTabs.putAll(tabs)

@@ -2,7 +2,7 @@ package org.cryptobiotic.rlauxe.util
 
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.estimate.calcAssorterMargin
-import org.cryptobiotic.rlauxe.estimate.makeCvrsByExactMean
+import org.cryptobiotic.rlauxe.estimate.makeCardsByExactMean
 import org.cryptobiotic.rlauxe.estimate.makeFlippedMvrs
 import kotlin.test.assertEquals
 import kotlin.test.Test
@@ -12,7 +12,7 @@ class TestCvrFlips {
     @Test
     fun testCvrFlips() {
         val mean = .55
-        val cvrs = makeCvrsByExactMean(1000, mean) // no phantoms
+        val cvrs = makeCardsByExactMean(1000, mean) // no phantoms
 
         val info = ContestInfo("testContestInfo", 0, mapOf("cand0" to 0, "cand1" to 1), SocialChoiceFunction.PLURALITY)
         val contest =  makeContestFromCvrs(info, cvrs)
@@ -66,7 +66,7 @@ class TestCvrFlips {
     @Test
     fun testFalsePositives() {
         val mean = .505
-        val cvrs = makeCvrsByExactMean(1000, mean)
+        val cvrs = makeCardsByExactMean(1000, mean)
 
         val info = ContestInfo("testContestInfo", 0, mapOf("cand0" to 0, "cand1" to 1), SocialChoiceFunction.PLURALITY)
         val contest =  makeContestFromCvrs(info, cvrs)

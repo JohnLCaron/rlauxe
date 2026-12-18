@@ -1,10 +1,11 @@
 package org.cryptobiotic.rlauxe.core
 
+import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.betting.ClcaErrorRates
 import org.cryptobiotic.rlauxe.util.doublePrecision
 import org.cryptobiotic.rlauxe.estimate.makeCvr
-import org.cryptobiotic.rlauxe.estimate.makeCvrsByExactCount
-import org.cryptobiotic.rlauxe.estimate.makeCvrsByExactMean
+import org.cryptobiotic.rlauxe.estimate.makeCardsByExactCount
+import org.cryptobiotic.rlauxe.estimate.makeCardsByExactMean
 import org.cryptobiotic.rlauxe.util.*
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -117,8 +118,8 @@ class TestClcaAssorter {
             choiceFunction = SocialChoiceFunction.PLURALITY,
             candidateNames = listToMap( "A", "B"),
         )
-        val cvrs = makeCvrsByExactMean(ncards = 100, mean = .55)
-        val contest = makeContestFromCvrs(info, cvrs)
+        val cvrs = makeCardsByExactMean(ncards = 100, mean = .55)
+        val contest = makeContestFromCards(info, cvrs)
 
         val awinner = PluralityAssorter.makeWithVotes(contest, winner = 0, loser = 1)
         val awinnerAvg = cvrs.map { awinner.assort(it) }.average()
@@ -148,8 +149,8 @@ class TestClcaAssorter {
             candidateNames = listToMap( "A", "B", "C"),
         )
         val counts = listOf(1000, 980, 100)
-        val cvrs: List<Cvr> = makeCvrsByExactCount(counts)
-        val contest = makeContestFromCvrs(info, cvrs)
+        val cvrs: List<AuditableCard> = makeCardsByExactCount(counts)
+        val contest = makeContestFromCards(info, cvrs)
 
         repeat(3) { winner ->
             repeat(3) { loser ->
@@ -177,9 +178,9 @@ class TestClcaAssorter {
         )
         val realWinner = 4
         val counts = listOf(1000, 980, 3000, 50, 3001)
-        val cvrs: List<Cvr> = makeCvrsByExactCount(counts)
+        val cvrs: List<AuditableCard> = makeCardsByExactCount(counts)
         val ncandidates = counts.size
-        val contest = makeContestFromCvrs(info, cvrs)
+        val contest = makeContestFromCards(info, cvrs)
 
         repeat(ncandidates) { winner ->
             var allPass = true
@@ -193,7 +194,7 @@ class TestClcaAssorter {
         }
     }
 
-    fun testNwayPlurality(contest : Contest, cvrs: List<Cvr>, winner: Int, loser:Int): Double {
+    fun testNwayPlurality(contest : Contest, cvrs: List<AuditableCard>, winner: Int, loser:Int): Double {
         val assort = PluralityAssorter.makeWithVotes(contest, winner, loser)
         val assortAvg = cvrs.map { assort.assort(it) }.average()
         val cwinner = ClcaAssorter(contest.info, assort, check=false)
@@ -226,7 +227,7 @@ class TestClcaAssorter {
         val cvrMean = 0.55
 
         val info = ContestInfo("standard", 0, listToMap("A", "B"), choiceFunction = SocialChoiceFunction.PLURALITY)
-        val cvrs = makeCvrsByExactMean(N, cvrMean)
+        val cvrs = makeCardsByExactMean(N, cvrMean)
         val contestUA = makeContestUAfromCvrs(info, cvrs)
         val compareAssertion = contestUA.clcaAssertions.first()
         val compareAssorter1 = compareAssertion.cassorter
@@ -242,10 +243,10 @@ class TestClcaAssorter {
         //    cvr=card-379 (false) 0: [0]
         //    alteredMvr=card-379 (false) 0: [1, 0]
         val passorter = compareAssorter1.assorter()
-        assertEquals(1.0, passorter.assort(Cvr(info.id, listOf(0))))
-        assertEquals(0.0, passorter.assort(Cvr(info.id, listOf(1))))
-        assertEquals(0.5, passorter.assort(Cvr(info.id, listOf(1,0))))
-        assertEquals(0.5, passorter.assort(Cvr(info.id, listOf())))
+        assertEquals(1.0, passorter.assort(AuditableCard.fromCvr(info.name, listOf(0))))
+        assertEquals(0.0, passorter.assort(AuditableCard.fromCvr(info.name, listOf(1))))
+        assertEquals(0.5, passorter.assort(AuditableCard.fromCvr(info.name, listOf(1,0))))
+        assertEquals(0.5, passorter.assort(AuditableCard.fromCvr(info.name, listOf())))
     }
 
     @Test
@@ -259,7 +260,7 @@ class TestClcaAssorter {
         val winnerCvr = makeCvr(0, name="win")
         val loserCvr = makeCvr(1, name="los")
         val otherCvr = makeCvr(2, name="oth")
-        val phantomCvr = Cvr("phantom", mapOf(0 to IntArray(0)), phantom = true)
+        val phantomCvr = AuditableCard.fromCvr("phantom", mapOf(0 to IntArray(0)), phantom = true)
 
         val votes = mapOf(0 to 1000, 1 to 990) // Map<Int, Int>
         val contest =  Contest(info, votes, 2000, Ncast=1990)
@@ -361,11 +362,11 @@ class TestClcaAssorter {
         val winner = makeCvr(0)
         val loser = makeCvr(1)
         val other = makeCvr(2)
-        val diffcontest = Cvr("diff", mapOf(1 to IntArray(0)))
-        val phantom = Cvr("phantom", mapOf(0 to IntArray(0)), phantom = true)
+        val diffcontest = AuditableCard.fromCvr("diff", mapOf(1 to IntArray(0)))
+        val phantom = AuditableCard.fromCvr("phantom", mapOf(0 to IntArray(0)), phantom = true)
 
         val cvrs = listOf(winner, winner, loser, other, phantom, diffcontest)
-        val contest = makeContestFromCvrs(info, cvrs)
+        val contest = makeContestFromCards(info, cvrs)
 
         val assorter = PluralityAssorter.makeWithVotes(contest, winner = 0, loser = 1)
         val cassorterHasStyle = ClcaAssorter(info, assorter) // TODO set hasStyle on card
@@ -494,7 +495,7 @@ class TestClcaAssorter {
         val cvrMean = 0.55
 
         val info = ContestInfo("standard", 0, listToMap("A", "B"), choiceFunction = SocialChoiceFunction.PLURALITY)
-        val cvrs = makeCvrsByExactMean(N, cvrMean)
+        val cvrs = makeCardsByExactMean(N, cvrMean)
         val contestUA = makeContestUAfromCvrs(info, cvrs, NpopIn=cvrs.size)
         val compareAssertion = contestUA.clcaAssertions.first()
         val cassorter = compareAssertion.cassorter
@@ -544,10 +545,10 @@ class TestClcaAssorter {
     }
 }
 
-fun ClcaAssorter.calcClcaAssorterMargin(cvrPairs: Iterable<Pair<Cvr, Cvr>>): Double {
+fun ClcaAssorter.calcClcaAssorterMargin(cvrPairs: Iterable<Pair<AuditableCard, AuditableCard>>): Double {
     val mean = cvrPairs.filter{ it.first.hasContest(info.id) }
         .map { bassort(it.first, it.second) }.average()
     return mean2margin(mean)
 }
 
-fun Cvr.nostyle() = this.copy(hasStyle = false)
+fun AuditableCard.nostyle() = this.copy(hasStyle = false)

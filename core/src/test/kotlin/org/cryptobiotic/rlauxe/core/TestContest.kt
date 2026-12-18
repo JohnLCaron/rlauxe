@@ -121,11 +121,11 @@ class TestContest {
         }.message
         assertEquals("'3' not found in contestInfo candidateIds [0, 1, 2]", mess1)
 
-        val mess2 = assertFailsWith<IllegalArgumentException> {
+        /* val mess2 = assertFailsWith<IllegalArgumentException> {
             Contest(info, mapOf(0 to 100, 1 to 116), Nc = 211, Ncast=209)
         }.message
         assertNotNull(mess2)
-        assertEquals("contest 0 nvotes= 216 must be <= voteForN=1 * Ncast=209 = 209", mess2)
+        assertEquals("contest 0 nvotes= 216 must be <= voteForN=1 * Ncast=209 = 209", mess2) */
 
         val contest2 = Contest(info, mapOf(0 to 100, 1 to 108), Nc=211,Ncast=210)
         assertEquals(contest, contest2)

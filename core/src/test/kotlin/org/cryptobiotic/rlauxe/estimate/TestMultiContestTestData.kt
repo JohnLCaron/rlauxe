@@ -110,9 +110,9 @@ class TestMultiContestTestData {
 
     @Test
     fun testCvrsFromContests() {
-        val testCvrs = test.makeCvrsFromContests()
+        val testCvrs = test.makeCardsFromContests()
 
-        val votes: Map<Int, Map<Int, Int>> = tabulateVotesFromCvrs(testCvrs.iterator()).toSortedMap() // contestId -> candidateId -> nvotes
+        val votes: Map<Int, Map<Int, Int>> = tabulateVotesFromCards(testCvrs.iterator()).toSortedMap() // contestId -> candidateId -> nvotes
         votes.forEach { vcontest ->
             println("  tabulate contest $vcontest")
             votes.forEach { vcontest ->
@@ -141,7 +141,7 @@ class TestMultiContestTestData {
                     " rel=${abs(phantomPct - fcontest.phantomPct)/phantomPct}")
             if (nphantom > 5) assertEquals(fcontest.phantomPct, phantomPct, 5.0/Nc)
 
-            val nunder = testCvrs.count { it.hasContest(contest.id) && !it.phantom && it.votes[contest.id]!!.isEmpty() }
+            val nunder = testCvrs.count { it.hasContest(contest.id) && !it.phantom && it.votes(contest.id)!!.isEmpty() }
             assertEquals(fcontest.underCount, nunder)
             val underPct = nunder/ Nc.toDouble()
             println("  nunder=$nunder == ${fcontest.underCount}; pct= $underPct =~ ${fcontest.undervotePct} abs=${abs(underPct - fcontest.undervotePct)} " +

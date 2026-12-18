@@ -1,11 +1,21 @@
 package org.cryptobiotic.rlauxe.audit
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import org.cryptobiotic.rlauxe.core.Cvr
-import org.cryptobiotic.rlauxe.core.CvrIF
 import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.collections.iterator
+
+interface CvrIF {
+    fun id(): String
+    fun phantom(): Boolean
+    fun poolId(): Pair<String, Int>?
+    // fun styleId(): Pair<String, Int>?
+    fun hasContest(contestId: Int): Boolean // Cvr: "has contest"; AuditableCard: "may have contest"
+    fun hasStyle(): Boolean // for bassort
+
+    fun votes(contestId: Int): IntArray? // contestId -> candidate ids voted for
+    fun hasMarkFor(contestId: Int, candidateId: Int): Int
+}
 
 // this allows us to sample with FastSamplingCard
 interface SamplingCardIF {
@@ -103,7 +113,7 @@ data class AuditableCard (
     fun votes(): Map<Int, IntArray>? = votes  // TODO is this needed?
     // TODO fun sumVotes(): Int = if (votes == null) 0 else votes!!.values.map { it.sum() }.sum()
     fun hasExactContests() = style?.hasExactContests() ?: false  // TODO is this needed?
-    fun toCvr() = Cvr(id, votes!!, phantom, poolId())
+    // fun toCvr() = Cvr(id, votes!!, phantom, poolId())
 
     override fun toString() = buildString {
         append("AuditableCard(id='$id', county='$county',")
@@ -166,11 +176,16 @@ data class AuditableCard (
     companion object {
         private val logger = KotlinLogging.logger("AuditableCard")
 
-        // DO NOT USE only used in testing TODO get rid of
+        /* DO NOT USE only used in testing TODO get rid of
         fun fromCvr(cvr: Cvr, index: Int, prn: Long): AuditableCard {
             val county = if (cvr.poolId != null)  cvr.poolId!!.first else CardStyle.fromCvrStyle.county
             return fromVotes(cvr.id, county, "", index, prn, cvr.phantom, styleId = CardStyle.fromCvrStyle.id,
                 votes=cvr.votes, poolId=cvr.poolId?.second, ).setStyle(CardStyle.fromCvrStyle)
+        } */
+
+        fun fromCvr(id: String, votes: Map<Int, IntArray>, poolId:Int?=null, phantom: Boolean = false): AuditableCard {
+            return fromVotes(id, "", "", 0, 0, phantom, styleId = CardStyle.fromCvrStyle.id,
+                votes=votes, poolId=poolId, )
         }
 
         fun fromVotes(id: String, // enough info to find the card for a manual audit.
@@ -188,7 +203,11 @@ data class AuditableCard (
         }
 
         fun empty(id: String, phantom: Boolean, styleId: Pair<String, Int>): AuditableCard {
-            return fromVotes(id, "", styleId.first, 0, 0, phantom, styleId.second, null, null)
+            return fromVotes(id, styleId.first, "", 0, 0, phantom, styleId.second, null, null)
+        }
+
+        fun undervote(id: String, index:Int, styleId: Pair<String, Int>, contestId:Int, poolId: Int? = null): AuditableCard {
+            return fromVotes(id, styleId.first, "", index, 0, false, styleId.second, mapOf(contestId to IntArray(0)), poolId)
         }
 
         fun removeVotes(org: AuditableCard): AuditableCard {

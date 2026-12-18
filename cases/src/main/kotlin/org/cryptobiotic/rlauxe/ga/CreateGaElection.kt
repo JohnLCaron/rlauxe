@@ -24,13 +24,13 @@ import org.cryptobiotic.rlauxe.core.SocialChoiceFunction
 import org.cryptobiotic.rlauxe.estimate.VunderPool
 import org.cryptobiotic.rlauxe.oneaudit.makeOneAuditContests
 import org.cryptobiotic.rlauxe.persist.validateOutputDir
-import org.cryptobiotic.rlauxe.util.AuditableCardBuilder
+import org.cryptobiotic.rlauxe.util.CardBuilder
 import org.cryptobiotic.rlauxe.util.CloseableIterator
 import org.cryptobiotic.rlauxe.util.Closer
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import org.cryptobiotic.rlauxe.util.Stopwatch
 import org.cryptobiotic.rlauxe.util.TransformingIterator
-import org.cryptobiotic.rlauxe.util.makePhantomCvrs
+import org.cryptobiotic.rlauxe.util.makePhantoms
 import java.nio.file.Path
 import kotlin.collections.forEach
 
@@ -64,7 +64,7 @@ class CreateGaElection(
 
         // only one CardStyle
         this.cardStyles = listOf(CardStyle(GEORGIA,1, infos.keys.toSet(), false))
-        val phantoms = makePhantomCvrs(contests) // i dont think there are any
+        val phantoms = makePhantoms("PHANTOMS", contests) // i dont think there are any
 
         // each county batch is a pool
         var poolid = 0
@@ -176,7 +176,7 @@ fun makeMvrsFromPools(cardPools: List<CardPool>) : List<AuditableCard> { // cont
         val poolCards = vunderPool.makeCardsForOneAuditPool {
             poolIndex++
             val cvrId = "${cardPool.poolName}-${poolIndex}"
-            AuditableCardBuilder(cvrId, GEORGIA, "", cardIndex++, 0, phantom = false, styleId=cardPool.poolId, poolId=cardPool.poolId, votesIn=null)
+            CardBuilder(cvrId, GEORGIA, "", cardIndex++, 0, phantom = false, styleId=cardPool.poolId, poolId=cardPool.poolId, votesIn=null)
         }
         cards.addAll( poolCards)
     }

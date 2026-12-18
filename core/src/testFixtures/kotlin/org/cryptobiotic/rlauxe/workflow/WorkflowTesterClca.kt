@@ -4,13 +4,8 @@ import org.cryptobiotic.rlauxe.audit.Config
 import org.cryptobiotic.rlauxe.audit.AuditRound
 import org.cryptobiotic.rlauxe.audit.AuditRoundIF
 import org.cryptobiotic.rlauxe.audit.AuditType
-import org.cryptobiotic.rlauxe.audit.AuditableCard
-import org.cryptobiotic.rlauxe.betting.ClcaSamplerErrorTracker
-import org.cryptobiotic.rlauxe.betting.SamplerTracker
-import org.cryptobiotic.rlauxe.core.ClcaAssorter
 import org.cryptobiotic.rlauxe.core.ContestIF
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
-import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.dhondt.DhondtContest
 import org.cryptobiotic.rlauxe.util.OnlyTask
 import org.cryptobiotic.rlauxe.irv.RaireContestWithAssertions
@@ -56,7 +51,8 @@ class WorkflowTesterClca(
     override fun mvrManager() = mvrManager
 }
 
-fun makeClcaNoErrorSamplerTracker(contestId: Int, cvrs : List<Cvr>, cassorter: ClcaAssorter): SamplerTracker {
+/*
+fun makeClcaNoErrorSamplerTracker(contestId: Int, cvrs : List<AuditableCard>, cassorter: ClcaAssorter): SamplerTracker {
     val cards = cvrs.mapIndexed { idx, it -> AuditableCard.fromCvr(it, idx, 0) }
     val cvrPairs = cvrs.zip(cards)
     return ClcaSamplerErrorTracker.withMaxSample(
@@ -65,4 +61,4 @@ fun makeClcaNoErrorSamplerTracker(contestId: Int, cvrs : List<Cvr>, cassorter: C
         cvrPairs,
         maxSampleIndex = null,
     )
-}
+} */

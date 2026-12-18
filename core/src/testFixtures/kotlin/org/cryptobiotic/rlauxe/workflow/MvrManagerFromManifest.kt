@@ -2,18 +2,17 @@ package org.cryptobiotic.rlauxe.workflow
 
 import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.core.ContestInfo
-import org.cryptobiotic.rlauxe.core.CvrIF
-import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.audit.CardPool
+import org.cryptobiotic.rlauxe.audit.CvrIF
+import org.cryptobiotic.rlauxe.estimate.makeFuzzedCardsForClca
 import org.cryptobiotic.rlauxe.persist.SortedManifest
 import org.cryptobiotic.rlauxe.util.Closer
-import org.cryptobiotic.rlauxe.util.OurPrng
 import org.cryptobiotic.rlauxe.util.Prng
 
 // used in OneAuditSingleRoundWithDilutedMargin and attacks
 class MvrManagerFromManifest(
     cardManifest: List<AuditableCard>,
-    mvrs: List<Cvr>,
+    mvrs: List<AuditableCard>,
     val infoList: List<ContestInfo>,
     prng: Prng,
     val simFuzzPct: Double?,
@@ -22,13 +21,13 @@ class MvrManagerFromManifest(
 
     private var mvrsRound: List<AuditableCard> = emptyList()
     val sortedCards: List<AuditableCard>
-    val sortedMvrs: List<Cvr>
+    val sortedMvrs: List<AuditableCard>
 
     init {
         require(cardManifest.size == mvrs.size)
 
         val pairs = cardManifest.zip(mvrs)
-        val cardsWithPrn = mutableListOf<Pair<AuditableCard, Cvr>>()
+        val cardsWithPrn = mutableListOf<Pair<AuditableCard, AuditableCard>>()
         pairs.forEach { cardsWithPrn.add(Pair(it.first.copy(prn=prng.next()), it.second)) }
         val sortedPairs = cardsWithPrn.sortedBy { it.first.prn() }
         sortedCards = sortedPairs.map { it.first }
@@ -47,7 +46,7 @@ class MvrManagerFromManifest(
             val sampledMvrs = if (simFuzzPct == null) {
                 sortedMvrs // use the mvrs as they are - ie, no errors
             } else {
-                makeFuzzedCvrsForClca(infoList, sortedMvrs, simFuzzPct)
+                makeFuzzedCardsForClca(infoList, sortedMvrs, simFuzzPct)
             }
             return sampledMvrs.map{ it }.zip(sortedCards.map{ it })
         }

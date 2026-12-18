@@ -6,8 +6,8 @@ import kotlin.test.assertEquals
 import org.cryptobiotic.rlauxe.irv.RaireContestTestData
 import org.cryptobiotic.rlauxe.util.Locations.testdataDir
 import org.cryptobiotic.rlauxe.util.ContestTabulation
-import org.cryptobiotic.rlauxe.util.makeContestsWithUndervotesAndPhantoms
-import org.cryptobiotic.rlauxe.util.tabulateCvrs
+import org.cryptobiotic.rlauxe.util.makeContestsWithUndervotesAndPhantomsCards
+import org.cryptobiotic.rlauxe.util.tabulateCards
 import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.collections.forEach
@@ -24,11 +24,11 @@ class TestContestTabulationCsv {
         val undervotes = listOf(15, 123, 3)
         val phantoms = listOf(2, 7, 0)
         val voteForNs = listOf(1, 2, 1)
-        val (contests, cvrs) = makeContestsWithUndervotesAndPhantoms(candVotes,
+        val (contests, cvrs) = makeContestsWithUndervotesAndPhantomsCards(candVotes,
             undervotes=undervotes, phantoms=phantoms, voteForNs = voteForNs)
 
         val infos = contests.associate { Pair(it.id, it.info) }
-        val tabs: Map<Int, ContestTabulation> = tabulateCvrs(cvrs.iterator(), infos)
+        val tabs: Map<Int, ContestTabulation> = tabulateCards(cvrs.iterator(), infos)
         val target = tabs.values.toList()
 
         val csvFile = "$testdataDir/contestTabulationCsvFile.csv"
@@ -59,7 +59,7 @@ class TestContestTabulationCsv {
         val cvrs = testContest.makeCvrs()
 
         val infos = mapOf( 0 to testContest.info)
-        val tabs: Map<Int, ContestTabulation> = tabulateCvrs(cvrs.iterator(), infos)
+        val tabs: Map<Int, ContestTabulation> = tabulateCards(cvrs.iterator(), infos)
         val target = tabs.values.toList()
 
         val csvFile = "$testdataDir/contestTabulationCsvIrv.csv"

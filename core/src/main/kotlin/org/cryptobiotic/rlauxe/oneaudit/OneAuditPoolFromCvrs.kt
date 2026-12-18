@@ -1,11 +1,12 @@
 package org.cryptobiotic.rlauxe.oneaudit
 
 import io.github.oshai.kotlinlogging.KotlinLogging
+import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.audit.CardPool
 import org.cryptobiotic.rlauxe.audit.CardPoolIF
 import org.cryptobiotic.rlauxe.core.ContestInfo
-import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.estimate.Vunder
+import org.cryptobiotic.rlauxe.util.CardBuilder
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import kotlin.collections.component1
 import kotlin.collections.component2
@@ -37,13 +38,28 @@ data class OneAuditPoolFromCvrs(
 
     override fun ncards() = totalCards
 
-    fun accumulateVotes(cvr : Cvr) {
+    /* fun accumulateVotes(cvr : Cvr) {
         cvr.votes.forEach { (contestId, candIds) ->
             if (infos[contestId] == null) {
                 logger.error { "cvr has unknown contest $contestId" }
             } else {
                 val contestTab = contestTabs.getOrPut(contestId) { ContestTabulation(infos[contestId]!!) }
                 contestTab.addVotes(candIds, cvr.phantom)
+            }
+        }
+        totalCards++
+    } */
+
+    fun accumulateVotes(card : AuditableCard) {
+        card.contestIds.forEach { contestId ->
+            if (infos[contestId] == null) {
+                logger.error { "cvr has unknown contest $contestId" }
+            } else {
+                val cands = card.votes(contestId)
+                if (cands != null) {
+                    val contestTab = contestTabs.getOrPut(contestId) { ContestTabulation(infos[contestId]!!) }
+                    contestTab.addVotes(cands, card.phantom)
+                }
             }
         }
         totalCards++
@@ -54,19 +70,19 @@ data class OneAuditPoolFromCvrs(
         return contestTab.votesAndUndervotes(id(), ncards(), hasExactContests) // good reason for cardPool to always have contestTabs
     }
 
-    // every cvr has to have every contest in the pool
-    fun addUndervotes(cvr: Cvr): Cvr {
+    // every card has to have every contest in the pool
+    fun addUndervotes(card: AuditableCard): AuditableCard {
         var wasAmended = false
-        val votesM= cvr.votes.toMutableMap()
+        val builder = CardBuilder.fromCard(card)
         val needContests = this.contestTabs.keys
         needContests.forEach { contestId ->
-            if (!votesM.containsKey(contestId)) {
-                votesM[contestId] = IntArray(0)
+            if (!builder.votes.containsKey(contestId)) {
+                builder.votes[contestId] = IntArray(0)
                 wasAmended = true
                 addUndervote(contestId)
             }
         }
-        return if (!wasAmended) cvr else cvr.copy(votes = votesM)
+        return if (!wasAmended) card else builder.build()
     }
 
     fun addUndervote(contestId: Int) {

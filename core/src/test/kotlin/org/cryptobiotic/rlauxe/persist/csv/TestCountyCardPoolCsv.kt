@@ -9,8 +9,8 @@ import org.cryptobiotic.rlauxe.audit.CardStyle
 import org.cryptobiotic.rlauxe.audit.CountyPools
 import org.cryptobiotic.rlauxe.util.Locations.testdataDir
 import org.cryptobiotic.rlauxe.util.ContestTabulation
-import org.cryptobiotic.rlauxe.util.makeContestsWithUndervotesAndPhantoms
-import org.cryptobiotic.rlauxe.util.tabulateCvrs
+import org.cryptobiotic.rlauxe.util.makeContestsWithUndervotesAndPhantomsCards
+import org.cryptobiotic.rlauxe.util.tabulateCards
 import kotlin.collections.forEach
 
 class TestCountyCardPoolCsv {
@@ -55,14 +55,14 @@ class TestCountyCardPoolCsv {
         val undervotes = listOf(15, 123, 3)
         val phantoms = listOf(2, 7, 0)
         val voteForNs = listOf(1, 2, 1)
-        val (contests, cvrs) = makeContestsWithUndervotesAndPhantoms(
+        val (contests, cvrs) = makeContestsWithUndervotesAndPhantomsCards(
             candVotes,
             undervotes = undervotes, phantoms = phantoms, voteForNs = voteForNs
         )
         val style = CardStyle(COUNTY, 99, setOf(0, 1, 2), true)
 
         val myinfos = contests.associate { Pair(it.id, it.info) }
-        val tabs: Map<Int, ContestTabulation> = tabulateCvrs(cvrs.iterator(), myinfos)
+        val tabs: Map<Int, ContestTabulation> = tabulateCards(cvrs.iterator(), myinfos)
         infos.putAll(myinfos)
 
         poolId++

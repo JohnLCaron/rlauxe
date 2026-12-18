@@ -9,16 +9,16 @@ import org.cryptobiotic.rlauxe.audit.*
 
 import org.cryptobiotic.rlauxe.core.Contest
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
-import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.estimate.MultiContestTestData
-import org.cryptobiotic.rlauxe.workflow.makeFuzzedCvrsForClca
 import org.cryptobiotic.rlauxe.audit.CardPool
 import org.cryptobiotic.rlauxe.irv.RaireContestWithAssertions
 import org.cryptobiotic.rlauxe.irv.simulateRaireTestContest
 import org.cryptobiotic.rlauxe.util.CloseableIterator
 import org.cryptobiotic.rlauxe.util.Closer
 import org.cryptobiotic.rlauxe.oneaudit.makeOneAuditTest
-import org.cryptobiotic.rlauxe.util.tabulateCvrs
+import org.cryptobiotic.rlauxe.estimate.makeFuzzedCardsForClca
+import org.cryptobiotic.rlauxe.persist.csv.AddStyles
+import org.cryptobiotic.rlauxe.util.TransformingIterator
 import kotlin.math.min
 
 private val logger = KotlinLogging.logger("RunRlaStartFuzz")
@@ -150,7 +150,7 @@ class TestClcaElection(
     addRaireCandidates: Int,
 ): ElectionBuilder {
     val contestsUA = mutableListOf<ContestWithAssertions>()
-    val allCvrs = mutableListOf<Cvr>()
+    val allMvrs = mutableListOf<AuditableCard>()
     val testData:  MultiContestTestData
 
     init {
@@ -165,13 +165,13 @@ class TestClcaElection(
 
         // Synthetic cvrs for testing, reflecting the exact contest votes, plus undervotes and phantoms.
         // includes phantom Cvrs
-        allCvrs.addAll(testData.makeCvrsFromContests())
-        println("ncvrs (not raire) = ${allCvrs.size}")
+        allMvrs.addAll(testData.makeCvrsFromContests())
+        println("ncvrs (not raire) = ${allMvrs.size}")
 
         if (addRaire) {
-            val (rcontest: RaireContestWithAssertions, rcvrs: List<Cvr>) = simulateRaireTestContest(N=ncards/2, contestId=111, addRaireCandidates, minMargin=.04, quiet = true)
+            val (rcontest: RaireContestWithAssertions, rcvrs: List<AuditableCard>) = simulateRaireTestContest(N=ncards/2, contestId=111, addRaireCandidates, minMargin=.04, quiet = true)
             contestsUA.add(rcontest)
-            allCvrs.addAll(rcvrs)
+            allMvrs.addAll(rcvrs)
         }
 
         val regularContests = testData.contests.map { ContestWithAssertions(it, isClca=true).addStandardAssertions() }
@@ -183,20 +183,18 @@ class TestClcaElection(
     override fun electionInfo() = ElectionInfo(
         "TestClcaElection", AuditType.CLCA, ncards(), contestsUA.size,
         mvrSource = MvrSource.testPrivateMvrs, cvrsContainUndervotes = true,)
-    override fun unsortedMvrsInternal() = mvrsToAuditableCardsList(allCvrs, cardStyles()) // for in-memory case
+    override fun unsortedMvrsInternal() = allMvrs // mvrsToAuditableCardsList(allMvrs, cardStyles()) // for in-memory case
     override fun unsortedMvrsExternal() = null
 
     override fun cardStyles() = testData.cardStyles
     override fun cardPools() = null
     override fun contestsUA() = contestsUA
-    override fun ncards() = allCvrs.size
+    override fun ncards() = allMvrs.size
 
     override fun cards() : CloseableIterator<AuditableCard> {
-        return CvrsToCardStylesIterator(
-            AuditType.CLCA,
-            Closer(allCvrs.iterator()),
-            null, cardStyles(),
-        )
+        val addStyles = AddStyles(cardStyles())
+        // class TransformingIterator<R, T> (val org: CloseableIterator<R>, val transform: (R) -> T) : CloseableIterator<T> {
+        return TransformingIterator(Closer(allMvrs.iterator()), addStyles)
     }
 }
 
@@ -226,8 +224,6 @@ fun startTestElectionPolling(
     ncontests: Int = 11,
     pollingMode: PollingMode,
 ) {
-    val topdir = "$topdir"
-
     val election = TestPollingElection(
         topdir,
         minMargin,
@@ -255,7 +251,7 @@ class TestPollingElection(
     val pollingMode: PollingMode,
 ): ElectionBuilder {
     val contests: List<Contest>
-    val testMvrs: List<Cvr>
+    val testMvrs: List<AuditableCard>
     val batches: List<StyleIF>
     val cards: List<AuditableCard>
     val contestsUA: List<ContestWithAssertions>
@@ -277,7 +273,7 @@ class TestPollingElection(
         this.testMvrs  = mvrCardAndPops.mvrs
         this.cards = mvrCardAndPops.cards
         // this.pools = mvrCardAndPops.pools
-        this.batches = mvrCardAndPops.batches
+        this.batches = mvrCardAndPops.cardStyles
 
         // testMvrs = makeFuzzedCvrsForClca(contests.map{ it.info() } , cvrs, fuzzMvrs)
 
@@ -291,7 +287,10 @@ class TestPollingElection(
         "TestPollingElection", AuditType.POLLING, ncards(), contestsUA.size,
         cvrsContainUndervotes = true, pollingMode = pollingMode,
     )
-    override fun unsortedMvrsInternal() = mvrsToAuditableCardsList(testMvrs, cardStyles()) // for in-memory case
+    override fun unsortedMvrsInternal(): List<AuditableCard> {
+        val addStyles = AddStyles(cardStyles())
+        return testMvrs.map{ addStyles(it) }
+    }
     override fun unsortedMvrsExternal() = null
     override fun cardStyles() = batches
     override fun cardPools() = null
@@ -300,13 +299,14 @@ class TestPollingElection(
     override fun cards() = Closer(cards.iterator())
 }
 
+/*
 fun makeOnePool(poolId: Int, contests: List<Contest>, cvrs: List<Cvr>): CardPool {
     val infos = contests.associate { it.id to it.info() }
 
     // can just use contest totals. a contest can generate a Vunder
-    val contestTabs = tabulateCvrs(cvrs.iterator(), infos)
+    val contestTabs = tabulateCards(cvrs.iterator(), infos)
     return CardPool("county", "all", poolId, hasExactContests=true, contestTabs, cvrs.size)
-}
+} */
 
 ////////////////////////////////
 
@@ -320,8 +320,6 @@ fun startTestElectionOneAudit(
     cvrFraction: Double,
     extraPct: Double,
 ) {
-    val topdir = "$topdir"
-
     val election = TestOneAuditElection(
         topdir,
         minMargin,
@@ -354,7 +352,7 @@ class TestOneAuditElection(
     val contestsUA = mutableListOf<ContestWithAssertions>()
     val cardPools: List<CardPool>
     val cards: List<AuditableCard>
-    val fuzzedMvrs: List<Cvr>
+    val fuzzedMvrs: List<AuditableCard>
 
     init {
         // one contest
@@ -373,13 +371,13 @@ class TestOneAuditElection(
 
         // just need to fuzz the mvrs
         val infoList = listOf(contestOA.contest.info())
-        this.fuzzedMvrs = makeFuzzedCvrsForClca(infoList, mvrs, fuzzMvrs)
+        this.fuzzedMvrs = makeFuzzedCardsForClca(infoList, mvrs, fuzzMvrs)
     }
 
     override fun electionInfo() = ElectionInfo(
         "TestOneAuditElection", AuditType.ONEAUDIT, ncards(), contestsUA.size, cvrsContainUndervotes = true,
     )
-    override fun unsortedMvrsInternal() = mvrsToAuditableCardsList(fuzzedMvrs, cardStyles()) // for in-memory case
+    override fun unsortedMvrsInternal() = fuzzedMvrs // mvrsToAuditableCardsList(fuzzedMvrs, cardStyles()) // for in-memory case
     override fun unsortedMvrsExternal() = null
     override fun cardStyles() = cardPools
     override fun cardPools() = cardPools

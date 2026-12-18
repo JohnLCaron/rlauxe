@@ -4,17 +4,14 @@ import org.cryptobiotic.rlauxe.audit.AuditType
 import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.audit.StyleIF
 import org.cryptobiotic.rlauxe.audit.CardPool
-import org.cryptobiotic.rlauxe.audit.CvrsToCardStylesIterator
 import org.cryptobiotic.rlauxe.audit.ElectionBuilder
 import org.cryptobiotic.rlauxe.audit.ElectionInfo
 import org.cryptobiotic.rlauxe.audit.MvrSource
 import org.cryptobiotic.rlauxe.audit.PollingMode
-import org.cryptobiotic.rlauxe.audit.mvrsToAuditableCardsList
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
-import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.util.Closer
 
-class CreateElectionFromCvrs (
+/* class CreateElectionFromCvrs (
     val electionName: String,
     val contestsUA: List<ContestWithAssertions>,
     val cvrs: List<Cvr>, // includes phantoms
@@ -42,7 +39,7 @@ class CreateElectionFromCvrs (
             phantomCvrs = null,
             styles = cardPools ?: styles,
         )
-}
+} */
 
 class CreateElectionFromCards (
     val electionName: String,

@@ -38,7 +38,7 @@ class CorlaSingleRoundAuditTaskGenerator(
             phantomPct = phantomPct
         )
         val testMvrs = if (p2flips != null || p1flips != null) makeFlippedMvrs(testCvrs, Nc, p2flips, p1flips) else
-            makeFuzzedCvrsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct)
+            makeFuzzedCardsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct)
 
         val clcaWorkflow = WorkflowTesterClca(useConfig, listOf(cu.contest), emptyList(),
                                  MvrManagerForTesting(testCvrs, testMvrs, useConfig.createPrng()))
@@ -76,7 +76,7 @@ class CorlaContestAuditTaskGenerator(
             phantomPct = phantomPct
         )
         val testMvrs =  if (p2flips != null) makeFlippedMvrs(testCvrs, Nc, p2flips, 0.0) else
-            makeFuzzedCvrsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct)
+            makeFuzzedCardsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct)
 
         val clcaWorkflow = CorlaAudit(
             auditConfig,

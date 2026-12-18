@@ -11,7 +11,7 @@ fun makeContestFromCvrs(
     info: ContestInfo,
     cvrs: List<Cvr>,
 ): Contest {
-    val contestTabs = tabulateCvrs(cvrs.iterator(), mapOf(info.id to info))
+    val contestTabs = tabulateCards(cvrs.iterator(), mapOf(info.id to info))
     val contestTab = contestTabs[info.id]
     return if (contestTab == null)
         Contest(info, emptyMap(), 0, 0)
@@ -152,7 +152,7 @@ fun makeContestsWithUndervotesAndPhantoms(
     }
 
     // make the contests
-    val contestTabs: Map<Int, ContestTabulation> = tabulateCvrs(cvrs.iterator(), infos)
+    val contestTabs: Map<Int, ContestTabulation> = tabulateCards(cvrs.iterator(), infos)
     val contests = contestTabs.map { (id, tab) ->
         val phantoms = phantomMap[id]!!
         Contest(infos[id]!!, tab.votes, tab.ncardsTabulated + phantoms, tab.ncardsTabulated)

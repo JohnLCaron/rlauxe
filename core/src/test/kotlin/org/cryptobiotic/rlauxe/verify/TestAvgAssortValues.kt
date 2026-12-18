@@ -24,9 +24,9 @@ class TestAvgAssortValues {
         val phantomPercent = 0.0
         val underVotePct = .087
 
-        val (cu, testCvrs) = simulateCvrsFromMargin(Nc = Nc, margin, undervotePct = underVotePct, phantomPct = phantomPercent)
+        val (cwa, testCvrs) = simulateCvrsFromMargin(Nc = Nc, margin, undervotePct = underVotePct, phantomPct = phantomPercent)
 
-        val contest = cu.contest
+        val contest = cwa.contest
         println("contest = $contest")
         if (showCvrs) testCvrs.subList(0, 10).forEach { println("  $it") }
 

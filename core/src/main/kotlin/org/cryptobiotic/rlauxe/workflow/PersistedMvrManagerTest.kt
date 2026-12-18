@@ -4,6 +4,7 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.audit.*
 import org.cryptobiotic.rlauxe.core.ContestInfo
 import org.cryptobiotic.rlauxe.estimate.makeFuzzedCardFromCard
+import org.cryptobiotic.rlauxe.estimate.makeFuzzedCardsForClca
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.persist.csv.writeCardCsvFile
 import org.cryptobiotic.rlauxe.persist.json.readSamplePrns
@@ -102,20 +103,4 @@ class PersistedMvrManagerTest(auditRecord: AuditRecord): MvrManagerTestIF, Persi
             setMvrsBySampleNumber(sampleNumbers, roundIdx)
         }
     }
-}
-
-
-//////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Ok for CLCA IRV; TODO can this be used with DHondt?
-// ClcaFuzzSamplerTracker uses this for only one contest; so the other fuzzings are ignored
-// PersistedMvrManagerTest uses this to fuzz all contests
-fun makeFuzzedCardsForClca(infoList: List<ContestInfo>,
-                           cards: List<AuditableCard>,
-                           fuzzPct: Double,
-) : List<AuditableCard> {
-    if (fuzzPct == 0.0) return cards
-    val infos = infoList.associate{ it.id to it }
-    val isIRV = infoList.associate { it.id to it.isIrv}
-
-    return cards.map { card -> makeFuzzedCardFromCard(infos, isIRV, card, fuzzPct ) }
 }

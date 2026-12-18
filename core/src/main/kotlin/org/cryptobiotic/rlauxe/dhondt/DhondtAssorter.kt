@@ -7,7 +7,7 @@ import org.cryptobiotic.rlauxe.betting.estSampleSize
 import org.cryptobiotic.rlauxe.betting.stdBet
 import org.cryptobiotic.rlauxe.core.AssorterIF
 import org.cryptobiotic.rlauxe.core.ContestInfo
-import org.cryptobiotic.rlauxe.core.CvrIF
+import org.cryptobiotic.rlauxe.audit.CvrIF
 import org.cryptobiotic.rlauxe.core.PoolRates
 import org.cryptobiotic.rlauxe.util.ContestTabulationIF
 import org.cryptobiotic.rlauxe.util.df

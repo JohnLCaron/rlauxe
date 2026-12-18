@@ -3,7 +3,7 @@ package org.cryptobiotic.rlauxe.estimate
 import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.audit.CardPool
 import org.cryptobiotic.rlauxe.core.ContestInfo
-import org.cryptobiotic.rlauxe.util.AuditableCardBuilder
+import org.cryptobiotic.rlauxe.util.CardBuilder
 import kotlin.collections.toList
 import kotlin.random.Random
 
@@ -39,6 +39,19 @@ class VunderPoolsFuzzer(
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 // move fuzzing to here
+
+// fun makeFuzzedCvrsForClca(infoList: List<ContestInfo>, cvrs: List<AuditableCard>, fuzzPct: Double?) : List<AuditableCard> {}
+fun makeFuzzedCardsForClca(infoList: List<ContestInfo>,
+                           cards: List<AuditableCard>,
+                           fuzzPct: Double,
+) : List<AuditableCard> {
+    if (fuzzPct == 0.0) return cards
+    val infos = infoList.associate{ it.id to it }
+    val isIRV = infoList.associate { it.id to it.isIrv}
+
+    return cards.map { card -> makeFuzzedCardFromCard(infos, isIRV, card, fuzzPct ) }
+}
+
 // TODO this is pretty crude, just randomly changing shit.
 // TODO cvrsContainUndervotes
 // vunderPools.simulatePooledCard(card) carefully counts votes, undervotes, and missing votes
@@ -57,7 +70,7 @@ fun makeFuzzedCardFromCard(
     if (r > fuzzPct) return card
 
     require(card.votes() != null)
-    val cardb = AuditableCardBuilder.fromCard(card)
+    val cardb = CardBuilder.fromCard(card)
     // TODO ?? cardb.possibleContests().forEach { contestId ->
     cardb.votes.forEach { (contestId, cands) ->
         val info = infos[contestId]

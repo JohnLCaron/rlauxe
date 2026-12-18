@@ -3,19 +3,18 @@ package org.cryptobiotic.rlauxe.oneaudit
 import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.audit.CardStyle
 import org.cryptobiotic.rlauxe.core.COUNTY
-import org.cryptobiotic.rlauxe.util.makePhantomCvrs
 import org.cryptobiotic.rlauxe.core.Contest
 import org.cryptobiotic.rlauxe.core.ContestInfo
-import org.cryptobiotic.rlauxe.core.Cvr
+// import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.core.SocialChoiceFunction
 import org.cryptobiotic.rlauxe.estimate.Vunder
+import org.cryptobiotic.rlauxe.estimate.VunderPool
 import org.cryptobiotic.rlauxe.estimate.VunderPoolsFuzzer
-import org.cryptobiotic.rlauxe.estimate.makeCvrsForOnePoolV
-import org.cryptobiotic.rlauxe.estimate.tabulateCvrsWithVoteForNs
-import org.cryptobiotic.rlauxe.estimate.tabulateVotesFromCvrs
+import org.cryptobiotic.rlauxe.estimate.tabulateVotesFromCards
+import org.cryptobiotic.rlauxe.util.CardBuilder
 import org.cryptobiotic.rlauxe.util.ContestTabulation
+import org.cryptobiotic.rlauxe.util.makePhantoms
 import org.cryptobiotic.rlauxe.verify.checkEquivilentVotes
-import org.cryptobiotic.rlauxe.util.tabulateCvrs
 import org.cryptobiotic.rlauxe.util.tabulateCards
 import kotlin.test.assertTrue
 import kotlin.collections.List
@@ -24,6 +23,7 @@ import kotlin.test.assertEquals
 
 class TestVunder {
 
+    /*
     @Test
     fun testMakeVunderCvrs() {
         val contestVotes = mutableMapOf<Int, Vunder>() // contestId -> VotesAndUndervotes
@@ -62,7 +62,7 @@ class TestVunder {
         val candVotes1 = mapOf(0 to 71, 1 to 123, 2 to 3)
         vunders[1] = Vunder.fromNpop(1, undervotes, candVotes1.values.sum() + undervotes, candVotes1,1)
 
-        val cvrs = makeCvrsForOnePoolV(vunders, Pair("poolName", 42), hasExactContests = false)
+        val (contests, cvrs, contestTabs) = makeContestsWithVunder(candVotes, listOf(15, 123, 3), listOf(2, 7, 0))
 
         // check
         val voteForNs = vunders.mapValues { it.value.voteForN }
@@ -76,7 +76,7 @@ class TestVunder {
 
         assertTrue(checkEquivilentVotes(mapOf(0 to 200, 1 to 123, 2 to 17), vunders[0]!!.cands()))
         assertEquals("Vunder contestId=0, voteForN=2, votes={0=200, 1=123, 2=17}, nvotes=340 ncards=391, undervotes=51, missing=196", vunders[0]!!.toString())
-    }
+    } */
 
     // checkEquivilentVotes(vunder.candVotes, contestTab.votes)
 
@@ -87,11 +87,10 @@ class TestVunder {
         candVotes.add(mapOf(0 to 71, 1 to 123, 2 to 0, 3 to 77, 4 to 99))
         candVotes.add(mapOf(0 to 102, 1 to 111))
 
-        val (contests, cvrs) = makeContestsWithVunder(candVotes, listOf(15, 123, 3), listOf(2, 7, 0))
+        val (contests, cvrs, contestTabs) = makeContestsWithVunder(candVotes, listOf(15, 123, 3), listOf(2, 7, 0))
 
         val contestMap = contests.associate { Pair(it.id, it) }
         val infos = contests.associate { Pair(it.id, it.info) }
-        val contestTabs: Map<Int, ContestTabulation> = tabulateCvrs(cvrs.iterator(), infos)
 
         // check
         contestTabs.forEach { (id, tab) ->
@@ -111,12 +110,11 @@ class TestVunder {
         candVotes.add(mapOf(0 to 71, 1 to 123, 2 to 0, 3 to 77, 4 to 99))
         candVotes.add(mapOf(0 to 102, 1 to 111))
 
-        val (contests, cvrs) = makeContestsWithVunder(candVotes,
+        val (contests, cards, contestTabs) = makeContestsWithVunder(candVotes,
             listOf(15, 123, 3), listOf(2, 7, 0), voteForNs = listOf(1, 2, 1))
 
         val contestMap = contests.associate { Pair(it.id, it) }
         val infos = contests.associate { Pair(it.id, it.info) }
-        val contestTabs: Map<Int, ContestTabulation> = tabulateCvrs(cvrs.iterator(), infos)
 
         // check
         contestTabs.forEach { (id, tab) ->
@@ -130,7 +128,7 @@ class TestVunder {
         }
     }
 
-    // @Test dont use cvrs
+    /* @Test dont use cvrs
     fun testOneAuditVunderFuzzer() {
         val margin = .02
         val Nc = 10000
@@ -179,29 +177,35 @@ class TestVunder {
         println("limitedPool= ${limitedPool.first()}")
     }
 
-}
+} */
 
 fun makeContestsWithVunder(
     candsv: List<Map<Int, Int>>,
     undervotes: List<Int>,
     phantoms: List<Int>,
-    voteForNs: List<Int>? = null): Pair<List<Contest>, List<Cvr>> {
+    voteForNs: List<Int>? = null): Triple<List<Contest>, List<AuditableCard>, Map<Int, ContestTabulation>> {
 
     val candsMap = candsv.mapIndexed { idx, it -> Pair(idx, it ) }.toMap()
     val phantomMap = phantoms.mapIndexed { idx, it -> Pair(idx, it ) }.toMap()
 
-    val contestVotes = mutableMapOf<Int, Vunder>() // contestId -> VotesAndUndervotes
+    val vunders = mutableMapOf<Int, Vunder>() // contestId -> VotesAndUndervotes
     candsv.forEachIndexed { idx: Int, cands: Map<Int, Int> ->  // use the idx as the Id
         val voteForN = if (voteForNs == null) 1 else voteForNs[idx]
-        contestVotes[idx] = Vunder.fromNpop(idx, undervotes[idx], cands.values.sum() + undervotes[idx], cands, voteForN = voteForN)
+        vunders[idx] = Vunder.fromNpop(idx, undervotes[idx], cands.values.sum() + undervotes[idx], cands, voteForN = voteForN)
+    }
+
+    var cardIndex = 1
+    val vunderPool = VunderPool(vunders, poolId = Pair(org.cryptobiotic.rlauxe.estimate.COUNTY, 1), true)
+    val cards = vunderPool.makeCardsForOneAuditPool() {
+        val cvrId = "card-${cardIndex}"
+        CardBuilder(cvrId, org.cryptobiotic.rlauxe.estimate.COUNTY, "", cardIndex++, 0, phantom = false, styleId=1, votesIn=null)
     }
 
    //TODO val cvrs2 = makeCvrsFromPopulations(test.populations)
-
-    val cvrs = makeCvrsForOnePoolV(contestVotes, Pair("ballot", 42), hasExactContests = false)
+    // val cvrs = makeCvrsForOnePoolV(contestVotes, Pair("ballot", 42), hasExactContests = false)
 
     // make the infos
-    val tabVotes: Map<Int, Map<Int, Int>> = tabulateVotesFromCvrs(cvrs.iterator())
+    val tabVotes: Map<Int, Map<Int, Int>> = tabulateVotesFromCards(cards.iterator())
     val infos = tabVotes.keys.associate { id ->
         val orgCands = candsMap[id]!!
         val candidateNames = orgCands.keys.associate { "cand$it" to it }
@@ -210,15 +214,15 @@ fun makeContestsWithVunder(
     }
 
     // make the contests
-    val contestTabs: Map<Int, ContestTabulation> = tabulateCvrs(cvrs.iterator(), infos)
+    val contestTabs: Map<Int, ContestTabulation> = tabulateCards(cards.iterator(), infos)
     val contests = contestTabs.map { (id, tab) ->
         val phantoms = phantomMap[id]!!
         Contest(infos[id]!!, tab.votes, tab.ncardsTabulated + phantoms, tab.ncardsTabulated)
     }
 
     // add the phantoms
-    val phantoms =  makePhantomCvrs(contests)
+    val phantoms =  makePhantoms(COUNTY, contests)
 
-    return Pair(contests, cvrs + phantoms)
+    return Triple(contests, cards + phantoms, contestTabs)
 }
 

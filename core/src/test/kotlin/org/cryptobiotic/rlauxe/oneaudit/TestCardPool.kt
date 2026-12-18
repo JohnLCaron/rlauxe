@@ -1,6 +1,6 @@
 package org.cryptobiotic.rlauxe.oneaudit
 
-import org.cryptobiotic.rlauxe.util.tabulateCvrs
+import org.cryptobiotic.rlauxe.util.tabulateCards
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
 import org.cryptobiotic.rlauxe.estimate.MultiContestTestData
 import org.cryptobiotic.rlauxe.estimate.Vunder
@@ -27,7 +27,7 @@ class TestCardPool {
 
         val info = contestOA.contest.info()
         val infos = mapOf(info.id to info)
-        val cvrTabs = tabulateCvrs(mvrs.iterator(), infos)
+        val cvrTabs = tabulateCards(mvrs.iterator(), infos)
         val cvrTab = cvrTabs[info.id]!!
 
         assertEquals(cvrTab.votes, contestOA.contest.votes())

@@ -1,7 +1,6 @@
 package org.cryptobiotic.rlauxe.workflow
 
 import org.cryptobiotic.rlauxe.audit.*
-import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.betting.TestH0Status
 import org.cryptobiotic.rlauxe.estimate.*
 import org.cryptobiotic.rlauxe.estimate.simulateCvrsFromMargin
@@ -33,7 +32,7 @@ class PollingContestAuditTaskGenerator(
             undervotePct = underVotePct,
             phantomPct = phantomPct
         )
-        val testMvrs = makeFuzzedCvrsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct)
+        val testMvrs = makeFuzzedCardsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct)
 
         val ballotCards = MvrManagerForTesting(testMvrs, testMvrs, useConfig.createPrng())
         val pollingWorkflow = WorkflowTesterPolling(useConfig, listOf(cu.contest), ballotCards)
@@ -71,7 +70,7 @@ class PollingSingleRoundAuditTaskGenerator(
             undervotePct = underVotePct,
             phantomPct = phantomPct
         )
-        val testMvrs = makeFuzzedCvrsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct)
+        val testMvrs = makeFuzzedCardsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct)
 
         val ballotCards = MvrManagerForTesting(testCvrs, testMvrs, useConfig.createPrng())
         val pollingWorkflow = WorkflowTesterPolling(useConfig, listOf(cu.contest), ballotCards)
@@ -89,7 +88,7 @@ class PollingSingleRoundAuditTaskGenerator(
 class PollingSingleRoundAuditTask(
     val name: String,
     val workflow: AuditWorkflow,
-    val testMvrs: List<Cvr>,
+    val testMvrs: List<AuditableCard>,
     val otherParameters: Map<String, Any>,
     val quiet: Boolean,
 ) : ConcurrentTask<WorkflowResult> {

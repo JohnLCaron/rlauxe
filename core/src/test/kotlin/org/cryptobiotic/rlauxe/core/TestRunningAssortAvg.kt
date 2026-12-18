@@ -1,13 +1,14 @@
 package org.cryptobiotic.rlauxe.core
 
+import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.util.doublePrecision
-import org.cryptobiotic.rlauxe.estimate.makeCvrsByExactMean
+import org.cryptobiotic.rlauxe.estimate.makeCardsByExactMean
 import org.cryptobiotic.rlauxe.util.CvrBuilders
 import org.cryptobiotic.rlauxe.util.Welford
 import org.cryptobiotic.rlauxe.util.doubleIsClose
 import org.cryptobiotic.rlauxe.util.listToMap
-import org.cryptobiotic.rlauxe.util.makeContestFromCvrs
-import org.cryptobiotic.rlauxe.util.makeContestsWithUndervotesAndPhantoms
+import org.cryptobiotic.rlauxe.util.makeContestFromCards
+import org.cryptobiotic.rlauxe.util.makeContestsWithUndervotesAndPhantomsCards
 import org.cryptobiotic.rlauxe.util.margin2mean
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -15,15 +16,15 @@ import kotlin.test.assertEquals
 class TestRunningAssortAvg {
 
     @Test
-    fun testMakeCvrsByExactMean() {
+    fun testmakeCardsByExactMean() {
         val N = 10000
         val cvrMean = 0.55
 
         val info = ContestInfo("standard", 0, listToMap("A", "B"),
             choiceFunction = SocialChoiceFunction.PLURALITY)
 
-        val cvrs = makeCvrsByExactMean(N, cvrMean)
-        val contest = makeContestFromCvrs(info, cvrs)
+        val cvrs = makeCardsByExactMean(N, cvrMean)
+        val contest = makeContestFromCards(info, cvrs)
         println("\n$contest")
 
         val contestUA = ContestWithAssertions(contest, isClca = false).addStandardAssertions()
@@ -37,7 +38,7 @@ class TestRunningAssortAvg {
         candVotes.add(mapOf(0 to 71, 1 to 123, 2 to 0, 3 to 77, 4 to 99))
         candVotes.add(mapOf(0 to 111, 1 to 101))
 
-        val (contests, cvrs) = makeContestsWithUndervotesAndPhantoms(candVotes,
+        val (contests, cvrs) = makeContestsWithUndervotesAndPhantomsCards(candVotes,
             listOf(15, 123, 3), listOf(0, 0, 0))
 
         val contestUA = ContestWithAssertions(contests[2], isClca = false).addStandardAssertions()
@@ -53,7 +54,7 @@ class TestRunningAssortAvg {
         candVotes.add(mapOf(0 to 71, 1 to 123, 2 to 0, 3 to 77, 4 to 99))
         candVotes.add(mapOf(0 to 111, 1 to 101))
 
-        val (contests, cvrs) = makeContestsWithUndervotesAndPhantoms(candVotes,
+        val (contests, cvrs) = makeContestsWithUndervotesAndPhantomsCards(candVotes,
             listOf(15, 123, 3), listOf(11, 12, 13))
 
         val contestUA = ContestWithAssertions(contests[1], isClca = false).addStandardAssertions()
@@ -64,7 +65,7 @@ class TestRunningAssortAvg {
 
     @Test
     fun testWithPhantomsFromCvrBuilders() {
-        val cvrs = CvrBuilders()
+        val cvrs = CardBuilders()
             .addCvr().addContest("AvB", "0").ddone()
             .addCvr().addContest("AvB", "1").ddone()
             .addCvr().addContest("AvB", "2").ddone()
@@ -86,7 +87,7 @@ class TestRunningAssortAvg {
             choiceFunction = SocialChoiceFunction.PLURALITY,
             candidateNames = listToMap( "0", "1", "2", "3", "4"),
         )
-        val contest = makeContestFromCvrs(contestInfo, cvrs)
+        val contest = makeContestFromCards(contestInfo, cvrs)
         val contestUA = ContestWithAssertions(contest, isClca = false).addStandardAssertions()
 
         println("\n$contestUA")
@@ -123,7 +124,7 @@ class TestRunningAssortAvg {
         )
         // here the cvrs are the contest's poulation.
         // So, as long as the diluted margin increases, its ok to have cvrs that dont actually contain the contest.
-        val contest = makeContestFromCvrs(contestInfo, cvrs)
+        val contest = makeContestFromCards(contestInfo, cvrs)
         val contestUA = ContestWithAssertions(contest, isClca = false).addStandardAssertions()
 
         println("\n$contestUA")
@@ -131,7 +132,7 @@ class TestRunningAssortAvg {
         testMeanAssort(cvrs, contestUA)
     }
 
-    fun testMeanAssort(cvrs: List<Cvr>, contestUA: ContestWithAssertions) {
+    fun testMeanAssort(cvrs: List<AuditableCard>, contestUA: ContestWithAssertions) {
         val assorter = contestUA.assertions[0].assorter
         val tracker = AssorterMarginTracker(contestUA.id, assorter)
         cvrs.forEach {

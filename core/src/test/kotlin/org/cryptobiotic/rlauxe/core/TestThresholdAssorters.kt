@@ -1,12 +1,13 @@
 package org.cryptobiotic.rlauxe.core
 
+import org.cryptobiotic.rlauxe.audit.AuditableCard
+import org.cryptobiotic.rlauxe.audit.CvrIF
 import org.cryptobiotic.rlauxe.util.doublePrecision
 import org.cryptobiotic.rlauxe.util.listToMap
-import org.cryptobiotic.rlauxe.util.makeContestFromCvrs
 import org.cryptobiotic.rlauxe.estimate.makeCvr
-import org.cryptobiotic.rlauxe.estimate.makeCvrsByExactCount
-import org.cryptobiotic.rlauxe.util.ContestTabulation
+import org.cryptobiotic.rlauxe.estimate.makeCardsByExactCount
 import org.cryptobiotic.rlauxe.util.ContestTabulationIF
+import org.cryptobiotic.rlauxe.util.makeContestFromCards
 import org.cryptobiotic.rlauxe.util.margin2mean
 import org.cryptobiotic.rlauxe.util.mean2margin
 import org.cryptobiotic.rlauxe.util.pfn
@@ -30,7 +31,7 @@ class TestThresholdAssorters {
         val cvr0 = makeCvr(0)
         val cvr1 = makeCvr(1)
         val cvr2 = makeCvr(2)
-        val contest = makeContestFromCvrs(info, listOf(cvr0, cvr1, cvr2))
+        val contest = makeContestFromCards(info, listOf(cvr0, cvr1, cvr2))
 
         val minFraction = contest.info.minFraction!!
         val superAssorter = AboveThreshold.makeFromVotes(info, 1, contest.votes, minFraction, contest.Nc)
@@ -46,7 +47,7 @@ class TestThresholdAssorters {
 
         val votes = mutableMapOf<Int, IntArray>()
         votes[0] = intArrayOf(0, 2)
-        val cvr02 = Cvr("card", votes)
+        val cvr02 = AuditableCard.fromCvr("card", votes)
         assertEquals(0.5, superAssorter.assort(cvr02)) // otherwise
 
         // A in {0, 1/2, u}
@@ -62,8 +63,8 @@ class TestThresholdAssorters {
             minFraction = 0.60,
         )
         val counts = listOf(1000, 980, 100)
-        val cvrs: List<Cvr> = makeCvrsByExactCount(counts)
-        val contest = makeContestFromCvrs(info, cvrs)
+        val cvrs: List<AuditableCard> = makeCardsByExactCount(counts)
+        val contest = makeContestFromCards(info, cvrs)
 
         repeat(3) { winner ->
             val assortAvg = testNway(contest, cvrs, counts, winner)
@@ -74,7 +75,7 @@ class TestThresholdAssorters {
         // (2)= 0.04006410256410255
     }
 
-    fun testNway(contest: Contest, cvrs: List<Cvr>, counts: List<Int>, winner: Int): Double {
+    fun testNway(contest: Contest, cvrs: List<AuditableCard>, counts: List<Int>, winner: Int): Double {
         val assorter = AboveThreshold.makeFromVotes(contest.info, winner, contest.votes, contest.info.minFraction!!, contest.Nc)
         assertEquals(1.0 / (2 * assorter.t), assorter.upperBound())
         val assortAvg = cvrs.map { assorter.assort(it) }.average()
@@ -115,17 +116,17 @@ class TestThresholdAssorters {
         assertEquals(0.0, assorter.assort(makeCvr(2))) // // bi has a mark for exactly one candidate and not Alice
 
         // undervote
-        assertEquals(0.5, assorter.assort(Cvr("id", mapOf(0 to IntArray(0)), phantom = false), usePhantoms = false))
-        assertEquals(0.5, assorter.assort(Cvr("id", mapOf(0 to IntArray(0)), phantom = false), usePhantoms = true))
+        assertEquals(0.5, assorter.assort(AuditableCard.fromCvr("id", mapOf(0 to IntArray(0)), phantom = false), usePhantoms = false))
+        assertEquals(0.5, assorter.assort(AuditableCard.fromCvr("id", mapOf(0 to IntArray(0)), phantom = false), usePhantoms = true))
         // phantom
-        assertEquals(0.5, assorter.assort(Cvr("id", mapOf(0 to IntArray(0)), phantom = true), usePhantoms = false))
-        assertEquals(0.0, assorter.assort(Cvr("id", mapOf(0 to IntArray(0)), phantom = true), usePhantoms = true))
+        assertEquals(0.5, assorter.assort(AuditableCard.fromCvr("id", mapOf(0 to IntArray(0)), phantom = true), usePhantoms = false))
+        assertEquals(0.0, assorter.assort(AuditableCard.fromCvr("id", mapOf(0 to IntArray(0)), phantom = true), usePhantoms = true))
 
         // contest not on cvr
-        assertEquals(0.5, assorter.assort(Cvr("id", mapOf(1 to IntArray(0)), phantom = false), usePhantoms = false))
-        assertEquals(0.5, assorter.assort(Cvr("id", mapOf(1 to IntArray(0)), phantom = false), usePhantoms = true))
-        assertEquals(0.5, assorter.assort(Cvr("id", mapOf(1 to IntArray(0)), phantom = true), usePhantoms = false))
-        assertEquals(0.5, assorter.assort(Cvr("id", mapOf(1 to IntArray(0)), phantom = true), usePhantoms = true))
+        assertEquals(0.5, assorter.assort(AuditableCard.fromCvr("id", mapOf(1 to IntArray(0)), phantom = false), usePhantoms = false))
+        assertEquals(0.5, assorter.assort(AuditableCard.fromCvr("id", mapOf(1 to IntArray(0)), phantom = false), usePhantoms = true))
+        assertEquals(0.5, assorter.assort(AuditableCard.fromCvr("id", mapOf(1 to IntArray(0)), phantom = true), usePhantoms = false))
+        assertEquals(0.5, assorter.assort(AuditableCard.fromCvr("id", mapOf(1 to IntArray(0)), phantom = true), usePhantoms = true))
     }
 
     @Test
@@ -152,17 +153,17 @@ class TestThresholdAssorters {
         assertEquals(0.0, assorter.assort(makeCvr(2))) // // bi has a mark for exactly one candidate and not Alice
 
         // undervote
-        assertEquals(0.5, assorter.assort(Cvr("id", mapOf(0 to IntArray(0)), phantom = false), usePhantoms = false))
-        assertEquals(0.5, assorter.assort(Cvr("id", mapOf(0 to IntArray(0)), phantom = false), usePhantoms = true))
+        assertEquals(0.5, assorter.assort(AuditableCard.fromCvr("id", mapOf(0 to IntArray(0)), phantom = false), usePhantoms = false))
+        assertEquals(0.5, assorter.assort(AuditableCard.fromCvr("id", mapOf(0 to IntArray(0)), phantom = false), usePhantoms = true))
         // phantom
-        assertEquals(0.5, assorter.assort(Cvr("id", mapOf(0 to IntArray(0)), phantom = true), usePhantoms = false))
-        assertEquals(0.0, assorter.assort(Cvr("id", mapOf(0 to IntArray(0)), phantom = true), usePhantoms = true))
+        assertEquals(0.5, assorter.assort(AuditableCard.fromCvr("id", mapOf(0 to IntArray(0)), phantom = true), usePhantoms = false))
+        assertEquals(0.0, assorter.assort(AuditableCard.fromCvr("id", mapOf(0 to IntArray(0)), phantom = true), usePhantoms = true))
 
         // contest not on cvr
-        assertEquals(0.5, assorter.assort(Cvr("id", mapOf(1 to IntArray(0)), phantom = false), usePhantoms = false))
-        assertEquals(0.5, assorter.assort(Cvr("id", mapOf(1 to IntArray(0)), phantom = false), usePhantoms = true))
-        assertEquals(0.5, assorter.assort(Cvr("id", mapOf(1 to IntArray(0)), phantom = true), usePhantoms = false))
-        assertEquals(0.5, assorter.assort(Cvr("id", mapOf(1 to IntArray(0)), phantom = true), usePhantoms = true))
+        assertEquals(0.5, assorter.assort(AuditableCard.fromCvr("id", mapOf(1 to IntArray(0)), phantom = false), usePhantoms = false))
+        assertEquals(0.5, assorter.assort(AuditableCard.fromCvr("id", mapOf(1 to IntArray(0)), phantom = false), usePhantoms = true))
+        assertEquals(0.5, assorter.assort(AuditableCard.fromCvr("id", mapOf(1 to IntArray(0)), phantom = true), usePhantoms = false))
+        assertEquals(0.5, assorter.assort(AuditableCard.fromCvr("id", mapOf(1 to IntArray(0)), phantom = true), usePhantoms = true))
     }
 
     @Test
@@ -197,17 +198,17 @@ class TestThresholdAssorters {
         ) // // bi has a mark for exactly one candidate and not Alice
 
         // undervote
-        assertEquals(0.5, massorter.assort(Cvr("id", mapOf(0 to IntArray(0)), phantom = false), usePhantoms = false))
-        assertEquals(0.5, massorter.assort(Cvr("id", mapOf(0 to IntArray(0)), phantom = false), usePhantoms = true))
+        assertEquals(0.5, massorter.assort(AuditableCard.fromCvr("id", mapOf(0 to IntArray(0)), phantom = false), usePhantoms = false))
+        assertEquals(0.5, massorter.assort(AuditableCard.fromCvr("id", mapOf(0 to IntArray(0)), phantom = false), usePhantoms = true))
         // phantom
-        assertEquals(0.5, massorter.assort(Cvr("id", mapOf(0 to IntArray(0)), phantom = true), usePhantoms = false))
-        assertEquals(0.0, massorter.assort(Cvr("id", mapOf(0 to IntArray(0)), phantom = true), usePhantoms = true))
+        assertEquals(0.5, massorter.assort(AuditableCard.fromCvr("id", mapOf(0 to IntArray(0)), phantom = true), usePhantoms = false))
+        assertEquals(0.0, massorter.assort(AuditableCard.fromCvr("id", mapOf(0 to IntArray(0)), phantom = true), usePhantoms = true))
 
         // contest not on cvr
-        assertEquals(0.5, massorter.assort(Cvr("id", mapOf(1 to IntArray(0)), phantom = false), usePhantoms = false))
-        assertEquals(0.5, massorter.assort(Cvr("id", mapOf(1 to IntArray(0)), phantom = false), usePhantoms = true))
-        assertEquals(0.5, massorter.assort(Cvr("id", mapOf(1 to IntArray(0)), phantom = true), usePhantoms = false))
-        assertEquals(0.5, massorter.assort(Cvr("id", mapOf(1 to IntArray(0)), phantom = true), usePhantoms = true))
+        assertEquals(0.5, massorter.assort(AuditableCard.fromCvr("id", mapOf(1 to IntArray(0)), phantom = false), usePhantoms = false))
+        assertEquals(0.5, massorter.assort(AuditableCard.fromCvr("id", mapOf(1 to IntArray(0)), phantom = false), usePhantoms = true))
+        assertEquals(0.5, massorter.assort(AuditableCard.fromCvr("id", mapOf(1 to IntArray(0)), phantom = true), usePhantoms = false))
+        assertEquals(0.5, massorter.assort(AuditableCard.fromCvr("id", mapOf(1 to IntArray(0)), phantom = true), usePhantoms = true))
     }
 }
 

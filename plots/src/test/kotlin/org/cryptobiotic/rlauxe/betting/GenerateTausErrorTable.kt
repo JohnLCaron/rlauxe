@@ -2,7 +2,7 @@ package org.cryptobiotic.rlauxe.betting
 
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
 import org.cryptobiotic.rlauxe.estimate.MultiContestTestData
-import org.cryptobiotic.rlauxe.workflow.makeFuzzedCardsForClca
+import org.cryptobiotic.rlauxe.estimate.makeFuzzedCardsForClca
 import kotlin.test.Test
 
 

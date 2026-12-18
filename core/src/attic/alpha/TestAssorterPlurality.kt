@@ -1,5 +1,9 @@
-package org.cryptobiotic.rlauxe.core
-
+import org.cryptobiotic.rlauxe.core.Contest
+import org.cryptobiotic.rlauxe.core.ContestInfo
+import org.cryptobiotic.rlauxe.core.ContestWithAssertions
+import org.cryptobiotic.rlauxe.core.Cvr
+import org.cryptobiotic.rlauxe.core.PluralityAssorter
+import org.cryptobiotic.rlauxe.core.SocialChoiceFunction
 import org.cryptobiotic.rlauxe.util.doublePrecision
 import org.cryptobiotic.rlauxe.estimate.makeCvr
 import org.cryptobiotic.rlauxe.estimate.makeCvrsByExactCount
@@ -18,7 +22,7 @@ class TestAssorterPlurality {
             name = "AvB",
             id = 0,
             choiceFunction = SocialChoiceFunction.PLURALITY,
-            candidateNames = listToMap( "A", "B", "C"),
+            candidateNames = listToMap("A", "B", "C"),
         )
         val cvr0 = makeCvr(0)
         val cvr1 = makeCvr(1)
@@ -42,7 +46,7 @@ class TestAssorterPlurality {
             name = "AvB",
             id = 0,
             choiceFunction = SocialChoiceFunction.PLURALITY,
-            candidateNames = listToMap( "A", "B"),
+            candidateNames = listToMap("A", "B"),
         )
         val cvrs = makeCvrsByExactMean(ncards = 100, mean = .55)
         val contest = makeContestFromCvrs(info, cvrs)
@@ -64,7 +68,7 @@ class TestAssorterPlurality {
             name = "AvB",
             id = 0,
             choiceFunction = SocialChoiceFunction.PLURALITY,
-            candidateNames = listToMap( "A", "B", "C"),
+            candidateNames = listToMap("A", "B", "C"),
         )
         val cvr0 = makeCvr(0)
         val cvr1 = makeCvr(1)
@@ -87,7 +91,7 @@ class TestAssorterPlurality {
             name = "AvB",
             id = 0,
             choiceFunction = SocialChoiceFunction.PLURALITY,
-            candidateNames = listToMap( "A", "B", "C"),
+            candidateNames = listToMap("A", "B", "C"),
         )
         val counts = listOf(1000, 980, 100)
         val cvrs: List<Cvr> = makeCvrsByExactCount(counts)
@@ -138,7 +142,7 @@ class TestAssorterPlurality {
             name = "AvB",
             id = 0,
             choiceFunction = SocialChoiceFunction.PLURALITY,
-            candidateNames = listToMap( "A", "B", "C", "D", "E"),
+            candidateNames = listToMap("A", "B", "C", "D", "E"),
         )
         val counts = listOf(1000, 980, 3000, 50, 3001)
         val cvrs: List<Cvr> = makeCvrsByExactCount(counts)
@@ -184,7 +188,7 @@ class TestAssorterPlurality {
             name = "AvB",
             id = 0,
             choiceFunction = SocialChoiceFunction.PLURALITY,
-            candidateNames = listToMap( "A", "B", "C", "D", "E"),
+            candidateNames = listToMap("A", "B", "C", "D", "E"),
             nwinners = 2,
         )
         val counts = listOf(1000, 980, 3000, 50, 3001)
@@ -215,7 +219,7 @@ class TestAssorterPlurality {
             name = "AvB",
             id = 0,
             choiceFunction = SocialChoiceFunction.PLURALITY,
-            candidateNames = listToMap( "A", "B", "C", "D", "E"),
+            candidateNames = listToMap("A", "B", "C", "D", "E"),
             nwinners = 2,
         )
         val counts = listOf(1000, 980, 3000, 50, 3001)
@@ -273,7 +277,7 @@ class TestAssorterPlurality {
             candidateNames = listToMap("Alice", "Bob", "Candy"),
             nwinners = 1,
         )
-        val contest = Contest(info, mapOf(0 to 52, 1 to 44), Nc=100, Ncast=100, )
+        val contest = Contest(info, mapOf(0 to 52, 1 to 44), Nc = 100, Ncast = 100,)
         val contestUA = ContestWithAssertions(contest, isClca = false).addStandardAssertions()
         val assorter = contestUA.assertions.first().assorter
         assertTrue(assorter is PluralityAssorter)
@@ -327,18 +331,18 @@ class TestAssorterPlurality {
         assertEquals(0.0, assorter.assort(makeCvr(2)))
         assertEquals(0.5, assorter.assort(makeCvr(3)))
 
-        assertEquals(1.0, assorter.assort(Cvr("id", mapOf(0 to intArrayOf(0,1)))))
-        assertEquals(1.0, assorter.assort(Cvr("id", mapOf(0 to intArrayOf(1,0)))))
-        assertEquals(1.0, assorter.assort(Cvr("id", mapOf(0 to intArrayOf(1,3)))))
+        assertEquals(1.0, assorter.assort(Cvr("id", mapOf(0 to intArrayOf(0, 1)))))
+        assertEquals(1.0, assorter.assort(Cvr("id", mapOf(0 to intArrayOf(1, 0)))))
+        assertEquals(1.0, assorter.assort(Cvr("id", mapOf(0 to intArrayOf(1, 3)))))
 
-        assertEquals(0.0, assorter.assort(Cvr("id", mapOf(0 to intArrayOf(0,2)))))
-        assertEquals(0.0, assorter.assort(Cvr("id", mapOf(0 to intArrayOf(2,0)))))
-        assertEquals(0.0, assorter.assort(Cvr("id", mapOf(0 to intArrayOf(2,3)))))
+        assertEquals(0.0, assorter.assort(Cvr("id", mapOf(0 to intArrayOf(0, 2)))))
+        assertEquals(0.0, assorter.assort(Cvr("id", mapOf(0 to intArrayOf(2, 0)))))
+        assertEquals(0.0, assorter.assort(Cvr("id", mapOf(0 to intArrayOf(2, 3)))))
 
         // may be the problem. votes doesnt know when a cvr has both the winner and the loser on it
-        assertEquals(0.5, assorter.assort(Cvr("id", mapOf(0 to intArrayOf(1,2)))))
-        assertEquals(0.5, assorter.assort(Cvr("id", mapOf(0 to intArrayOf(0,1,2)))))
-        assertEquals(0.5, assorter.assort(Cvr("id", mapOf(0 to intArrayOf(0,1,2,3)))))
+        assertEquals(0.5, assorter.assort(Cvr("id", mapOf(0 to intArrayOf(1, 2)))))
+        assertEquals(0.5, assorter.assort(Cvr("id", mapOf(0 to intArrayOf(0, 1, 2)))))
+        assertEquals(0.5, assorter.assort(Cvr("id", mapOf(0 to intArrayOf(0, 1, 2, 3)))))
 
     }
 }

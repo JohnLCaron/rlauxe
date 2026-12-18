@@ -11,9 +11,9 @@ inline fun <T> CloseableIterableInline(crossinline iterator: () -> Iterator<T>):
 
 // remove inline
 fun <T> CloseableIterable(iterator: () -> Iterator<T>): CloseableIterable<T> {
-    return object: CloseableIterable<T> {
-                override fun iterator(): CloseableIterator<T> = Closer(iterator())
-            }
+    return object : CloseableIterable<T> {
+        override fun iterator(): CloseableIterator<T> = Closer(iterator())
+    }
 }
 
 /* recursion / stack overflow

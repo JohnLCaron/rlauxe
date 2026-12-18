@@ -7,7 +7,7 @@ import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.corla.PluralityErrorRates
 import org.cryptobiotic.rlauxe.corla.PluralityErrorTracker
 import org.cryptobiotic.rlauxe.estimate.MultiContestTestData
-import org.cryptobiotic.rlauxe.workflow.makeFuzzedCvrsForClca
+import org.cryptobiotic.rlauxe.estimate.makeFuzzedCardsForClca
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -17,7 +17,7 @@ class TestCardBuilders {
     fun testOneBuilder() {
         val card = AuditableCard.fromVotes ("cvr$42", COUNTY, "", 42, 4422L, false, // intArrayOf(1,2,3),
             poolId=null, votes=mapOf(1 to intArrayOf(1,2,3), 2 to intArrayOf(4,5,6), 3 to intArrayOf(0,1)), styleId=CardStyle.fromCvrStyle.id)
-        val cb = AuditableCardBuilder.fromCard(card)
+        val cb = CardBuilder.fromCard(card)
         val back = cb.build()
         assertEquals(card, back)
     }
@@ -26,7 +26,7 @@ class TestCardBuilders {
     fun testReplaceContestVotes() {
         val card = AuditableCard.fromVotes ("cvr$42", COUNTY, "", 42, 4422L, false, // intArrayOf(1,2,3),
             poolId=null, votes=mapOf(1 to intArrayOf(1,2,3), 2 to intArrayOf(4,5,6), 3 to intArrayOf(0,1)), styleId=CardStyle.fromCvrStyle.id)
-        val cb = AuditableCardBuilder.fromCard(card)
+        val cb = CardBuilder.fromCard(card)
         card.votes()!!.forEach { (contestId, votes) -> cb.replaceContestVotes(contestId, votes) }
         val back = cb.build()
         assertEquals(card, back)
@@ -47,9 +47,9 @@ class TestCardBuilders {
         }
         // cards.associateBy { it.id }
 
-        val cardbs = mutableListOf<AuditableCardBuilder>()
+        val cardbs = mutableListOf<CardBuilder>()
         cards.forEach {
-            val cb = AuditableCardBuilder.fromCard(it)
+            val cb = CardBuilder.fromCard(it)
             cardbs.add( cb)
         }
 
@@ -79,7 +79,7 @@ class TestCardBuilders {
         val ntrials = 1
         val fuzzPcts = listOf(0.0, 0.001, .005, .01, .02, .05)
         fuzzPcts.forEach { fuzzPct ->
-            val fcvrs = makeFuzzedCvrsForClca(contests.map { it.info} , cvrs, fuzzPct)
+            val fcvrs = makeFuzzedCardsForClca(contests.map { it.info} , cvrs, fuzzPct)
             println("fuzzPct = $fuzzPct")
             val allErrorRates = mutableListOf<PluralityErrorRates>()
             contests.forEach { contest ->

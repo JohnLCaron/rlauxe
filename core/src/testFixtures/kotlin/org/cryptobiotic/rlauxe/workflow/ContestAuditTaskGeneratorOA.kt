@@ -2,6 +2,7 @@ package org.cryptobiotic.rlauxe.workflow
 
 import org.cryptobiotic.rlauxe.audit.*
 import org.cryptobiotic.rlauxe.estimate.makeFlippedMvrs
+import org.cryptobiotic.rlauxe.estimate.makeFuzzedCardsForClca
 import org.cryptobiotic.rlauxe.oneaudit.makeOneAuditTest
 
 // Generate OA contest with given margin, do full audit with rounds
@@ -35,7 +36,7 @@ class OneAuditContestAuditTaskGenerator(
         )
 
         // TODO should be OneAuditPairFuzzer ??
-        val oaMvrs = makeFuzzedCvrsForClca(listOf(contestUA.contest.info()), mvrs, mvrsFuzzPct)
+        val oaMvrs = makeFuzzedCardsForClca(listOf(contestUA.contest.info()), mvrs, mvrsFuzzPct)
 
         val oneaudit = WorkflowTesterOneAudit(
             config=config,
@@ -83,7 +84,7 @@ class OneAuditSingleRoundAuditTaskGenerator(
         val oaMvrs =  if (p2flips != null || p1flips != null) {
             makeFlippedMvrs(mvrs, Nc, p2flips, p1flips)
         } else {
-            makeFuzzedCvrsForClca(listOf(contestUA.contest.info()), mvrs, mvrsFuzzPct)
+            makeFuzzedCardsForClca(listOf(contestUA.contest.info()), mvrs, mvrsFuzzPct)
         }
 
         val oneaudit = WorkflowTesterOneAudit(config=config, listOf(contestUA),

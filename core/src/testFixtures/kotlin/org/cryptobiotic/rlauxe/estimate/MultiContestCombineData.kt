@@ -40,16 +40,25 @@ data class MultiContestCombineData(
             result.add( makeCard(nextCardId++, contestVoteTrackers, cardStyle))
         }
 
-        val phantoms = makePhantomCards(COUNTY, contests, startIdx = result.size)
+        val phantoms = makePhantoms(COUNTY, contests, startIdx = result.size)
         result.addAll(phantoms)
         // result.shuffle(Random)
         return Pair(result, listOf(style))
     }
 
-    private fun makeCard(nextCardId: Int, fcontests: List<ContestVoteTracker>, cardStyle:String?): AuditableCard {
+    /*
+        private fun makeCard(nextCardId: Int, fcontests: List<ContestVoteTracker>, cardStyle:String?): AuditableCard {
         //         constructor(location: String, index: Int, poolId: Int?, cardStyle: String?):
         val cardBuilder = AuditableCardBuilder(COUNTY, "card${nextCardId}", "", nextCardId, 0, false,
             styleId=style.id, poolId=poolId, votesIn = null, style=style)
+        fcontests.forEach { fcontest -> fcontest.addContestToCard(cardBuilder) }
+        return cardBuilder.build()
+    }
+     */
+    private fun makeCard(nextCardId: Int, fcontests: List<ContestVoteTracker>, cardStyle:String?): AuditableCard {
+        //         constructor(location: String, index: Int, poolId: Int?, cardStyle: String?):
+        val cardBuilder = CardBuilder(COUNTY, "card${nextCardId}", "", nextCardId, 0, false,
+            styleId=style.id, poolId=poolId, votesIn = null, style=style) // why style, why not cardStyles
         fcontests.forEach { fcontest -> fcontest.addContestToCard(cardBuilder) }
         return cardBuilder.build()
     }
@@ -72,7 +81,7 @@ data class ContestVoteTracker(
         votesLeft = contest.Ncast
     }
 
-    // choose Candidate, add contest, including undervote
+    /* choose Candidate, add contest, including undervote
     fun addContestToCvr(cvrb: CvrBuilder) {
         if (votesLeft == 0) return
         val candidateIdx = chooseCandidate(Random.nextInt(votesLeft))
@@ -81,10 +90,10 @@ data class ContestVoteTracker(
         } else {
             cvrb.addContest(info.name, info.candidateIds[candidateIdx])
         }
-    }
+    } */
 
     // choose Candidate, add contest, including undervote
-    fun addContestToCard(cvrb: AuditableCardBuilder) {
+    fun addContestToCard(cvrb: CardBuilder) {
         if (votesLeft == 0)
             return
         val candidateIdx = chooseCandidate(Random.nextInt(votesLeft))
@@ -94,7 +103,7 @@ data class ContestVoteTracker(
             cvrb.replaceContestVote(info.id, info.candidateIds[candidateIdx])
         }
     }
-    fun addContestToCardNoBatch(cvrb: AuditableCardBuilder) {
+    fun addContestToCardNoBatch(cvrb: CardBuilder) {
         if (votesLeft == 0)
             return
         val candidateIdx = chooseCandidate(Random.nextInt(votesLeft))
@@ -156,17 +165,19 @@ data class MultiContestCombinePools(
             }
         }
 
-        val phantoms = makePhantomCards(COUNTY, contests, startIdx = cards.size)
+        val phantoms = makePhantoms(COUNTY, contests, startIdx = cards.size)
         cards.addAll(phantoms)
         return Pair(cards, pools)
     }
 
     private fun makeCard(nextCardId: Int, vunderPool: VunderPool, pool:CardPool): AuditableCard {
-        val cvrb2 = CvrBuilder2("card${nextCardId}", false, poolId = pool.id())
-        vunderPool.simulatePooledCvr(cvrb2)
-        val cvr = cvrb2.build()
-        return AuditableCard.fromVotes("card${nextCardId}", COUNTY, "", nextCardId, 0L, false,
-            styleId=pool.poolId, poolId=pool.poolId, votes=cvr.votes).setStyle(pool)
+        val card = AuditableCard.fromVotes("card${nextCardId}", COUNTY, "", nextCardId, 0L, false,
+            styleId=pool.poolId, poolId=pool.poolId, votes=null).setStyle(pool)
+        val cvrb2 = CardBuilder.fromCard(card)
+        vunderPool.simulatePooledCard(cvrb2)
+        return cvrb2.build().setStyle(pool)
+       // return AuditableCard.fromVotes("card${nextCardId}", COUNTY, "", nextCardId, 0L, false,
+       //     styleId=pool.poolId, poolId=pool.poolId, votes=cvr.votes).setStyle(pool)
 
     }
 }
@@ -255,7 +266,7 @@ data class MultiContestFromBallotStyles(
             }
         }
 
-        val phantoms = makePhantomCards(COUNTY, contests, startIdx = result.size)
+        val phantoms = makePhantoms(COUNTY, contests, startIdx = result.size)
         result.addAll(phantoms)
 
         val cardStyles = when (csd) {
@@ -267,10 +278,10 @@ data class MultiContestFromBallotStyles(
     }
 
     private fun makeCard(cardName: String, cardId: Int, vunderPool: VunderPool, cardStyle:StyleIF): AuditableCard {
-        val cvrb2 = CvrBuilder2(cardName, false, poolId = cardStyle.id())
-        vunderPool.simulatePooledCvr(cvrb2)
-        val cvr = cvrb2.build()
-        return AuditableCard.fromVotes(cardName, COUNTY, "", cardId, 0L, false,
-            styleId=cardStyle.id().second, poolId=null, votes=cvr.votes).setStyle(cardStyle)
+        val card = AuditableCard.fromVotes(cardName, COUNTY, "", cardId, 0L, false,
+            styleId=cardStyle.id().second, poolId=null, votes=null)
+        val cvrb2 = CardBuilder.fromCard(card)
+        vunderPool.simulatePooledCard(cvrb2)
+        return cvrb2.build().setStyle(cardStyle)
     }
 }

@@ -28,8 +28,8 @@ private val logger = KotlinLogging.logger("MvrManagerForTesting")
 // not persistent; no AuditRecord
 // TODO can we redo this as a MvrSource?
 class MvrManagerForTesting(
-    cvrs: List<Cvr>,
-    mvrs: List<Cvr>,
+    cvrs: List<AuditableCard>,
+    mvrs: List<AuditableCard>,
     prng: Prng,
     val pools: List<CardPool>? = null,
 ) : MvrManager, MvrManagerTestIF {
@@ -38,10 +38,16 @@ class MvrManagerForTesting(
     val sortedMvrs: List<AuditableCard> // the mvrs in the same order as the sorted cards
     private var mvrsForRound: List<AuditableCard> = emptyList()
 
-    init {
+    /* init {
         // the order of the sortedCards cannot be changed once set.
         sortedCards = cvrs.mapIndexed { idx, it -> AuditableCard.fromCvr(it, idx, prng.next()) }.sortedBy { it.prn }
         sortedMvrs = sortedCards.map { AuditableCard.fromCvr(mvrs[it.index], it.index, it.prn) }
+    } */
+
+    init {
+        // the order of the sortedCards cannot be changed once set.
+        sortedCards = cvrs.mapIndexed { idx, cvr -> cvr.copy(index=idx, prn=prng.next()) }.sortedBy { it.prn }
+        sortedMvrs = sortedCards.map { mvrs[it.index].copy( index=it.index, prn=it.prn) }
     }
 
     override fun sortedManifest(): SortedManifest {
@@ -51,7 +57,7 @@ class MvrManagerForTesting(
     override fun pools() = pools
     override fun styles() = pools
 
-    override fun makeMvrCardPairsForRound(round: Int): List<Pair<CvrIF, AuditableCard>> {
+    override fun makeMvrCardPairsForRound(round: Int): List<Pair<AuditableCard, AuditableCard>> {
         if (mvrsForRound.isEmpty()) {
             return sortedMvrs.zip(sortedCards) // all of em, for SingleRoundAudit
         }
@@ -120,7 +126,7 @@ class MvrManagerForTestingA(
     override fun pools() = pools
     override fun styles() = pools
 
-    override fun makeMvrCardPairsForRound(round: Int): List<Pair<CvrIF, AuditableCard>> {
+    override fun makeMvrCardPairsForRound(round: Int): List<Pair<AuditableCard, AuditableCard>> {
         if (mvrsForRound.isEmpty()) {
             return sortedMvrs.zip(sortedCards) // all of em, for SingleRoundAudit
         }

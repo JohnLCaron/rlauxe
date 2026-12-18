@@ -3,9 +3,7 @@ package org.cryptobiotic.rlauxe.estimate
 import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.audit.CardPool
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
-import org.cryptobiotic.rlauxe.core.Cvr
-import org.cryptobiotic.rlauxe.util.AuditableCardBuilder
-import org.cryptobiotic.rlauxe.util.CvrBuilder2
+import org.cryptobiotic.rlauxe.util.CardBuilder
 import kotlin.Int
 import kotlin.collections.Map
 import kotlin.collections.get
@@ -42,7 +40,7 @@ class VunderPool(val vunders: Map<Int, Vunder>, val poolId: Pair<String, Int>, v
     // used in Estimation
     fun simulatePooledCard(card: AuditableCard): AuditableCard {
         require (card.poolId() == poolId)
-        val cardb = AuditableCardBuilder.fromCard(card)
+        val cardb = CardBuilder.fromCard(card)
 
         card.possibleContests().forEach { contestId ->
             val vunderPicker = vunderPickers[contestId]
@@ -60,20 +58,7 @@ class VunderPool(val vunders: Map<Int, Vunder>, val poolId: Pair<String, Int>, v
         return cardb.build()
     }
 
-    fun simulatePooledCvr(cvb2: CvrBuilder2) {
-        vunderPickers.forEach { (contestId, vunderPicker) ->
-            if (vunderPicker.isEmpty()) {
-                if (hasExactContests) cvb2.replaceContestVotes(contestId, intArrayOf()) // cant be missing so add an undervote
-            } else {
-                val cands = vunderPicker.pickRandomCandidatesAndDecrement()
-                if (cands != null) {
-                    cvb2.replaceContestVotes(contestId, cands) // ok if no contests on it ??
-                }
-            }
-        }
-    }
-
-    fun simulatePooledCard(cvb2: AuditableCardBuilder) {
+    fun simulatePooledCard(cvb2: CardBuilder) {
         vunderPickers.forEach { (contestId, vunderPicker) ->
             if (vunderPicker.isEmpty()) {
                 if (hasExactContests) cvb2.replaceContestVotes(contestId, intArrayOf()) // cant be missing so add an undervote
@@ -88,7 +73,7 @@ class VunderPool(val vunders: Map<Int, Vunder>, val poolId: Pair<String, Int>, v
 
     fun done() = vunderPickers.values.all { it.isEmpty() }
 
-    fun makeCardsForOneAuditPool(makeCard:() -> AuditableCardBuilder): List<AuditableCard> {
+    fun makeCardsForOneAuditPool(makeCard:() -> CardBuilder): List<AuditableCard> {
         this.reset()
         val cards = mutableListOf<AuditableCard>()
         while (!this.done()) {
@@ -122,7 +107,7 @@ fun test(vunders: Map<Int, Vunder>, poolName: String, poolId: Int, hasExactConte
         val cvrId = "${poolName}.index-${count}"
         val cvb2 = CvrBuilder2(cvrId, phantom = false, poolId = poolId)
         //     constructor(id: String, location: String?, index: Int, poolId: Int?, styleId: Int):
-        AuditableCardBuilder(cvrId, null, index=count++, poolId = poolId, styleId=1)
+        CardBuilder(cvrId, null, index=count++, poolId = poolId, styleId=1)
     }
 }
 
@@ -143,7 +128,7 @@ fun makeCvrsForOnePoolSame(vunders: Map<Int, Vunder>, poolName: String, poolId: 
     return rcvrs
 } */
 
-// class AuditableCardBuilder(
+// class CardBuilder(
 //    val id: String,
 //    val location: String?,
 //    val index: Int,
@@ -156,7 +141,7 @@ fun makeCvrsForOnePoolSame(vunders: Map<Int, Vunder>, poolName: String, poolId: 
 //)
 
 
-// TODO remove
+/* TODO remove
 // for viewer: ContestPoolsTable.showSimulatedCards.
 fun makeCvrsForVunderPool(pool: CardPool, vunderpool: VunderPool): List<Cvr> {
     vunderpool.reset()
@@ -172,5 +157,5 @@ fun makeCvrsForVunderPool(pool: CardPool, vunderpool: VunderPool): List<Cvr> {
 
     rcvrs.shuffle()
     return rcvrs
-}
+} */
 

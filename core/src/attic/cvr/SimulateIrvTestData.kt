@@ -1,6 +1,6 @@
 package org.cryptobiotic.rlauxe.irv
 
-import org.cryptobiotic.rlauxe.core.Cvr
+import org.cryptobiotic.rlauxe.audit.AuditableCard
 import kotlin.math.min
 import kotlin.random.Random
 
@@ -16,9 +16,9 @@ data class SimulateIrvTestData(
     val ncands = contest.ncandidates
     val ncards = if (sampleLimits != null) min(contest.Nc, sampleLimits) else contest.Nc
 
-    fun makeCvrs(): List<Cvr> {
+    fun makeCvrs(): List<AuditableCard> {
         var count = 0
-        val cvrs = mutableListOf<Cvr>()
+        val cvrs = mutableListOf<AuditableCard>()
 
         // TODO just makes sure the winner is chosen first ncards * minMargin more than any other candidate.
         //    kinda primitive; something better ??
@@ -30,7 +30,7 @@ data class SimulateIrvTestData(
             cvrs.add(makeCvr(count++))
         }
         repeat(contest.Nphantoms()) {
-            val pcvr = Cvr("pcvr$count", mapOf(contest.id to IntArray(0)), phantom = true)
+            val pcvr = AuditableCard.fromCvr("pcvr$count", mapOf(contest.id to IntArray(0)), phantom = true)
             count++
             cvrs.add(pcvr)
         }
@@ -39,7 +39,7 @@ data class SimulateIrvTestData(
     }
 
     // make candidate choices where candidate 0 is the first choice
-    private fun makeCvrWithLeading0(cvrIdx: Int): Cvr {
+    private fun makeCvrWithLeading0(cvrIdx: Int): AuditableCard {
         // vote for a random number of candidates, including 0
         val nprefs = 1 + Random.Default.nextInt(ncands - 1)
         val prefs = mutableListOf<Int>()
@@ -48,11 +48,11 @@ data class SimulateIrvTestData(
             val voteFor = Random.Default.nextInt(ncands)
             if (!prefs.contains(voteFor)) prefs.add(voteFor)
         }
-        return Cvr("cvr$cvrIdx", mapOf(contest.id to prefs.toIntArray()))
+        return AuditableCard.fromCvr("cvr$cvrIdx", mapOf(contest.id to prefs.toIntArray()))
     }
 
     // make candidate choices randomly
-    private fun makeCvr(cvrIdx: Int): Cvr {
+    private fun makeCvr(cvrIdx: Int): AuditableCard {
         // vote for a random number of candidates, including 0
         val nprefs = Random.Default.nextInt(ncands)
         val prefs = mutableListOf<Int>()
@@ -60,7 +60,7 @@ data class SimulateIrvTestData(
             val voteFor = Random.Default.nextInt(ncands)
             if (!prefs.contains(voteFor)) prefs.add(voteFor)
         }
-        return Cvr("cvr$cvrIdx", mapOf(contest.id to prefs.toIntArray()))
+        return AuditableCard.fromCvr("cvr$cvrIdx", mapOf(contest.id to prefs.toIntArray()))
     }
 
     override fun toString() = buildString {

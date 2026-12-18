@@ -1,5 +1,7 @@
 package org.cryptobiotic.rlauxe.core
 
+import org.cryptobiotic.rlauxe.audit.AuditableCard
+import org.cryptobiotic.rlauxe.audit.CardStyle
 import org.cryptobiotic.rlauxe.betting.Taus
 import org.cryptobiotic.rlauxe.dhondt.DhondtAssorter
 import org.cryptobiotic.rlauxe.util.df
@@ -31,10 +33,10 @@ class TestClcaAssortValues {
         val cassorter = ClcaAssorter(info, assorter)
         println(cassorter)
 
-        val winner = Cvr("winner", mapOf(0 to intArrayOf(0)))
-        val loser = Cvr("loser", mapOf(0 to intArrayOf(1)))
-        val other = Cvr("other", mapOf(0 to intArrayOf(2)))
-        val phantom = Cvr("phantom", mapOf(0 to IntArray(0)), phantom = true)
+        val winner = AuditableCard.fromCvr("winner", mapOf(0 to intArrayOf(0)))
+        val loser = AuditableCard.fromCvr("loser", mapOf(0 to intArrayOf(1)))
+        val other = AuditableCard.fromCvr("other", mapOf(0 to intArrayOf(2)))
+        val phantom = AuditableCard.empty("phantom", phantom = true, styleId = CardStyle.phantomStyle.id())
 
         println("DhondtAssorter")
         val taus = Taus(cassorter.assorter().upperBound())
@@ -81,10 +83,10 @@ class TestClcaAssortValues {
         println("assorter margins = ${assorter.reportedMargin} ${assorter.dilutedMargin}")
         val cassorter = ClcaAssorter(info, assorter,) // TODO set hasStyle on card
 
-        val winner = Cvr("winner", mapOf(0 to intArrayOf(0)))
-        val loser =  Cvr("loser", mapOf(0 to intArrayOf(1)))
-        val other =  Cvr("other", mapOf(0 to intArrayOf(2)))
-        val phantom =Cvr("phantom", mapOf(0 to IntArray(0)), phantom = true)
+        val winner = AuditableCard.fromCvr("winner", mapOf(0 to intArrayOf(0)))
+        val loser =  AuditableCard.fromCvr("loser", mapOf(0 to intArrayOf(1)))
+        val other =  AuditableCard.fromCvr("other", mapOf(0 to intArrayOf(2)))
+        val phantom = AuditableCard.empty("phantom", phantom = true, styleId = CardStyle.phantomStyle.id())
 
         println("PluralityAssorter")
         val taus = Taus(cassorter.assorter().upperBound())
@@ -151,10 +153,10 @@ class TestClcaAssortValues {
         val cassorter = ClcaAssorter(info, assorter) // TODO set hasStyle on card
         val cassorterNo = ClcaAssorter(info, assorter)
 
-        val winner = Cvr("winner", mapOf(0 to intArrayOf(0)))
-        val loser =  Cvr("loser", mapOf(0 to intArrayOf(1)))
-        val other =  Cvr("other", mapOf(0 to intArrayOf(2)))
-        val missing =Cvr("missing", mapOf(1 to intArrayOf(2)))
+        val winner = AuditableCard.fromCvr("winner", mapOf(0 to intArrayOf(0)))
+        val loser =  AuditableCard.fromCvr("loser", mapOf(0 to intArrayOf(1)))
+        val other =  AuditableCard.fromCvr("other", mapOf(0 to intArrayOf(2)))
+        val missing =AuditableCard.fromCvr("missing", mapOf(1 to intArrayOf(2)))
 
         println("PluralityWithMissing hasStyle=false")
         val taus = Taus(cassorterNo.assorter().upperBound())
@@ -168,8 +170,8 @@ class TestClcaAssortValues {
         testAll(cassorter, taus, listOf(winner,other,loser,missing), hasStyle=true)
     }
 
-    fun testAll(cassorter: ClcaAssorter, taus: Taus, cvrs: List<Cvr>, hasStyle: Boolean) {
-        val triples = mutableListOf<Triple<Double, Cvr, Cvr>>()
+    fun testAll(cassorter: ClcaAssorter, taus: Taus, cvrs: List<AuditableCard>, hasStyle: Boolean) {
+        val triples = mutableListOf<Triple<Double, AuditableCard, AuditableCard>>()
         cvrs.forEach { cvr ->
             cvrs.forEach { mvr ->
                 val bassort = cassorter.bassort(mvr=mvr, cvr=cvr.copy(hasStyle=hasStyle))
@@ -183,7 +185,7 @@ class TestClcaAssortValues {
         }
     }
 
-    fun testOne(what: String, taus: Taus, cassorter: ClcaAssorter, cvr: Cvr, mvr: Cvr, hasStyle: Boolean) {
+    fun testOne(what: String, taus: Taus, cassorter: ClcaAssorter, cvr: AuditableCard, mvr: AuditableCard, hasStyle: Boolean) {
         val cvrValue =
             if (hasStyle && !cvr.hasContest(cassorter.info.id)) Double.NaN
             else if (cvr.phantom()) 0.5

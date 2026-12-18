@@ -26,7 +26,7 @@ class CobraSingleRoundAuditTaskGenerator(
 
     override fun generateNewTask(): ClcaSingleRoundWorkflowTask {
         // the cvrs get generated with the reportedMeans.
-        val testCvrs = makeCvrsByExactMean(Nc, reportedMean)
+        val testCvrs = makeCardsByExactMean(Nc, reportedMean)
 
         val info = ContestInfo(
             name = "AvB",
@@ -34,7 +34,7 @@ class CobraSingleRoundAuditTaskGenerator(
             choiceFunction = SocialChoiceFunction.PLURALITY,
             candidateNames = listToMap("A", "B"),
         )
-        val contest = makeContestFromCvrs(info, testCvrs)
+        val contest = makeContestFromCards(info, testCvrs)
 
         // TODO: chicken or the egg
         val cobraWorkflow1 = CobraAudit(auditConfig, listOf(contest), MvrManagerForTesting(testCvrs, testCvrs, auditConfig.createPrng()), p2prior)

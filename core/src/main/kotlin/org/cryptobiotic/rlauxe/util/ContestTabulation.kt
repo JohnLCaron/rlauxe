@@ -2,13 +2,12 @@ package org.cryptobiotic.rlauxe.util
 
 import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.core.ContestInfo
-import org.cryptobiotic.rlauxe.core.Cvr
+// import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.audit.CardPoolIF
 import org.cryptobiotic.rlauxe.estimate.Vunder
 import org.cryptobiotic.rlauxe.irv.VoteConsolidator
 import kotlin.collections.component1
 import kotlin.collections.component2
-import kotlin.collections.iterator
 import kotlin.collections.toMap
 import kotlin.math.max
 
@@ -302,7 +301,7 @@ fun tabulateOneAuditPools(cardPools: List<CardPoolIF>, infos: Map<Int, ContestIn
     return poolSums
 }
 
-// return contestId -> ContestTabulation
+/* return contestId -> ContestTabulation
 fun tabulateCvrs(cvrs: Iterator<Cvr>, infos: Map<Int, ContestInfo>): Map<Int, ContestTabulation> {
     return tabulateCloseableCvrs(Closer(cvrs), infos)
 }
@@ -323,7 +322,7 @@ fun tabulateCloseableCvrs(cvrs: CloseableIterator<Cvr>, infos: Map<Int, ContestI
         }
     }
     return votes
-}
+} */
 
 fun tabulateCards(cards: Iterator<AuditableCard>, infos: Map<Int, ContestInfo>): Map<Int, ContestTabulation> {
     return tabulateAuditableCards(Closer(cards), infos)

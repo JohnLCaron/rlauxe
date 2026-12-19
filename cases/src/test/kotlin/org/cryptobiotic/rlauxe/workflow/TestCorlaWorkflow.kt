@@ -1,24 +1,18 @@
 package org.cryptobiotic.rlauxe.workflow
 
-import au.org.democracydevelopers.raire.irv.Votes
-import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.core.ClcaAssertion
-import org.cryptobiotic.rlauxe.estimate.VunderBatches
-import org.cryptobiotic.rlauxe.estimate.VunderPool
 import org.cryptobiotic.rlauxe.estimate.VunderPools
-import org.cryptobiotic.rlauxe.irv.RaireAssorter
 import org.cryptobiotic.rlauxe.oneaudit.OneAuditClcaAssorter
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.util.Stopwatch
 import org.cryptobiotic.rlauxe.util.Welford
 import org.cryptobiotic.rlauxe.util.margin2mean
-import kotlin.collections.set
 import kotlin.test.Test
 import kotlin.use
 
 class TestCorlaWorkflow {
-    val topdir = "$cases/corla/2020temp"
+    val topdir = "$cases/corla/2020"
 
     @Test
     fun testVunderPools() {

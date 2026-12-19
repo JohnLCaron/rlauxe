@@ -1,7 +1,7 @@
 package org.cryptobiotic.rlauxe.util
 
-import org.cryptobiotic.rlauxe.audit.AuditableCard
-import org.cryptobiotic.rlauxe.audit.StyleIF
+import org.cryptobiotic.rlauxe.core.AuditableCard
+import org.cryptobiotic.rlauxe.core.StyleIF
 
 // builds one AuditableCard
 class CardBuilder(

@@ -1,8 +1,6 @@
 package org.cryptobiotic.rlauxe.attack
 
 import org.cryptobiotic.rlauxe.util.Locations.testdataDir
-import org.cryptobiotic.rlauxe.audit.AuditType
-import org.cryptobiotic.rlauxe.audit.Config
 import org.cryptobiotic.rlauxe.core.Contest
 import org.cryptobiotic.rlauxe.core.ContestInfo
 import org.cryptobiotic.rlauxe.core.Cvr

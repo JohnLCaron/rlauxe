@@ -1,7 +1,6 @@
-package org.cryptobiotic.rlauxe.audit
+package org.cryptobiotic.rlauxe.core
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import org.cryptobiotic.rlauxe.core.CvrIF
 import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.collections.iterator

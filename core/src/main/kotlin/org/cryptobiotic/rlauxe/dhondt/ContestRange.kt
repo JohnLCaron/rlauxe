@@ -1,7 +1,6 @@
 package org.cryptobiotic.rlauxe.dhondt
 
-import org.cryptobiotic.rlauxe.audit.AuditRoundIF
-import org.cryptobiotic.rlauxe.persist.SampleLimit
+import org.cryptobiotic.rlauxe.workflow.AuditRoundIF
 import org.cryptobiotic.rlauxe.util.*
 import kotlin.Int
 import kotlin.math.max

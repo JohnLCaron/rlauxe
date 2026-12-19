@@ -1,10 +1,8 @@
 package org.cryptobiotic.rlauxe.estimate
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import org.cryptobiotic.rlauxe.audit.AuditableCard
-import org.cryptobiotic.rlauxe.audit.CardPool
-import org.cryptobiotic.rlauxe.audit.CountyPools
-import org.cryptobiotic.rlauxe.audit.StyleIF
+import org.cryptobiotic.rlauxe.core.*
+import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.util.CardBuilder
 
 // Vunder: One Contest, one pool

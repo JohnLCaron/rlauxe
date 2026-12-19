@@ -1,8 +1,6 @@
 package org.cryptobiotic.rlauxe.betting
 
-import org.cryptobiotic.rlauxe.audit.AuditType
-import org.cryptobiotic.rlauxe.audit.ClcaConfig
-import org.cryptobiotic.rlauxe.audit.Config
+import org.cryptobiotic.rlauxe.workflow.*
 import kotlin.test.Test
 import kotlin.test.*
 

@@ -1,13 +1,13 @@
 package org.cryptobiotic.rlauxe.irv
 
-import org.cryptobiotic.rlauxe.audit.*
+import org.cryptobiotic.rlauxe.core.AuditableCard
+import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.rairejson.import
 import org.cryptobiotic.rlauxe.rairejson.readRaireBallotsCsv
 import org.cryptobiotic.rlauxe.rairejson.readRaireResultsJson
 import org.cryptobiotic.rlauxe.util.CloseableIterator
 import org.cryptobiotic.rlauxe.util.Closer
 import org.cryptobiotic.rlauxe.util.Stopwatch
-import org.cryptobiotic.rlauxe.workflow.*
 import java.util.concurrent.TimeUnit
 
 class TestRaireWorkflowFromJson {

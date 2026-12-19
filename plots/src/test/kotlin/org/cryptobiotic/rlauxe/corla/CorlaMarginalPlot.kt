@@ -1,7 +1,7 @@
 package org.cryptobiotic.rlauxe.corla
 
-import org.cryptobiotic.rlauxe.audit.AuditRound
-import org.cryptobiotic.rlauxe.audit.resampleAndSaveResults
+import org.cryptobiotic.rlauxe.core.*
+import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.betting.TestH0Status
 import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.persist.AuditRecord
@@ -9,7 +9,6 @@ import org.cryptobiotic.rlauxe.persist.validateOutputDir
 import org.cryptobiotic.rlauxe.rlaplots.ScaleType
 import org.cryptobiotic.rlauxe.rlaplots.genericPlotter
 import org.cryptobiotic.rlauxe.util.Locations.plotsDir
-import org.cryptobiotic.rlauxe.util.Locations.testdataDir
 import kotlin.io.path.Path
 import kotlin.test.Test
 
@@ -23,7 +22,7 @@ class CorlaMarginalPlot {
 
     @Test
     fun makeCorlaMarginal() {
-        val dirName = "$plotsDir/corla/2020temp"
+        val dirName = "$plotsDir/corla/2020"
         validateOutputDir(Path(dirName))
 
         val topdir = "$cases/corla/2020temp"

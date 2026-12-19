@@ -2,7 +2,8 @@ package org.cryptobiotic.rlauxe.verify
 
 import com.github.michaelbull.result.unwrap
 import com.github.michaelbull.result.unwrapError
-import org.cryptobiotic.rlauxe.audit.*
+import org.cryptobiotic.rlauxe.core.*
+import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.core.ContestInfo
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
 import org.cryptobiotic.rlauxe.betting.TestH0Status

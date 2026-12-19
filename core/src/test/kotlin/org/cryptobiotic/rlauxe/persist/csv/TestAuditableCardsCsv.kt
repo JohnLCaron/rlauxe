@@ -3,8 +3,8 @@ package org.cryptobiotic.rlauxe.persist.csv
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-import org.cryptobiotic.rlauxe.audit.AuditableCard
-import org.cryptobiotic.rlauxe.audit.COUNTY
+import org.cryptobiotic.rlauxe.core.AuditableCard
+import org.cryptobiotic.rlauxe.core.COUNTY
 import org.cryptobiotic.rlauxe.util.createZipFile
 
 class TestAuditableCardsCsv {

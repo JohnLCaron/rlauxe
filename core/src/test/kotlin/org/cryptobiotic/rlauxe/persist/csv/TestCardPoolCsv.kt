@@ -1,11 +1,11 @@
 package org.cryptobiotic.rlauxe.persist.csv
 
-import org.cryptobiotic.rlauxe.audit.COUNTY
+import org.cryptobiotic.rlauxe.core.COUNTY
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 import org.cryptobiotic.rlauxe.core.ContestInfo
-import org.cryptobiotic.rlauxe.audit.CardPool
+import org.cryptobiotic.rlauxe.core.CardPool
 import org.cryptobiotic.rlauxe.oneaudit.OneAuditPoolFromCvrs
 import org.cryptobiotic.rlauxe.irv.RaireContestTestData
 import org.cryptobiotic.rlauxe.util.Locations.testdataDir

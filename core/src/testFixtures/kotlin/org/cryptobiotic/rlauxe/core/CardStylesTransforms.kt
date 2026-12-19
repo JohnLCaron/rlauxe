@@ -1,12 +1,12 @@
-package org.cryptobiotic.rlauxe.audit
+package org.cryptobiotic.rlauxe.core
 
-import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.estimate.COUNTY
 import org.cryptobiotic.rlauxe.persist.csv.AddStyles
 import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.util.CloseableIterator
 import org.cryptobiotic.rlauxe.util.Closer
 import org.cryptobiotic.rlauxe.util.TransformingIterator
+import org.cryptobiotic.rlauxe.workflow.AuditType
 import kotlin.collections.get
 import kotlin.sequences.plus
 

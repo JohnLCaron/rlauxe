@@ -1,6 +1,6 @@
 package org.cryptobiotic.rlauxe.persist
 
-import org.cryptobiotic.rlauxe.audit.AuditableCard
+import org.cryptobiotic.rlauxe.core.AuditableCard
 import org.cryptobiotic.rlauxe.util.CloseableIterable
 
 // TODO why in persist ??

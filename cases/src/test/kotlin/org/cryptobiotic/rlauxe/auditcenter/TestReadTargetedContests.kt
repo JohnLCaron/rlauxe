@@ -3,6 +3,9 @@ package org.cryptobiotic.rlauxe.auditcenter
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2024General
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
 import org.cryptobiotic.rlauxe.betting.estSampleSizeStandardBet
+import org.cryptobiotic.rlauxe.co.auditcenter.TargetContest
+import org.cryptobiotic.rlauxe.co.input.Co2026G
+import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.util.dfn
 import org.cryptobiotic.rlauxe.util.nfn
@@ -33,10 +36,11 @@ class TestReadTargetedContests {
 
     @Test
     fun readTargetedContests2026() {
-        val filename = "$cases/corla/2026/cvrs/2026GeneralRLAContestList.csv"
-        val targets = readTargetedContestsCsv(filename) { it }
+        val filename = Co2026G().targetContestsFile
+        val targets: List<TargetContest> = TargetContest.readFromFile(input.targetContestsFile!!)
+
         println()
-        println("${TargetedContestsCsv.header}, calcNeeded, diff")
+        //println("${TargetedContestsCsv.header}, calcNeeded, diff")
         targets.forEach {
             val noerror = noerror(it.dilutedMargin / 100, 1.0)
             val calcNeeded = estSampleSizeStandardBet(it.numberOfCvrs, noerror, it.riskLimit / 100)
@@ -46,8 +50,8 @@ class TestReadTargetedContests {
         println("totalSamples=${targets.sumOf { it.estimatedSamplesToAudit } } totalCvrs=${targets.sumOf { it.numberOfCvrs }}")
         println("read ${targets.size} targetedContests from $filename")
 
-        println()
-        println("${TargetedContestsCsv.header}, calcNeeded, diff")
+        println("Sort by Margin")
+        // println("${TargetedContestsCsv.header}, calcNeeded, diff")
         targets.sortedBy{ it.dilutedMargin }.forEach {
             val noerror = noerror(it.dilutedMargin / 100, 1.0)
             val calcNeeded = estSampleSizeStandardBet(it.numberOfCvrs, noerror, it.riskLimit / 100)

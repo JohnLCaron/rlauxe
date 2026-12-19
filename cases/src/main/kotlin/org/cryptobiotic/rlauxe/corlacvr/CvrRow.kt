@@ -2,8 +2,8 @@ package org.cryptobiotic.rlauxe.corlacvr
 
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.apache.commons.csv.CSVRecord
-import org.cryptobiotic.rlauxe.audit.AuditableCard
-import org.cryptobiotic.rlauxe.audit.CardStyle
+import org.cryptobiotic.rlauxe.core.AuditableCard
+import org.cryptobiotic.rlauxe.core.CardStyle
 
 // votedFor - list of candidate ids voted for, means candidate got 1 vote
 // note that these contestIds and candIds are internal to this file, and must be cross referenced

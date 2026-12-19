@@ -1,15 +1,10 @@
-package org.cryptobiotic.rlauxe.audit
+package org.cryptobiotic.rlauxe.core
 
-import org.cryptobiotic.rlauxe.core.Cvr
-import org.cryptobiotic.rlauxe.core.CvrBuilder2
-import org.cryptobiotic.rlauxe.core.toCvr
 import kotlin.test.Test
 import kotlin.random.Random
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
-
-const val COUNTY = "county"
 
 // data class AuditableCard (
 //    val location: String, // info to find the card for a manual audit. Aka ballot identifier.

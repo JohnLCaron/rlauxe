@@ -1,6 +1,5 @@
-package org.cryptobiotic.rlauxe.audit
+package org.cryptobiotic.rlauxe.core
 
-import org.cryptobiotic.rlauxe.core.ContestInfo
 import org.cryptobiotic.rlauxe.estimate.Vunder
 import org.cryptobiotic.rlauxe.estimate.VunderPool
 import org.cryptobiotic.rlauxe.util.ContestTabulation

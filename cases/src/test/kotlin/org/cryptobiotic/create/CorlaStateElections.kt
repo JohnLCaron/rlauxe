@@ -1,12 +1,7 @@
 package org.cryptobiotic.create
 
-import org.cryptobiotic.rlauxe.audit.AuditCreationConfig
-import org.cryptobiotic.rlauxe.audit.AuditRoundConfig
-import org.cryptobiotic.rlauxe.audit.AuditType
-import org.cryptobiotic.rlauxe.audit.ClcaConfig
-import org.cryptobiotic.rlauxe.audit.ContestSampleControl
-import org.cryptobiotic.rlauxe.audit.SimulationControl
-import org.cryptobiotic.rlauxe.audit.resampleAndSaveResults
+import org.cryptobiotic.rlauxe.workflow.*
+
 import org.cryptobiotic.rlauxe.cli.RunRlaRoundCli
 import org.cryptobiotic.rlauxe.cli.StartAuditFirstRoundCli
 import org.cryptobiotic.rlauxe.util.Locations.cases
@@ -112,7 +107,7 @@ class CorlaStateElections {
 
     @Test
     fun startFirstRound() {
-        val topdir = "$cases/corla/2020temp"
+        val topdir = "$cases/corla/2020"
         Logging.addFileAppender("cases", "$topdir/logs.log")
         StartAuditFirstRoundCli.main(
             arrayOf(

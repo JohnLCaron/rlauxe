@@ -1,8 +1,5 @@
 package org.cryptobiotic.rlauxe.core
 
-import org.cryptobiotic.rlauxe.audit.AuditableCard
-import org.cryptobiotic.rlauxe.audit.AuditableCard.Companion.fromVotes
-import org.cryptobiotic.rlauxe.audit.CardStyle
 import org.cryptobiotic.rlauxe.util.CloseableIterator
 import org.cryptobiotic.rlauxe.util.Closer
 import org.cryptobiotic.rlauxe.util.ContestTabulation
@@ -26,7 +23,7 @@ data class Cvr(
 
     fun toCard(index: Int, prn: Long): AuditableCard {
         val county = if (this.poolId != null)  this.poolId.first else CardStyle.fromCvrStyle.county
-        return fromVotes(this.id, county, "", index, prn, this.phantom, styleId = CardStyle.fromCvrStyle.id,
+        return AuditableCard.fromVotes(this.id, county, "", index, prn, this.phantom, styleId = CardStyle.fromCvrStyle.id,
             votes=this.votes, poolId=this.poolId?.second, ) // .setStyle(CardStyle.fromCvrStyle) TODO we dont know the style
     }
 

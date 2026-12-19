@@ -127,7 +127,7 @@ class CompareCorlaSampling {
 
     @Test
     fun corlaAttainedRisk() {
-        val dirName = "$plotsDir/corla/2020temp"
+        val dirName = "$plotsDir/corla/2020"
         validateOutputDir(Path(dirName))
 
         val consistentData = calcRlauxeRisk("$cases/corla/2020temp", "style")

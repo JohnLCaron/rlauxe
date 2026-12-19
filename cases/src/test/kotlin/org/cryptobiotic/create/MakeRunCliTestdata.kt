@@ -4,7 +4,7 @@ import org.cryptobiotic.rlauxe.util.Locations.testdataDir
 import org.cryptobiotic.rlauxe.cli.RunRlaStartFuzz
 import org.cryptobiotic.rlauxe.cli.RunVerifyAuditRecord
 import org.cryptobiotic.rlauxe.cli.RunVerifyContests
-import org.cryptobiotic.rlauxe.audit.runRound
+import org.cryptobiotic.rlauxe.workflow.*
 import kotlin.test.Test
 import kotlin.test.fail
 

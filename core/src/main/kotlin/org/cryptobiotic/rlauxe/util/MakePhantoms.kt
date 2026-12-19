@@ -1,7 +1,7 @@
 package org.cryptobiotic.rlauxe.util
 
-import org.cryptobiotic.rlauxe.audit.AuditableCard
-import org.cryptobiotic.rlauxe.audit.CardStyle
+import org.cryptobiotic.rlauxe.core.AuditableCard
+import org.cryptobiotic.rlauxe.core.CardStyle
 import org.cryptobiotic.rlauxe.core.ContestIF
 
 //// each contest gets separate phantom card

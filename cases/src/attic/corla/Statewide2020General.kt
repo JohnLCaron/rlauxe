@@ -6,9 +6,9 @@ import org.cryptobiotic.rlauxe.auditcenter.readCountyManifestCsv
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
 import org.cryptobiotic.rlauxe.co.input.Delegate
 import org.cryptobiotic.rlauxe.corla.ManifestEntries
-import org.cryptobiotic.rlauxe.corla.GarfieldManifestEntries
-import org.cryptobiotic.rlauxe.corlaCounty.CountyManifest
-import org.cryptobiotic.rlauxe.corlaCounty.StateManifest
+import org.cryptobiotic.rlauxe.co.state.ClearBallotEntries
+import org.cryptobiotic.rlauxe.co.county.CountyManifest
+import org.cryptobiotic.rlauxe.co.county.StateManifest
 import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import org.cryptobiotic.rlauxe.util.Locations.cases

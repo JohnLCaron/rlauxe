@@ -1,10 +1,11 @@
 package org.cryptobiotic.rlauxe.corlaInput
 
+import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestSelection
 
 // check name consistency in ColoradoInput
-class CheckCanonicalNames( val input: StatewideInput) {
+class CheckCanonicalNames( val input: ElectionInput) {
     val canonical = input.canonicalContests()
     val canonicalContestNames = canonical.map { it.key }
 

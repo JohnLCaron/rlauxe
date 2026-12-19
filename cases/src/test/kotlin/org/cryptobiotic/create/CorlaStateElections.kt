@@ -5,14 +5,9 @@ import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.cli.RunRlaRoundCli
 import org.cryptobiotic.rlauxe.cli.StartAuditFirstRoundCli
 import org.cryptobiotic.rlauxe.util.Locations.cases
-import org.cryptobiotic.rlauxe.corlaCounty.ElectionVariantEnum
-import org.cryptobiotic.rlauxe.corla.createCorlaStateElection
-import org.cryptobiotic.rlauxe.co.input.Co2020G
-import org.cryptobiotic.rlauxe.co.input.Co2020Gsim
-import org.cryptobiotic.rlauxe.co.input.Co2024G
-import org.cryptobiotic.rlauxe.co.input.Co2026G
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2026Primary
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2026PwithCvrs
+import org.cryptobiotic.rlauxe.co.county.ElectionVariantEnum
+import org.cryptobiotic.rlauxe.co.election.*
+import org.cryptobiotic.rlauxe.co.state.createCorlaStateElection
 import org.cryptobiotic.rlauxe.util.Logging
 import kotlin.test.Test
 
@@ -35,7 +30,7 @@ class CorlaStateElections {
 
     @Test
     fun create2026p() {
-        val stateInput = Statewide2026Primary()
+        val stateInput = Co2026P()
 
         createCorlaStateElection(
             topdir = "$cases/corla/2026p",
@@ -49,7 +44,7 @@ class CorlaStateElections {
 
     @Test
     fun create2026pm() { // TODO
-        val stateInput = Statewide2026PwithCvrs()
+        val stateInput = Co2026PwithCvrs()
 
         createCorlaStateElection(
             topdir = "$cases/corla/2026pm",
@@ -149,7 +144,7 @@ fun createAll2020Variants() {
 
 @Test
 fun createAll2026pVariants() {
-    val stateInput = Statewide2026PwithCvrs()
+    val stateInput = Co2026PwithCvrs()
 
     createCorlaStateVariants(
         toptopdir = top2026pdir,
@@ -159,7 +154,7 @@ fun createAll2026pVariants() {
 }
 
 
-fun createCorlaStateVariants(toptopdir: String, stateInput: StatewideInput, riskLimit: Double) {
+fun createCorlaStateVariants(toptopdir: String, stateInput: ElectionInput, riskLimit: Double) {
     // redacted ballots are simulated
     createCorlaStateElection(
         topdir = "$toptopdir/sim",

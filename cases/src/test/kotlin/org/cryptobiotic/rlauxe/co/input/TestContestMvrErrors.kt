@@ -10,10 +10,8 @@ import org.cryptobiotic.rlauxe.core.Contest
 import org.cryptobiotic.rlauxe.core.ContestInfo
 import org.cryptobiotic.rlauxe.core.PluralityAssorter
 import org.cryptobiotic.rlauxe.core.SocialChoiceFunction
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2025Coordinated
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2026General
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
-import org.cryptobiotic.rlauxe.corlaInput.statewideInputs
+import org.cryptobiotic.rlauxe.co.election.*
+import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.estimate.makeCvr
 import org.cryptobiotic.rlauxe.util.doublePrecision
 import org.cryptobiotic.rlauxe.util.listToMap
@@ -24,17 +22,17 @@ class TestContestMvrErrors {
 
     @Test
     fun testOneNames() {
-        testContestNames(Statewide2025Coordinated())
+        testContestNames(Co2025())
     }
 
     @Test
     fun testAllNames() {
-        statewideInputs.forEach {
+        electionInputs.forEach {
             testContestNames(it)
         }
     }
 
-    fun testContestNames(stateInput: StatewideInput) {
+    fun testContestNames(stateInput: ElectionInput) {
         var fail = false
         println("\nStateInput = ${stateInput.name()}")
 
@@ -98,17 +96,17 @@ class TestContestMvrErrors {
 
     @Test
     fun testContestMergedComparison() {
-        testContestMvrComparisons(Statewide2026General())
+        testContestMvrComparisons(Co2020G())
     }
 
     @Test
     fun testAllContestMergedInfos() {
-        statewideInputs.forEach {
+        electionInputs.forEach {
             testContestMvrComparisons(it)
         }
     }
 
-    fun testContestMvrComparisons(stateInput: StatewideInput) {
+    fun testContestMvrComparisons(stateInput: ElectionInput) {
 
         val contestMvrComparisons = MvrComparisons(stateInput, stateInput.mergedContestInfo, false)
 
@@ -141,10 +139,10 @@ class TestContestMvrErrors {
 
     @Test
     fun testGetStatewideMvrCounty() {
-        testGetStatewideMvrCounty(Statewide2026General(), "Boulder")
+        testGetStatewideMvrCounty(Co2020G(), "Boulder")
     }
 
-    fun testGetStatewideMvrCounty(stateInput: StatewideInput, county: String) {
+    fun testGetStatewideMvrCounty(stateInput: ElectionInput, county: String) {
         val mvrs = MvrComparisons(stateInput, stateInput.mergedContestInfo, true).getMvrsForCounty(county)
         mvrs.forEach {
             println("  $it")
@@ -163,7 +161,7 @@ class TestContestMvrErrors {
         testErrorCounts(Co2020G())
     }
 
-    fun testErrorCounts(input: StatewideInput) {
+    fun testErrorCounts(input: ElectionInput) {
         val mvrs = MvrComparisons(input, minfos = input.mergedContestInfo, true)
         var ncontests = 0
 

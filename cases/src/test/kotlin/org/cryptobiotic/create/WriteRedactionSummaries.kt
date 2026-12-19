@@ -1,15 +1,10 @@
 package org.cryptobiotic.create
 
-import org.cryptobiotic.rlauxe.co.input.Co2020G
-import org.cryptobiotic.rlauxe.corlaInput.RedactionCount
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2023Coordinated
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2024General
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2025Coordinated
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2026PwithCvrs
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
-import org.cryptobiotic.rlauxe.corlaInput.readCorlaCvrs
-import org.cryptobiotic.rlauxe.corlacvr.Anonomicer
-import org.cryptobiotic.rlauxe.corlacvr.compareTwoRedactions
+import org.cryptobiotic.rlauxe.co.county.RedactionCount
+import org.cryptobiotic.rlauxe.co.county.readCorlaCvrs
+import org.cryptobiotic.rlauxe.co.election.*
+import org.cryptobiotic.rlauxe.co.cvr.*
+import org.cryptobiotic.rlauxe.cvr.compareTwoRedactions
 import org.cryptobiotic.rlauxe.persist.validateOutputDir
 import org.cryptobiotic.rlauxe.util.Locations.home
 import org.cryptobiotic.rlauxe.util.Stopwatch
@@ -36,7 +31,7 @@ class WriteRedactionSummaries
 
     @Test
     fun compare2026withPython() {
-        testAnonomize(Statewide2026PwithCvrs(), python="/home/stormy/datadrive/github/nealmcb/anonymize_cvr/testData/2026") // , county = "Boulder")
+        testAnonomize(Co2026PwithCvrs(), python="/home/stormy/datadrive/github/nealmcb/anonymize_cvr/testData/2026") // , county = "Boulder")
     }
 
     @Test
@@ -48,16 +43,16 @@ class WriteRedactionSummaries
     fun testAllStatewideInput() {
         val python = null
         // testAnonomize(Statewide2020General(), python=python)
-        //testAnonStatewideInput(Statewide2022Primary(), python=python)
-        testAnonomize(Statewide2023Coordinated(), python=python)
-        testAnonomize(Statewide2024General(), python=python)
-        testAnonomize(Statewide2025Coordinated(), python=python)
-        //testAnonStatewideInput(Statewide2026Primary(), python=python)
-        //testAnonStatewideInput(Statewide2026PMerged(), python=python)
-        testAnonomize(Statewide2026PwithCvrs(), python=python)
+        //testAnonStatewideInput(Co2022P(), python=python)
+        testAnonomize(Co2023(), python=python)
+        testAnonomize(Co2024G(), python=python)
+        testAnonomize(Co2025(), python=python)
+        //testAnonStatewideInput(Co2026P(), python=python)
+        //testAnonStatewideInput(Co2026PMerged(), python=python)
+        testAnonomize(Co2026PwithCvrs(), python=python)
     }
 
-    fun testAnonomize(input: StatewideInput, python:String?=null, county: String? = null) {
+    fun testAnonomize(input: ElectionInput, python:String?=null, county: String? = null) {
         val stopwatch = Stopwatch()
         val countNredacted = mutableMapOf<String, RedactionCount>()
         val baseOutput = "$outputBase/${input.year}"

@@ -4,11 +4,10 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import org.apache.commons.csv.CSVFormat
 import org.apache.commons.csv.CSVParser
 import org.apache.commons.csv.CSVRecord
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
-import org.cryptobiotic.rlauxe.corlaInput.defaultCharset
-import org.cryptobiotic.rlauxe.corlaInput.yesnoCanon
+import org.cryptobiotic.rlauxe.co.election.ElectionInput
+import org.cryptobiotic.rlauxe.co.election.defaultCharset
+import org.cryptobiotic.rlauxe.co.election.yesnoCanon
 import java.io.File
-import java.nio.charset.Charset
 
 private val logger = KotlinLogging.logger("readGeneralCanonicalList")
 
@@ -20,7 +19,7 @@ private val logger = KotlinLogging.logger("readGeneralCanonicalList")
 // canonical contest name and choice names from "canonical list" file
 // sometimes arbitrary, but all variants are canonicalized to it for consistency across counties
 class CanonicalContest(
-    val stateInput : StatewideInput,
+    val stateInput : ElectionInput,
     val contestName: String,
     choicesIn: List<String>
 ) {
@@ -80,7 +79,7 @@ class CanonicalContest(
     }
 }
 
-fun readGeneralCanonicalList(filename: String, stateInput : StatewideInput): List<CanonicalContest> {
+fun readGeneralCanonicalList(filename: String, stateInput : ElectionInput): List<CanonicalContest> {
     val file = File(filename)
     val parser = CSVParser.parse(file, defaultCharset, CSVFormat.DEFAULT)
     val records = parser.iterator()

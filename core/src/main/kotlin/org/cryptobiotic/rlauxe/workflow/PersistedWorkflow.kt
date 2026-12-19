@@ -36,7 +36,7 @@ class PersistedWorkflow(
 
         mvrManager = when {
             (auditRecord is CompositeAuditRecord) -> CompositeMvrManager(auditRecord, config, auditContests)
-            (mvrSource == MvrSource.testClcaSimulated) -> PersistedMvrManagerTest(auditRecord as AuditRecord)
+            (mvrSource == MvrSource.testClcaSimulated) -> PersistedMvrManagerSimulated(auditRecord as AuditRecord)
             else -> PersistedMvrManager(auditRecord as AuditRecord, mvrWrite=mvrWrite)
         }
     }
@@ -78,7 +78,7 @@ class PersistedWorkflow(
         // TODO what if we wrote mvrs as part of startNewRound instead of runAuditRound ??
         //   in a real audit, need to set the real mvrs externally with EnterMvrsCli, which calls auditRecord.enterMvrs(mvrs)
         //   in a test audit, the test mvrs are generated from the cardManifest, with optional fuzzing
-        if (mvrManager is PersistedMvrManagerTest) {
+        if (mvrManager is PersistedMvrManagerSimulated) {
             val sampledMvrs = mvrManager.setMvrsForRoundIdx(nextRound.roundIdx)
             logger.info {"  added ${sampledMvrs.size} mvrs to mvrManager"}
         }
@@ -91,7 +91,7 @@ class PersistedWorkflow(
 
         /*   in a real audit, need to set the real mvrs externally with EnterMvrsCli, which calls auditRecord.enterMvrs(mvrs)
         //   in a test audit, the test mvrs are generated from the cardManifest, with optional fuzzing
-        if (mvrManager is PersistedMvrManagerTest) {
+        if (mvrManager is PersistedMvrManagerSimulated) {
             val sampledMvrs = mvrManager.setMvrsForRoundIdx(roundIdx)
             logger.info {"  added ${sampledMvrs.size} mvrs to mvrManager"}
         }  */

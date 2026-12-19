@@ -3,9 +3,9 @@ package org.cryptobiotic.rlauxe.corla
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.workflow.ContestRound
 import org.cryptobiotic.rlauxe.betting.TestH0Status
-import org.cryptobiotic.rlauxe.corlaCounty.sampleStateCvrs
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2026General
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
+import org.cryptobiotic.rlauxe.co.election.Co2026G
+import org.cryptobiotic.rlauxe.co.county.sampleStateCvrs
+import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
 import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.util.Welford
@@ -26,7 +26,7 @@ class CompareCorlaAndRlauxe2026 {
     fun compareCorlaAndRlauxe() {
         val datas = mutableListOf<Data>()
 
-        datas.add(compareCorlaAndRlauxe("$cases/corla/2026", Statewide2026General()))
+        datas.add(compareCorlaAndRlauxe("$cases/corla/2026", Co2026G()))
 
         val table = buildString {
             appendLine("${trunc("Election", 20)}, CorlaMvrs, Rlauxe,    mean, stdev")
@@ -47,7 +47,7 @@ class CompareCorlaAndRlauxe2026 {
         println(table)
     }
 
-    fun compareCorlaAndRlauxe(topdir: String, input: StatewideInput): Data {
+    fun compareCorlaAndRlauxe(topdir: String, input: ElectionInput): Data {
         val auditRecord = AuditRecord.read(topdir)!! as CountyAuditRecord
         val lastAuditRound = auditRecord.rounds.last()
         val contests = lastAuditRound.contestRounds.filter{ it.status == TestH0Status.InProgress }

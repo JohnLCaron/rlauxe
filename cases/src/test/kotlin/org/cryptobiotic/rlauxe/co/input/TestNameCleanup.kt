@@ -1,7 +1,6 @@
 package org.cryptobiotic.rlauxe.co.input
 
-import org.cryptobiotic.rlauxe.co.input.Delegate.MartinMendez
-import org.cryptobiotic.rlauxe.co.input.Delegate.Villasenor
+import org.cryptobiotic.rlauxe.co.election.Delegate
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
@@ -9,8 +8,8 @@ class TestNameCleanup {
     @Test
     fun testMendez() {
         // 2026-11-24T10:08:37	ERROR	CountyCardConverter:	no match on exportCandidateName 'MartÃ­n Mendez' from county Adams contest State Senator - District 21
-        assertTrue(MartinMendez.matches("MartÃ\u00ADn Mendez"),"MartinMendez")
-        assertTrue(Villasenor.matches("District Court Judge - 8th Judicial District - VillaseÃ±or"), "Villasenor")
+        assertTrue(Delegate.MartinMendez.matches("MartÃ\u00ADn Mendez"),"MartinMendez")
+        assertTrue(Delegate.Villasenor.matches("District Court Judge - 8th Judicial District - VillaseÃ±or"), "Villasenor")
     }
 }
 

@@ -2,10 +2,8 @@ package org.cryptobiotic.rlauxe.co.auditcenter
 
 import org.apache.commons.csv.CSVFormat
 import org.apache.commons.csv.CSVParser
-import org.cryptobiotic.rlauxe.auditcenter.AuditReason
-import org.cryptobiotic.rlauxe.auditcenter.getAuditReason
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
-import org.cryptobiotic.rlauxe.corlaInput.defaultCharset
+import org.cryptobiotic.rlauxe.co.election.ElectionInput
+import org.cryptobiotic.rlauxe.co.election.defaultCharset
 import java.io.File
 
 // one line for each contest ~ 1K
@@ -35,7 +33,7 @@ data class ContestProgress(
 ) {
 
     companion object {
-        fun readFromFile(filename: String, input: StatewideInput): List<ContestProgress> {
+        fun readFromFile(filename: String, input: ElectionInput): List<ContestProgress> {
             val results = mutableListOf<ContestProgress>()
 
             val file = File(filename)

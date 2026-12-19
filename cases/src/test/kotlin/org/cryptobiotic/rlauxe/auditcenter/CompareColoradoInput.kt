@@ -1,15 +1,15 @@
 package org.cryptobiotic.rlauxe.auditcenter
 
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2024General
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
+import org.cryptobiotic.rlauxe.co.election.*
+import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.corlaInput.compareLists
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import kotlin.test.Test
 
-// compare two sources of StatewideInput supposedly identical
+// compare two sources of ElectionInput supposedly identical
 class CompareContestInput {
-    val input1: StatewideInput = Statewide2024General()
-    val input2: StatewideInput = Statewide2024General()
+    val input1: ElectionInput = Co2024G()
+    val input2: ElectionInput = Co2024G()
 
     @Test
     fun compareGeneralCanonicalList() {

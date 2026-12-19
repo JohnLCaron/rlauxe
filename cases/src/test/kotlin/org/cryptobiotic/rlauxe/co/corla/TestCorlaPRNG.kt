@@ -1,6 +1,6 @@
 package org.cryptobiotic.rlauxe.co.corla
 
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2026Primary
+import org.cryptobiotic.rlauxe.co.election.*
 import us.freeandfair.corla.crypto.PseudoRandomNumberGenerator
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -62,7 +62,7 @@ class TestCorlaPRNG {
 
     @Test
     fun testCorla2026pPrngStatewide() {
-        val stateInput = Statewide2026Primary()
+        val stateInput = Co2026P()
         val ccmvrs = stateInput.cardComparison().mvrs.associateBy { "${it.county()}: ${it.imprintedId()}" }
         println("ccmvrs (${ccmvrs.size})")
 
@@ -101,7 +101,7 @@ class TestCorlaPRNG {
     @Test
     fun testCorla2026pPrngCounty() {
         val county = "El Paso"
-        val stateInput = Statewide2026Primary()
+        val stateInput = Co2026P()
         // stateInput.counties().forEach { county ->
         println("-------------- $county")
         val ccmvrs = stateInput.cardComparison().mvrs.filter { it.county() == county }.map {

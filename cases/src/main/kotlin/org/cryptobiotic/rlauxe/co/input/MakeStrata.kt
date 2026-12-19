@@ -4,7 +4,7 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.auditcenter.AuditReason
 import org.cryptobiotic.rlauxe.auditcenter.ComparisonMvr
 import org.cryptobiotic.rlauxe.co.corla.CorlaPrng
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
+import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.util.roundToClosest
 import kotlin.collections.component1
@@ -75,7 +75,7 @@ fun makeContestStrata(strataName: String, contestCounties: Set<String>, strata: 
 
 // if a contest is not in the ContestProgress file, its not a target.
 // side effect: countyMvrs are amended with the auditReason
-fun makeCountyStrata(input: StatewideInput, countyMvrs: Map<String, List<ComparisonMvr>>): List<Stratum> {
+fun makeCountyStrata(input: ElectionInput, countyMvrs: Map<String, List<ComparisonMvr>>): List<Stratum> {
     val strata = mutableListOf<Stratum>()
     val countyPopulation: Map<String, Int> = input.countyPopulation()
 
@@ -99,7 +99,7 @@ fun makeCountyStrata(input: StatewideInput, countyMvrs: Map<String, List<Compari
     return strata
 }
 
-class CorlaPrngState(val stateInput: StatewideInput, val statewideNmvrs: Int, val verbose: Boolean = false) {
+class CorlaPrngState(val stateInput: ElectionInput, val statewideNmvrs: Int, val verbose: Boolean = false) {
     val prnIdSequence: List<Pair<Int, String>>  // prn, Id
     val idSet: Set<String> // unique Ids, remove duplicates
 
@@ -126,7 +126,7 @@ class CorlaPrngState(val stateInput: StatewideInput, val statewideNmvrs: Int, va
     }
 }
 
-class CorlaPrngCounty(stateInput: StatewideInput, val county: String, val countyNmvrs: Int, verbose: Boolean = false) {
+class CorlaPrngCounty(stateInput: ElectionInput, val county: String, val countyNmvrs: Int, verbose: Boolean = false) {
     val prnIdSequence: List<String>
     val prnIdSet: Set<String>
 

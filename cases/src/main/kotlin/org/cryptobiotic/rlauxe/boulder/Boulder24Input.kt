@@ -1,9 +1,9 @@
 package org.cryptobiotic.rlauxe.boulder
 
-import org.cryptobiotic.rlauxe.corlacvr.CorlaCountyCvrsIF
-import org.cryptobiotic.rlauxe.corlacvr.RedactedGroup
-import org.cryptobiotic.rlauxe.corlacvr.RedactionBoulder
-import org.cryptobiotic.rlauxe.corlacvr.readCountyCvrs
+import org.cryptobiotic.rlauxe.co.cvr.CorlaCountyCvrsIF
+import org.cryptobiotic.rlauxe.co.cvr.RedactedGroup
+import org.cryptobiotic.rlauxe.co.cvr.RedactionBoulder
+import org.cryptobiotic.rlauxe.co.cvr.readCountyCvrs
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 
 class Boulder24Input: BoulderInput {

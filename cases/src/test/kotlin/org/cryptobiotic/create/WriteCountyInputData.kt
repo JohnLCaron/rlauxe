@@ -1,21 +1,17 @@
 package org.cryptobiotic.create
 
 import org.cryptobiotic.rlauxe.workflow.*
-import org.cryptobiotic.rlauxe.corla.CorlaStateContestInfoBuilder
-import org.cryptobiotic.rlauxe.corlaCounty.CorlaCountyElection
-import org.cryptobiotic.rlauxe.corlaCounty.ElectionVariantEnum
-import org.cryptobiotic.rlauxe.co.input.Co2020G
-import org.cryptobiotic.rlauxe.corlaInput.CountyInput
-import org.cryptobiotic.rlauxe.corlaInput.CountyInputData
+import org.cryptobiotic.rlauxe.co.state.CorlaStateContestInfoBuilder
+import org.cryptobiotic.rlauxe.co.county.CorlaCountyElection
+import org.cryptobiotic.rlauxe.co.county.ElectionVariantEnum
+import org.cryptobiotic.rlauxe.co.county.*
+import org.cryptobiotic.rlauxe.co.election.*
+import org.cryptobiotic.rlauxe.co.county.CountyInput
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2020Redacted
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2024General
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2026Primary
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
-import org.cryptobiotic.rlauxe.corlaInput.readCountyInputData
-import org.cryptobiotic.rlauxe.corlaInput.writeCountyInputData
-import org.cryptobiotic.rlauxe.corlacvr.CardStyleId
-import org.cryptobiotic.rlauxe.corlacvr.CorlaCountyCvrsIF
-import org.cryptobiotic.rlauxe.corlacvr.CvrCardStyle
+import org.cryptobiotic.rlauxe.co.election.ElectionInput
+import org.cryptobiotic.rlauxe.co.cvr.CardStyleId
+import org.cryptobiotic.rlauxe.co.cvr.CorlaCountyCvrsIF
+import org.cryptobiotic.rlauxe.co.cvr.CvrCardStyle
 import org.cryptobiotic.rlauxe.persist.validateOutputDir
 import org.cryptobiotic.rlauxe.util.Stopwatch
 import java.io.File
@@ -68,17 +64,17 @@ class WriteCountyInputData {
     fun writeAllStateInput() {
         writeCountyData(Co2020G())
         writeCountyData(Statewide2020Redacted())
-        //writeCountyData(Statewide2022Primary())
-        // writeCountyData(Statewide2023Coordinated())
-        writeCountyData(Statewide2024General())
-        // writeCountyData(Statewide2025Coordinated())
-        writeCountyData(Statewide2026Primary())
-        //writeCountyData(Statewide2026PMerged())
-        // writeCountyData(Statewide2026PwithCvrs())
+        //writeCountyData(Co2022P())
+        // writeCountyData(Co2023())
+        writeCountyData(Co2024G())
+        // writeCountyData(Co2025())
+        writeCountyData(Co2026P())
+        //writeCountyData(Co2026PMerged())
+        // writeCountyData(Co2026PwithCvrs())
     }
 
     // ourRedactByPrecinct written by TestAnonScenarios
-    fun writeCountyData(stateInput: StatewideInput) { // }, ourRedactByPrecinct: Map<String, RedactionCount>) {
+    fun writeCountyData(stateInput: ElectionInput) { // }, ourRedactByPrecinct: Map<String, RedactionCount>) {
         // stateInput.counties().forEach { county -> println("'$county',")}
         val stopwatch = Stopwatch()
         val data = mutableListOf<CountyInputData>()
@@ -99,7 +95,7 @@ class WriteCountyInputData {
         assertEquals(data.sortedBy {it.county} , roundtrip)
     }
 
-    fun makeCountyInputData(county: String, stateInput: StatewideInput, countyInput: CountyInput): CountyInputData {
+    fun makeCountyInputData(county: String, stateInput: ElectionInput, countyInput: CountyInput): CountyInputData {
         val manifest = countyInput.readManifestEntries()
 
         return if (countyInput.hasCvrs()) {

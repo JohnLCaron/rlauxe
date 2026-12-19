@@ -7,7 +7,7 @@ import org.cryptobiotic.rlauxe.co.auditcenter.MvrComparison
 import org.cryptobiotic.rlauxe.co.auditcenter.ResultsReport
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateContest
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
+import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import kotlin.collections.set
 
 private val logger = KotlinLogging.logger("ContestMvrMergedInfo")
@@ -108,7 +108,7 @@ data class ContestMvrErrors(val minfo: ContestMergedInfo) {
     }
 
     // heres where we match to canonical names
-    fun processLine(stateInput: StatewideInput, line: MvrComparison) {
+    fun processLine(stateInput: ElectionInput, line: MvrComparison) {
         countMvrs++
 
         if (line.audit_board_selection.contains("Mark Hall"))
@@ -158,7 +158,7 @@ enum class ErrorType2 {p2o, p1o, p1u, p2u }
 
 private val show = false
 
-class MvrComparisons(val stateInput: StatewideInput, minfos: Map<String, ContestMergedInfo>, keepLines:Boolean) {
+class MvrComparisons(val stateInput: ElectionInput, minfos: Map<String, ContestMergedInfo>, keepLines:Boolean) {
     val mcontests: Map<String, ContestMvrErrors> // all contests that have mvrs
     val mcounties = mutableMapOf<String, CountyMvrs>() // all counties that have mvrs
 

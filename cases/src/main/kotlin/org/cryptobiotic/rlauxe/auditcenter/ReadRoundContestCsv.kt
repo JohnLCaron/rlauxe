@@ -3,7 +3,7 @@ package org.cryptobiotic.rlauxe.auditcenter
 import org.apache.commons.csv.CSVFormat
 import org.apache.commons.csv.CSVParser
 import org.apache.commons.csv.CSVRecord
-import org.cryptobiotic.rlauxe.corlaInput.defaultCharset
+import org.cryptobiotic.rlauxe.co.election.defaultCharset
 import java.io.File
 import java.nio.charset.Charset
 

@@ -1,6 +1,6 @@
 package org.cryptobiotic.rlauxe.corlaInput
 
-import org.cryptobiotic.rlauxe.co.input.Co2020G
+import org.cryptobiotic.rlauxe.co.election.*
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -9,23 +9,23 @@ class TestReadManifests {
 
     @Test
     fun testReadOneManifest() {
-        testReadManifests(Statewide2023Coordinated())
+        testReadManifests(Co2023())
     }
 
     @Test
     fun testReadAllManifests() {
         testReadManifests(Co2020G(), 62, 4114582) // Gunnison is not in the stateManifest
-        testReadManifests(Statewide2022Primary())
-        testReadManifests(Statewide2023Coordinated())
-        testReadManifests(Statewide2024General())
-        testReadManifests(Statewide2025Coordinated())
-        testReadManifests(Statewide2026Primary())
-        testReadManifests(Statewide2026PMerged())
-        testReadManifests(Statewide2026PwithCvrs(), 4, 191429)
-        testReadManifests(Statewide2026General())
+        testReadManifests(Co2022P())
+        testReadManifests(Co2023())
+        testReadManifests(Co2024G())
+        testReadManifests(Co2025())
+        testReadManifests(Co2026P())
+        testReadManifests(Co2026PMerged())
+        testReadManifests(Co2026PwithCvrs(), 4, 191429)
+        testReadManifests(Co2026G())
     }
 
-    fun testReadManifests(input: StatewideInput, expectCounties: Int? = null, expectCards: Int? = null) {
+    fun testReadManifests(input: ElectionInput, expectCounties: Int? = null, expectCards: Int? = null) {
         println("----------------------------------------")
         println(input.name())
         val sm = input.statewideManifest()
@@ -66,7 +66,7 @@ class TestReadManifests {
         println(corlaCvrs.redactedCvrs())
     }
 
-    fun getCountyInput(input: StatewideInput, county: String) {
+    fun getCountyInput(input: ElectionInput, county: String) {
         println(county)
         val countyInput = input.corlaCountyInput(county)
         if (countyInput != null) {

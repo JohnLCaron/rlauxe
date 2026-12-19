@@ -34,7 +34,7 @@ data class Config(
     val seed = creation.seed
     val mvrSource = election.mvrSource
 
-    // only used in PersistedMvrManagerTest
+    // only used in PersistedMvrManagerSimulated
     fun mvrFuzzPct(): Double {
         return when (auditType) {
             AuditType.POLLING -> 0.0
@@ -166,7 +166,7 @@ enum class PollingMode { withPools, withBatches, withoutBatches;
 enum class MvrSource {
     real,               // sampleMvrs$round.csv must be written from external program.
     testPrivateMvrs,    // sampleMvrs$round.csv are taken from private/sortedMvrs.csv
-    testClcaSimulated,  // use PersistedMvrManagerTest to fuzz the mvrs on the fly (clca only)
+    testClcaSimulated,  // use PersistedMvrManagerSimulated to fuzz the mvrs on the fly (clca only)
 }
 
 // what information cannot be changed by the auditors?
@@ -345,7 +345,7 @@ data class PollingConfig(
 enum class ClcaStrategyType { generalAdaptive }
 data class ClcaConfig(
     val strategy: ClcaStrategyType = ClcaStrategyType.generalAdaptive,
-    val fuzzMvrs: Double? = null, // used by PersistedMvrManagerTest to fuzz mvrs when persistedWorkflowMode=testSimulate
+    val fuzzMvrs: Double? = null, // used by PersistedMvrManagerSimulated to fuzz mvrs when persistedWorkflowMode=testSimulate
     val d: Int = 100,  // shrinkTrunc weight for error rates
     val maxLoss: Double = 1.0 / 1.03905,  // max loss on any one bet, 0 < maxLoss < 1 //  = .9624 from Corla gamma = 1.03905;
                                           // SHANGRLA has gamma = 1.1 which gives .9 ~ 1/1.1

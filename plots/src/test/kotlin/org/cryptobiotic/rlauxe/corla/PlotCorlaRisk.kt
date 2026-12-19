@@ -1,8 +1,8 @@
 package org.cryptobiotic.rlauxe.corla
 
 import org.cryptobiotic.rlauxe.co.corla.pValueApproximation
-import org.cryptobiotic.rlauxe.co.input.Co2020G
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2026General
+import org.cryptobiotic.rlauxe.co.election.Co2020G
+import org.cryptobiotic.rlauxe.co.election.Co2026G
 import org.cryptobiotic.rlauxe.persist.validateOutputDir
 import org.cryptobiotic.rlauxe.rlaplots.ScaleType
 import org.cryptobiotic.rlauxe.rlaplots.genericPlotter
@@ -23,7 +23,7 @@ class CompareCorlaRisk {
         val fileName = "$root/$name"
         validateOutputDir(Path(root))
 
-        val input = Statewide2026General()
+        val input = Co2026G()
         val mcontests = input.mergedContestInfo.values.toList()
         val risks = mcontests.filter { it.choices.size > it.voteForN }.map { mcontest ->
             var pe = mcontest.errors

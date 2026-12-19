@@ -2,13 +2,10 @@ package org.cryptobiotic.rlauxe.co.auditcenter
 
 import org.apache.commons.csv.CSVFormat
 import org.apache.commons.csv.CSVParser
-import org.cryptobiotic.rlauxe.auditcenter.getAuditReason
-import org.cryptobiotic.rlauxe.corlaInput.defaultCharset
-import org.cryptobiotic.rlauxe.corlacvr.reverseMungedDate
-import org.cryptobiotic.rlauxe.util.nfn
+import org.cryptobiotic.rlauxe.co.election.defaultCharset
+import org.cryptobiotic.rlauxe.co.cvr.reverseMungedDate
 import org.cryptobiotic.rlauxe.util.trunc
 import java.io.File
-import kotlin.text.appendLine
 
 // one line for each target mvr and contest on the mvr; ~200K
 // TODO test if stream is faster? avoid associate lookup ??

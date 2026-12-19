@@ -15,7 +15,7 @@ import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.persist.Publisher
 import org.cryptobiotic.rlauxe.util.makeDeciles
 import org.cryptobiotic.rlauxe.audit.runAllRoundsAndVerify
-import org.cryptobiotic.rlauxe.corlaCounty.ElectionVariantEnum
+import org.cryptobiotic.rlauxe.co.county.ElectionVariantEnum
 
 class MakeBoulderRemoveN {
     ///////////////////////////////////////////////

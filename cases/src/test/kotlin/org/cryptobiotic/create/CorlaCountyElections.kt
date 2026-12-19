@@ -1,16 +1,12 @@
 package org.cryptobiotic.create
 
+import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.workflow.*
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2024General
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2026PwithCvrs
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
+import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.boulder.Boulder24Input
 import org.cryptobiotic.rlauxe.util.Locations.cases
-import org.cryptobiotic.rlauxe.corlaInput.CountyInput
-import org.cryptobiotic.rlauxe.corlaCounty.ElectionVariantEnum
-import org.cryptobiotic.rlauxe.corlaCounty.createCorlaCountyElection
-import org.cryptobiotic.rlauxe.co.input.Co2020G
-import org.cryptobiotic.rlauxe.corlaInput.CountyInput2026p
+import org.cryptobiotic.rlauxe.co.election.*
+import org.cryptobiotic.rlauxe.co.county.*
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2020Redacted
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import kotlin.test.Test
@@ -27,7 +23,7 @@ class CorlaCountyElections {
 
         // fun createCorlaCountyElection(
         //    countyInput: CountyInput,
-        //    stateInput: StatewideInput,
+        //    stateInput: ElectionInput,
         //    topdir: String,
         //    creation: AuditCreationConfig,
         //    roundConfig: AuditRoundConfig,
@@ -46,7 +42,7 @@ class CorlaCountyElections {
 
     @Test
     fun createBoulder26p() {
-        val stateInput = Statewide2026PwithCvrs()
+        val stateInput = Co2026PwithCvrs()
         val countyInput = CountyInput2026p("Boulder")
 
         createCorlaCountyVariants("$cases/corlaCounty/boulder26p",
@@ -59,7 +55,7 @@ class CorlaCountyElections {
     fun createBoulder24() {
         createCorlaCountyVariants("$cases/corlaCounty/boulder24",
             Boulder24Input(),
-            Statewide2024General()
+            Co2024G()
         )
     }
 
@@ -101,7 +97,7 @@ class CorlaCountyElections {
 
     @Test
     fun createLaPlata26p() {
-        val stateInput = Statewide2026PwithCvrs()
+        val stateInput = Co2026PwithCvrs()
         val countyInput = CountyInput2026p("La Plata")
 
         createCorlaCountyVariants("$cases/corlaCounty/laplata26p",
@@ -112,7 +108,7 @@ class CorlaCountyElections {
 
     @Test
     fun createMorgan26p() {
-        val stateInput = Statewide2026PwithCvrs()
+        val stateInput = Co2026PwithCvrs()
         val countyInput = CountyInput2026p("Morgan")
         createCorlaCountyVariants("$cases/corlaCounty/morgan26p",
             countyInput,
@@ -122,7 +118,7 @@ class CorlaCountyElections {
 
     @Test
     fun createWeld26p() {
-        val stateInput = Statewide2026PwithCvrs()
+        val stateInput = Co2026PwithCvrs()
         val countyInput = CountyInput2026p("Weld")
         createCorlaCountyVariants("$cases/corlaCounty/weld26p",
             countyInput,
@@ -130,7 +126,7 @@ class CorlaCountyElections {
         )
     }
 
-    fun createCorlaCountyVariants(toptopdir: String, countyInput: CountyInput, stateInput: StatewideInput) {
+    fun createCorlaCountyVariants(toptopdir: String, countyInput: CountyInput, stateInput: ElectionInput) {
         /* redacted ballots are simulated
         createCorlaCountyElection(
             countyInput,

@@ -6,7 +6,7 @@ import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.auditcenter.getAuditReason
 import org.cryptobiotic.rlauxe.betting.estSampleSizeStandardBet
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestProgress
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
+import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.util.noerror
 import kotlin.collections.forEach
@@ -59,7 +59,7 @@ data class ContestMergedInfo(
     }
 }
 
-fun makeMergedInfo(input: StatewideInput): List<ContestMergedInfo> {
+fun makeMergedInfo(input: ElectionInput): List<ContestMergedInfo> {
     val canonical: Map<String, CanonicalContest> = input.canonicalContests() // has the canonical name
 
     // data class ContestRound(
@@ -159,7 +159,7 @@ fun makeMergedInfo(input: StatewideInput): List<ContestMergedInfo> {
 }
 
 /*
-fun makeCountyStrata(input: StatewideInput): List<Stratum> {
+fun makeCountyStrata(input: ElectionInput): List<Stratum> {
     val statewideContests = mutableMapOf<String, Boolean>()
 
     // could use the contest progress' "state_wide_contest" and "county_wide_contest" as proxies for "state sampled" and "county sampled"

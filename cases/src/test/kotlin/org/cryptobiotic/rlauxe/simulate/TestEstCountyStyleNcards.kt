@@ -3,11 +3,11 @@ package org.cryptobiotic.rlauxe.simulate
 import org.cryptobiotic.rlauxe.auditcenter.CardComparisonResults
 import org.cryptobiotic.rlauxe.auditcenter.MvrStyle
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
-import org.cryptobiotic.rlauxe.co.input.Co2024G
+import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.co.simulate.EstCountyStyleNcards
-import org.cryptobiotic.rlauxe.corla.CorlaStateContestInfoBuilder
-import org.cryptobiotic.rlauxe.corlaCounty.CountyTabsConverter
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
+import org.cryptobiotic.rlauxe.co.state.CorlaStateContestInfoBuilder
+import org.cryptobiotic.rlauxe.co.county.CountyTabsConverter
+import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.util.nfn
 import org.cryptobiotic.rlauxe.util.trunc
@@ -53,7 +53,7 @@ class TestEstCountyStyleNcards {
     }
 }
 
-class TrialCountyStyleNcards(val input: StatewideInput) {
+class TrialCountyStyleNcards(val input: ElectionInput) {
 
     init {
         val cc: CardComparisonResults = input.cardComparison()

@@ -1,19 +1,17 @@
 package org.cryptobiotic.rlauxe.auditcenter
 
-import org.cryptobiotic.rlauxe.co.input.Co2020G
-import org.cryptobiotic.rlauxe.corla.GarfieldManifestEntries
-import org.cryptobiotic.rlauxe.corla.ManifestEntries
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2026General
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
+import org.cryptobiotic.rlauxe.co.election.*
+import org.cryptobiotic.rlauxe.co.state.ClearBallotEntries
+import org.cryptobiotic.rlauxe.co.state.ManifestEntries
+import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import org.cryptobiotic.rlauxe.util.nfn
 import org.cryptobiotic.rlauxe.util.sfn
-import kotlin.test.DefaultAsserter.assertNull
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
 class TestReadCountyCvrManifests {
-    val stateInput: StatewideInput = Statewide2026General()
+    val stateInput: ElectionInput = Co2026G()
 
     @Test
     fun read20206pCountyManifests() {
@@ -75,7 +73,7 @@ class TestReadCountyCvrManifests {
         val countyInput = input.corlaCountyInput("Garfield")!!
         val countyManifest = countyInput.readManifestEntries()
         println("Gunnison countyInput.readManifestEntries() totalCards = ${countyManifest.totalCards}")
-        assertTrue ( countyManifest is GarfieldManifestEntries)
+        assertTrue ( countyManifest is ClearBallotEntries)
 
         val manifest = input.countyManifest("Garfield")!!
         println("Gunnison input.countyManifest size = ${manifest.nballotCards}")

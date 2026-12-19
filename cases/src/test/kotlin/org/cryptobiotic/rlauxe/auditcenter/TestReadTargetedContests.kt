@@ -1,12 +1,9 @@
 package org.cryptobiotic.rlauxe.auditcenter
 
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2024General
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
+import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.betting.estSampleSizeStandardBet
 import org.cryptobiotic.rlauxe.co.auditcenter.TargetContest
-import org.cryptobiotic.rlauxe.co.input.Co2026G
-import org.cryptobiotic.rlauxe.util.Locations.auditcenter
-import org.cryptobiotic.rlauxe.util.Locations.cases
+import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.util.dfn
 import org.cryptobiotic.rlauxe.util.nfn
 import org.cryptobiotic.rlauxe.util.noerror
@@ -19,7 +16,7 @@ import kotlin.test.Test
 // compare targetedContests with contestRound, eg round_1/contest.csv
 
 class TestReadTargetedContests {
-    val input: StatewideInput = Statewide2024General()
+    val input: ElectionInput = Co2024G()
 
     // data class TargetedContestsCsv(
     //    val countyName: String,

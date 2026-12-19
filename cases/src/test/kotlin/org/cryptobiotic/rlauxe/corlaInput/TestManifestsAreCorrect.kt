@@ -1,10 +1,8 @@
 package org.cryptobiotic.rlauxe.corlaInput
 
-import org.cryptobiotic.rlauxe.co.input.Co2020G
-import org.junit.jupiter.api.Assertions.assertTrue
+import org.cryptobiotic.rlauxe.co.election.*
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotNull
 
 // if the manisests are wrong, they wont agree wioth the MvrComparisions
 class TestManifestsAreCorrect {
@@ -15,25 +13,25 @@ class TestManifestsAreCorrect {
         // sum(strata) including [Gunnison, San Juan] = 4126485
         // county='=Total', population=4126394 from
         // 4126485-4126394 = 91
-        testCorrectManifests(Statewide2023Coordinated())
+        testCorrectManifests(Co2023())
 
-        // testCorrectManifests(Statewide2022Primary())
+        // testCorrectManifests(Co2022P())
     }
 
     @Test
     fun testAllManifests() {
         testCorrectManifests(Co2020G(), 4114582, 7270, 299, listOf("Gunnison", "San Juan"))
-        testCorrectManifests(Statewide2022Primary())
-        testCorrectManifests(Statewide2023Coordinated())
-        testCorrectManifests(Statewide2024General())
-        testCorrectManifests(Statewide2025Coordinated())
-        testCorrectManifests(Statewide2026Primary())
-        testCorrectManifests(Statewide2026PMerged())
-        testCorrectManifests(Statewide2026PwithCvrs())
-        testCorrectManifests(Statewide2026General())
+        testCorrectManifests(Co2022P())
+        testCorrectManifests(Co2023())
+        testCorrectManifests(Co2024G())
+        testCorrectManifests(Co2025())
+        testCorrectManifests(Co2026P())
+        testCorrectManifests(Co2026PMerged())
+        testCorrectManifests(Co2026PwithCvrs())
+        testCorrectManifests(Co2026G())
     }
 
-    fun testCorrectManifests(input: StatewideInput, expectPop: Int = 0, expectCounty: Int = 0, expectState: Int = 0, skip: List<String> = emptyList()) {
+    fun testCorrectManifests(input: ElectionInput, expectPop: Int = 0, expectCounty: Int = 0, expectState: Int = 0, skip: List<String> = emptyList()) {
         println("----------------------------------------")
         println(input.name())
         var pop = 0

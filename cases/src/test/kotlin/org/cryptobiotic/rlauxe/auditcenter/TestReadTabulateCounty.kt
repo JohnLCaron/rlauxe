@@ -2,15 +2,15 @@ package org.cryptobiotic.rlauxe.auditcenter
 
 import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
-import org.cryptobiotic.rlauxe.corla.CorlaStateContestInfoBuilder
-import org.cryptobiotic.rlauxe.corlaCounty.CorlaCountyElection
-import org.cryptobiotic.rlauxe.corlaCounty.CountyCardConverter
-import org.cryptobiotic.rlauxe.corlaCounty.CountyCardsFromManifest
-import org.cryptobiotic.rlauxe.corlaCounty.ElectionVariantEnum
-import org.cryptobiotic.rlauxe.corlaCounty.makeContestInfo
+import org.cryptobiotic.rlauxe.co.state.CorlaStateContestInfoBuilder
+import org.cryptobiotic.rlauxe.co.county.CorlaCountyElection
+import org.cryptobiotic.rlauxe.co.county.CountyCardConverter
+import org.cryptobiotic.rlauxe.co.county.CountyCardsFromManifest
+import org.cryptobiotic.rlauxe.co.county.ElectionVariantEnum
+import org.cryptobiotic.rlauxe.co.county.makeContestInfo
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2020Redacted
-import org.cryptobiotic.rlauxe.corlacvr.CvrTabulations
-import org.cryptobiotic.rlauxe.corlacvr.tabulate
+import org.cryptobiotic.rlauxe.co.cvr.CvrTabulations
+import org.cryptobiotic.rlauxe.co.cvr.tabulate
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import kotlin.collections.plus
 import kotlin.test.Test

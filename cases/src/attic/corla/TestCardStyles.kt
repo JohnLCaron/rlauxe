@@ -1,7 +1,7 @@
 package org.cryptobiotic.rlauxe.auditcenter
 
 import org.cryptobiotic.rlauxe.corla.BuildCorlaContests
-import org.cryptobiotic.rlauxe.corlaCounty.makeContestInfo
+import org.cryptobiotic.rlauxe.co.county.makeContestInfo
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2022Primary
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2026Primary
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput

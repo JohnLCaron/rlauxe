@@ -1,15 +1,14 @@
 package org.cryptobiotic.rlauxe.corla
 
-import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.betting.TestH0Status
 import org.cryptobiotic.rlauxe.betting.estRiskStandardBet
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestSelection
 import org.cryptobiotic.rlauxe.co.corla.pValueApproximation
 import org.cryptobiotic.rlauxe.co.input.ContestMergedInfo
-import org.cryptobiotic.rlauxe.corlaCounty.sampleStateCvrs
-import org.cryptobiotic.rlauxe.co.input.Co2020G
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
+import org.cryptobiotic.rlauxe.co.county.sampleStateCvrs
+import org.cryptobiotic.rlauxe.co.election.Co2020G
+import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.estimate.consistentSampling
 import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
 import org.cryptobiotic.rlauxe.util.Locations.cases
@@ -35,7 +34,7 @@ class CompareCorlaAndRlauxe {
         val datas = mutableListOf<Data>()
 
         datas.add(compareCorlaAndRlauxe("$cases/corla/2020", Co2020G(), 1))
-        // datas.add(compareCorlaAndRlauxe("/home/joncifer/rla/cases/corla/2024", Statewide2024General()))
+        // datas.add(compareCorlaAndRlauxe("/home/joncifer/rla/cases/corla/2024", Co2024G()))
         // datas.add(compareCorlaAndRlauxe("/home/joncifer/rla/cases/corla/2026", Statewide2026General()))
 
         val table = buildString {
@@ -57,7 +56,7 @@ class CompareCorlaAndRlauxe {
         println(table)
     }
 
-    fun compareCorlaAndRlauxe(topdir: String, input: StatewideInput, round: Int): Data {
+    fun compareCorlaAndRlauxe(topdir: String, input: ElectionInput, round: Int): Data {
         val auditRecord = AuditRecord.read(topdir)!! as CountyAuditRecord
         val auditRound = auditRecord.rounds.get(round-1) // 0 based
         val auditRiskLimit = auditRecord.config.riskLimit

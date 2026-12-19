@@ -1,13 +1,12 @@
 package org.cryptobiotic.rlauxe.co.verify
 
 import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
-import org.cryptobiotic.rlauxe.co.input.Co2020G
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
-import org.cryptobiotic.rlauxe.corlacvr.CorlaCountyCvrsIF
-import org.cryptobiotic.rlauxe.corlacvr.Garfield2020CountyCvrs
-import org.cryptobiotic.rlauxe.corlaCounty.makeContestInfo
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2024General
-import org.cryptobiotic.rlauxe.corlacvr.readCountyCvrsFromFile
+import org.cryptobiotic.rlauxe.co.election.*
+import org.cryptobiotic.rlauxe.co.election.ElectionInput
+import org.cryptobiotic.rlauxe.co.cvr.CorlaCountyCvrsIF
+import org.cryptobiotic.rlauxe.co.cvr.ClearBallotCvrs
+import org.cryptobiotic.rlauxe.co.county.makeContestInfo
+import org.cryptobiotic.rlauxe.co.cvr.readCountyCvrsFromFile
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.text.split
@@ -16,7 +15,7 @@ class CompareVoteDatabaseAndAuditCenter {
 
     @Test
     fun testRedactionProblem() {
-        val errs = matchNames("Larimer", Statewide2024General())
+        val errs = matchNames("Larimer", Co2024G())
         assertEquals(0, errs)
     }
 
@@ -28,13 +27,13 @@ class CompareVoteDatabaseAndAuditCenter {
 
     @Test
     fun problem() { // redaction
-        matchNames("Douglas", Statewide2024General())
+        matchNames("Douglas", Co2024G())
     }
 
     @Test
     fun testSuggest() {
         val contest = "Candidates for Town Council"
-        val suggest = suggest("Eagle", contest, Statewide2024General())
+        val suggest = suggest("Eagle", contest, Co2024G())
         println("$contest -> $suggest")
     }
 
@@ -49,7 +48,7 @@ class CompareVoteDatabaseAndAuditCenter {
         assertEquals(0, errs)
     }
 
-    fun matchNames(county: String, input: StatewideInput): Int {
+    fun matchNames(county: String, input: ElectionInput): Int {
         val countyInput = input.corlaCountyInput(county)
         if (countyInput == null) {
             println("\n-----------------------------------")
@@ -64,7 +63,7 @@ class CompareVoteDatabaseAndAuditCenter {
         return matchNames(county, countyInput.readCorlaCvrs(), input)
     }
 
-    fun matchNames(county: String, export: CorlaCountyCvrsIF, input: StatewideInput): Int {
+    fun matchNames(county: String, export: CorlaCountyCvrsIF, input: ElectionInput): Int {
         println("\n-----------------------------------")
         println("county=$county csvfile = ${export.inputSource}")
 
@@ -117,11 +116,11 @@ class CompareVoteDatabaseAndAuditCenter {
 }
 
 fun readCvrExportsFromFile(county: String, cvrFile: String): CorlaCountyCvrsIF {
-    return if (county == "Garfield") Garfield2020CountyCvrs(cvrFile) else
+    return if (county == "Garfield") ClearBallotCvrs(cvrFile) else
         readCountyCvrsFromFile(cvrFile)
 }
 
-fun suggest(county: String, contest: String, input: StatewideInput): String {
+fun suggest(county: String, contest: String, input: ElectionInput): String {
     val countyContestTabs = input.countyTabsAllContests()[county]
     if (countyContestTabs == null) return "unknown"
 

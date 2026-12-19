@@ -1,8 +1,9 @@
 package org.cryptobiotic.rlauxe.corlaInput
 
-import org.cryptobiotic.rlauxe.co.input.Co2020G
-import org.cryptobiotic.rlauxe.corla.ManifestEntries
-import org.cryptobiotic.rlauxe.corla.GarfieldManifestEntries
+import org.cryptobiotic.rlauxe.co.county.*
+import org.cryptobiotic.rlauxe.co.election.Co2020G
+import org.cryptobiotic.rlauxe.co.state.ClearBallotEntries
+import org.cryptobiotic.rlauxe.co.state.ManifestEntries
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import org.cryptobiotic.rlauxe.util.Locations.cases
 
@@ -36,7 +37,7 @@ class County2020Redacted(
 
     override fun readManifestEntries(): ManifestEntries {
         if (countyName == "Garfield") {
-            return GarfieldManifestEntries(manifestSource)
+            return ClearBallotEntries(manifestSource)
         }
 
         var result = super.readManifestEntries()

@@ -2,7 +2,7 @@ package org.cryptobiotic.rlauxe.co.auditcenter
 
 import org.apache.commons.csv.CSVFormat
 import org.apache.commons.csv.CSVParser
-import org.cryptobiotic.rlauxe.corlaInput.defaultCharset
+import org.cryptobiotic.rlauxe.co.election.defaultCharset
 import java.io.File
 
 // County,Tabulator ID,Batch #,# of Ballots Cards,Location

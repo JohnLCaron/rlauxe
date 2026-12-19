@@ -4,8 +4,8 @@ import org.cryptobiotic.rlauxe.core.StyleIF
 import org.cryptobiotic.rlauxe.auditcenter.CardComparisonResults
 import org.cryptobiotic.rlauxe.auditcenter.MvrStyle
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
-import org.cryptobiotic.rlauxe.corlaCounty.CountyTabsConverter
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
+import org.cryptobiotic.rlauxe.co.county.CountyTabsConverter
+import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.strata.Stratum
 import java.util.BitSet
 import kotlin.collections.forEach
@@ -17,7 +17,7 @@ import kotlin.collections.forEach
 // do it for all counties in case we decide to balance multi county contests.
 // first pass they are independent
 
-class EstCountyStyleNcards(val input: StatewideInput) {
+class EstCountyStyleNcards(val input: ElectionInput) {
     val mvrStyleMap: Map<String, List<MvrStyle>>  // countyName -> styles
     // val countyContestMap: Map<String, Map<String, Int>>  // countyName -> contestName -> canonical Id
 

@@ -1,14 +1,14 @@
 package org.cryptobiotic.rlauxe.auditcenter
 
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
+import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.co.input.makeMergedInfo
-import org.cryptobiotic.rlauxe.co.input.Co2020G
+import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.util.nfn
 import org.cryptobiotic.rlauxe.util.trunc
 import kotlin.test.Test
 
 class TestReadAuditCenterFiles {
-    val input: StatewideInput = Co2020G()
+    val input: ElectionInput = Co2020G()
 
     // @Test
     fun problem() {

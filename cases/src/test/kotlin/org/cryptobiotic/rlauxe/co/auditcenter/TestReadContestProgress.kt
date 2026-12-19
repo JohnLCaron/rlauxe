@@ -1,6 +1,6 @@
 package org.cryptobiotic.rlauxe.co.auditcenter
 
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2026General
+import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import kotlin.test.Test
 
@@ -14,7 +14,7 @@ class TestReadContestProgress {
 
     fun TestReadContestRound(round:Int) {
         val filename = "$auditcenter/2026/general/files/round${round}/contest.csv"
-        val rounds: List<ContestProgress> = ContestProgress.readFromFile(filename, Statewide2026General())
+        val rounds: List<ContestProgress> = ContestProgress.readFromFile(filename, Co2020G())
 
 
         println()

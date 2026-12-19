@@ -1,14 +1,13 @@
 package org.cryptobiotic.create
 
-import org.cryptobiotic.rlauxe.co.input.Co2020G
-import org.cryptobiotic.rlauxe.corlaInput.RedactionCount
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2026PwithCvrs
-import org.cryptobiotic.rlauxe.corlaInput.readCorlaCvrs
-import org.cryptobiotic.rlauxe.corlacvr.Anonomicer
-import org.cryptobiotic.rlauxe.corlacvr.CvrRow
-import org.cryptobiotic.rlauxe.corlacvr.Redaction
-import org.cryptobiotic.rlauxe.corlacvr.compareTwoRedactions
-import org.cryptobiotic.rlauxe.corlacvr.readCountyCvrs
+import org.cryptobiotic.rlauxe.co.county.RedactionCount
+import org.cryptobiotic.rlauxe.co.county.readCorlaCvrs
+import org.cryptobiotic.rlauxe.co.election.*
+import org.cryptobiotic.rlauxe.co.cvr.Anonomicer
+import org.cryptobiotic.rlauxe.co.cvr.CvrRow
+import org.cryptobiotic.rlauxe.co.cvr.Redaction
+import org.cryptobiotic.rlauxe.cvr.compareTwoRedactions
+import org.cryptobiotic.rlauxe.co.cvr.readCountyCvrs
 import org.cryptobiotic.rlauxe.util.Stopwatch
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -160,7 +159,7 @@ class TestRedaction {
     @Test
     fun testAnonymize2026pCvrs() {
         val stopwatch = Stopwatch()
-        val input = Statewide2026PwithCvrs()
+        val input = Co2026PwithCvrs()
         val countNredacted = mutableMapOf<String, RedactionCount>()
         input.counties().forEach { county ->
             val countyInput = input.corlaCountyInput(county)!!

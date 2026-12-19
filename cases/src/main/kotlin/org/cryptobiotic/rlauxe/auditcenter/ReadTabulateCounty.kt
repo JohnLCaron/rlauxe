@@ -5,8 +5,8 @@ import org.apache.commons.csv.CSVFormat
 import org.apache.commons.csv.CSVParser
 import org.apache.commons.csv.CSVRecord
 import org.cryptobiotic.rlauxe.core.ContestInfo
-import org.cryptobiotic.rlauxe.corlaInput.defaultCharset
-import org.cryptobiotic.rlauxe.corlaInput.isWriteIn
+import org.cryptobiotic.rlauxe.co.election.defaultCharset
+import org.cryptobiotic.rlauxe.co.election.isWriteIn
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import org.cryptobiotic.rlauxe.util.nfn
 import java.io.File
@@ -85,7 +85,7 @@ data class CountyTabAllContests(override val countyName: String): CountyTabAllCo
     //         val contest = contests.getOrPut(line.contestName ) { CountyContestVotes(countyName, line.contestName) }
     // CorlaCvrConverter thinks not:
     //         countyTab.contests.forEach{ (contestName, contestVotes: CountyContestVotes  ) ->
-    //            val canonicalContest = statewideInput.matchCanonicalContest(county, contestName)!!
+    //            val canonicalContest = electionInput.matchCanonicalContest(county, contestName)!!
     //            val info = infosByName[canonicalContest.contestName]!!
     // the confusion comes because you might guess that the tabulateByCounty file uses canonical contest names.
     // vs compareing to the cvr schema which we know if often non-standard....

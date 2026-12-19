@@ -1,4 +1,4 @@
-package org.cryptobiotic.rlauxe.corlaCounty
+package org.cryptobiotic.rlauxe.co.county
 
 import com.github.michaelbull.result.unwrap
 import org.cryptobiotic.rlauxe.util.Locations.cases

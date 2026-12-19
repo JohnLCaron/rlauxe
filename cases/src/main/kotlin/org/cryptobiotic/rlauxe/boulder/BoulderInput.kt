@@ -1,9 +1,9 @@
 package org.cryptobiotic.rlauxe.boulder
 
-import org.cryptobiotic.rlauxe.corlaInput.CountyInput
-import org.cryptobiotic.rlauxe.corlacvr.CorlaCountyCvrsIF
-import org.cryptobiotic.rlauxe.corlacvr.RedactionBoulder
-import org.cryptobiotic.rlauxe.corlacvr.readCountyCvrs
+import org.cryptobiotic.rlauxe.co.county.CountyInput
+import org.cryptobiotic.rlauxe.co.cvr.CorlaCountyCvrsIF
+import org.cryptobiotic.rlauxe.co.cvr.RedactionBoulder
+import org.cryptobiotic.rlauxe.co.cvr.readCountyCvrs
 
 // BoulderInput also has the BoulderStatementOfVotes
 interface BoulderInput : CountyInput {

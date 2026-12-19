@@ -4,17 +4,12 @@ import org.cryptobiotic.rlauxe.co.auditcenter.ContestProgress
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestSelection
 import org.cryptobiotic.rlauxe.co.auditcenter.MvrComparison
 import org.cryptobiotic.rlauxe.co.auditcenter.ResultsReport
-import org.cryptobiotic.rlauxe.co.corla.CorlaPrng
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2024General
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2025Coordinated
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2026General
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
-import org.cryptobiotic.rlauxe.corlaInput.statewideInputs
+import org.cryptobiotic.rlauxe.co.election.*
+import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import kotlin.test.Test
-import kotlin.test.assertEquals
 
 class TestContestMergedInfos {
-    val testInput = Statewide2024General()
+    val testInput = Co2024G()
 
     @Test
     fun testOneNames() {
@@ -23,12 +18,12 @@ class TestContestMergedInfos {
 
     @Test
     fun testAllNames() {
-        statewideInputs.forEach {
+        electionInputs.forEach {
             testContestNames(it)
         }
     }
 
-    fun testContestNames(stateInput: StatewideInput) {
+    fun testContestNames(stateInput: ElectionInput) {
         var fail = false
         println("\nStateInput = ${stateInput.name()}")
 

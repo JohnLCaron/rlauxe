@@ -10,7 +10,7 @@ import org.cryptobiotic.rlauxe.co.input.MvrComparisons
 import org.cryptobiotic.rlauxe.co.input.MvrFromActivity
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.core.CvrIF
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
+import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.persist.SortedManifest
 import org.cryptobiotic.rlauxe.persist.csv.writeCardCsvFile
@@ -20,7 +20,7 @@ import org.cryptobiotic.rlauxe.util.OurPrng
 private val logger = KotlinLogging.logger("SimMvrManager")
 
 // TODO Can only be used for CLCA; possibly switch to using Vunder??
-class SimMvrManager(auditRecord: AuditRecord, val input: StatewideInput): MvrManagerTestIF, PersistedMvrManager(auditRecord) {
+class SimMvrManager(auditRecord: AuditRecord, val input: ElectionInput): MvrManagerTestIF, PersistedMvrManager(auditRecord) {
     val sortedCards: List<AuditableCard> = emptyList()
     val sortedMvrs: List<AuditableCard> = emptyList() // the mvrs in the same order as the sorted cards
     private var mvrsForRound: List<AuditableCard> = emptyList()

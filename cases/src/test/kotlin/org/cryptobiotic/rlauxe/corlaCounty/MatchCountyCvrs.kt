@@ -1,10 +1,9 @@
-package org.cryptobiotic.rlauxe.corlaCounty
+package org.cryptobiotic.rlauxe.co.county
 
-import org.cryptobiotic.rlauxe.corla.ManifestCounts
-import org.cryptobiotic.rlauxe.corla.ManifestEntries
-import org.cryptobiotic.rlauxe.corlaInput.CountyInput
-import org.cryptobiotic.rlauxe.corlacvr.sumContestTabulationsFromCandVotes
-import org.cryptobiotic.rlauxe.corlacvr.tabulateCvrRows
+import org.cryptobiotic.rlauxe.co.county.*
+import org.cryptobiotic.rlauxe.co.state.*
+import org.cryptobiotic.rlauxe.co.cvr.sumContestTabulationsFromCandVotes
+import org.cryptobiotic.rlauxe.co.cvr.tabulateCvrRows
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import org.cryptobiotic.rlauxe.util.nfn
 import org.cryptobiotic.rlauxe.util.sfn

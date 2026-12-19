@@ -3,8 +3,8 @@ package org.cryptobiotic.rlauxe.co.auditcenter
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.apache.commons.csv.CSVFormat
 import org.apache.commons.csv.CSVParser
-import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
-import org.cryptobiotic.rlauxe.corlaInput.defaultCharset
+import org.cryptobiotic.rlauxe.co.election.ElectionInput
+import org.cryptobiotic.rlauxe.co.election.defaultCharset
 import java.io.File
 import kotlin.collections.set
 
@@ -33,7 +33,7 @@ data class TabulateCounty(
 
     companion object {
 
-        fun readFromFile(filename: String, input: StatewideInput): Map<String, Map<String, TabulateCounty>> { // county -> contest -> TabulateCounty
+        fun readFromFile(filename: String, input: ElectionInput): Map<String, Map<String, TabulateCounty>> { // county -> contest -> TabulateCounty
             val file = File(filename)
             val format = CSVFormat.DEFAULT.builder()
                 .setHeader()

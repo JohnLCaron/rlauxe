@@ -1,8 +1,7 @@
-package org.cryptobiotic.rlauxe.audit
+package org.cryptobiotic.rlauxe.core
 
 import org.cryptobiotic.rlauxe.util.nfn
 import java.util.BitSet
-import kotlin.collections.forEach
 
 /* From SamplePopulations.md
  * CardStyle = the full and exact list of contests on a card.

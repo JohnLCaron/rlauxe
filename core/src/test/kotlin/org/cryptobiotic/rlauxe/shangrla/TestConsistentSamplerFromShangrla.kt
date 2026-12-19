@@ -3,9 +3,8 @@ package org.cryptobiotic.rlauxe.shangrla
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.estimate.consistentSampling
 import org.cryptobiotic.rlauxe.util.*
-import org.cryptobiotic.rlauxe.audit.AuditRound
+import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.workflow.MvrManagerForTesting
-import org.cryptobiotic.rlauxe.audit.ContestRound
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

@@ -1,6 +1,6 @@
 package org.cryptobiotic.rlauxe.co.simulate
 
-import org.cryptobiotic.rlauxe.audit.StyleIF
+import org.cryptobiotic.rlauxe.core.StyleIF
 import org.cryptobiotic.rlauxe.auditcenter.CardComparisonResults
 import org.cryptobiotic.rlauxe.auditcenter.MvrStyle
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty

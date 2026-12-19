@@ -1,13 +1,14 @@
 package org.cryptobiotic.rlauxe.estimate
 
-import org.cryptobiotic.rlauxe.audit.AuditType
-import org.cryptobiotic.rlauxe.audit.AuditableCard
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.util.*
-import org.cryptobiotic.rlauxe.audit.StyleIF
-import org.cryptobiotic.rlauxe.audit.CardPoolIF
-import org.cryptobiotic.rlauxe.audit.CardStyle
-import org.cryptobiotic.rlauxe.audit.CvrsToCardStylesIterator
+import org.cryptobiotic.rlauxe.util.CardBuilder
+import org.cryptobiotic.rlauxe.util.Closer
+import org.cryptobiotic.rlauxe.util.df
+import org.cryptobiotic.rlauxe.util.listToMap
+import org.cryptobiotic.rlauxe.util.makePhantomCards
+import org.cryptobiotic.rlauxe.util.roundToClosest
+import org.cryptobiotic.rlauxe.util.roundUp
+import org.cryptobiotic.rlauxe.workflow.*
 import kotlin.Int
 import kotlin.String
 import kotlin.math.abs
@@ -202,7 +203,7 @@ data class MultiContestTestData(
     }
 
     private fun makeCard(nextCardId: Int, fcontests: List<ContestTestDataBuilder>, poolId: Int?, styleId: Int): AuditableCard {
-        val cardBuilder = CardBuilder("card${nextCardId}", COUNTY, "", nextCardId, poolId=poolId, styleId=styleId)
+        val cardBuilder = CardBuilder("card${nextCardId}", COUNTY, "", nextCardId, poolId = poolId, styleId = styleId)
         fcontests.forEach { fcontest -> fcontest.addContestToCard(cardBuilder) }
         return cardBuilder.build()
     }

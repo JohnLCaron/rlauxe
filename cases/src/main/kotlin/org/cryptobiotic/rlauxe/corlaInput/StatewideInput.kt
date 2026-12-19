@@ -17,6 +17,7 @@ import org.cryptobiotic.rlauxe.strata.Stratum
 import java.nio.charset.Charset
 
 val defaultCharset = Charset.forName("ISO-8859-1") // TODO or UTF-8 ? also see Windows-1252
+val utf8 = Charset.forName("UTF8") // TODO or UTF-8 ? also see Windows-1252
 private val logger = KotlinLogging.logger("StatewideInput")
 
 /*

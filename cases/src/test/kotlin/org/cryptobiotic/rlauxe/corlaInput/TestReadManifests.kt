@@ -14,7 +14,7 @@ class TestReadManifests {
 
     @Test
     fun testReadAllManifests() {
-        testReadManifests(Co2020G(), 62, 4114491) // Gunnison is not in the stateManifest
+        testReadManifests(Co2020G(), 62, 4114582) // Gunnison is not in the stateManifest
         testReadManifests(Statewide2022Primary())
         testReadManifests(Statewide2023Coordinated())
         testReadManifests(Statewide2024General())

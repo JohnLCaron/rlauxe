@@ -1,9 +1,6 @@
 package org.cryptobiotic.create
 
-import org.cryptobiotic.rlauxe.audit.AuditCreationConfig
-import org.cryptobiotic.rlauxe.audit.AuditType
-import org.cryptobiotic.rlauxe.audit.runAllRoundsAndVerify
-import org.cryptobiotic.rlauxe.audit.startFirstRound
+import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2024General
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2026PwithCvrs
 import org.cryptobiotic.rlauxe.corlaInput.StatewideInput
@@ -23,7 +20,7 @@ class CorlaCountyElections {
 
     @Test
     fun createOne() {
-        val top2020dir2 = "$cases/corla/2020temp"
+        val top2020dir2 = "$cases/corla/2020"
         val countydir2 = "$top2020dir2/county/Baca"
         val stateInput = Co2020G()
         val countyInput = stateInput.corlaCountyInput("Baca")!!

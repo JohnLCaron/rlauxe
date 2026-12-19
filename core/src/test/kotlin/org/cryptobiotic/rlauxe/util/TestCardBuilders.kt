@@ -1,8 +1,5 @@
 package org.cryptobiotic.rlauxe.util
 
-import org.cryptobiotic.rlauxe.audit.AuditableCard
-import org.cryptobiotic.rlauxe.audit.COUNTY
-import org.cryptobiotic.rlauxe.audit.CardStyle
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.corla.PluralityErrorRates
 import org.cryptobiotic.rlauxe.corla.PluralityErrorTracker

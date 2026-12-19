@@ -1,6 +1,6 @@
 package org.cryptobiotic.rlauxe.persist.json
 
-import org.cryptobiotic.rlauxe.audit.*
+import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.betting.TausRates
 import kotlin.test.Test
 import kotlin.test.assertEquals

@@ -1,13 +1,12 @@
 package org.cryptobiotic.rlauxe.workflow
 
-import org.cryptobiotic.rlauxe.audit.*
+import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.betting.AlphaMart
 import org.cryptobiotic.rlauxe.betting.PollingSamplerTracker
 import org.cryptobiotic.rlauxe.betting.SamplerTracker
 import org.cryptobiotic.rlauxe.betting.TestH0Result
 import org.cryptobiotic.rlauxe.betting.TestH0Status
 import org.cryptobiotic.rlauxe.betting.TruncShrinkage
-import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.util.*
 
 // run all contests and assertions for one round with the given auditor.

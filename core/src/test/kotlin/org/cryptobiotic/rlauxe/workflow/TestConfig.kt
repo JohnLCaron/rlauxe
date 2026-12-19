@@ -1,4 +1,4 @@
-package org.cryptobiotic.rlauxe.audit
+package org.cryptobiotic.rlauxe.workflow
 
 import org.cryptobiotic.rlauxe.betting.TausRates
 import kotlin.test.Test

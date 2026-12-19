@@ -41,7 +41,10 @@ data class TargetContest(
                     // skip past the header
                     while (true) {
                         val cellValues = sheet.getRow(rowno).toList()
-                        if (cellValues.first().getStringCellValue().lowercase() == "county") break
+                        if (cellValues.first().getStringCellValue().lowercase() == "county") {
+                            println(cellValues)
+                            break
+                        }
                         rowno++
                     }
                     rowno++ // skip header

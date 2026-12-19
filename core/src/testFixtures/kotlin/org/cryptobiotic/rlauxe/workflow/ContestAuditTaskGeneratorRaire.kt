@@ -1,6 +1,5 @@
 package org.cryptobiotic.rlauxe.workflow
 
-import org.cryptobiotic.rlauxe.audit.*
 import org.cryptobiotic.rlauxe.irv.simulateRaireTestContest
 
 class RaireContestAuditTaskGenerator(

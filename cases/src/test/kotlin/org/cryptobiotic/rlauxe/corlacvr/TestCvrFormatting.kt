@@ -3,6 +3,9 @@ package org.cryptobiotic.rlauxe.corlacvr
 import org.cryptobiotic.rlauxe.co.input.Co2020G
 import org.cryptobiotic.rlauxe.corlaInput.Statewide2020Redacted
 import org.cryptobiotic.rlauxe.corlaInput.defaultCharset
+import org.cryptobiotic.rlauxe.corlaInput.utf8
+import org.cryptobiotic.rlauxe.util.Locations.auditcenter
+import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.util.Locations.testdataDir
 import org.cryptobiotic.rlauxe.util.Stopwatch
 import org.cryptobiotic.rlauxe.util.nfn
@@ -158,16 +161,26 @@ class TestCvrFormatting {
     @Test
     fun testFremontEncoding() {
         val counties = listOf("Fremont", "Pitkin", "Jefferson", "Sedgwick")
-        val testfile = "/home/stormy/dev/github/rla/anonymize_cvr/2020/cvrs/Fremont.csv"
+        // val testfile = "/home/stormy/dev/github/rla/anonymize_cvr/2020/cvrs/Fremont.csv"
+        val testfile = "$cases/corla/2020/cvrs/Fremont.csv"
         println(testfile)
 
         // UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf1 in position 4008: invalid continuation byte
         // City of Ca�on City vs City of Cañon City
         val file = File(testfile)
-        val text = file.readText(charset = defaultCharset) // utf-8
+        println(defaultCharset)
+        val text = file.readText(charset = defaultCharset) // ISO-8859-1
         repeat(30) {
             val idx = 3990 + it
             println("$idx == ${text[idx]}")
+        }
+
+        println()
+        println(utf8)
+        val text2 = file.readText(charset = utf8) // ISO-8859-1
+        repeat(30) {
+            val idx = 3990 + it
+            println("$idx == ${text2[idx]}")
         }
     }
 }

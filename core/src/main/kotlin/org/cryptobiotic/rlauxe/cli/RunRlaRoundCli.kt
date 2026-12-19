@@ -5,10 +5,10 @@ import kotlinx.cli.ArgParser
 import kotlinx.cli.ArgType
 import kotlinx.cli.required
 import kotlinx.cli.default
-import org.cryptobiotic.rlauxe.audit.AuditRoundIF
-import org.cryptobiotic.rlauxe.audit.runRoundAgain
-import org.cryptobiotic.rlauxe.audit.runRound
-import org.cryptobiotic.rlauxe.audit.startFirstRound
+import org.cryptobiotic.rlauxe.workflow.AuditRoundIF
+import org.cryptobiotic.rlauxe.workflow.runRoundAgain
+import org.cryptobiotic.rlauxe.workflow.runRound
+import org.cryptobiotic.rlauxe.workflow.startFirstRound
 import org.cryptobiotic.rlauxe.util.OnlyTask
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.util.ErrorMessages
@@ -94,7 +94,7 @@ object RunRoundAgainCli {
         val roundIdx by parser.option(
             ArgType.Int,
             shortName = "round",
-            description = "audit round index, last = -1"
+            description = "workflow round index, last = -1"
         ).default(1)
         val contest by parser.option(
             ArgType.Int,

@@ -10,7 +10,7 @@ import org.cryptobiotic.rlauxe.util.trunc
 import java.io.File
 import java.nio.charset.Charset
 
-// Read Colorado Audit Round Contest CSV files, eg data/corla/2024audit/targetedContests.csv
+// Read Colorado Targeted Contest CSV files, eg data/corla/2024audit/targetedContests.csv
 // example:
 // "Targeted Contests",,,,,,,,,,,,,,,,,,,,,,,,,,
 // "County","Contest","Vote For","Lowest Winner","Highest Loser","Contest Margin","Diluted Margin","Risk Limit","Estimated # of CVRs to audit","# of CVRs","Remarks",,,,,,,,,,,,,,,,

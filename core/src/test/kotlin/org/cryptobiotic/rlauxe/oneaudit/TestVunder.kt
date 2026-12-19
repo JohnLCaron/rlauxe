@@ -1,7 +1,7 @@
 package org.cryptobiotic.rlauxe.oneaudit
 
-import org.cryptobiotic.rlauxe.audit.AuditableCard
-import org.cryptobiotic.rlauxe.audit.CardStyle
+import org.cryptobiotic.rlauxe.core.AuditableCard
+import org.cryptobiotic.rlauxe.core.CardStyle
 import org.cryptobiotic.rlauxe.core.COUNTY
 import org.cryptobiotic.rlauxe.core.makePhantomCvrs
 import org.cryptobiotic.rlauxe.core.Contest

@@ -47,7 +47,7 @@ class CanonicalContest(
     }
 
     fun matchCanonicalCandidate(candidateName: String): String? {
-        return stateInput.matchCanonicalCandidate(counties.first(), this, candidateName)
+        return stateInput.matchCanonicalCandidate(counties.first(), this.contestName, candidateName)
     }
 
     override fun toString(): String {
@@ -79,6 +79,7 @@ class CanonicalContest(
     }
 }
 
+// called from ElectionInput
 fun readGeneralCanonicalList(filename: String, stateInput : ElectionInput): List<CanonicalContest> {
     val file = File(filename)
     val parser = CSVParser.parse(file, defaultCharset, CSVFormat.DEFAULT)

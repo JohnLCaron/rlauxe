@@ -9,7 +9,7 @@ class TestReadOtherCsv {
     @Test
     fun testReadCanonicalList() {
         val filename = "$auditcenter/2026/general/files/2026GeneralCanonicalList.csv"
-        val canons = CanonicalList.readFromFile(filename)
+        val canons = CanonicalContest.readFromFile(filename, Co2020G())
         println()
         println(filename)
         canons.forEach { println(it) }

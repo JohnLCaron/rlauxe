@@ -1,14 +1,10 @@
 package org.cryptobiotic.rlauxe.co.county
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import org.cryptobiotic.rlauxe.auditcenter.CountyContestVotes
-import org.cryptobiotic.rlauxe.auditcenter.CountyTabAllContests
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
 import org.cryptobiotic.rlauxe.core.ContestInfo
 import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.co.election.isWriteIn
-import org.cryptobiotic.rlauxe.co.cvr.ContestVotes
-import org.cryptobiotic.rlauxe.co.cvr.RedactedGroup
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import kotlin.collections.set
 

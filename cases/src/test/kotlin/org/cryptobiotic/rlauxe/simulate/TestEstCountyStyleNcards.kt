@@ -1,13 +1,12 @@
 package org.cryptobiotic.rlauxe.simulate
 
-import org.cryptobiotic.rlauxe.auditcenter.CardComparisonResults
-import org.cryptobiotic.rlauxe.auditcenter.MvrStyle
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
 import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.co.simulate.EstCountyStyleNcards
 import org.cryptobiotic.rlauxe.co.state.CorlaStateContestInfoBuilder
 import org.cryptobiotic.rlauxe.co.county.CountyTabsConverter
 import org.cryptobiotic.rlauxe.co.election.ElectionInput
+import org.cryptobiotic.rlauxe.co.input.MvrStyle
 import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.util.nfn
 import org.cryptobiotic.rlauxe.util.trunc
@@ -56,7 +55,7 @@ class TestEstCountyStyleNcards {
 class TrialCountyStyleNcards(val input: ElectionInput) {
 
     init {
-        val cc: CardComparisonResults = input.cardComparison()
+        val cc = input.cardComparison()
 
         // MvrStyle(val id: Int, val contests: Set<String>) {
         //    var cardCount = 0

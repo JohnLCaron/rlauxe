@@ -2,7 +2,7 @@ package org.cryptobiotic.rlauxe.co.input
 
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestProgress
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestSelection
-import org.cryptobiotic.rlauxe.co.auditcenter.MvrComparison
+import org.cryptobiotic.rlauxe.co.auditcenter.MvrComparisonLine
 import org.cryptobiotic.rlauxe.co.auditcenter.ResultsReport
 import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.co.election.ElectionInput
@@ -73,8 +73,8 @@ class TestContestMergedInfos {
         }
 
         println("  MvrComparison") // test the contest names in the comparison file
-        val lines: List<MvrComparison> = MvrComparison.readFromFile(stateInput.mvrComparisonFile())
-        val mvrsByContest: Map<String, Map<String, List<MvrComparison>>>  = MvrComparison.mvrByContestAndCounties(lines)   // contest -> county -> lines
+        val lines: List<MvrComparisonLine> = MvrComparisonLine.readFromFile(stateInput.mvrComparisonFile())
+        val mvrsByContest: Map<String, Map<String, List<MvrComparisonLine>>>  = MvrComparisonLine.mvrByContestAndCounties(lines)   // contest -> county -> lines
         mvrsByContest.keys.forEach { key ->
             if (null == stateInput.matchCanonicalContest(key)) {
                 println("no canon for mvrs contest ${key}")

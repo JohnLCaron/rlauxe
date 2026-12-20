@@ -1,11 +1,11 @@
 package org.cryptobiotic.rlauxe.co.election
 
-import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
-import org.cryptobiotic.rlauxe.auditcenter.ManifestBatch
+import org.cryptobiotic.rlauxe.co.auditcenter.CanonicalContest
+import org.cryptobiotic.rlauxe.co.auditcenter.ManifestBatch
 import org.cryptobiotic.rlauxe.co.county.*
 import org.cryptobiotic.rlauxe.co.state.CountyManifest
 import org.cryptobiotic.rlauxe.co.state.StateManifest
-import org.cryptobiotic.rlauxe.auditcenter.ContestIDsByCounty
+import org.cryptobiotic.rlauxe.co.auditcenter.ContestIDsByCounty
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 
 
@@ -26,7 +26,7 @@ open class Co2026P(val ac:String?=auditcenter): ElectionInput() {
 
 
     val manifestDir = "$ac/2026/primary/files"
-    val contestIDsByCountyFile = "$ac/2026/primary/finalReports/ContestIDsByCounty.csv" // only 2026 primary so far
+    val contestIDsByCountyFile = "$ac/2026/primary/finalReports/ContestIDsByCounty.csv" // only in the 2026 primary so far
     val canonicalCounties: List<String>
     val countyContests: Map<String, List<String>>
 
@@ -87,22 +87,22 @@ open class Co2026P(val ac:String?=auditcenter): ElectionInput() {
         result.toSortedMap()
     }
 
-    override fun contestNameCleanup(county: String, name: String): String {
+    override fun contestNameCleanup(county: String, exportContestName: String): String {
         return when (county) {
-            "La Plata" -> when (name) {
+            "La Plata" -> when (exportContestName) {
                 "Secretary of State" -> "Secretary of State - LBR"
-                else -> name
+                else -> exportContestName
             }
-            else -> name
+            else -> exportContestName
         }
     }
 
-    override fun candidateNameCleanup(county: String, name: String): String {
-        if (name.contains("Fiorino")) return "Paul Noel Fiorino"
-        val changed = when (name) {
+    override fun candidateNameCleanup(county: String, exportCandidateName: String): String {
+        if (exportCandidateName.contains("Fiorino")) return "Paul Noel Fiorino"
+        val changed = when (exportCandidateName) {
             "Keith Vieweg, Jr" -> "Keith Vieweg"
             "Paul Noël Fiorino" -> "Paul Noel Fiorino"
-            else -> name
+            else -> exportCandidateName
         }
         return changed
     }

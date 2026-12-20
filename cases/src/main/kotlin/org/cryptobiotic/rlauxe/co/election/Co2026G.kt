@@ -1,7 +1,7 @@
 package org.cryptobiotic.rlauxe.co.election
 
-import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
-import org.cryptobiotic.rlauxe.auditcenter.readCountyManifestCsv
+import org.cryptobiotic.rlauxe.co.auditcenter.CanonicalContest
+import org.cryptobiotic.rlauxe.co.auditcenter.ManifestBatch
 import org.cryptobiotic.rlauxe.co.county.*
 import org.cryptobiotic.rlauxe.co.state.*
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
@@ -138,11 +138,11 @@ class CountyInput2026(
     override val manifestSource = "$manifestdir/${countyNameZ}Manifest.csv"
     override val cvrsSource: String
 
-    val countyManifest: CountyManifest // why are we reading this in?
+    // val countyManifest: CountyManifest // why are we reading this in?
 
     init {
-        val mainfestList = readCountyManifestCsv(manifestSource)
-        countyManifest = CountyManifest(countyName, mainfestList)
+        //val mainfestList = ManifestBatch.readFromFile(manifestSource)
+        //countyManifest = CountyManifest(countyName, mainfestList)
         cvrsSource = when (countyName) {
             "Boulder" -> "$cvrdir/Boulder/cvr/2026P-Redacted-CVR-Public.csv"
             "La Plata" -> "$cvrdir/La_Plata/cvr/Modified_CVR_Export_20261113122247.csv"

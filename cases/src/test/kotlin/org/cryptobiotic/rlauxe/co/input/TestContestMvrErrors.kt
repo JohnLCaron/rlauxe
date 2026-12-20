@@ -2,7 +2,7 @@ package org.cryptobiotic.rlauxe.co.input
 
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestProgress
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestSelection
-import org.cryptobiotic.rlauxe.co.auditcenter.MvrComparison
+import org.cryptobiotic.rlauxe.co.auditcenter.MvrComparisonLine
 import org.cryptobiotic.rlauxe.co.auditcenter.ResultsReport
 import org.cryptobiotic.rlauxe.co.corla.CorlaPrng
 import org.cryptobiotic.rlauxe.core.ClcaAssorter
@@ -82,8 +82,8 @@ class TestContestMvrErrors {
         }
 
         println("  MvrComparison") // test the contest names in the comparison file
-        val lines: List<MvrComparison> = MvrComparison.readFromFile(stateInput.mvrComparisonFile())
-        val mvrsByContest: Map<String, Map<String, List<MvrComparison>>>  = MvrComparison.mvrByContestAndCounties(lines)   // contest -> county -> lines
+        val lines: List<MvrComparisonLine> = MvrComparisonLine.readFromFile(stateInput.mvrComparisonFile())
+        val mvrsByContest: Map<String, Map<String, List<MvrComparisonLine>>>  = MvrComparisonLine.mvrByContestAndCounties(lines)   // contest -> county -> lines
         mvrsByContest.keys.forEach { key ->
             if (null == stateInput.matchCanonicalContest(key)) {
                 println("no canon for mvrs contest ${key}")
@@ -108,10 +108,10 @@ class TestContestMvrErrors {
 
     fun testContestMvrComparisons(stateInput: ElectionInput) {
 
-        val contestMvrComparisons = MvrComparisons(stateInput, stateInput.mergedContestInfo, false)
+        val countMvrErrors = CountMvrErrors(stateInput, stateInput.mergedContestInfo, false)
 
         // test sequences for all targeted ballots
-        contestMvrComparisons.mcontests.values.filter { it.minfo.contestName.startsWith("Governor") }.forEach { mcontest ->
+        countMvrErrors.mcontests.values.filter { it.minfo.contestName.startsWith("Governor") }.forEach { mcontest ->
             println("ContestMvrMergedInfo for ${mcontest.minfo.contestName} maximumIndex=${mcontest.minfo.corlaPop} ")
             val prng = CorlaPrng(stateInput.seed, with_replacement = true, 1, mcontest.minfo.corlaPop)
             val mergedContest = stateInput.mergedContestInfo[mcontest.minfo.contestName]!!
@@ -143,8 +143,8 @@ class TestContestMvrErrors {
     }
 
     fun testGetStatewideMvrCounty(stateInput: ElectionInput, county: String) {
-        val mvrs = MvrComparisons(stateInput, stateInput.mergedContestInfo, true).getMvrsForCounty(county)
-        mvrs.forEach {
+        val countMvrErrors = CountMvrErrors(stateInput, stateInput.mergedContestInfo, true).getMvrsForCounty(county)
+        countMvrErrors.forEach {
             println("  $it")
             it.lines.forEach {line -> println("    $line") }
         }
@@ -153,7 +153,7 @@ class TestContestMvrErrors {
     @Test
     fun setColoradoInput() {
         val stateInput = Co2020G()
-        MvrComparisons(stateInput, stateInput.mergedContestInfo, keepLines = true)
+        CountMvrErrors(stateInput, stateInput.mergedContestInfo, keepLines = true)
     }
 
     @Test
@@ -162,12 +162,12 @@ class TestContestMvrErrors {
     }
 
     fun testErrorCounts(input: ElectionInput) {
-        val mvrs = MvrComparisons(input, minfos = input.mergedContestInfo, true)
+        val countMvrErrors = CountMvrErrors(input, minfos = input.mergedContestInfo, true)
         var ncontests = 0
 
         var errs = 0
         val accum = IntArray(4)
-        mvrs.mcontests.values.forEach { mcontest ->
+        countMvrErrors.mcontests.values.forEach { mcontest ->
             errs += mcontest.countAllErrors // all discrepencies
             if (mcontest.hasErrors()) {
                 // println("$total: ${mcontest.p2o} ${mcontest.p1o} ${mcontest.p1u} ${mcontest.p2u} ")
@@ -183,11 +183,11 @@ class TestContestMvrErrors {
 
         var mvrCount = 0
         var lines = 0
-        mvrs.mcounties.values.forEach { mcounty ->
+        countMvrErrors.mcounties.values.forEach { mcounty ->
             mvrCount += mcounty.mvrs.size
             lines += mcounty.mvrs.map { it.lines.size }.sum()
         }
-        println("${mvrs.mcounties.size} counties; mvrs = ${mvrCount}; lines = $lines")
+        println("${countMvrErrors.mcounties.size} counties; mvrs = ${mvrCount}; lines = $lines")
 
     }
 

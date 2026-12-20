@@ -1,6 +1,6 @@
 package org.cryptobiotic.rlauxe.co.state
 
-import org.cryptobiotic.rlauxe.auditcenter.ManifestBatch
+import org.cryptobiotic.rlauxe.co.auditcenter.ManifestBatch
 
 interface CountyManifestIF {
     val county: String

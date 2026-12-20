@@ -1,10 +1,9 @@
-package org.cryptobiotic.rlauxe.co.input
+package org.cryptobiotic.rlauxe.co.corla
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import org.cryptobiotic.rlauxe.auditcenter.AuditReason
-import org.cryptobiotic.rlauxe.auditcenter.ComparisonMvr
-import org.cryptobiotic.rlauxe.co.corla.CorlaPrng
 import org.cryptobiotic.rlauxe.co.election.ElectionInput
+import org.cryptobiotic.rlauxe.co.input.AuditReason
+import org.cryptobiotic.rlauxe.co.input.MvrComparison
 import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.util.roundToClosest
 import kotlin.collections.component1
@@ -75,7 +74,7 @@ fun makeContestStrata(strataName: String, contestCounties: Set<String>, strata: 
 
 // if a contest is not in the ContestProgress file, its not a target.
 // side effect: countyMvrs are amended with the auditReason
-fun makeCountyStrata(input: ElectionInput, countyMvrs: Map<String, List<ComparisonMvr>>): List<Stratum> {
+fun makeCountyStrata(input: ElectionInput, countyMvrs: Map<String, List<MvrComparison>>): List<Stratum> {
     val strata = mutableListOf<Stratum>()
     val countyPopulation: Map<String, Int> = input.countyPopulation()
 
@@ -112,9 +111,6 @@ class CorlaPrngState(val stateInput: ElectionInput, val statewideNmvrs: Int, val
         val prns = mutableListOf<Int>()
         repeat(statewideNmvrs) { prns.add(prng.next()) }
         if (verbose) println("  prns size=${prns.size} unique=${prns.toSet().size}")
-
-
-        // require(population == manifest.totalCards)
 
         prnIdSequence = prns.map { prn -> Pair(prn, manifest.idFromIndex(prn)) }
         idSet = prnIdSequence.map{ it.second }.toSet()

@@ -1,6 +1,6 @@
 package org.cryptobiotic.rlauxe.co.election
 
-import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
+import org.cryptobiotic.rlauxe.co.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.co.county.CountyInput
 import org.cryptobiotic.rlauxe.co.county.CountyInputNoCvrs
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
@@ -69,21 +69,11 @@ class Co2022P(val ac:String?=auditcenter): ElectionInput() {
     //    missing choice  'Daniel Hendricks' in contestTab 'Garfield County - United States Senator - REP'
 
 
-    override fun contestNameCleanup(county: String, name: String): String {
-
-        val transform = when (county) {
-            "Garfield" -> when (name) {
-                else -> null
-            }
-            else -> null
-        }
-        if (transform != null) return transform
-
-        // let counties have first pass as transform, then the general case
-        return name
+    override fun contestNameCleanup(county: String, exportContestName: String): String {
+        return exportContestName
     }
 
-    override fun candidateNameCleanup(county: String, name: String): String {
-        return name
+    override fun candidateNameCleanup(county: String, exportCandidateName: String): String {
+        return exportCandidateName
     }
 }

@@ -4,7 +4,7 @@ import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import org.cryptobiotic.rlauxe.util.nfn
 import kotlin.test.Test
 
-class TestReadMvrComparison {
+class TestReadMvrComparisonLine {
 
     @Test
     fun testReadMvrComparison() {
@@ -14,8 +14,8 @@ class TestReadMvrComparison {
 
     fun testReadMvrComparison(round:Int) {
         val filename = "$auditcenter/2026/general/files/round${round}/contestComparison.csv"
-        val lines: List<MvrComparison> = MvrComparison.readFromFile(filename)
-        val mvrs = MvrComparison.mvrByCountyAndContest(lines)
+        val lines: List<MvrComparisonLine> = MvrComparisonLine.readFromFile(filename)
+        val mvrs = MvrComparisonLine.mvrByCountyAndContest(lines)
 
         println()
         println(filename)

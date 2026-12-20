@@ -6,6 +6,7 @@ import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty.Companion.readFromFile
 import org.cryptobiotic.rlauxe.co.county.CountyInput
 import org.cryptobiotic.rlauxe.co.county.CountyInputNoCvrs
+import org.cryptobiotic.rlauxe.co.county.isClearBallot
 import org.cryptobiotic.rlauxe.co.state.ClearBallotEntries
 import org.cryptobiotic.rlauxe.co.state.CountyManifest
 import org.cryptobiotic.rlauxe.co.state.ManifestEntries
@@ -694,9 +695,8 @@ class County2020Input(
 
     // TODO cache
     override fun readManifestEntries(): ManifestEntries {
-        if (countyName == "Garfield") {
-            return ClearBallotEntries(manifestSource)
-        }
+        if (isClearBallot(year, countyName)) return ClearBallotEntries(manifestSource)
+
         val mainfestEntries: ManifestEntries = super.readManifestEntries()
 
         val correctedEntries = when (countyName) {

@@ -13,6 +13,7 @@ import org.cryptobiotic.rlauxe.co.input.makeCountyStrata
 import org.cryptobiotic.rlauxe.co.input.makeMergedInfo
 import org.cryptobiotic.rlauxe.co.county.CountyInput
 import org.cryptobiotic.rlauxe.co.state.CountyManifest
+import org.cryptobiotic.rlauxe.co.state.CountyManifestIF
 import org.cryptobiotic.rlauxe.co.state.StateManifest
 import org.cryptobiotic.rlauxe.strata.Stratum
 import java.nio.charset.Charset
@@ -141,7 +142,7 @@ abstract class ElectionInput {
         }
         StateManifest(countyManifests)
     }
-    fun countyManifest(countyName: String): CountyManifest? {
+    fun countyManifest(countyName: String): CountyManifestIF? {
         // return statewideManifest().manifests.find { it.county == countyName }
         val countyInput = corlaCountyInput(countyName) ?: return null
         val manifestEntries = countyInput.readManifestEntries()
@@ -152,7 +153,7 @@ abstract class ElectionInput {
     abstract fun corlaCountyInput(countyName: String): CountyInput? // not null if its a valid county name
 
     open fun skipCounty(countyName: String) = skipCounties().contains(countyName)
-    open fun skipCounties(): List<String> = emptyList()
+    open fun skipCounties() = listOf("San Juan")
 
     // in canonical manifest order
     open fun counties(): List<String> {
@@ -253,12 +254,11 @@ abstract class ElectionInput {
         return canonicalContestMungedNames[munged]
     }
 
-    fun convertContestName(where: String, from: String): String? {
-        val cc = matchCanonicalContest("any", from)
+    fun convertContestName(what: String, otherName: String): String? {
+        val cc = matchCanonicalContest(otherName)
         if (cc != null) return cc.contestName
-
-        logger.warn{"Cant find canonical contest '${from}' in $where"}
-        matchCanonicalContest("any", from)
+        logger.debug{"Cant find $what: '${otherName}' in canonical file ${generalCanonicalFile}"}
+        // matchCanonicalContest("any", from) // wtf any ?
         return null
     }
 

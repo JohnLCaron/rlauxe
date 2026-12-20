@@ -12,8 +12,6 @@ import org.cryptobiotic.rlauxe.irv.IrvContest
 import org.cryptobiotic.rlauxe.util.*
 import kotlin.collections.forEach
 
-private val logger = KotlinLogging.logger("CorlaCountyElectionSimCvrs")
-
 // suppose we have county -> style -> ncards
 // then we can simulate cvrs using Vunder
 class CorlaCountyElectionSimCvrs(
@@ -98,7 +96,9 @@ class CorlaCountyElectionSimCvrs(
             } else if (styleIter.hasNext()) {
                 currentStyle = styleIter.next()
                 styleCount = 1
-            } else throw RuntimeException("ran out of styles")
+            } else {
+                logger.warn{ "ran out of styles"} // dunno what to here
+            }
 
             val card = AuditableCard(
                 manifestEntry.imprintedId(),
@@ -169,6 +169,6 @@ class CorlaCountyElectionSimCvrs(
 
     companion object {
         private var countyPoolId = 1
-
+        private val logger = KotlinLogging.logger("CorlaCountySimCvrs")
     }
 }

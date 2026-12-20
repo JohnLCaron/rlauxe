@@ -9,23 +9,25 @@ import org.cryptobiotic.rlauxe.co.cvr.RedactionBoulder
 import org.cryptobiotic.rlauxe.co.cvr.readCountyCvrs
 import org.cryptobiotic.rlauxe.co.county.CountyInput
 import org.cryptobiotic.rlauxe.co.county.CountyInputNoCvrs
+import org.cryptobiotic.rlauxe.co.county.CountyInputNoManifest
 
 open class Co2023(val ac:String?=auditcenter): ElectionInput () {
     override val seed = "09175059342981586505"
     override val year = "2023"
+    private val baseAc = "$ac/2023/coordinated"
 
     override val targetContestsFile = null
-    override val generalCanonicalFile = "$ac/2023/coordinated/canonicalListFinal.csv"
-    override val tabulateCountyFile = "$ac/2023/coordinated/tabulateCounty.csv"
+    override val generalCanonicalFile = "$baseAc/canonicalListFinal.csv"
+    override val tabulateCountyFile = "$baseAc/tabulateCounty.csv"
 
     // TODO these are round specific
-    override fun activityReportFile(round:Int?): String? = "$ac/2023/coordinated/round_${round ?: 2}/AuditActivityReport.xlsx"
-    override fun mvrComparisonFile(round:Int?) = "$ac/2023/coordinated/round_${round ?: 2}/CVRtoAuditBoardInterpretationComparison.csv" // TODO CVRtoAuditBoardInterpretativeComparison-augmented.csv and CVRtoAuditBoardInterpretativeComparison-augmented2.csv
-    override fun contestProgressFile(round:Int?) = "$ac/2023/coordinated/round_${round ?: 2}/contest.csv"
-    override fun contestSelectionFile(round:Int?) = "$ac/2023/coordinated/round_${round ?: 2}/contestSelection.csv"
-    override fun resultsReportFile(round:Int?) = "$ac/2023/coordinated/round_${round ?: 2}/AuditResultsReport.xlsx"
+    override fun activityReportFile(round:Int?): String? = "$baseAc/round_${round ?: 2}/AuditActivityReport.xlsx"
+    override fun mvrComparisonFile(round:Int?) = "$baseAc/round_${round ?: 2}/CVRtoAuditBoardInterpretationComparison.csv" // TODO CVRtoAuditBoardInterpretativeComparison-augmented.csv and CVRtoAuditBoardInterpretativeComparison-augmented2.csv
+    override fun contestProgressFile(round:Int?) = "$baseAc/round_${round ?: 2}/contest.csv"
+    override fun contestSelectionFile(round:Int?) = "$baseAc/round_${round ?: 2}/contestSelection.csv"
+    override fun resultsReportFile(round:Int?) = "$baseAc/round_${round ?: 2}/AuditResultsReport.xlsx"
 
-    private val manifestDir = "$ac/2023/coordinated/round_1" // 2023/coordinated/round_2/AuditResultsReport.xlsx
+    private val manifestDir = "$baseAc/round_1" // 2023/coordinated/round_2/AuditResultsReport.xlsx
     private fun manifestFile(county: String): String {
         val noblanks = county.replace("\\s".toRegex(), "")
         return "$manifestDir/${noblanks}.csv"
@@ -33,12 +35,13 @@ open class Co2023(val ac:String?=auditcenter): ElectionInput () {
 
     override fun corlaCountyInput(countyName: String): CountyInput? {
         if (countyName == "Boulder") return Boulder23Input()
+        if (missingManifests.contains(countyName)) return CountyInputNoManifest(countyName, year, 4211) // TODO get population
         if (!skipCounty(countyName)) return CountyInputNoCvrs(countyName, manifestFile(countyName), year)
-
         return null
     }
-    // missing manifests
-    override fun skipCounties() = listOf("Delta", "Douglas", "Moffat", "Phillips", "Sedgwick", "Summit")
+    // missing manifests; can be recreated for Simulations....
+    val missingManifests = listOf("Delta", "Douglas", "Moffat", "Phillips", "Sedgwick", "Summit")
+    // override fun skipCounties() = listOf("Delta", "Douglas", "Moffat", "Phillips", "Sedgwick", "Summit")
 
     // canonical contests and choices
     override fun canonicalContests() = canonicalContests
@@ -86,8 +89,14 @@ open class Co2023(val ac:String?=auditcenter): ElectionInput () {
 }
 
 class Boulder23Input(): BoulderInput {
+    // 'Jorge ChÃ¡vez'
+
+    val JorgeChavez = "Jorge Ch.{1,2}vez".toRegex() // "Lisa Escárcega" "Lisa EscÃ¡rcega'
+
     override val electionName = "Boulder2023"
     override val manifestSource = "$auditcenter/2023/coordinated/round_1/Boulder.csv"
+    // /resources/data/cases/belgium/belgium2019/2019_chambre-des-représentants_Circonscription du Brabant wallon.json
+    // "/resources/data/cases/boulder2023/Redacted-2023Coordinated-CVR.csv"
     override val cvrsSource = "/resources/data/cases/boulder2023/Redacted-2023Coordinated-CVR.csv"
     override val sovoSource = "/resources/data/cases/boulder2023/2023C-Boulder-County-Official-Statement-of-Votes.csv"
     val sovoRcvSource = "/resources/data/cases/boulder2023/2023C-Boulder-County-Official-Statement-of-Votes-RCV.csv"
@@ -114,9 +123,9 @@ class Boulder23Input(): BoulderInput {
         return name
     }
 
+    // 'Jorge ChÃ¡vez'
     override fun candidateNameCleanup(name: String): String {
-        if (name == "Jorge Chávez")
-            return "Jorge Chavez"
+        if (JorgeChavez.matches(name)) return "Jorge Chavez"
         return name
     }
 }

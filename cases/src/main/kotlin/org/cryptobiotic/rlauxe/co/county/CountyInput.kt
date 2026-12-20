@@ -10,6 +10,7 @@ import org.cryptobiotic.rlauxe.co.cvr.RedactionStrategy
 import org.cryptobiotic.rlauxe.co.cvr.readCountyCvrs
 import org.cryptobiotic.rlauxe.co.state.ClearBallotEntries
 import org.cryptobiotic.rlauxe.co.state.CountyManifest
+import org.cryptobiotic.rlauxe.co.state.CountyManifestIF
 import org.cryptobiotic.rlauxe.co.state.ManifestEntries
 
 // could call it CountyCvrInput and CountyNoCvrInput
@@ -26,8 +27,8 @@ interface CountyInput {
 
     fun readManifestEntries(): ManifestEntries {
         // Clear Ballot format
-        return if (countyName == "Garfield" && (year.startsWith("2020"))) ClearBallotEntries(manifestSource)
-        else ManifestEntries(manifestSource)
+        return if (isClearBallot(year = year, countyName = countyName)) ClearBallotEntries(manifestSource)
+               else ManifestEntries(manifestSource)
     }
 
     fun countyPopulation(): Int
@@ -84,18 +85,80 @@ class CountyInputNoCvrsAmended(
     }
 }
 
+class CountyInputNoManifest(
+    override val countyName: String,
+    override val year: String,
+    val population: Int,
+): CountyInput {
+    override fun hasCvrs() = false
+
+    override val electionName = "${countyName}$year"
+    override val cvrsSource = "NONE"
+
+    override val manifestSource = "FakeCountyManifestFor$countyName"
+    val countyManifest: CountyManifestIF
+
+    init {
+        countyManifest = FakeCountyManifest(countyName, population)
+    }
+
+    override fun readManifestEntries() = ManifestEntries(countyManifest.batches)
+    override fun countyPopulation() = population
+}
+
 
 fun readCorlaCvrs(year: String, countyName: String, cvrsSource: String): CorlaCountyCvrsIF {
     if (year == "2020") {
         if (countyName == "Larimer") return readCountyCvrs(cvrsSource, redaction = Redaction(RedactionStrategy(hasStyle = false)))
     }
 
-    if (year.startsWith("2020")) {
-        if (countyName == "Garfield") return ClearBallotCvrs(cvrsSource)
-    }
+    if (isClearBallot(year = year, countyName = countyName)) return ClearBallotCvrs(cvrsSource)
 
     return when {
         (countyName == "Boulder") -> readCountyCvrs(cvrsSource, redaction = RedactionBoulder())
         else -> readCountyCvrs(cvrsSource)
     }
 }
+
+class FakeCountyManifest(override val county: String, val population: Int): CountyManifestIF {
+    override val batches = mutableListOf<ManifestBatch>()
+    override val nballotCards = population
+
+    init {
+        val nbatches = population / 100
+        repeat(nbatches) {
+            // data class ManifestBatch(
+            //    val countyName: String,
+            //    val tabulatorNum: Int,
+            //    val batchId: String,
+            //    val nballotCards: Int,
+            //    val location: String,
+            batches.add(ManifestBatch(county, 42, "batch${it+1}", 100, "location${it+1}"))
+        }
+        val leftover = population - 100 * nbatches
+        if (leftover > 0) {
+            batches.add(ManifestBatch(county, 43, "batch${nbatches+1}", leftover, "location${nbatches+1}"))
+        }
+    }
+
+    override fun idFromIndex(index: Int, manifestStartIdx: Int): String {
+        val nbatches = batches.size
+        var batchIdx = index / 100
+        if (batchIdx >= nbatches) {
+            throw RuntimeException("county $county index=$index out of bounds")
+        }
+        val batch = batches[batchIdx]
+        val indexInBatch = if (batchIdx == 0) index else index - batchBound(batchIdx-1)
+
+        return "$county: ${batch.tabulatorNum}-${batch.batchId}-${indexInBatch}"
+    }
+
+    fun batchBound(idx: Int) = (idx+1) * 100
+}
+
+fun isClearBallot(year: String, countyName: String): Boolean {
+    if (year.startsWith("2020") && countyName == "Garfield") return true
+    if (year.startsWith("2023") && countyName == "Lincoln") return true
+    return false
+}
+

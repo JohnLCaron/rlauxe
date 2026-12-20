@@ -3,11 +3,9 @@ package org.cryptobiotic.create
 import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.co.election.ElectionInput
-import org.cryptobiotic.rlauxe.boulder.Boulder24Input
 import org.cryptobiotic.rlauxe.util.Locations.cases
-import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.co.county.*
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2020Redacted
+import org.cryptobiotic.rlauxe.co.election.Statewide2020Redacted
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import kotlin.test.Test
 

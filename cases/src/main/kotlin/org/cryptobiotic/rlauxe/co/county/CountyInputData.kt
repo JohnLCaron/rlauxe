@@ -5,6 +5,7 @@ import com.jsoizo.kotlincsv.reader.read
 import com.jsoizo.kotlincsv.reader.withHeader
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
+import org.cryptobiotic.rlauxe.co.county.CountyInputData.Companion.parseColAsInt
 import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
 import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
@@ -17,8 +18,6 @@ import java.io.OutputStreamWriter
 import kotlin.collections.forEach
 import kotlin.collections.sortedBy
 import kotlin.text.toInt
-
-private val logger = KotlinLogging.logger("CountyInputData")
 
 //////////////////////////////////////////////////////////////////////////////
 // see WriteCountyInputData
@@ -35,36 +34,38 @@ data class CountyInputData(val county: String,
                            val ballotStylesUnique: Boolean,
                            val ballotStyleMin: Int,
                            val precinctStyleMin: Int,
-)  {
+) {
     companion object {
         fun readFromResource(resource: String): List<CountyInputData> {
             val inputStream = object {}.javaClass.getResourceAsStream(resource)
-            val result= mutableListOf<CountyInputData>()
+            val result = mutableListOf<CountyInputData>()
             csvReader().read(inputStream) { rows ->
                 rows.withHeader().forEach { untrimmedRow ->
                     val row = untrimmedRow.mapKeys { (key, _) -> key.trim() }
-                    result.add(CountyInputData(
-                        county = row["county"]!!.trim(),
-                        manifestCount = parseColAsInt(row["manifestCount"]!!),
-                        unredactedCvrs = parseColAsInt(row["unredactedCvrs"]!!),
-                        redactedCvrs = parseColAsInt(row["redactedCvrs"]!!),
-                        cvrInManifest = parseColAsInt(row["cvrInManifest"]!!),
-                        cvrNoManifest = parseColAsInt(row["cvrNoManifest"]!!),
-                        manifestNoCvr = parseColAsInt(row["manifestNoCvr"]!!),
-                        minCards = parseColAsInt(row["minCards"]!!),
-                        countBlankPrecincts = parseColAsInt(row["countBlankPrecincts"]!!),
-                        ballotStylesUnique = row["ballotStylesUnique"]!!.trim() == "true",
-                        ballotStyleMin = parseColAsInt(row["ballotStyleMin"]!!),
-                        precinctStyleMin = parseColAsInt(row["precinctStyleMin"]!!),
-                    ))
+                    result.add(
+                        CountyInputData(
+                            county = row["county"]!!.trim(),
+                            manifestCount = parseColAsInt(row["manifestCount"]!!),
+                            unredactedCvrs = parseColAsInt(row["unredactedCvrs"]!!),
+                            redactedCvrs = parseColAsInt(row["redactedCvrs"]!!),
+                            cvrInManifest = parseColAsInt(row["cvrInManifest"]!!),
+                            cvrNoManifest = parseColAsInt(row["cvrNoManifest"]!!),
+                            manifestNoCvr = parseColAsInt(row["manifestNoCvr"]!!),
+                            minCards = parseColAsInt(row["minCards"]!!),
+                            countBlankPrecincts = parseColAsInt(row["countBlankPrecincts"]!!),
+                            ballotStylesUnique = row["ballotStylesUnique"]!!.trim() == "true",
+                            ballotStyleMin = parseColAsInt(row["ballotStyleMin"]!!),
+                            precinctStyleMin = parseColAsInt(row["precinctStyleMin"]!!),
+                        )
+                    )
                 }
             }
             return result
         }
+
+        fun parseColAsInt(col: String) = col.trim().toInt()
     }
 }
-
-fun parseColAsInt(col:String) = col.trim().toInt()
 
 fun writeCountyInputData(outputFilename: String, data: List<CountyInputData>) {
     // misc data by county
@@ -144,7 +145,7 @@ data class RedactionCount(val pythonNredact: Int, val rlauxeNredact: Int, val fa
 //    val choices = mutableMapOf<String, Int>()
 // TODO review ...
 fun writeCountyContestData(topdir: String, contestMap: Map<String, ContestWithAssertions>, electionInput: ElectionInput,
-                           countyPops: Map<String, Map<Int,Int>>) {
+                           countyPops: Map<String, Map<Int,Int>>): Int {
     val countyTabs: Map<String, Map<String, TabulateCounty>> = electionInput.countyTabsAllContests()
     // misc data by county
     val outputFilename = "$topdir/${CountyAuditRecord.countyContestDataFile}"
@@ -178,5 +179,5 @@ fun writeCountyContestData(topdir: String, contestMap: Map<String, ContestWithAs
         }
     }
     writer.close()
-    logger.info{"wrote ${count}  countyContestData to $outputFilename"}
+    return count
 }

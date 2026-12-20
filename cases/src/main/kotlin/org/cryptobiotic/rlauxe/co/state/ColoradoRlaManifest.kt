@@ -2,11 +2,22 @@ package org.cryptobiotic.rlauxe.co.state
 
 import org.cryptobiotic.rlauxe.auditcenter.ManifestBatch
 
+interface CountyManifestIF {
+    val county: String
+    val batches: List<ManifestBatch>
+    val nballotCards: Int
+
+    fun idFromIndex(index: Int, manifestStartIdx: Int = 0): String
+ }
+
 // Find Manifest entries (imprinted_ids) from a PRN, using modulo ncvrs, to match ColoradoRLA PRNG
-data class CountyManifest(val county: String, val batches: List<ManifestBatch>) {
+data class CountyManifest(
+    override val county: String,
+    override val batches: List<ManifestBatch>
+): CountyManifestIF {
     val batchBound: List<Int>
     val nbatches = batches.size
-    val nballotCards: Int
+    override val nballotCards: Int
 
     init {
         var batchNumeric = true
@@ -43,7 +54,7 @@ data class CountyManifest(val county: String, val batches: List<ManifestBatch>) 
         // println("${trunc(county, 15)} alphaOrder = $alphaOrder batchNumeric=$batchNumeric numOrder = $numOrder $ok")
     }
 
-    fun idFromIndex(index: Int, manifestStartIdx: Int = 0): String {
+    override fun idFromIndex(index: Int, manifestStartIdx: Int): String {
         var batchIdx = 0
         while (batchIdx < nbatches && index > batchBound[batchIdx] ) {
             batchIdx++
@@ -62,7 +73,7 @@ data class CountyManifest(val county: String, val batches: List<ManifestBatch>) 
     }
 }
 
-data class StateManifest(val manifests: List<CountyManifest>) {
+data class StateManifest(val manifests: List<CountyManifestIF>) {
     val manifestBound: List<Int>
     val nmanifests = manifests.size
     val totalCards: Int

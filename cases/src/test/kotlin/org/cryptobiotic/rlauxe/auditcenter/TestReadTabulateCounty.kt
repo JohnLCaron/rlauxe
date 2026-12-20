@@ -8,7 +8,7 @@ import org.cryptobiotic.rlauxe.co.county.CountyCardConverter
 import org.cryptobiotic.rlauxe.co.county.CountyCardsFromManifest
 import org.cryptobiotic.rlauxe.co.county.ElectionVariantEnum
 import org.cryptobiotic.rlauxe.co.county.makeContestInfo
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2020Redacted
+import org.cryptobiotic.rlauxe.co.election.Statewide2020Redacted
 import org.cryptobiotic.rlauxe.co.cvr.CvrTabulations
 import org.cryptobiotic.rlauxe.co.cvr.tabulate
 import org.cryptobiotic.rlauxe.util.ContestTabulation

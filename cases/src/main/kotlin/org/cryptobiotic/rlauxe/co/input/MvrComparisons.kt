@@ -202,8 +202,8 @@ class MvrComparisons(val stateInput: ElectionInput, minfos: Map<String, ContestM
         val countyTabs = TabulateCounty.readFromFile(stateInput.tabulateCountyFile, stateInput )
         val contestTabs = TabulateContest.fromTabulateCounty(countyTabs)
         contestTabs.values.forEach { contestTab ->
-            val mcontest = mcontests[contestTab.contestName]!!
-            mcontest.addContestWinner(contestTab)
+            val mcontest = mcontests[contestTab.contestName]
+            if (mcontest != null) mcontest.addContestWinner(contestTab)
         }
 
         // process comparison lines

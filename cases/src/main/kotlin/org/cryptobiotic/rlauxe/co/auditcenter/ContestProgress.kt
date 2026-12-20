@@ -46,7 +46,7 @@ data class ContestProgress(
             CSVParser.parse(file, defaultCharset, format).use { parser ->
                 for (record in parser) {
                     val rcontestName = record.get("contest_name")
-                    val ccname = input.convertContestName("ContestRound", rcontestName) ?: rcontestName
+                    val ccname = input.convertContestName("ContestProgessFile", rcontestName) ?: rcontestName
 
                     val contest = ContestProgress(
                         contest_name = ccname,

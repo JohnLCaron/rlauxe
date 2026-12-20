@@ -1,7 +1,6 @@
-package org.cryptobiotic.rlauxe.corlaInput
+package org.cryptobiotic.rlauxe.co.election
 
 import org.cryptobiotic.rlauxe.co.county.*
-import org.cryptobiotic.rlauxe.co.election.Co2020G
 import org.cryptobiotic.rlauxe.co.state.ClearBallotEntries
 import org.cryptobiotic.rlauxe.co.state.ManifestEntries
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
@@ -36,9 +35,7 @@ class County2020Redacted(
     override val year = "2020r"
 
     override fun readManifestEntries(): ManifestEntries {
-        if (countyName == "Garfield") {
-            return ClearBallotEntries(manifestSource)
-        }
+        if (isClearBallot(year, countyName)) return ClearBallotEntries(manifestSource)
 
         var result = super.readManifestEntries()
         if (countyName == "Douglas") {

@@ -51,7 +51,9 @@ fun readCountyCvrsFromResource(resourcePath: String, redaction: Redaction = Reda
 
 private fun getCsvStreamFromResource(resourcePath: String): InputStream {
     var resourceStream =
-        object {}.javaClass.getClassLoader().getResourceAsStream(resourcePath) ?: throw IOException("$resourcePath does not exist")
+        // DO NOT USE getClassLoader() !! (hoe many times do I have torepeat my mitales????)
+        // object {}.javaClass.getClassLoader().getResourceAsStream(resourcePath) ?: throw IOException("$resourcePath does not exist")
+        object {}.javaClass.getResourceAsStream(resourcePath) ?: throw IOException("$resourcePath does not exist")
     if (resourcePath.endsWith(".zip")) {
         val innerStream = getZippedCsvResourceStream(resourcePath, resourceStream)
         if (innerStream == null) throw IOException("zipped $resourcePath does not have the csv file inside")

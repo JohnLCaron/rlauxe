@@ -92,18 +92,18 @@ fun createOneContestFromJson(county: String,
     val topdir = "$toptopdir/$county"
     if (clear) clearDirectory(Path(topdir))
     Logging.addFileAppender("cases", "$topdir/logs.log")
-    logger.info {"-------------- createBelgiumElection ${county} in $topdir"}
+    logger.info {"-------------- createBelgiumElection $county in $topdir"}
     validateOutputDir(Path.of(toptopdir))
 
     val nwinners = belgiumElectionJson.ElectionLists.sumOf { it.NrOfSeats }
     val totalVotes = belgiumElectionJson.NrOfValidVotes + belgiumElectionJson.NrOfBlankVotes // TODO add undervotes = belgiumElection.NrOfBlankVotes
 
-    val dhondtParties = belgiumElectionJson.ElectionLists.map {
+    val dhondtParties = belgiumElectionJson.ElectionLists.map { it ->
         DhondtPartyBuilder(
             it.PartyLabel,
             partyIds[it.PartyLabel]!!,
             it.NrOfVotes,
-            it.Candidates.filter{ !it.IsSuccessor }.count(),
+            it.Candidates.count { !it.IsSuccessor },
         )
     }
 
@@ -143,7 +143,7 @@ fun createOneContestFromJson(county: String,
     } else Pair(0, 0)
 }
 
-fun createOneContestFromInputs(year: Int, county: String, toptopdir: String, contestId: Int): Pair<Int, Int> {
+fun createOneBelgiumContest(year: Int, county: String, toptopdir: String, contestId: Int): Pair<Int, Int> {
     val inputs = belgiumInput(year)
     val resourcePath = inputs.contests[county]!!
     val partyIds = readPartyTxtResource(inputs.parties) // includes aliases
@@ -166,7 +166,7 @@ fun makeAllBelgiumContests(year: Int, toptopdir: String) {
 
     // this is used by the readers: party id -> canonical name map
     val outputFile = "$toptopdir/${CompositeAuditRecord.canonicalPartiesFilename}"
-    val canonicalParties = writeCanonicalParties(year, partyIds, outputFile)
+    writeCanonicalParties(year, partyIds, outputFile)
 
     inputs.contests.entries.forEachIndexed { idx, entry ->
         val result: Result<BelgiumElectionJson, ErrorMessages> = readBelgiumJsonFromResourcePath(entry.value)

@@ -1,4 +1,4 @@
-package org.cryptobiotic.rlauxe.corlaInput
+package org.cryptobiotic.rlauxe.co.verify
 
 import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest

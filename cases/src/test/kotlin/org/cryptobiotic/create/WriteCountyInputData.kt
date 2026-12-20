@@ -7,7 +7,7 @@ import org.cryptobiotic.rlauxe.co.county.ElectionVariantEnum
 import org.cryptobiotic.rlauxe.co.county.*
 import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.co.county.CountyInput
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2020Redacted
+import org.cryptobiotic.rlauxe.co.election.Statewide2020Redacted
 import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.co.cvr.CardStyleId
 import org.cryptobiotic.rlauxe.co.cvr.CorlaCountyCvrsIF

@@ -1,7 +1,7 @@
 package org.cryptobiotic.rlauxe.cvr
 
 import org.cryptobiotic.rlauxe.co.election.*
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2020Redacted
+import org.cryptobiotic.rlauxe.co.election.Statewide2020Redacted
 import org.cryptobiotic.rlauxe.co.election.defaultCharset
 import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.util.Locations.testdataDir

@@ -1,4 +1,4 @@
-package org.cryptobiotic.rlauxe.corlaInput
+package org.cryptobiotic.rlauxe.co.verify
 
 import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.co.state.CorlaStateContestInfoBuilder
@@ -6,7 +6,7 @@ import kotlin.test.Test
 
 // check name consistency in ElectionInput
 class ShowElectionInput {
-    val input: ElectionInput = Co2020G()
+    val input: ElectionInput = Co2023()
     val canonical = input.canonicalContests()
 
     @Test
@@ -17,9 +17,9 @@ class ShowElectionInput {
 
         println("---------- canonical contests in contestProgress file")
         var miss = 0
-        val rounds = input.contestProgress()
+        val contestProgress = input.contestProgress()
         canonical.forEach {
-            val round = rounds[it.key]
+            val round = contestProgress[it.key]
             if (round == null) {
                 println("canon '${it.key}' missing in contestProgress file")
                 miss++
@@ -95,7 +95,7 @@ class ShowElectionInput {
 
     @Test
     fun checkCanonicalNames() {
-        CheckCanonicalNames(Co2024G())
+        CheckCanonicalNames(input)
     }
 
     @Test

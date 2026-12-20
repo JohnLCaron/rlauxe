@@ -94,11 +94,13 @@ class CountyTabsConverter(val county: String,
             }
         }
     }
-/*
+
+    // viewer
     fun convertContestId(countyContestId: Int): Int {
         return countyToCanonLookup[countyContestId]?.canonContestId ?: -1
     }
 
+    /*
     fun convertCountyIdSet(countyIdSet: Set<Int>): Set<Int> {
         val convert = mutableSetOf<Int>()
         countyIdSet.forEach { countyId ->

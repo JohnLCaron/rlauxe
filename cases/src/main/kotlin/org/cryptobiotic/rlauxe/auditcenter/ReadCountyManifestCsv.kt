@@ -7,6 +7,7 @@ import org.apache.commons.csv.CSVRecord
 import org.cryptobiotic.rlauxe.co.election.defaultCharset
 import java.io.File
 import java.nio.charset.Charset
+import java.nio.file.Files
 import kotlin.io.path.Path
 import kotlin.io.path.listDirectoryEntries
 
@@ -35,6 +36,9 @@ data class ManifestBatch(
 
 fun readCountyManifestCsv(filename: String): List<ManifestBatch> {
     val file = File(filename)
+    if (!Files.exists(Path(filename)))
+        print("")
+
     val parser = CSVParser.parse(file, defaultCharset, CSVFormat.DEFAULT) // TODO charset
     val records = parser.iterator()
 
@@ -52,9 +56,9 @@ fun readCountyManifestCsv(filename: String): List<ManifestBatch> {
             val line = ManifestBatch(
                 line.get(0).trim(),
                 line.get(1).trim().toInt(),
-                line.get(2).trim(),
+                line.get(2).trim().replace(',', ';'), // no commas, it messes up the csv
                 line.get(3).trim().toInt(),
-                line.get(4).trim(), // choice_per_voting_computer
+                line.get(4).trim().replace(',', ';'), // choice_per_voting_computer
                 )
             batches.add(line)
             count++

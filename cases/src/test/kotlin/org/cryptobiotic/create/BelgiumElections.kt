@@ -2,7 +2,7 @@ package org.cryptobiotic.create
 
 import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.belgium.belgiumInput
-import org.cryptobiotic.rlauxe.belgium.createOneContestFromInputs
+import org.cryptobiotic.rlauxe.belgium.createOneBelgiumContest
 import org.cryptobiotic.rlauxe.belgium.makeAllBelgiumContests
 import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.core.AssorterIF
@@ -23,7 +23,7 @@ class BelgiumElections {
     @Test
     fun createOneBelgiumElection() {
         val name = "BrabantWallon"
-        createOneContestFromInputs(
+        createOneBelgiumContest(
             year,
             name,
             toptopdir,

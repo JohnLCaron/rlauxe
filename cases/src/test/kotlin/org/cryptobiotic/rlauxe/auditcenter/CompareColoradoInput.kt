@@ -2,7 +2,7 @@ package org.cryptobiotic.rlauxe.auditcenter
 
 import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.co.election.ElectionInput
-import org.cryptobiotic.rlauxe.corlaInput.compareLists
+import org.cryptobiotic.rlauxe.co.verify.compareLists
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import kotlin.test.Test
 

@@ -83,11 +83,11 @@ fun makeMergedInfo(input: ElectionInput): List<ContestMergedInfo> {
     //    val optimistic_samples_to_audit: Int, // check if these ever differ
     //    val estimated_samples_to_audit: Int,
     //)
-    val contestRounds: List<ContestProgress> = ContestProgress.readFromFile(input.contestProgressFile(), input) // one line for each contest
-    val contestRoundsMap = mutableMapOf<String, ContestProgress>()
-    contestRounds.forEach {
+    val contestProgress: List<ContestProgress> = ContestProgress.readFromFile(input.contestProgressFile(), input) // one line for each contest
+    val contestProgressMap = mutableMapOf<String, ContestProgress>()
+    contestProgress.forEach {
         val ccname = input.convertContestName("contestRound", it.contest_name)
-        if (ccname != null) contestRoundsMap[ccname] = it
+        if (ccname != null) contestProgressMap[ccname] = it
     }
 
     /* is there some other way to find single counties besides targetContestsFile, which has nonstandard names ...
@@ -98,10 +98,10 @@ fun makeMergedInfo(input: ElectionInput): List<ContestMergedInfo> {
     // mergedContestInfo in canonical list order, which seems to be alphabetic; this determines contest id ordering.
     val mergedContestInfos = mutableListOf<ContestMergedInfo>()
     canonical.values.forEach { cc: CanonicalContest ->
-        val round = contestRoundsMap[cc.contestName]
+        val progress = contestProgressMap[cc.contestName]
 
-        if (round == null) {
-            logger.warn { "No contestRound for ${cc}"}
+        if (progress == null) {
+            logger.debug { "No contestFromProgress for canonical ${cc}"}
 
             mergedContestInfos.add(
                 ContestMergedInfo(
@@ -123,10 +123,10 @@ fun makeMergedInfo(input: ElectionInput): List<ContestMergedInfo> {
 
         } else {
 
-            val npop = round.contest_ballot_card_count
-            val rlauxeMargin = round.min_margin / npop.toDouble() // min_margin is from the min assertion
+            val npop = progress.contest_ballot_card_count
+            val rlauxeMargin = progress.min_margin / npop.toDouble() // min_margin is from the min assertion
             val noerror = noerror(rlauxeMargin, 1.0) // only works for Plurality
-            val rlauxeEstSamples = estSampleSizeStandardBet(npop, noerror, round.risk_limit)
+            val rlauxeEstSamples = estSampleSizeStandardBet(npop, noerror, progress.risk_limit)
 
             mergedContestInfos.add(
                 ContestMergedInfo(
@@ -134,14 +134,14 @@ fun makeMergedInfo(input: ElectionInput): List<ContestMergedInfo> {
                     cc.contestName,
                     cc.choices,
                     cc.counties,
-                    round.winners_allowed,
-                    round.min_margin,
-                    round.risk_limit,
+                    progress.winners_allowed,
+                    progress.min_margin,
+                    progress.risk_limit,
 
-                    corlaReason = getAuditReason(round.audit_reason),
-                    corlaPop = round.ballot_card_count,
-                    corlaNc = round.contest_ballot_card_count,
-                    corlaEstSamples = round.optimistic_samples_to_audit,
+                    corlaReason = getAuditReason(progress.audit_reason),
+                    corlaPop = progress.ballot_card_count,
+                    corlaNc = progress.contest_ballot_card_count,
+                    corlaEstSamples = progress.optimistic_samples_to_audit,
 
                     rlauxeEstSamples = rlauxeEstSamples,
                 )

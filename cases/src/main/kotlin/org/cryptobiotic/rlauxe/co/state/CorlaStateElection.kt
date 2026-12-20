@@ -354,7 +354,8 @@ fun createCorlaStateElection(
 
     writeStrataData(topdir, stateInput.countyStrataMap.values.toList())
     val contestMap = election.contestsUA.associate { it.contest.info().name to it }
-    writeCountyContestData(topdir, contestMap, stateInput, election.countyPops)
+    val count = writeCountyContestData(topdir, contestMap, stateInput, election.countyPops)
+    logger.info{"wrote ${count}  countyContestData"}
 
     if (startFirstRound) {
         val result = startFirstRound(topdir)

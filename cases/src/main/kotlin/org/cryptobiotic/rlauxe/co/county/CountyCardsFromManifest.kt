@@ -2,7 +2,6 @@ package org.cryptobiotic.rlauxe.co.county
 
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.co.state.ManifestEntry
-import org.cryptobiotic.rlauxe.co.county.CountyInput
 import org.cryptobiotic.rlauxe.co.cvr.CardStyleId
 import org.cryptobiotic.rlauxe.co.cvr.CorlaCountyCvrsIF
 import org.cryptobiotic.rlauxe.co.cvr.CvrCardStyle
@@ -12,8 +11,6 @@ import org.cryptobiotic.rlauxe.co.cvr.cleanCsvString
 import org.cryptobiotic.rlauxe.co.cvr.sumContestTabulationsFromCandVotes
 import org.cryptobiotic.rlauxe.co.cvr.tabulateCvrRows
 import org.cryptobiotic.rlauxe.util.ContestTabulation
-
-private val logger = KotlinLogging.logger("CountyCardsFromManifest")
 
 // Match manifest and Cvrs without reference to the state files or the AuditRecord
 class CountyCardsFromManifest(val countyInput: CountyInput) {
@@ -224,5 +221,9 @@ class CountyCardsFromManifest(val countyInput: CountyInput) {
         }
 
         override fun hasNext() = iter.hasNext()
+    }
+
+    companion object {
+        private val logger = KotlinLogging.logger("CountyCardsFromManifest")
     }
 }

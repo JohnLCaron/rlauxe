@@ -1,8 +1,15 @@
 package org.cryptobiotic.create
 
+import org.cryptobiotic.rlauxe.belgium.belgiumInput
+import org.cryptobiotic.rlauxe.belgium.createOneBelgiumContest
 import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.cli.CreateCaseData
+import org.cryptobiotic.rlauxe.co.county.ElectionVariantEnum
+import org.cryptobiotic.rlauxe.co.election.Co2023
+import org.cryptobiotic.rlauxe.co.state.createCorlaStateElection
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
+import org.cryptobiotic.rlauxe.workflow.AuditCreationConfig
+import org.cryptobiotic.rlauxe.workflow.AuditType
 import kotlin.test.Test
 
 /*
@@ -17,109 +24,32 @@ import kotlin.test.Test
 class TestCreateCaseData {
 
     @Test
-    fun createAllCases() {
-        CreateCaseData.main(
-            arrayOf(
-                "--case", "belgium",
-                "--toptopdir", "${cases}/belgium/belgium2024",
-            )
-        )
+    fun createOneBelgiumElection() {
+        val year = 2019
+        val toptopdir = "$cases/belgium/belgium$year"
+        val belgiumInput = belgiumInput(year)
 
-        CreateCaseData.main(
-            arrayOf(
-                "--case", "boulder2024",
-                "--toptopdir", "${cases}/boulder/boulder2024/oa",
-                "--auditType", "oa",
-            )
-        )
-        CreateCaseData.main(
-            arrayOf(
-                "--case", "boulder2024",
-                "--toptopdir", "${cases}/boulder/boulder2024/clca",
-                "--auditType", "clca",
-            )
-        )
-
-        CreateCaseData.main(
-            arrayOf(
-                "--case", "corla2020",
-                "--toptopdir", "${cases}/corla/corla2020",
-                "--auditcenter", auditcenter,
-            )
-        )
-        CreateCaseData.main(
-            arrayOf(
-                "--case", "corla2020",
-                "--toptopdir", "${cases}/corla/corla2020",
-                "--auditcenter", auditcenter,
-                "-sampling", "uniform"
-            )
-        )
-
-        CreateCaseData.main(
-            arrayOf(
-                "--case", "ga26p",
-                "--toptopdir", "${cases}/ga/ga2026",
-                "--input", "/home/stormy/datadrive/github/nealmcb/rla-review-arlo/2026-05-19-primary/extracted",
-            )
-        )
-
-        CreateCaseData.main(
-            arrayOf(
-                "--case", "sf2024",
-                "--toptopdir", "${cases}/sf/sf2024",
-                "--cvrExport",
-            )
-        )
-        CreateCaseData.main(
-            arrayOf(
-                "--case", "sf2024",
-                "--toptopdir", "${cases}/sf/sf2024",
-                "--auditType", "oa",
-            )
-        )
-        CreateCaseData.main(
-            arrayOf(
-                "--case", "sf2024",
-                "--toptopdir", "${cases}/sf/sf2024",
-                "--auditType", "clca",
-            )
+        val name = "BrabantWallon"
+        createOneBelgiumContest(
+            year,
+            name,
+            toptopdir,
+            contestId = 11
         )
     }
 
     @Test
-    fun createNewCases() {
-        CreateCaseData.main(
-            arrayOf(
-                "--case", "corla2020withCvrs",
-                "--toptopdir", "${cases}/corla/corla2020",
-                "--auditcenter", auditcenter,
-            )
-        )
+    fun create2023() {
+        val stateInput = Co2023()
 
-        CreateCaseData.main(
-            arrayOf(
-                "--case", "corla2020withCvrs",
-                "--toptopdir", "${cases}/corla/corla2020",
-                "--auditcenter", auditcenter,
-                "-sampling", "uniform"
-            )
-        )
-
-        CreateCaseData.main(
-            arrayOf(
-                "--case", "corla2024",
-                "--toptopdir", "${cases}/corla/corla2024",
-                "--auditcenter", auditcenter,
-            )
-        )
-
-        CreateCaseData.main(
-            arrayOf(
-                "--case", "corla2022p",
-                "--toptopdir", "${cases}/corla/corla2022p",
-                "--auditcenter", auditcenter,
-            )
+        createCorlaStateElection(
+            topdir = "$cases/corla/2023",
+            stateInput=stateInput,
+            creation = AuditCreationConfig(AuditType.CLCA, riskLimit = .03),
+            roundConfig = corlaRoundSettings(stateInput.year),
+            variant = ElectionVariantEnum.Sim,
+            alreadyMadeCounties = false,
+            startFirstRound = false,
         )
     }
 

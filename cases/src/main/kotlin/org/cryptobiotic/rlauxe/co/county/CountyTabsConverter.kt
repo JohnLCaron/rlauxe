@@ -12,7 +12,6 @@ import org.cryptobiotic.rlauxe.co.cvr.RedactedGroup
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import kotlin.collections.set
 
-private val logger = KotlinLogging.logger("CountyTabsConverter")
 
 // data class CountyTabAllContests(val countyName: String) {
 //    val contests = Map<String, CountyContestVotes>() // contestName (canonical I think) -> CountyContestVotes
@@ -99,7 +98,7 @@ class CountyTabsConverter(val county: String,
             }
         }
     }
-
+/*
     fun convertContestId(countyContestId: Int): Int {
         return countyToCanonLookup[countyContestId]?.canonContestId ?: -1
     }
@@ -188,7 +187,7 @@ class CountyTabsConverter(val county: String,
             canonTabs[info.id] = contestTabulation
         }
         return canonTabs
-    }
+    } */
 
     fun convertToContestTabulation(contestTabs: Map<String, TabulateCounty>): Map<Int, ContestTabulation> {
         val canonTabs = mutableMapOf<Int, ContestTabulation>()
@@ -241,5 +240,9 @@ class CountyTabsConverter(val county: String,
         val canonicalContest = stateInput.matchCanonicalContest(county, contestName)!!
         val info = infosByName[canonicalContest.contestName]!!
         return info.id
+    }
+
+    companion object {
+        private val logger = KotlinLogging.logger("CountyTabsConverter")
     }
 }

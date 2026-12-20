@@ -1,6 +1,7 @@
 package org.cryptobiotic.rlauxe.co.verify
 
 import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
+import org.cryptobiotic.rlauxe.co.county.isClearBallot
 import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.co.cvr.CorlaCountyCvrsIF
@@ -39,7 +40,7 @@ class CompareVoteDatabaseAndAuditCenter {
 
     @Test
     fun allColoradoCounties() {
-        val input = Co2020G()
+        val input = Co2023() // Co2024G()
         var errs = 0
         input.counties().forEach { county ->
             errs += matchNames(county, input)
@@ -115,9 +116,9 @@ class CompareVoteDatabaseAndAuditCenter {
     }
 }
 
-fun readCvrExportsFromFile(county: String, cvrFile: String): CorlaCountyCvrsIF {
-    return if (county == "Garfield") ClearBallotCvrs(cvrFile) else
-        readCountyCvrsFromFile(cvrFile)
+fun readCvrExportsFromFile(year: String, county: String, cvrFile: String): CorlaCountyCvrsIF {
+    return if (isClearBallot(year, county)) ClearBallotCvrs(cvrFile)
+        else readCountyCvrsFromFile(cvrFile)
 }
 
 fun suggest(county: String, contest: String, input: ElectionInput): String {

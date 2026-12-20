@@ -50,7 +50,7 @@ data class TabulateCounty(
 
                     val cc = input.matchCanonicalContest(county_name, contest_name)
                     val ccname = if (cc != null) cc.contestName else {
-                        logger.warn{ "TabulateCounty cant find canonical name for contest: $contest_name" }
+                        logger.debug{ "TabulateCounty cant find canonical name for contest: $contest_name" }
                         contest_name
                     }
 
@@ -59,7 +59,7 @@ data class TabulateCounty(
                     } else null
 
                     val useChoice = if (cchoice == null) {
-                        logger.warn{ "TabulateCounty cant find canonical choice for contest: $contest_name and choice: $choice" }
+                        logger.debug{ "TabulateCounty cant find canonical choice for contest: $contest_name and choice: $choice" }
                         choice
                     } else cchoice
 

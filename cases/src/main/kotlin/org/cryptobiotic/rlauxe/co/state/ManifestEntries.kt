@@ -16,7 +16,8 @@ interface ManifestEntry: Comparable<ManifestEntry> {
     fun tab(): Int // needed ??
 }
 
-data class GarfieldEntry(val tab: Int, val batch: String, val record: Int, val location: String): ManifestEntry {
+// TODO is there no difference except in 2020 Garfield ??
+data class ClearBallotEntry(val tab: Int, val batch: String, val record: Int, val location: String): ManifestEntry {
     private var matched = false // did we find a match yet?
 
     constructor(cvr: CvrRow) : this(cvr.tabulatorNum, cvr.batchId, cvr.recordId, "") {
@@ -40,19 +41,25 @@ data class GarfieldEntry(val tab: Int, val batch: String, val record: Int, val l
 
 // County,Device ID,Batch,# of Ballot Cards,Location
 // Garfield ,1,VBM-0001,50,1
+//
+// County,Tabulator ID,Batch,# of Ballot Cards,Location
+//Lincoln,200,1,25,"RLA Cabinet, Door 1"
+
 class ClearBallotEntries(manifestSource: String): ManifestEntries(manifestSource), Iterable<ManifestEntry> {
 
     override fun makeEntry(tab: Int, batch: String, record: Int, location: String) : ManifestEntry {
-        return GarfieldEntry(tab, batch, record, location)
+        return ClearBallotEntry(tab, batch, record, location)
     }
 
     override fun makeEntry(cvrrow: CvrRow) : ManifestEntry {
-        return GarfieldEntry(cvrrow)
+        return ClearBallotEntry(cvrrow)
     }
-
 }
 
-data class ManifestId(val tab: Int, val batch: String, val record: Int, val location: String): ManifestEntry {
+// County,Tabulator ID,Batch,# of Ballot Cards,Location
+// Lake,200,1,25,Bin1
+// assumes String, Int, String Int, String
+data class DominionEntry(val tab: Int, val batch: String, val record: Int, val location: String): ManifestEntry {
     private var matched = false // did we find a match yet?
     private val sorter: String
 
@@ -76,7 +83,7 @@ data class ManifestId(val tab: Int, val batch: String, val record: Int, val loca
     override fun tab() = tab
 
     override fun compareTo(other: ManifestEntry): Int {
-        return sorter.compareTo((other as ManifestId).sorter)
+        return sorter.compareTo((other as DominionEntry).sorter)
     }
 }
 
@@ -106,11 +113,11 @@ open class ManifestEntries(val manifestBatches: List<ManifestBatch>): Iterable<M
     }
 
     open fun makeEntry(tab: Int, batch: String, record: Int, location: String) : ManifestEntry {
-        return ManifestId(tab, batch, record, location)
+        return DominionEntry(tab, batch, record, location)
     }
 
     open fun makeEntry(cvrrow: CvrRow) : ManifestEntry {
-        return ManifestId(cvrrow)
+        return DominionEntry(cvrrow)
     }
 
     override fun iterator(): Iterator<ManifestEntry> = MEiterator( manifestBatches.iterator() )
@@ -124,7 +131,7 @@ open class ManifestEntries(val manifestBatches: List<ManifestBatch>): Iterable<M
         }
 
         override fun next(): ManifestEntry {
-            return makeEntry(batch!!.tabulatorNum, batch!!.batchId, recordNo++, batch!!.location)
+            return makeEntry(batch!!.tabulatorNum, batch!!.batchId.replace(',', ';'), recordNo++, batch!!.location.replace(',', ';'))
         }
 
         override fun hasNext(): Boolean {

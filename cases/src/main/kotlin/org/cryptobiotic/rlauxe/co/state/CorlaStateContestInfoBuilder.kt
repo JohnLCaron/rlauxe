@@ -5,8 +5,6 @@ import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import kotlin.Int
 
-private val logger = KotlinLogging.logger("CorlaStateContestInfoBuilder")
-
 // Build Corla Contests from ElectionInput. used by CorlaStateElection
 open class CorlaStateContestInfoBuilder(val electionInput: ElectionInput) {
     val infos: Map<Int, ContestInfo> = makeContestInfos().associateBy { it.id }

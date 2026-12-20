@@ -72,6 +72,21 @@ class CorlaStateElections {
     }
 
     @Test
+    fun create2023() {
+        val stateInput = Co2023()
+
+        createCorlaStateElection(
+            topdir = "$cases/corla/2023",
+            stateInput=stateInput,
+            creation = AuditCreationConfig(AuditType.CLCA, riskLimit = .03),
+            roundConfig = corlaRoundSettings(stateInput.year),
+            variant = ElectionVariantEnum.Sim,
+            alreadyMadeCounties = false,
+            startFirstRound = false,
+        )
+    }
+
+    @Test
     fun create2020sim() {
         val stateInput = Co2020Gsim()
 

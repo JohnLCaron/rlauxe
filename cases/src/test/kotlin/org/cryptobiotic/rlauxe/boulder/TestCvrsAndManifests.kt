@@ -5,6 +5,7 @@ import org.cryptobiotic.rlauxe.co.cvr.CvrRow
 import org.cryptobiotic.rlauxe.co.cvr.RedactionBoulder
 import org.cryptobiotic.rlauxe.co.cvr.readCountyCvrs
 import org.cryptobiotic.rlauxe.co.election.Boulder23Input
+import org.cryptobiotic.rlauxe.co.election.Boulder24Input
 import org.cryptobiotic.rlauxe.co.election.Boulder25Input
 import org.cryptobiotic.rlauxe.co.election.Boulder26PInput
 import kotlin.test.Test

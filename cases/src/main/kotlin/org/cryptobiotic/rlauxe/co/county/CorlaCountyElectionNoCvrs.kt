@@ -10,8 +10,6 @@ import org.cryptobiotic.rlauxe.irv.IrvContest
 import org.cryptobiotic.rlauxe.util.*
 import kotlin.collections.forEach
 
-private val logger = KotlinLogging.logger("CorlaCountyElectionNoCvrs")
-
 // create election out of a single county. Creates AuditRecord, not CountyAuditRecord.
 // by writing to disk, we can redo individual counties if needed, before we do the state
 class CorlaCountyElectionNoCvrs(

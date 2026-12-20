@@ -4,10 +4,12 @@ import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.boulder.BoulderInput
 import org.cryptobiotic.rlauxe.co.county.CountyInput
 import org.cryptobiotic.rlauxe.co.county.CountyInputNoCvrs
+import org.cryptobiotic.rlauxe.co.cvr.CorlaCountyCvrsIF
+import org.cryptobiotic.rlauxe.co.cvr.RedactedGroup
 import org.cryptobiotic.rlauxe.co.cvr.RedactionBoulder
 import org.cryptobiotic.rlauxe.co.cvr.readCountyCvrs
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
-import org.cryptobiotic.rlauxe.util.Locations.cases
+import kotlin.collections.forEach
 
 class Co2024G(val ac:String?=auditcenter): ElectionInput() {
     override val seed = "53417960661093690826"
@@ -92,11 +94,11 @@ class Co2024G(val ac:String?=auditcenter): ElectionInput() {
 
 }
 
-class Boulder24Input(): BoulderInput  {
+/* class Boulder24Input(): BoulderInput  {
     override val electionName= "Boulder-2024"
     override val manifestSource = "$auditcenter/2024/general/BoulderBallotManifest.csv"
     val cvrdir = "$cases/corla/2024/cvrs"
-    override val cvrsSource = "$cvrdir/2024-Boulder-County-General-Redacted-Cast-Vote-Record.csv"
+    override val cvrsSource = "$cases/corla/2024/cvrs/2024-Boulder-County-General-Redacted-Cast-Vote-Record.csv"
     override val sovoSource = "/resources/data/cases/boulder2024/2024G-Boulder-County-Official-Statement-of-Votes.csv"
     override val year = "2024"
 
@@ -105,5 +107,50 @@ class Boulder24Input(): BoulderInput  {
     override fun countyPopulation() = countyPopulation
     private val countyPopulation by lazy {
         readManifestEntries().totalCards
+    }
+} */
+
+class Boulder24Input: BoulderInput {
+    override val electionName= "Boulder2024"
+    override val manifestSource = "$auditcenter/2024/general/ballotManifests/BoulderBallotManifest.csv"
+    // override val manifestSource = "$auditcenter/2024/general/BoulderBallotManifest.csv" TODO test these are the same
+    override val cvrsSource = "/resources/data/cases/boulder2024/2024-Boulder-County-General-Redacted-Cast-Vote-Record.zip"
+    //     override val cvrsSource = "$cases/corla/2024/cvrs/2024-Boulder-County-General-Redacted-Cast-Vote-Record.csv" TODO test these are the same
+    override val sovoSource = "/resources/data/cases/boulder2024/2024G-Boulder-County-Official-Statement-of-Votes.csv"
+    override val year = "2024"
+
+    override fun readCorlaCvrs(): CorlaCountyCvrsIF {
+        val org = readCountyCvrs(cvrsSource, redaction = RedactionBoulder())
+        removeContest12FromPool6(org.redaction().groups())
+        return org
+    }
+
+    // Probably should be in Redaction
+    // "the ballot types may have two cards, A and B, with disjoint contests"
+    override fun hasABgroups() = true
+
+    override fun countyPopulation() = countyPopulation
+    private val countyPopulation by lazy {
+        readManifestEntries().totalCards
+    }
+
+    companion object {
+        // from cases/src/test/kotlin/org/cryptobiotic/rlauxe/boulder/TestBoulderUndervotes.kt
+        // with this exception, redacted groups match existing CardStyle:
+        // RedactedGroup '06, 33, & 36-A', contestIds=[0, 1, 2, 3, 5, 10, 11, 12, 13, 14, 15, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42], totalVotes=8012
+        //*** rgroup '06, 33, & 36-A'
+        // [0, 1, 2, 3, 5, 10, 11, 12, 13, 14, 15, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42] !=
+        // [0, 1, 2, 3, 5, 10, 11, 13, 14, 15, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42] (6-A)
+        //
+        // still, we will assume that all ballots in a group have the same CardStyle, which makes it easier to generate accurate simulated CVRs.
+        // this wrongly includes contest 12,
+        fun removeContest12FromPool6(redacteds: List<RedactedGroup>) { //}: List<RedactedGroup> {
+            redacteds.forEach { redacted: RedactedGroup ->
+                // correct bug adding contest 12 to pool 06:
+                if (redacted.groupName.startsWith("06")) {
+                    redacted.candVotes.remove(12)
+                }
+            }
+        }
     }
 }

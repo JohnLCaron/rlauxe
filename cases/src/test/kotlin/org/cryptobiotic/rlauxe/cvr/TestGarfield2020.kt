@@ -4,7 +4,7 @@ import com.jsoizo.kotlincsv.csvReader
 import com.jsoizo.kotlincsv.reader.readFromFile
 import org.cryptobiotic.rlauxe.co.cvr.ClearBallotCvrs
 import org.cryptobiotic.rlauxe.co.cvr.readCountyCvrs
-import org.cryptobiotic.rlauxe.corlaInput.Statewide2020Redacted
+import org.cryptobiotic.rlauxe.co.election.Statewide2020Redacted
 import org.cryptobiotic.rlauxe.util.Locations.redacted2020
 import org.cryptobiotic.rlauxe.util.Locations.votedatabase
 import org.cryptobiotic.rlauxe.util.trunc

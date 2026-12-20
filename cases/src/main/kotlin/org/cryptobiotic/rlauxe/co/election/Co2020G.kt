@@ -1,7 +1,7 @@
 package org.cryptobiotic.rlauxe.co.election
 
-import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
-import org.cryptobiotic.rlauxe.auditcenter.ManifestBatch
+import org.cryptobiotic.rlauxe.co.auditcenter.CanonicalContest
+import org.cryptobiotic.rlauxe.co.auditcenter.ManifestBatch
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty.Companion.readFromFile
 import org.cryptobiotic.rlauxe.co.county.CountyInput

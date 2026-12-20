@@ -1,7 +1,7 @@
 package org.cryptobiotic.rlauxe.co.verify
 
 import org.cryptobiotic.rlauxe.co.election.*
-import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
+import org.cryptobiotic.rlauxe.co.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestSelection
 
 // check name consistency in ColoradoInput
@@ -164,7 +164,7 @@ class CheckCanonicalNames( val input: ElectionInput) {
         println("\n-------------------------------- checkContestRoundHasCanonical")
         val contestRounds = input.contestProgress().values.map { it.contest_name }
 
-        compareLists(canonicalContestNames, contestRounds, "canonical", "ContestRoundCsv")
+        compareLists(canonicalContestNames, contestRounds, "canonical", "contestProgress")
     }
 
     /*

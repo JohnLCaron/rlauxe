@@ -1,9 +1,8 @@
 package org.cryptobiotic.rlauxe.co.input
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import org.cryptobiotic.rlauxe.auditcenter.AuditReason
 import org.cryptobiotic.rlauxe.co.auditcenter.ActivityReport
-import org.cryptobiotic.rlauxe.co.auditcenter.MvrComparison
+import org.cryptobiotic.rlauxe.co.auditcenter.MvrComparisonLine
 import org.cryptobiotic.rlauxe.co.auditcenter.ResultsReport
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateContest
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
@@ -11,9 +10,6 @@ import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import kotlin.collections.set
 
 private val logger = KotlinLogging.logger("ContestMvrMergedInfo")
-
-// Originally to check that the sequence of Draws was correct.
-// Now trying to use it to count the errors in all the contests ....
 
 // these hold the mvrs in this county
 data class CountyMvrs(val county: String) {
@@ -47,7 +43,7 @@ data class CountyMvrs(val county: String) {
         }
     }
 
-    fun addLine(line: MvrComparison) {
+    fun addLine(line: MvrComparisonLine) {
         val mvr = mvrMap[line.cvr_id]
         if (mvr != null) {
             mvr.lines.add(line)
@@ -77,7 +73,7 @@ data class MvrFromActivity(
     var mult: Int = 1 // default; revised dont get set
 
     // optional, from mvrComparisonFile; non-canonical names
-    val lines = mutableListOf<MvrComparison>() // one line for each contest and choice in the mvr
+    val lines = mutableListOf<MvrComparisonLine>() // one line for each contest and choice in the mvr
 
     override fun toString(): String {
         return "MvrFromActivity(dbId=$dbId, '$county', '$imprintedId', prn=$prn, seq=$seq, '$auditReason' $timeOfSubmission, discrepency='$discrepency', revision='$revision')"
@@ -108,7 +104,7 @@ data class ContestMvrErrors(val minfo: ContestMergedInfo) {
     }
 
     // heres where we match to canonical names
-    fun processLine(stateInput: ElectionInput, line: MvrComparison) {
+    fun processLine(stateInput: ElectionInput, line: MvrComparisonLine) {
         countMvrs++
 
         if (line.audit_board_selection.contains("Mark Hall"))
@@ -158,7 +154,7 @@ enum class ErrorType2 {p2o, p1o, p1u, p2u }
 
 private val show = false
 
-class MvrComparisons(val stateInput: ElectionInput, minfos: Map<String, ContestMergedInfo>, keepLines:Boolean) {
+class CountMvrErrors(val stateInput: ElectionInput, minfos: Map<String, ContestMergedInfo>, keepLines:Boolean) {
     val mcontests: Map<String, ContestMvrErrors> // all contests that have mvrs
     val mcounties = mutableMapOf<String, CountyMvrs>() // all counties that have mvrs
 
@@ -207,7 +203,7 @@ class MvrComparisons(val stateInput: ElectionInput, minfos: Map<String, ContestM
         }
 
         // process comparison lines
-        val lines: List<MvrComparison> = MvrComparison.readFromFile(stateInput.mvrComparisonFile())
+        val lines: List<MvrComparisonLine> = MvrComparisonLine.readFromFile(stateInput.mvrComparisonFile())
         lines.forEach { line ->
             val ccname = stateInput.convertContestName("MvrComparison", line.contest_name) // TODO convert in MvrComparison?
             if (ccname != null) {

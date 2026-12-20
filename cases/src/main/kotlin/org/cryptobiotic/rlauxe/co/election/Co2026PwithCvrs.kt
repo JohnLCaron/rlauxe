@@ -1,6 +1,6 @@
 package org.cryptobiotic.rlauxe.co.election
 
-import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
+import org.cryptobiotic.rlauxe.co.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.boulder.BoulderInput
 import org.cryptobiotic.rlauxe.co.county.CountyInput
 import org.cryptobiotic.rlauxe.co.cvr.RedactionBoulder
@@ -20,7 +20,7 @@ class Co2026PwithCvrs(ac:String?=auditcenter): Co2026PMerged (ac) {
     override fun skipCounties(): List<String> = counties().filter{ !useCounties.contains(it) }
 
     // should not be needed
-    val countyPopulations = mapOf( "Boulder" to 100423, "La Plata" to 16146, "Morgan" to 5220,"Weld" to 69640)
+    // val countyPopulations = mapOf( "Boulder" to 100423, "La Plata" to 16146, "Morgan" to 5220,"Weld" to 69640)
 
     override fun canonicalContests() = canonicalContests
     private val canonicalContests: Map<String, CanonicalContest> by lazy {
@@ -75,9 +75,9 @@ class Co2026PwithCvrs(ac:String?=auditcenter): Co2026PMerged (ac) {
     private val strataPopulation: Map<String, Int> by lazy { mergedInfo().strataInfo.associate { it.strataName to it.population } } // county name to population
     */
 
-    override fun contestNameCleanup(county: String, name: String): String {
-        if (county == "La Plata" && name == "Secretary of State") return "Secretary of State - LBR"
-        return super.contestNameMerge(name)
+    override fun contestNameCleanup(county: String, exportContestName: String): String {
+        if (county == "La Plata" && exportContestName == "Secretary of State") return "Secretary of State - LBR"
+        return super.contestNameMerge(exportContestName)
     }
 
 }

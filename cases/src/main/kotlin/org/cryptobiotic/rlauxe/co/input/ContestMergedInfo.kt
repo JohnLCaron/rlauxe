@@ -1,11 +1,10 @@
 package org.cryptobiotic.rlauxe.co.input
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import org.cryptobiotic.rlauxe.auditcenter.AuditReason
-import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
-import org.cryptobiotic.rlauxe.auditcenter.getAuditReason
+import org.cryptobiotic.rlauxe.co.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.betting.estSampleSizeStandardBet
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestProgress
+import org.cryptobiotic.rlauxe.co.corla.makeContestStrata
 import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.util.noerror
@@ -107,7 +106,7 @@ fun makeMergedInfo(input: ElectionInput): List<ContestMergedInfo> {
                 ContestMergedInfo(
                     cc,
                     cc.contestName,
-                    cc.choices,
+                    cc.choices.toList(),
                     cc.counties,
                     voteForN = 1,
                     marginInVotes = 0,
@@ -132,7 +131,7 @@ fun makeMergedInfo(input: ElectionInput): List<ContestMergedInfo> {
                 ContestMergedInfo(
                     cc,
                     cc.contestName,
-                    cc.choices,
+                    cc.choices.toList(),
                     cc.counties,
                     progress.winners_allowed,
                     progress.min_margin,
@@ -150,10 +149,10 @@ fun makeMergedInfo(input: ElectionInput): List<ContestMergedInfo> {
     }
 
     // all we want from MvrComparisons is the error counts; TODO simplify
-    val contestMvrComparison: Map<String, ContestMvrErrors> = MvrComparisons(input, minfos = mergedContestInfos.associateBy{ it.contestName }, keepLines = false).mcontests
+    val countMvrErrors: Map<String, ContestMvrErrors> = CountMvrErrors(input, minfos = mergedContestInfos.associateBy{ it.contestName }, keepLines = false).mcontests
     mergedContestInfos.forEach { mcontest ->
         mcontest.addStrata(input.countyStrataMap)
-        mcontest.addErrors(contestMvrComparison[mcontest.contestName])
+        mcontest.addErrors(countMvrErrors[mcontest.contestName])
     }
     return mergedContestInfos
 }

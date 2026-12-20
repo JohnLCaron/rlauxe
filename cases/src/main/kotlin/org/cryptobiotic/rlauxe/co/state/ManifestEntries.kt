@@ -1,7 +1,6 @@
 package org.cryptobiotic.rlauxe.co.state
 
-import org.cryptobiotic.rlauxe.auditcenter.ManifestBatch
-import org.cryptobiotic.rlauxe.auditcenter.readCountyManifestCsv
+import org.cryptobiotic.rlauxe.co.auditcenter.ManifestBatch
 import org.cryptobiotic.rlauxe.co.cvr.CorlaCountyCvrsIF
 import org.cryptobiotic.rlauxe.co.cvr.CvrRow
 import org.cryptobiotic.rlauxe.util.nfz
@@ -92,7 +91,7 @@ open class ManifestEntries(val manifestBatches: List<ManifestBatch>): Iterable<M
     val totalCards = manifestBatches.sumOf{ it.nballotCards }
     val batchMap: Map<Pair<Int, String>, ManifestBatch>
 
-    constructor(manifestSource: String): this( readCountyManifestCsv(manifestSource) )
+    constructor(manifestSource: String): this( ManifestBatch.readFromFile(manifestSource) )
 
     init {
         batchMap = manifestBatches.associate{ Pair(it.tabulatorNum, it.batchId) to it}

@@ -1,8 +1,6 @@
 package org.cryptobiotic.rlauxe.co.county
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import org.cryptobiotic.rlauxe.auditcenter.CountyContestVotes
-import org.cryptobiotic.rlauxe.auditcenter.CountyTabAllContests
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
 import org.cryptobiotic.rlauxe.core.ContestInfo
 import org.cryptobiotic.rlauxe.co.election.ElectionInput
@@ -170,7 +168,7 @@ class CountyCardConverter(val county: String,
         return canonTabs
     }
 
-    // CountyTabAllContests is the auditcenter reported vote tab. But we are back to the problem of not knowing ncard(county, contest)
+    /* CountyTabAllContests is the auditcenter reported vote tab. But we are back to the problem of not knowing ncard(county, contest)
     fun convertToContestTabulation(countyTab: CountyTabAllContests): Map<Int, ContestTabulation> {
         val canonTabs = mutableMapOf<Int, ContestTabulation>()
         countyTab.contests.forEach{ (contestName, contestVotes: CountyContestVotes) ->
@@ -185,7 +183,7 @@ class CountyCardConverter(val county: String,
             canonTabs[info.id] = contestTabulation
         }
         return canonTabs
-    }
+    } */
 
 
     fun convertToContestTabulation(contestTabs: Map<String, TabulateCounty>): Map<Int, ContestTabulation> {

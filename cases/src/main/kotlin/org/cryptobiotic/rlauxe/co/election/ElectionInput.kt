@@ -1,15 +1,16 @@
 package org.cryptobiotic.rlauxe.co.election
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
-import org.cryptobiotic.rlauxe.auditcenter.CardComparisonResults
-import org.cryptobiotic.rlauxe.auditcenter.readContestComparisonCsv
-import org.cryptobiotic.rlauxe.auditcenter.readGeneralCanonicalList
+import org.cryptobiotic.rlauxe.co.input.MvrComparisonResults
+import org.cryptobiotic.rlauxe.co.input.makeMvrComparisons
+
+import org.cryptobiotic.rlauxe.co.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestProgress
+import org.cryptobiotic.rlauxe.co.auditcenter.MvrComparisonLine
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateContest
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
 import org.cryptobiotic.rlauxe.co.input.ContestMergedInfo
-import org.cryptobiotic.rlauxe.co.input.makeCountyStrata
+import org.cryptobiotic.rlauxe.co.corla.makeCountyStrata
 import org.cryptobiotic.rlauxe.co.input.makeMergedInfo
 import org.cryptobiotic.rlauxe.co.county.CountyInput
 import org.cryptobiotic.rlauxe.co.state.CountyManifest
@@ -26,16 +27,15 @@ private val logger = KotlinLogging.logger("ElectionInput")
 // used by viewer
 val electionInputs = listOf(
     Co2020G(),
-    // Co2024G(),
-    /* Statewide2020Redacted(),
+    // Statewide2020Redacted(),
     Co2022P(),
     Co2023(),
     Co2024G(),
     Co2025(),
+    Co2026G(),
     Co2026P(),
     //Co2026PMerged(),
     //Co2026PwithCvrs(),
-    Statewide2026General(), */
 )
 
 /*
@@ -181,9 +181,12 @@ abstract class ElectionInput {
     //    val counties =  mutableSetOf<String>()
     abstract fun canonicalContests(): Map<String, CanonicalContest>
     fun initializeCanonicalContests(): MutableMap<String, CanonicalContest> {
-        val result: List<CanonicalContest> = readGeneralCanonicalList(generalCanonicalFile, this)
-            .filter { it.counties.any{ !skipCounty(it) } }
-        return result.associateBy { it.contestName }.toMutableMap()
+        //val resultOld: List<org.cryptobiotic.rlauxe.co.auditcenter.CanonicalContest> = readGeneralCanonicalList(generalCanonicalFile, this)
+        //    .filter { it.counties.any{ !skipCounty(it) } } // keep contests that contain any county that is not skipped
+
+        val result: Map<String, CanonicalContest> = CanonicalContest.readFromFile(generalCanonicalFile, this)
+                    .filter { it.value.counties.any{ county -> !skipCounty(county) } } // keep contests that contain any county that is not skipped
+        return result.toMutableMap()
     }
 
     // called by subclasses inside canonicalContests()
@@ -192,8 +195,8 @@ abstract class ElectionInput {
         if (current == null) {
             throw RuntimeException("Contest $contestName not found")
         }
-        val achoices = current.choices + addCandidates
-        result[contestName] = CanonicalContest(current.stateInput, current.contestName, choicesIn = achoices).addCounties(current.counties.toList())
+        val achoices = current.choices.toList() + addCandidates
+        result[contestName] = CanonicalContest(this, current.contestName, choicesIn = achoices).addCounties(current.counties.toList())
     }
 
     // county -> contest -> TabulateCounty
@@ -219,9 +222,10 @@ abstract class ElectionInput {
 
     // calling sequence is rather delicate ...
     // from the list of mvr, cvr comparisions, we derive the following:
-    fun cardComparison(): CardComparisonResults = cardComparison
-    private val cardComparison: CardComparisonResults by lazy {
-        readContestComparisonCsv(mvrComparisonFile())
+    fun cardComparison(): MvrComparisonResults = cardComparison
+    private val cardComparison: MvrComparisonResults by lazy {
+        val mvrLines = MvrComparisonLine.readFromFile(mvrComparisonFile())
+        makeMvrComparisons(mvrLines.iterator())
     }
 
     // strata ~= county
@@ -271,9 +275,9 @@ abstract class ElectionInput {
     }
 
     // return canonical candidate name
-    fun matchCanonicalCandidate(county: String, contestName: String, candName: String): String {
-        val canon = matchCanonicalContest(county, contestName)!!
-        return matchCanonicalCandidate(county, canon, candName)!!
+    fun matchCanonicalCandidate(county: String, contestName: String, candName: String): String? {
+        val canon = matchCanonicalContest(county, contestName)!!  // TODO what?
+        return matchCanonicalCandidate(county, canon, candName)
     }
 
     val canonicalContestMungedNames: Map<String, CanonicalContest> by lazy {

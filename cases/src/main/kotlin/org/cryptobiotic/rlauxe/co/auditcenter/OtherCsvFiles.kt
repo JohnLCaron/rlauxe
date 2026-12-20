@@ -1,4 +1,4 @@
-package org.cryptobiotic.rlauxe.auditcenter
+package org.cryptobiotic.rlauxe.co.auditcenter
 
 import com.jsoizo.kotlincsv.csvReader
 import com.jsoizo.kotlincsv.reader.readFromFile
@@ -80,6 +80,8 @@ data class UploadStatus(
 // county_id,county_name,contest_name,contest_id
 //1,Adams,United States Senator - DEM,509677
 //1,Adams,Representative to the 120th United States Congress - District 4 - DEM,509679
+
+// called from CO2026P
 data class ContestIDsByCounty(
     val county_id: Int,
     val county_name: String,

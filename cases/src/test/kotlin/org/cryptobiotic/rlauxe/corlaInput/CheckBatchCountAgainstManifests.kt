@@ -1,7 +1,7 @@
 package org.cryptobiotic.rlauxe.corlaInput
 
-import org.cryptobiotic.rlauxe.auditcenter.BatchCountComparison
-import org.cryptobiotic.rlauxe.auditcenter.ManifestBatch
+import org.cryptobiotic.rlauxe.co.auditcenter.BatchCountComparison
+import org.cryptobiotic.rlauxe.co.auditcenter.ManifestBatch
 import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import kotlin.test.Test

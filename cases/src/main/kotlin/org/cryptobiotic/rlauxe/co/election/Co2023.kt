@@ -1,6 +1,6 @@
 package org.cryptobiotic.rlauxe.co.election
 
-import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
+import org.cryptobiotic.rlauxe.co.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.boulder.BoulderInput
 import org.cryptobiotic.rlauxe.boulder.BoulderStatementOfVotes
 import org.cryptobiotic.rlauxe.boulder.readBoulderSOVfromResourcePath

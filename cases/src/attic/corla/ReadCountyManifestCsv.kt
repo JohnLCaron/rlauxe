@@ -4,6 +4,7 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import org.apache.commons.csv.CSVFormat
 import org.apache.commons.csv.CSVParser
 import org.apache.commons.csv.CSVRecord
+import org.cryptobiotic.rlauxe.co.auditcenter.ManifestBatch
 import org.cryptobiotic.rlauxe.co.election.defaultCharset
 import java.io.File
 import java.nio.charset.Charset
@@ -22,18 +23,7 @@ import kotlin.io.path.listDirectoryEntries
 
 private val logger = KotlinLogging.logger("ReadCountyManifestCsv")
 
-data class ManifestBatch(
-    val countyName: String,
-    val tabulatorNum: Int,
-    val batchId: String,
-    val nballotCards: Int,
-    val location: String,
-) {
-    fun show() = buildString {
-        append("$tabulatorNum-$batchId-$nballotCards")
-    }
-}
-
+// used all over
 fun readCountyManifestCsv(filename: String): List<ManifestBatch> {
     val file = File(filename)
     if (!Files.exists(Path(filename)))
@@ -67,31 +57,4 @@ fun readCountyManifestCsv(filename: String): List<ManifestBatch> {
         logger.error(ex) { "line = '$line' file = $filename" }
     }
     return batches
-}
-
-fun readAuditcenterManifests(dir: String, counties: Set<String>): Map<String, List<ManifestBatch>> {
-    val path = Path(dir) // or does votedatabase include
-
-    val countyManifests = mutableListOf<Pair<String, List<ManifestBatch>>>()
-    path.listDirectoryEntries().sorted().filter { it.fileName.toString().endsWith(".csv")}.forEach { subdir ->
-        var countyFilename = subdir.fileName.toString().split(".")[0]
-        if (counties.contains(mungeCountyName(countyFilename))) {
-            countyManifests.add(Pair(mungeCountyName(countyFilename), readCountyManifestCsv(subdir.toString())))
-        } else {
-            println("${subdir.fileName} not in county list")
-        }
-    }
-    return countyManifests.toMap()
-}
-
-fun mungeCountyName(countyFilename: String): String {
-    if (countyFilename == "ClearCreek") return "Clear Creek"
-    if (countyFilename == "ElPaso") return "El Paso"
-    if (countyFilename == "KitCarson") return "Kit Carson"
-    if (countyFilename == "LaPlata") return "La Plata"
-    if (countyFilename == "LasAnimas") return "Las Animas"
-    if (countyFilename == "RioBlanco") return "Rio Blanco"
-    if (countyFilename == "RioGrande") return "Rio Grande"
-    if (countyFilename == "SanMiguel") return "San Miguel"
-    return countyFilename
 }

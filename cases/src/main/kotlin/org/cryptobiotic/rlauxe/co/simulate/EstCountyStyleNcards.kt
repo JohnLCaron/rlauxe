@@ -1,11 +1,11 @@
 package org.cryptobiotic.rlauxe.co.simulate
 
 import org.cryptobiotic.rlauxe.core.StyleIF
-import org.cryptobiotic.rlauxe.auditcenter.CardComparisonResults
-import org.cryptobiotic.rlauxe.auditcenter.MvrStyle
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
 import org.cryptobiotic.rlauxe.co.county.CountyTabsConverter
 import org.cryptobiotic.rlauxe.co.election.ElectionInput
+import org.cryptobiotic.rlauxe.co.input.MvrComparisonResults
+import org.cryptobiotic.rlauxe.co.input.MvrStyle
 import org.cryptobiotic.rlauxe.strata.Stratum
 import java.util.BitSet
 import kotlin.collections.forEach
@@ -22,7 +22,7 @@ class EstCountyStyleNcards(val input: ElectionInput) {
     // val countyContestMap: Map<String, Map<String, Int>>  // countyName -> contestName -> canonical Id
 
     init {
-        val cc: CardComparisonResults = input.cardComparison()
+        val cc: MvrComparisonResults = input.cardComparison()
         mvrStyleMap = cc.stylesByCounty.associate { it.countyName to it.styles.values.toList() }
 
         /* countyContestMap = mvrStyleMap.map { (countyName, styles) ->

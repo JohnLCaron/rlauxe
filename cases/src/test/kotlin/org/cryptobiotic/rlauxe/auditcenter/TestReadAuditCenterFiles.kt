@@ -1,5 +1,6 @@
 package org.cryptobiotic.rlauxe.auditcenter
 
+import org.cryptobiotic.rlauxe.co.auditcenter.ContestProgress
 import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.co.input.makeMergedInfo
 import org.cryptobiotic.rlauxe.co.election.*
@@ -86,6 +87,7 @@ class TestReadAuditCenterFiles {
     fun readColoradoContestRoundFile() {
         // no name cleanup
         val contests = readColoradoContestRoundCsv(input.contestProgressFile())
+
         // val contests = readColoradoContestRoundCsv(input.contestRoundFile) { contestNameCleanup(it) }
         println("read ${contests.size} contests from ${input.contestProgressFile()}")
 
@@ -99,6 +101,33 @@ class TestReadAuditCenterFiles {
                 )
             },  ${nfn(it.optimisticSamplesToAudit, 7)},")
             println(" ${it.auditReason}")
+        }
+    }
+
+    //data class CorlaContestRoundCsv(
+    //    val contestName: String,
+    //    val auditReason: AuditReason,
+    //    val nwinners: Int,
+    //    val ballotCardCount: Int,
+    //    val contestBallotCardCount: Int,
+    //    val winners: String,
+    //    val minMargin: Int,
+    //    val riskLimit: Double,
+    //    val gamma: Double,
+    //    val optimisticSamplesToAudit: Int,
+    //    val estimatedSamplesToAudit: Int,
+    //)
+    @Test
+    fun readContestProgress() {
+        // convert to canonical contest name
+        val contests = ContestProgress.readFromFile(input.contestProgressFile(), input)
+        println("read ${contests.size} contests from ${input.contestProgressFile()}")
+
+        println("\n${trunc("contest", -50)}   Npop,   Nc,   needSamples, auditReason")
+        contests.forEach {
+            print("${trunc(it.contest_name, -50)} ")
+            print("${nfn(it.ballot_card_count, 7)}, ${nfn(it.contest_ballot_card_count, 7)},  ${nfn(it.optimistic_samples_to_audit, 7)},")
+            println(" ${it.audit_reason}")
         }
     }
 

@@ -1,6 +1,6 @@
 package org.cryptobiotic.rlauxe.co.election
 
-import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
+import org.cryptobiotic.rlauxe.co.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 
@@ -139,8 +139,8 @@ open class Co2026PMerged(ac:String?=auditcenter): Co2026P(ac) {
     private val strataPopulation: Map<String, Int> by lazy { mergedInfo().strataInfo.associate { it.strataName to it.population } } // county name to population
     */
 
-    override fun contestNameCleanup(county: String, name: String): String {
-        return contestNameMerge(name)
+    override fun contestNameCleanup(county: String, exportContestName: String): String {
+        return contestNameMerge(exportContestName)
     }
 
     fun contestNameMerge(contestName: String): String {

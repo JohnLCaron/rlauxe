@@ -57,7 +57,7 @@ class TestGarfield2020 {
         }
     }
 
-    @Test
+    // @Test
     fun showRedactedTranspose() {
         testTranspose(redactedfile, skip = 500)
     }

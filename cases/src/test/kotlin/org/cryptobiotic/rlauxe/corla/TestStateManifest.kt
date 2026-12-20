@@ -2,7 +2,7 @@ package org.cryptobiotic.rlauxe.corla
 
 import org.cryptobiotic.rlauxe.co.election.Co2026P
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
-import org.cryptobiotic.rlauxe.auditcenter.ManifestCompare
+import org.cryptobiotic.rlauxe.co.auditcenter.ManifestCompare
 import kotlin.test.assertEquals
 
 // turns out this isnt the canonical state manifest because its been sorted lexically on batchId.

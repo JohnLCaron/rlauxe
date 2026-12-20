@@ -1,6 +1,6 @@
 package org.cryptobiotic.rlauxe.boulder
 
-import org.cryptobiotic.rlauxe.auditcenter.readCountyManifestCsv
+import org.cryptobiotic.rlauxe.co.auditcenter.ManifestBatch
 import org.cryptobiotic.rlauxe.co.cvr.CvrRow
 import org.cryptobiotic.rlauxe.co.cvr.RedactionBoulder
 import org.cryptobiotic.rlauxe.co.cvr.readCountyCvrs
@@ -47,7 +47,7 @@ class TestCvrsAndManifests {
         println("   cvrs + redacted ncards = ${redactedCards + corlaCvrs.nrows()}")
         val totalCvrs = redactedCards + corlaCvrs.nrows()
 
-        val manifestBatches = readCountyManifestCsv(input.manifestSource)
+        val manifestBatches = ManifestBatch.readFromFile(input.manifestSource)
         val sumManifest = manifestBatches.sumOf{ it.nballotCards }
         println("\n${input.manifestSource}")
         println("  sumManifest = $sumManifest")

@@ -1,5 +1,6 @@
 package org.cryptobiotic.rlauxe.auditcenter
 
+import org.cryptobiotic.rlauxe.co.auditcenter.ManifestBatch
 import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.co.state.ClearBallotEntries
 import org.cryptobiotic.rlauxe.co.state.ManifestEntries
@@ -7,6 +8,8 @@ import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 import org.cryptobiotic.rlauxe.util.nfn
 import org.cryptobiotic.rlauxe.util.sfn
+import kotlin.io.path.Path
+import kotlin.io.path.listDirectoryEntries
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
@@ -45,7 +48,7 @@ class TestReadCountyCvrManifests {
     @Test
     fun readOneCountyManifest() {
         val manifestFile = "${auditcenter}/2020/general/round_1/manifest-ElPaso.csv"
-        val manifestBatches = readCountyManifestCsv(manifestFile)
+        val manifestBatches = ManifestBatch.readFromFile(manifestFile)
         val stratas = stateInput.countyPopulation()
 
         val sumCards = manifestBatches.sumOf{ it.nballotCards }
@@ -78,5 +81,31 @@ class TestReadCountyCvrManifests {
         val manifest = input.countyManifest("Garfield")!!
         println("Gunnison input.countyManifest size = ${manifest.nballotCards}")
     }
+}
 
+fun readAuditcenterManifests(dir: String, counties: Set<String>): Map<String, List<ManifestBatch>> {
+    val path = Path(dir) // or does votedatabase include
+
+    val countyManifests = mutableListOf<Pair<String, List<ManifestBatch>>>()
+    path.listDirectoryEntries().sorted().filter { it.fileName.toString().endsWith(".csv")}.forEach { subdir ->
+        var countyFilename = subdir.fileName.toString().split(".")[0]
+        if (counties.contains(mungeCountyName(countyFilename))) {
+            countyManifests.add(Pair(mungeCountyName(countyFilename), ManifestBatch.readFromFile(subdir.toString())))
+        } else {
+            println("${subdir.fileName} not in county list")
+        }
+    }
+    return countyManifests.toMap()
+}
+
+private fun mungeCountyName(countyFilename: String): String {
+    if (countyFilename == "ClearCreek") return "Clear Creek"
+    if (countyFilename == "ElPaso") return "El Paso"
+    if (countyFilename == "KitCarson") return "Kit Carson"
+    if (countyFilename == "LaPlata") return "La Plata"
+    if (countyFilename == "LasAnimas") return "Las Animas"
+    if (countyFilename == "RioBlanco") return "Rio Blanco"
+    if (countyFilename == "RioGrande") return "Rio Grande"
+    if (countyFilename == "SanMiguel") return "San Miguel"
+    return countyFilename
 }

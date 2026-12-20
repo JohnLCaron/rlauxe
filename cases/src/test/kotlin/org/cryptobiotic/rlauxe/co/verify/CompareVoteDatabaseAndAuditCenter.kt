@@ -1,6 +1,6 @@
 package org.cryptobiotic.rlauxe.co.verify
 
-import org.cryptobiotic.rlauxe.auditcenter.CanonicalContest
+import org.cryptobiotic.rlauxe.co.auditcenter.CanonicalContest
 import org.cryptobiotic.rlauxe.co.county.isClearBallot
 import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.co.election.ElectionInput

@@ -5,6 +5,7 @@ import org.apache.commons.csv.CSVParser
 import org.apache.commons.csv.CSVRecord
 import org.cryptobiotic.rlauxe.co.election.defaultCharset
 import org.cryptobiotic.rlauxe.co.cvr.reverseMungedDate
+import org.cryptobiotic.rlauxe.co.input.AuditReason
 import java.io.File
 import kotlin.text.appendLine
 
@@ -148,6 +149,7 @@ data class ComparisonMvr(
     val choiceLines: List<ComparisonLine>,
 ) */
 
+// called from ElectionInput
 fun readContestComparisonCsv(filename: String): CardComparisonResults {
     val file = File(filename)
     val parser = CSVParser.parse(file, defaultCharset, CSVFormat.DEFAULT) // TODO charset

@@ -5,8 +5,8 @@ import org.cryptobiotic.rlauxe.workflow.PersistedMvrManager
 import org.cryptobiotic.rlauxe.workflow.findSamples
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import org.cryptobiotic.rlauxe.co.auditcenter.MvrComparison
-import org.cryptobiotic.rlauxe.co.input.MvrComparisons
+import org.cryptobiotic.rlauxe.co.auditcenter.MvrComparisonLine
+import org.cryptobiotic.rlauxe.co.input.CountMvrErrors
 import org.cryptobiotic.rlauxe.co.input.MvrFromActivity
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.core.CvrIF
@@ -30,9 +30,9 @@ class SimMvrManager(auditRecord: AuditRecord, val input: ElectionInput): MvrMana
 
         // make these into cvr/mvr pairs. what about the sequence ??
         // we need to translate into canonical contest and candidate ids ...
-        val mvrComparisons = MvrComparisons(input, input.mergedContestInfo, keepLines = true)
+        val countMvrErrors = CountMvrErrors(input, input.mergedContestInfo, keepLines = true)
         val mvrs = mutableListOf<AuditableCard>()
-        mvrComparisons.mcounties.forEach { mcounty ->
+        countMvrErrors.mcounties.forEach { mcounty ->
             // data class MvrFromActivity(
             //    val dbId: Int,
             //    val county: String,
@@ -75,7 +75,7 @@ class SimMvrManager(auditRecord: AuditRecord, val input: ElectionInput): MvrMana
     }
 
     override fun makeMvrCardPairsForRound(round: Int): List<Pair<CvrIF, AuditableCard>>  {
-        val mvrs: List<MvrComparison> = MvrComparison.readFromFile(input.contestSelectionFile(round))
+        val mvrs: List<MvrComparisonLine> = MvrComparisonLine.readFromFile(input.contestSelectionFile(round))
         val sampleNumbers = mvrsForRound.map { it.prn }
 
         val sampledCards = findSamples(sampleNumbers, auditableCards)

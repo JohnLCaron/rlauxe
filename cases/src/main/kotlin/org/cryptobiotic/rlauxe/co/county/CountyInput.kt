@@ -1,7 +1,6 @@
 package org.cryptobiotic.rlauxe.co.county
 
-import org.cryptobiotic.rlauxe.auditcenter.ManifestBatch
-import org.cryptobiotic.rlauxe.auditcenter.readCountyManifestCsv
+import org.cryptobiotic.rlauxe.co.auditcenter.ManifestBatch
 import org.cryptobiotic.rlauxe.co.cvr.CorlaCountyCvrsIF
 import org.cryptobiotic.rlauxe.co.cvr.ClearBallotCvrs
 import org.cryptobiotic.rlauxe.co.cvr.Redaction
@@ -53,7 +52,7 @@ class CountyInputNoCvrs(
     val countyManifest: CountyManifest
 
     init {
-        val mainfestList = readCountyManifestCsv(manifestSource)
+        val mainfestList = ManifestBatch.readFromFile(manifestSource)
         countyManifest = CountyManifest(countyName, mainfestList)
     }
 

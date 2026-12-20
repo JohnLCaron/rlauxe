@@ -10,7 +10,6 @@ import org.apache.poi.ss.usermodel.Row
 import org.apache.poi.ss.usermodel.WorkbookFactory;
 import kotlin.String
 
-private val logger = KotlinLogging.logger("ActivityReport")
 private val show = false
 
 // one line for each target mvr ; ~5K
@@ -36,6 +35,7 @@ data class ActivityReport(
 ) {
 
     companion object {
+        private val logger = KotlinLogging.logger("ActivityReport")
 
         fun readFromFile(filename: String): Map<String, List<ActivityReport>> { // target contest name -> mvr
             val result = mutableMapOf<String, MutableList<ActivityReport>>()

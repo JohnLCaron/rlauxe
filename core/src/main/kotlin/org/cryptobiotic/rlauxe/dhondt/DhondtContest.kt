@@ -88,6 +88,7 @@ class DhondtContest(
     // can we put the generation of these inside? problem is ContestUA is serialized seperately, would have to rejigger that
 
     init {
+        require(info.candidateIds.size == parties.size)
         require(info.minFraction != null)
         nseats = info.nwinners
         val nvotes = votes.values.sum()

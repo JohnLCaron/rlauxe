@@ -196,6 +196,7 @@ open class Contest(
                 winners  = listOf(sortedCandidateIds.first()) // passes majority
             }
         } else {
+            // 5. if non-IRV, check that the top nwinners are in the list of winners
             val useNwinners = min(candidatesOverTheMin.size, info.nwinners)
             winners = sortedCandidateIds.take(useNwinners) 
         }
@@ -308,11 +309,5 @@ open class Contest(
             return Contest(info, votesById, Nc, Ncast)
         }
     }
-}
-
-class ContestWithPhantoms(info: ContestInfo, voteInput: Map<Int, Int>, Nc: Int, Ncast: Int,
-                          val nphantoms: Int
-): Contest(info, voteInput, Nc, Ncast) {
-    override fun Nphantoms() = nphantoms
 }
 

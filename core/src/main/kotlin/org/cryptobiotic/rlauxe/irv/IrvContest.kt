@@ -15,7 +15,7 @@ private val logger = KotlinLogging.logger("RaireContest")
 // (this is the motivation for ContestIF)
 data class IrvContest(
     val info: ContestInfo,
-    val winners: List<Int>, // actually only one winner is allowed
+    val winners: List<Int>, // currently only one winner is allowed
     val Nc: Int,
     val Ncast: Int,
     val undervotes: Int,

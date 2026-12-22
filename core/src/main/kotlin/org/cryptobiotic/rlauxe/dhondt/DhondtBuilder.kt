@@ -93,8 +93,8 @@ open class DhondtBuilder(  // TODO ok to not be data class ??
     val info = ContestInfo(
         name,
         id,
-        partyBs.associate { Pair(it.partyName, it.id) },
-        SocialChoiceFunction.DHONDT,
+        candidateNames = partyBs.associate { Pair(it.partyName, it.id) },
+        choiceFunction = SocialChoiceFunction.DHONDT,
         nwinners = nseats,
         voteForN = 1,
         minFraction = minFraction,

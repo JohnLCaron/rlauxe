@@ -674,11 +674,11 @@ Specify amounts in dollars, but the main result would be relative costs, eg the 
 * [Redactions with Style-based sampling](docs/RedactionsWithStyles.md)
 * [Relaxed Assertions](docs/RelaxedAssertions.md)
 * [Sample Populations](docs/SamplePopulations.md)
+* [Verification](docs/Verification.md)
 
 ### Pending Review
 * [Attacks](docs/Attacks.md)
 * [Estimation](docs/Estimation.md)
 * [Rlauxe Implementation Specificaton](docs/RlauxeSpec.md)
-* [Verification](docs/Verification.md)
 * [VerifierSpec](docs/VerifierSpec.md)
 

@@ -14,7 +14,7 @@ interface SamplingCardIF {
 // AuditableCard are used for the CardManifest, and also for the Mvrs when being audited.
 data class AuditableCard (
     val id: String, // enough info to find the card for a manual audit.
-    val county: String, // enough info to find the card for a manual audit.
+    val county: String, // the county that the card belons to.
     val location: String, // enough info to find the card for a manual audit.
     val index: Int,  // index into the original, canonical list of cards, aka manifest index
     val prn: Long,   // psuedo random number

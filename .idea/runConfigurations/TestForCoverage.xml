@@ -1,0 +1,18 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="TestForCoverage" type="JUnit" factoryName="JUnit" nameIsGenerated="true">
+    <module name="rlauxe.rlauxe-cases.test" />
+    <extension name="coverage" runner="idea">
+      <pattern>
+        <option name="PATTERN" value="org.cryptobiotic.rlauxe.*" />
+        <option name="ENABLED" value="true" />
+      </pattern>
+    </extension>
+    <option name="PACKAGE_NAME" value="org.cryptobiotic.create" />
+    <option name="MAIN_CLASS_NAME" value="org.cryptobiotic.create.TestForCoverage" />
+    <option name="METHOD_NAME" value="" />
+    <option name="TEST_OBJECT" value="class" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

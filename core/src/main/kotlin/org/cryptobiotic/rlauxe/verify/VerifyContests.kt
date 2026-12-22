@@ -28,9 +28,9 @@ import kotlin.text.appendLine
 import kotlin.use
 
 // TODO convert to use  VerifyXXXCommittment
-// pre audit verifaction; no access to mvrs.
+// pre audit verification; no access to mvrs.
 // for all audit types. Cards and CardPools must already be published, contests might not,
-// but only if you call cerify with the contests' note only then do you get contestUA.preAuditStatus saved
+// but only if you call verify with the contests. note only then do you get contestUA.preAuditStatus saved
 class VerifyContests(val auditRecordLocation: String, val show: Boolean = false) { // val auditRecord: AuditRecord
     val config: Config
     val allContests: List<ContestWithAssertions>?
@@ -124,7 +124,7 @@ private val showProgress = false
 fun verifyManifest(
     config: Config,
     contestsUA: List<ContestWithAssertions>,
-    cards: CloseableIterable<AuditableCard>,
+    sortedManifest: CloseableIterable<AuditableCard>,
     infos: Map<Int, ContestInfo>,
     results: VerifyResults,
 ): ContestSummary {
@@ -134,7 +134,7 @@ fun verifyManifest(
     val nonpooled = mutableMapOf<Int, ContestTabulation>()
     val pooled = mutableMapOf<Int, ContestTabulation>()
 
-    val locationSet = mutableSetOf<String>()
+    val countyIds = mutableSetOf<String>()
     val indexSet = mutableSetOf<Int>()
     val indexList = mutableListOf<Pair<Int, Long>>()
 
@@ -143,12 +143,13 @@ fun verifyManifest(
     var countDisorderPrns = 0
     var count = 0
     var lastCard: AuditableCard? = null
-    cards.iterator().use { cardIter ->
+    sortedManifest.iterator().use { cardIter ->
         while (cardIter.hasNext()) {
             val card = cardIter.next()
             // 1. Check that all card locations and indices are unique, and the card prns are in ascending order
-            if (!locationSet.add(card.id())) {
-                if (countDuplicateIds < 10) results.addError("$count duplicate card.id ${card.id()}")
+            val countyId = "${card.county}:${card.id()}"
+            if (!countyIds.add(countyId)) {
+                if (countDuplicateIds < 10) results.addError("$count duplicate card.id ${countyId}")
                 countDuplicateIds++
             }
 
@@ -168,7 +169,6 @@ fun verifyManifest(
             lastCard = card
             count++
 
-            // the same as tabulateCardAndCvrIFs(), replicate so we can do allCvrVotes, nonpooled, pooled
             infos.forEach { (contestId, info) ->
                 val allTab = allCvrVotes.getOrPut(contestId) { ContestTabulation(info) }
                 if (card.hasContest(contestId)) { // TODO heres a possible problem, believing possibleContests()
@@ -206,38 +206,39 @@ fun verifyManifest(
     if (!results.hasErrors) {
         results.addMessage("  verified that $count cards in the Manifest are ordered with no duplicate locations or indices")
     } else {
-        results.addMessage("  $count cards in the Manifest have $countDuplicateIds duplicateIds; $countDuplicateIdxs; duplicateIndex $countDisorderPrns out of order prns")
+        results.addMessage("  $count cards in the sortedManifest have $countDuplicateIds duplicateIds; $countDuplicateIdxs; duplicateIndex $countDisorderPrns out of order prns")
     }
-    println("verifyManifest1 done")
-
+    println("verifyManifest count sortedManifest $count")
 
     // 2. Given the seed and the PRNG, check that the PRNs are correct and are assigned sequentially by index.
-    var countErrs = 0
+    var countPrnErrs = 0
     val indexSorted = indexList.sortedBy { it.first }
     val prng = config.createPrng()
     indexSorted.forEachIndexed { idx, it ->
         val prn = prng.next()
         if (it.second != prn)
-            countErrs++
+            countPrnErrs++
     }
-    if (countErrs > 0)
-        results.addError("  $count cards in the Manifest do not have correct prn: there are $countErrs errors")
+    if (countPrnErrs > 0)
+        results.addError("  $count cards in the Manifest do not have correct prn: there are $countPrnErrs errors")
     else
       results.addMessage("  verified that $count cards in the Manifest have correct prn")
-    println("verifyManifest2 $countErrs")
+    println("verifyManifest countPrnErrs: $countPrnErrs")
 
     // check if tabulation agrees with diluted count
+    var countPopErrs = 0
     contestsUA.forEach {
         val tab = allCvrVotes[it.id]!!
         if (tab.ncardsTabulated != it.Npop) {
             results.addError("contest ${it.id} Npop ${it.Npop} disagree with cards = ${tab.ncardsTabulated}")
+            countPopErrs++
         }
     }
-    println("verifyManifest3 done")
-
+    println("verifyManifest3 count ncardsTabulated != it.Npop: $countPopErrs ")
 
     // 3. If hasStyle, check that the count of phantom cards containing a contest = Contest.Nc - Contest.Ncast.
     // 4. If hasStyle, check that the count of non-phantom cards containing a contest = Contest.Ncast.
+    var phantomErrs = 0
     if (config.isClca) {
         var allOk = true
         contestsUA.forEach { contestUA ->
@@ -252,11 +253,12 @@ fun verifyManifest(
                     results.addError("contest ${contestUA.id} Nphantoms ${contestUA.Nphantoms} disagree with cards = ${contestTab.nphantoms}")
                     contestUA.preAuditStatus = TestH0Status.ContestMisformed
                     allOk = false
+                    phantomErrs++
                 }
             }
         }
         if (allOk) results.addMessage("  verified that contest.Nc and Np agree with manifest")
-        println("verifyManifest4 done")
+        println("verifyManifest coun phantomErrs = $phantomErrs")
 
     }
     return ContestSummary(allCvrVotes, nonpooled, pooled)
@@ -380,10 +382,12 @@ fun verifyClcaAssortAvg(
 
     // compare the assortAverage with the contest's reportedMargin in passorter.
     contestsUA.forEach { contestUA ->
-        val cardAssortAvg = cardAssortAvgs[contestUA.id]!!
+        val cardAssortAvg = cardAssortAvgs[contestUA.id]
+        if (cardAssortAvg == null)
+            print("")
         contestUA.assertions.forEach { assertion ->
             val passorter = assertion.assorter
-            val assortAvg = cardAssortAvg[passorter.hashcodeDesc()]!!
+            val assortAvg = cardAssortAvg!![passorter.hashcodeDesc()]!!
             val margin = passorter.dilutedMargin()
             if (!doubleIsClose(margin, assortAvg.margin())) {
                 result.addError("  verifyClcaAssortAvg margin does not agree for contest ${contestUA.id} assorter='$passorter'")

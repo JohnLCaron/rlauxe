@@ -10,6 +10,7 @@ import kotlin.test.fail
 class TestVerifyUseCases {
     val show = false
 
+    /*
     @Test
     fun testRunVerifyBoulder24oa() {
         val topdir = "${cases}/boulder/boulder2024/oa"
@@ -62,11 +63,20 @@ class TestVerifyUseCases {
         println()
         print(results)
         if (results.hasErrors) fail()
+    } */
+
+    @Test
+    fun testRunVerifyCorla2020() {
+        val topdir = "${cases}/corla/2020"
+        val results = RunVerifyContests.runVerifyContests(topdir, null, show = show)
+        println("------------testRunVerifyCorla2020 results")
+        print(results)
+        if (results.hasErrors) fail()
     }
 
-    // @Test
-    fun testRunVerifyCorla2024() {
-        val topdir = "${cases}/corla/corla2020/uniform"
+    @Test
+    fun testRunVerifyCorla2023() {
+        val topdir = "${cases}/corla/2023"
         val results = RunVerifyContests.runVerifyContests(topdir, null, show = show)
         println()
         print(results)

@@ -60,11 +60,11 @@ are correct. Before the seed is chosen in step 2, they are digitally signed and 
 and then may not be changed.
 
         cardManifest.csv      // AuditableCardCsv, may be zipped
-        contests.json         // ContestsUnderAuditJson
-        electionInfo.json     // ElectionInfoJson 
         cardPools.csv         // optional - CardPoolCsv
         cardStyles.json       // optional - CardStylesJson  
         countyCardPools.csv   // optional - CountyCardPoolCsv, when pools are from county totals
+        contests.json         // ContestsUnderAuditJson
+        electionInfo.json     // ElectionInfoJson 
 
 **2. CreateAuditRecord : PRNG seed chosen, cards assigned PRNs**
 

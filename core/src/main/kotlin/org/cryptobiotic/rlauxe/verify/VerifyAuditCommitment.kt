@@ -8,11 +8,10 @@ import com.github.michaelbull.result.unwrapError
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.betting.TestH0Status
-import org.cryptobiotic.rlauxe.core.CardStyle.Companion.useVotes
 import org.cryptobiotic.rlauxe.core.ContestInfo
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
 import org.cryptobiotic.rlauxe.persist.AuditRecord
-import org.cryptobiotic.rlauxe.util.CloseableIterable
+import org.cryptobiotic.rlauxe.util.CloseableIterator
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import org.cryptobiotic.rlauxe.util.ErrorMessages
 import org.cryptobiotic.rlauxe.util.Prng
@@ -55,7 +54,7 @@ class VerifyAuditCommitment(val topdir: String, contestId: Int? = null, show: Bo
 data class AuditCommitment(val electionInfo: ElectionInfo, val auditCreationConfig: AuditCreationConfig,
                            val contests: List<ContestWithAssertions>, val styles: List<StyleIF>?,
                            val pools: List<CardPoolIF>?,
-                           val sortedManifest: CloseableIterable<AuditableCard> )
+                           val sortedManifest: CloseableIterator<AuditableCard> )
 
 fun readAuditCommitment(topdir: String): Result<AuditCommitment, ErrorMessages> {
     val errs = ErrorMessages("readElectionRecord from '${topdir}'")
@@ -71,13 +70,13 @@ fun readAuditCommitment(topdir: String): Result<AuditCommitment, ErrorMessages> 
     val sortedManifest = mvrManager.sortedManifest()
 
     return if (errs.hasErrors()) Err(errs) else
-        Ok(AuditCommitment(electionInfo, config.creation, contests, styles, pools, sortedManifest.cardIterable))
+        Ok(AuditCommitment(electionInfo, config.creation, contests, styles, pools, sortedManifest.cardIterable.iterator()))
 }
 
 fun verifySortedCardManifest(
     auditType: AuditType,
     contestsUA: List<ContestWithAssertions>,
-    cards: CloseableIterable<AuditableCard>,
+    cards: CloseableIterator<AuditableCard>,
     infos: Map<Int, ContestInfo>,
     batchSet: Set<StyleIF>,
     prng: Prng,
@@ -89,27 +88,21 @@ fun verifySortedCardManifest(
     val nonpooled = mutableMapOf<Int, ContestTabulation>()
     val pooled = mutableMapOf<Int, ContestTabulation>()
 
-    val locationSet = mutableSetOf<String>()
-    val idSet = mutableSetOf<String>()
+    val countyIdSet = mutableSetOf<String>()
     val indexSet = mutableSetOf<Int>()
     val indexList = mutableListOf<Pair<Int, Long>>()
 
     var count = 0
     var lastCard: AuditableCard? = null
-    var duplicateCardLocationCount = 0
 
-    cards.iterator().use { cardIter ->
+    cards.use { cardIter ->
         while (cardIter.hasNext()) {
             val card = cardIter.next()
 
-            // all card id, locations and indices are unique
-            if (!idSet.add(card.id())) {
-                results.addError("$count duplicate card.id ${card.id()}")
-            }
-            if (!locationSet.add(card.location())) {
-                duplicateCardLocationCount++
-                if (duplicateCardLocationCount < 10)
-                    results.addError("$count duplicate card.location ${card}")
+            // all card id and indices are unique
+            val countyId = "${card.county}:${card.id()}"
+            if (!countyIdSet.add(countyId)) {
+                results.addError("$count duplicate card county:id ${countyId}")
             }
             if (!indexSet.add(card.index())) {
                 results.addError("$count duplicate card.index ${card.index()}")
@@ -157,6 +150,8 @@ fun verifySortedCardManifest(
                 }
             }
             count++
+            if (count % 10000 == 0) print("$count, ")
+            if (count % 100000 == 0) println()
         }
     }
     if (!results.hasErrors) {

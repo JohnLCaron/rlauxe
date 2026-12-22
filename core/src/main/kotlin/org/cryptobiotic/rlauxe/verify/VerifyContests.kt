@@ -17,9 +17,9 @@ import org.cryptobiotic.rlauxe.util.doubleIsClose
 import org.cryptobiotic.rlauxe.util.margin2mean
 import org.cryptobiotic.rlauxe.util.mean2margin
 import org.cryptobiotic.rlauxe.util.pfn
-import org.cryptobiotic.rlauxe.util.sumContestTabulations
 import org.cryptobiotic.rlauxe.util.tabulateOneAuditPools
 import org.cryptobiotic.rlauxe.persist.SortedManifest
+import org.cryptobiotic.rlauxe.util.sumContestTabulations
 import org.cryptobiotic.rlauxe.workflow.PersistedMvrManager
 import kotlin.collections.component1
 import kotlin.collections.component2
@@ -27,7 +27,7 @@ import kotlin.collections.forEach
 import kotlin.text.appendLine
 import kotlin.use
 
-// TODO convert to use  VerifyXXXCommittment
+//// obsolete
 // pre audit verification; no access to mvrs.
 // for all audit types. Cards and CardPools must already be published, contests might not,
 // but only if you call verify with the contests. note only then do you get contestUA.preAuditStatus saved
@@ -92,35 +92,16 @@ class VerifyContests(val auditRecordLocation: String, val show: Boolean = false)
     }
 }
 
-// TODO use ErrorMessages? here we have both messages and errors
-class VerifyResults() {
-    val messes = mutableListOf<String>()
-    var hasErrors = false
-
-    constructor(error: String): this() {
-        addError(error)
-    }
-    
-    fun addMessage(mess: String) = messes.add(mess)
-    fun addError(mess: String) {
-        addMessage(" *** $mess")
-        hasErrors = true
-    }
-
-    override fun toString() = buildString {
-        messes.forEach { appendLine(it) }
-    }
-}
-
 data class ContestSummary(
     val allVotes: Map<Int, ContestTabulation>,
     val nonpooled: Map<Int, ContestTabulation>,
     val pooled: Map<Int, ContestTabulation>,
+    val totalCards: Int
 )
 
 private val showProgress = false
 
-// all audits, including polling
+// all auditTypes, including polling
 fun verifyManifest(
     config: Config,
     contestsUA: List<ContestWithAssertions>,
@@ -169,10 +150,11 @@ fun verifyManifest(
             lastCard = card
             count++
 
+            // while we are iterating through the cards, might as well do contest tabulation
             infos.forEach { (contestId, info) ->
                 val allTab = allCvrVotes.getOrPut(contestId) { ContestTabulation(info) }
-                if (card.hasContest(contestId)) { // TODO heres a possible problem, believing possibleContests()
-                    if (card.votes(contestId) != null) { // happens when cardStyle == all
+                if (card.hasContest(contestId)) { // TODO heres a possible problem, believing possibleContests() ??
+                    if (card.votes(contestId) != null) {
                         val cands = card.votes(contestId)!!
                         allTab.addVotes(cands, card.phantom())
                     } else {
@@ -182,7 +164,7 @@ fun verifyManifest(
 
                     if (card.poolId() == null) {
                         val nonpoolTab = nonpooled.getOrPut(contestId) { ContestTabulation(infos[contestId]!!) }
-                        if (card.votes(contestId) != null) { // happens when cardStyle == all
+                        if (card.votes(contestId) != null) {
                             val cands = card.votes(contestId)!!
                                 nonpoolTab.addVotes(cands, card.phantom())  // for IRV
                         } else {
@@ -203,6 +185,7 @@ fun verifyManifest(
             }
         }
     }
+    // 1. Check that all card locations and indices are unique, and the card prns are in ascending order
     if (!results.hasErrors) {
         results.addMessage("  verified that $count cards in the Manifest are ordered with no duplicate locations or indices")
     } else {
@@ -225,7 +208,7 @@ fun verifyManifest(
       results.addMessage("  verified that $count cards in the Manifest have correct prn")
     println("verifyManifest countPrnErrs: $countPrnErrs")
 
-    // check if tabulation agrees with diluted count
+    // 3. check if card tabulation agrees with contest population count
     var countPopErrs = 0
     contestsUA.forEach {
         val tab = allCvrVotes[it.id]!!
@@ -236,8 +219,8 @@ fun verifyManifest(
     }
     println("verifyManifest3 count ncardsTabulated != it.Npop: $countPopErrs ")
 
-    // 3. If hasStyle, check that the count of phantom cards containing a contest = Contest.Nc - Contest.Ncast.
-    // 4. If hasStyle, check that the count of non-phantom cards containing a contest = Contest.Ncast.
+    // 4. Check that the count of phantom cards containing a contest = Contest.Nc - Contest.Ncast.
+    // 5. Check that the count of non-phantom cards containing a contest = Contest.Ncast.
     var phantomErrs = 0
     if (config.isClca) {
         var allOk = true
@@ -249,8 +232,15 @@ fun verifyManifest(
 
             } else {
                 // 4. check that the count of phantom cards containing a contest = Contest.Nc - Contest.Ncast.
-                if (contestUA.Nphantoms != contestTab.nphantoms) {
+                if (contestUA.Nc - contestUA.contest.Ncast() != contestTab.nphantoms) {
                     results.addError("contest ${contestUA.id} Nphantoms ${contestUA.Nphantoms} disagree with cards = ${contestTab.nphantoms}")
+                    contestUA.preAuditStatus = TestH0Status.ContestMisformed
+                    allOk = false
+                    phantomErrs++
+                }
+                // 5. Check that the count of non-phantom cards containing a contest = Contest.Ncast.
+                if (contestUA.contest.Ncast() != contestTab.ncards() - contestTab.nphantoms) {
+                    results.addError("contest ${contestUA.id} Ncast ${contestUA.contest.Ncast()} disagree with non-phantom cards = ${contestTab.ncards() - contestTab.nphantoms}")
                     contestUA.preAuditStatus = TestH0Status.ContestMisformed
                     allOk = false
                     phantomErrs++
@@ -261,93 +251,7 @@ fun verifyManifest(
         println("verifyManifest coun phantomErrs = $phantomErrs")
 
     }
-    return ContestSummary(allCvrVotes, nonpooled, pooled)
-}
-
-fun verifyOAagainstCards(
-    contests: List<ContestWithAssertions>,
-    contestSummary: ContestSummary,
-    cardPools: List<CardPoolIF>,
-    infos: Map<Int, ContestInfo>,
-    result: VerifyResults,
-    show: Boolean = false
-) {
-    val nonpoolCvrVotes = contestSummary.nonpooled
-
-    val poolSums = tabulateOneAuditPools(cardPools, infos)
-    val sumWithPools = mutableMapOf<Int, ContestTabulation>()
-    sumWithPools.sumContestTabulations(nonpoolCvrVotes)
-    sumWithPools.sumContestTabulations(poolSums)
-
-    result.addMessage("verifyOAagainstCards")
-    if (show) {
-        contests.forEach { contest ->
-            val id = contest.id
-            result.addMessage("  contest ${id}")
-            result.addMessage("               all = ${contestSummary.allVotes[id]}")
-            result.addMessage("            pooled = ${contestSummary.pooled[id]}")
-            result.addMessage("         nonpooled = ${contestSummary.nonpooled[id]}")
-            result.addMessage("          poolSums = ${poolSums[id]}")
-            result.addMessage("      sumWithPools = ${sumWithPools[id]}")
-        }
-    }
-    // pooled + nonpooled = nPop
-    // sumWithPools = nonpooled + poolSums = Nc
-
-    // check non-IRV contest.votes == cvrTab.votes
-    var allOk = true
-    contests.filter { it.preAuditStatus == TestH0Status.InProgress && !it.isIrv }.forEach { contestUA ->
-        val contestVotes = contestUA.contest.votes()!!
-        val sumWithPool = sumWithPools[contestUA.id]
-        if (sumWithPool == null) {
-            result.addError("contest ${contestUA.id} not found in tabulated Cvrs")
-            allOk = false
-        } else {
-            if (!checkEquivilentVotes(contestVotes, sumWithPool.votes)) {
-                result.addError("contest ${contestUA.id} votes disagree with sumWithPool = $sumWithPool")
-                result.addError("    contestVotes = $contestVotes")
-                result.addError("    sumWithPools = ${sumWithPool.votes}")
-                contestUA.preAuditStatus = TestH0Status.ContestMisformed
-                allOk = false
-            } else {
-                if (show) result.addMessage("  contest ${contestUA.id} contest.votes matches sumWithPool")
-            }
-        }
-    }
-    result.addMessage("  verifyCvrs allOk = $allOk")
-}
-
-fun verifyClcaAgainstCards(
-    contests: List<ContestWithAssertions>,
-    contestSummary: ContestSummary,
-    result: VerifyResults,
-    show: Boolean = false
-) {
-    result.addMessage("verifyClcaAgainstCards")
-
-    val allCvrVotes = contestSummary.allVotes
-
-    // check contest.votes == cvrTab.votes (non-IRV)
-    var allOk = true
-    contests.filter { it.preAuditStatus == TestH0Status.InProgress && !it.isIrv }.forEach { contestUA ->
-        val contestVotes = contestUA.contest.votes()!!
-        val cvrTab = allCvrVotes[contestUA.id]
-        if (cvrTab == null) {
-            result.addError("contest ${contestUA.id} not found in tabulated Cvrs")
-            allOk = false
-        } else {
-            if (!checkEquivilentVotes(contestVotes, cvrTab.votes)) {
-                result.addError("contest ${contestUA.id} votes disagree with cvrs")
-                result.addError("    contestVotes = $contestVotes")
-                result.addError("          cvrTab = ${cvrTab.votes}")
-                contestUA.preAuditStatus = TestH0Status.ContestMisformed
-                allOk = false
-            } else {
-                if (show) result.addMessage("  contest ${contestUA.id} contest.votes matches cvrTabulation")
-            }
-        }
-    }
-    result.addMessage("  verifyCvrs allOk = $allOk")
+    return ContestSummary(allCvrVotes, nonpooled, pooled, count)
 }
 
 fun verifyClcaAssortAvg(
@@ -380,7 +284,7 @@ fun verifyClcaAssortAvg(
         }
     }
 
-    // compare the assortAverage with the contest's reportedMargin in passorter.
+    // 3. For each contest and each assorter, check that its diluted margin agrees with the average assort value across all contests.
     contestsUA.forEach { contestUA ->
         val cardAssortAvg = cardAssortAvgs[contestUA.id]
         if (cardAssortAvg == null)
@@ -402,6 +306,7 @@ fun verifyClcaAssortAvg(
     result.addMessage("  verifyClcaAssortAvg allOk = $allOk")
     return result
 }
+
 
 // calculate diluted margin from assort values and poolAverages
 fun verifyOAassortAvg(
@@ -469,6 +374,121 @@ fun verifyOAassortAvg(
     return result
 }
 
+///////////////////////////////////////////////////////////////////////
+// above obsolete, below is still used
+
+// TODO use ErrorMessages? here we have both messages and errors
+class VerifyResults() {
+    val messes = mutableListOf<String>()
+    var hasErrors = false
+
+    constructor(error: String): this() {
+        addError(error)
+    }
+
+    fun addMessage(mess: String) = messes.add(mess)
+    fun addError(mess: String) {
+        addMessage(" *** $mess")
+        hasErrors = true
+        println(mess)
+    }
+
+    override fun toString() = buildString {
+        messes.forEach { appendLine(it) }
+    }
+}
+
+fun verifyClcaAgainstCards(
+    contests: List<ContestWithAssertions>,
+    contestSummary: ContestSummary,
+    result: VerifyResults,
+    show: Boolean = false
+) {
+    result.addMessage("verifyClcaAgainstCards")
+
+    val allCvrVotes = contestSummary.allVotes
+
+    // 1. CLCA: Check that card tabulation agrees with each contest's votes.
+    var allOk = true
+    contests.filter { it.preAuditStatus == TestH0Status.InProgress && !it.isIrv }.forEach { contestUA ->
+        val contestVotes = contestUA.contest.votes()!!
+        val cvrTab = allCvrVotes[contestUA.id]
+        if (cvrTab == null) {
+            result.addError("contest ${contestUA.id} not found in tabulated Cvrs")
+            allOk = false
+        } else {
+            if (!checkEquivilentVotes(contestVotes, cvrTab.votes)) {
+                result.addError("contest ${contestUA.id} votes disagree with cvrs")
+                result.addError("    contestVotes = $contestVotes")
+                result.addError("          cvrTab = ${cvrTab.votes}")
+                contestUA.preAuditStatus = TestH0Status.ContestMisformed
+                allOk = false
+            } else {
+                if (show) result.addMessage("  contest ${contestUA.id} contest.votes matches cvrTabulation")
+            }
+        }
+    }
+    result.addMessage("  verifyCvrs allOk = $allOk")
+}
+
+fun verifyOAagainstCards(
+    contests: List<ContestWithAssertions>,
+    //     val allVotes: Map<Int, ContestTabulation>,
+    //    val nonpooled: Map<Int, ContestTabulation>,
+    //    val pooled: Map<Int, ContestTabulation>,
+    contestSummary: ContestSummary,
+    cardPools: List<CardPoolIF>,
+    infos: Map<Int, ContestInfo>,
+    result: VerifyResults,
+    show: Boolean = false
+) {
+    val poolSums = tabulateOneAuditPools(cardPools, infos)
+    // pooled + nonpooled = nPop
+    // sumWithPools = nonpooled + poolSums = Nc
+    val sumWithPools = mutableMapOf<Int, ContestTabulation>()
+    sumWithPools.sumContestTabulations(contestSummary.nonpooled)
+    sumWithPools.sumContestTabulations(poolSums)
+
+    result.addMessage("verifyOAagainstCards")
+    if (show) {
+        contests.forEach { contest ->
+            val id = contest.id
+            result.addMessage("  contest ${id}")
+            result.addMessage("               all = ${contestSummary.allVotes[id]}")
+            result.addMessage("         nonpooled = ${contestSummary.nonpooled[id]}")
+            result.addMessage("            pooled = ${contestSummary.pooled[id]}")
+            result.addMessage("          poolSums = ${poolSums[id]}")
+            result.addMessage("          sumWithPools = ${sumWithPools[id]}")
+        }
+    }
+
+
+    // 2. OneAudit: Check that card tabulation plus pool subtotals agree with each contest's votes
+    var allOk = true
+    contests.filter { it.preAuditStatus == TestH0Status.InProgress && !it.isIrv }.forEach { contestUA ->
+        val contestVotes = contestUA.contest.votes()!!
+        val sumWithPool = sumWithPools[contestUA.id]
+        if (sumWithPool == null) {
+            result.addError("contest ${contestUA.id} not found in tabulated Cvrs")
+            allOk = false
+        } else {
+            if (!checkEquivilentVotes(contestVotes, sumWithPool.votes)) {
+                result.addError("contest ${contestUA.id} votes disagree with sumWithPool = $sumWithPool")
+                result.addError("    contestVotes = ${contestVotes.toSortedMap()}")
+                result.addError("    sumWithPools = ${sumWithPool.votes.toSortedMap()}")
+                result.addError("    allVotes = ${contestSummary.allVotes[contestUA.id]!!.votes.toSortedMap()}")
+                result.addError("    cvrVotes = ${contestSummary.nonpooled[contestUA.id]!!.votes.toSortedMap()}")
+                result.addError("    poolVotes = ${contestSummary.pooled[contestUA.id]?.votes?.toSortedMap()}")
+                contestUA.preAuditStatus = TestH0Status.ContestMisformed
+                allOk = false
+            } else {
+                if (show) result.addMessage("  contest ${contestUA.id} contest.votes matches sumWithPool")
+            }
+        }
+    }
+    result.addMessage("  verifyCvrs allOk = $allOk")
+}
+
 // verify assorter diluted margin from cvrs and cardPools
 fun verifyOApools(
     contestsUA: List<ContestWithAssertions>,
@@ -508,16 +528,17 @@ fun verifyOApools(
 
             // the pools
             cardPools.forEach { pool ->
-                val poolAvg = cassorter.poolAverages.assortAverage[pool.id()!!]
+                val poolAvg = cassorter.poolAverages.assortAverage[pool.id()]
                 if (poolAvg != null) {
                     assortAvg.totalAssort += poolAvg * pool.ncards()
                     assortAvg.ncards += pool.ncards()
                 }
             }
 
+            // 5. OneAudit: check that the OneAudit assorters contain the correct poolAverage for each pool that has the corresponding contest.
             val margin = cassorter.assorterMargin
             if (!doubleIsClose(margin, assortAvg.margin())) {
-                result.addError("  verifyOApools margin does not agree for contest ${contestUA.id} cassorter '$cassorter'")
+                result.addError("  verifyOApools margin does not agree for contest ${contestUA.id} cassorter '$cassorter")
                 result.addError("     margin= ${pfn(margin)} cardPools assortMargin= ${pfn(assortAvg.margin())} ncards=${assortAvg.ncards} Npop=${contestUA.Npop}")
 
                 contestUA.preAuditStatus = TestH0Status.ContestMisformed
@@ -538,7 +559,6 @@ fun checkEquivilentVotes(votes1: Map<Int, Int>, votes2: Map<Int, Int>, ) : Boole
     val votes2z = votes2.filter{ (_, vote) -> vote != 0 }
     return votes1z == votes2z
 }
-
 
 // for calculating average from running total, see addOAClcaAssorters
 class AssortAvg() {

@@ -26,6 +26,7 @@ data class AuditableCard (
     val poolId: Int?, // must be set if its from a OneAudit CardPool; if not OneAudit, ok to set anyway for visibility
 ): CvrIF, SamplingCardIF {
 
+    // TODO or put dummy style for pre-audit
     // In order to use fast sampling, must have a read style set, not fromCvr or fromPhantome
     // trying to finesse if a card always has a style. During construction, it may have a style id but not a style.
     // After construction, ie during the audit, it always has a style. This allows us to delegate "possible contests"
@@ -57,23 +58,26 @@ data class AuditableCard (
         }
     }
 
-    private val useCvr = CardStyle.useVotes(styleId)
+    /* private val useCvr = CardStyle.useVotes(styleId)
     init {
         if (useCvr && votes == null) {
             throw RuntimeException("card with style fromCvr or phantom must have non-null votes")
         }
-    }
+    } */
 
     // CvrIF
     override fun id() = id
     override fun phantom() = phantom
     override fun poolId() = if (poolId != null) Pair(county, poolId) else null
 
+    //// TODO seems like you are waffling on whether a card always has a style.
+
     // override fun styleIsExact(): Boolean = if (contestIds.isNotEmpty()) true else style?.hasExactContests() ?: true /// TODO wtf contestIds.isNotEmpty() ?
     // maybe means possibleContests == actual contests in votes
     override fun styleIsExact(): Boolean {
       return style?.hasExactContests() ?: false  // could fail on no style ??
     }
+
     fun possibleContests() : IntArray { // could fail on no style ??
         return style?.possibleContests() ?: votes!!.keys.toList().sorted().toIntArray()
 
@@ -86,8 +90,7 @@ data class AuditableCard (
     override fun votes(contestId: Int): IntArray? = votes?.get(contestId) // use instead of votes()
 
     override fun hasContest(contestId: Int): Boolean {
-        return if (!useCvr && style != null) style!!.hasContest(contestId)
-        else contestIds.contains(contestId)
+        return style?.hasContest(contestId) ?: contestIds.contains(contestId)
     }
     override fun hasMarkFor(contestId: Int, candidateId: Int): Int {
         val contestVotes = votes(contestId)

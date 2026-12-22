@@ -243,7 +243,7 @@ open class ClcaAssorter(
     override fun toString() = buildString {
         append("${classname()} for contest ${info.name} (${info.id}) assorterMargin=${assorterMargin}")
         appendLine(" noerror=${dfn(noerror, 8)}")
-        appendLine("  assorter=${assorter.desc()}")
+        append("  assorter=${assorter.desc()}")
     }
 
     fun shortName() = assorter.shortName()

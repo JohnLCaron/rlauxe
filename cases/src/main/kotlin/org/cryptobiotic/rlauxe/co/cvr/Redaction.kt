@@ -9,7 +9,7 @@ import kotlin.text.startsWith
 interface RedactionIF {
     fun groups(): List<RedactedGroup>  // Aggregated redactions: make into pools
     fun redactedRows(): List<CvrRow>  // row redactions given in the CVR file
-    fun nredactedCvrs(): Int // number of redacted cvrs given in CVR file
+    fun nredactedCvrs(): Int          // number of redacted cvrs given in CVR file
     fun cardCountByContest() : Map<Int, Int> // contestId -> ncards in the redaction
 
     // TODO its possible this is specific to our redacted format and should be specialized

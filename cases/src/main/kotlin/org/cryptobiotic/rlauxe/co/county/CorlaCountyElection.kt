@@ -59,7 +59,6 @@ class CorlaCountyElection(
 
     init {
         // TODO add logging capture
-
         val countyCards = CountyCardsFromManifest(countyInput)
         corlaCvrs = countyCards.corlaCvrs
         val converter = CountyCardConverter(countyInput.countyName, countyCards, stateInput, stateContestInfoBuilder.infosByName)

@@ -51,7 +51,7 @@ fun setPoolAssorterAverages(
                 if (cardPool.hasContest(contestId)) {
                     val tab = cardPool.contestTab(oaContest.id)!!
                     if (cardPool.ncards() > 0) {
-                        val poolMargin = if (oaContest.isIrv) { // TODO can only use for non-IRV contests because of calcMargin(regVotes) ??
+                        val poolMargin = if (oaContest.isIrv) {
                             val tab = cardPool.contestTab(oaContest.id)!! // assumes that the cardPool has the irvVotes
                             val irvVotes: Votes = tab.irvVotes.makeVotes(oaContest.ncandidates)
                             val raireAssorter = assertion.assorter as RaireAssorter

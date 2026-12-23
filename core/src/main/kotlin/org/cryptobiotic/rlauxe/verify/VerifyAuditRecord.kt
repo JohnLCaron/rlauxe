@@ -61,7 +61,7 @@ class VerifyAuditRecord(val topdir: String) {
     }
 
     fun verifyContest(contest: ContestRound, result: VerifyResults) {
-        result.addMessage("  verify contest = ${contest.id}")
+        // result.addMessage("  verify contest = ${contest.id}")
         contest.assertionRounds.forEach { verifyAssertion(it, result) }
 
         val contestUA = contest.contestUA

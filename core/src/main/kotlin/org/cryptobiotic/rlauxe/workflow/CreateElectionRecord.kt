@@ -47,7 +47,7 @@ interface ElectionBuilder {
 
 private val logger = KotlinLogging.logger("CreateElectionRecord")
 
-fun createElectionRecord(election: ElectionBuilder, topdir: String, control: ContestSampleControl? = null, clear: Boolean = false, validate: Boolean = false) {
+fun createElectionRecord(election: ElectionBuilder, topdir: String, control: ContestSampleControl? = null, clear: Boolean = false, verify: Boolean = false) {
     if (clear) clearDirectory(Path(topdir))
 
     val errs = validateOutputDir(Path.of(topdir))
@@ -116,7 +116,7 @@ fun createElectionRecord(election: ElectionBuilder, topdir: String, control: Con
     logger.info{"createElectionRecord write ${contestsUA.size} contests to ${publisher.contestsFile()}"}
 
     // taking forever - make optional
-    if (validate) {
+    if (verify) {
         val verifyECResults = VerifyElectionCommitment(topdir).verify()
         if (verifyECResults.hasErrors) {
             logger.error { "createElectionRecord VerifyElectionCommitment failed: ${verifyECResults}" }

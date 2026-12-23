@@ -1,0 +1,558 @@
+contest_id,contest,targeted,risk_limit,cards,margin_votes,diluted_margin,threshold,samples,risk_clean,mean_cards,mean_risk
+590,Amendment 76 (CONSTITUTIONAL),yes,0.01,3276954,812987,0.247924,6.714e-05,220,7.274e-13,220.0,6.561e-12
+591,Amendment 77 (CONSTITUTIONAL),yes,0.01,3276954,643084,0.196112,6.714e-05,220,3.381e-10,220.0,2.905e-09
+592,Amendment B (CONSTITUTIONAL),yes,0.01,3276954,452510,0.137995,6.714e-05,220,2.722e-07,220.0,2.468e-06
+593,Amendment C (CONSTITUTIONAL),yes,0.01,3276954,141335,0.043101,6.714e-05,220,0.009943,227.4,0.009515
+693,Colorado Court of Appeals Judge - Tow,yes,0.01,3276961,1096562,0.334401,6.714e-05,220,1.726e-17,220.0,1.663e-16
+694,Colorado Court of Appeals Judge - Welling,yes,0.01,3276961,1056343,0.322136,6.714e-05,220,8.069e-17,220.0,6.944e-16
+725,District Attorney - 11th Judicial District,yes,0.1,55729,11136,0.199824,0.00077159,43,0.01294,43.1,0.01379
+730,District Attorney - 16th Judicial District,yes,0.1,13768,2797,0.203152,0.00210633,29,0.05062,29.5,0.05048
+731,District Attorney - 17th Judicial District,yes,0.1,286143,30069,0.105078,0.00023065,66,0.03256,66.0,0.03256
+734,District Attorney - 1st Judicial District,yes,0.1,385480,34614,0.089795,0.00035281,136,0.002461,136.1,0.005938
+738,District Attorney - 2nd Judicial District,yes,0.1,398482,231253,0.580335,6.776e-05,27,0.0001445,27.0,0.0001445
+744,District Attorney - 8th Judicial District,yes,0.1,227569,13667,0.060057,0.00035154,80,0.09575,84.9,0.09543
+746,District Court Judge - 10th Judicial District - Alexander,yes,0.1,89154,30543,0.342587,0.00076273,68,4.784e-06,68.0,1.331e-05
+747,District Court Judge - 10th Judicial District - Ernst,yes,0.1,89154,32076,0.359782,0.00076273,68,2.431e-06,68.0,4.903e-06
+748,District Court Judge - 12th Judicial District - Gonzales,yes,0.1,25054,10317,0.411791,0.00311328,78,3.303e-08,78.0,3.3e-08
+749,District Court Judge - 12th Judicial District - Hopkins,yes,0.1,25054,9165,0.36581,0.00311328,78,2.761e-07,78.0,2.772e-07
+750,District Court Judge - 13th Judicial District - Hoyer,yes,0.1,40382,17189,0.42567,0.00146105,59,1.339e-06,59.0,2.027e-06
+751,District Court Judge - 17th Judicial District - Crespin,yes,0.1,286143,20617,0.072047,0.00023065,66,0.09741,66.0,0.09709
+752,District Court Judge - 17th Judicial District - Datz,yes,0.1,286143,102890,0.359555,0.00023065,66,3.586e-06,66.0,4.475e-06
+753,District Court Judge - 17th Judicial District - Finn,yes,0.1,286143,107889,0.377025,0.00023065,66,1.827e-06,66.0,2.262e-06
+754,District Court Judge - 17th Judicial District - Kiesnowski,yes,0.1,286143,101166,0.353531,0.00023065,66,4.518e-06,66.0,5.631e-06
+755,District Court Judge - 17th Judicial District - Loew,yes,0.1,286143,112169,0.391981,0.00023065,66,1.02e-06,66.0,1.015e-06
+756,District Court Judge - 17th Judicial District - Ramirez,yes,0.1,286143,95833,0.334894,0.00023065,66,9.184e-06,66.0,9.049e-06
+757,District Court Judge - 17th Judicial District - Warner,yes,0.1,286143,84711,0.296028,0.00023065,66,3.936e-05,66.0,4.912e-05
+758,District Court Judge - 18th Judicial District - Amico,yes,0.1,610147,247645,0.405764,0.00023273,142,4.012e-14,142.0,9.218e-14
+759,District Court Judge - 18th Judicial District - Baum,yes,0.1,610147,157448,0.257977,0.00023273,142,6.694e-09,142.0,1.814e-08
+760,District Court Judge - 18th Judicial District - Mares,yes,0.1,610147,181952,0.298127,0.00023273,142,2.819e-10,142.0,5.739e-10
+761,District Court Judge - 18th Judicial District - Scipione,yes,0.1,610147,236565,0.387609,0.00023273,142,1.859e-13,142.0,3.754e-13
+762,District Court Judge - 18th Judicial District - Slade,yes,0.1,610147,280949,0.460332,0.00023273,142,3.61e-16,142.0,8.711e-16
+763,District Court Judge - 18th Judicial District - Vahle,yes,0.1,610147,253783,0.415821,0.00023273,142,1.703e-14,142.0,3.444e-14
+764,District Court Judge - 18th Judicial District - Volz,yes,0.1,610147,257899,0.422565,0.00023273,142,9.563e-15,142.0,2.556e-14
+765,District Court Judge - 19th Judicial District - Kerns,yes,0.1,168777,61207,0.362614,0.00042067,71,1.222e-06,71.0,2.193e-06
+766,District Court Judge - 19th Judicial District - Kopcow,yes,0.1,168777,64056,0.379492,0.00042067,71,6.058e-07,71.0,1.08e-06
+767,District Court Judge - 1st Judicial District - Arp,yes,0.1,385480,151883,0.394012,0.00035281,136,3.828e-13,136.0,1.258e-12
+768,District Court Judge - 1st Judicial District - Meinster,yes,0.1,385480,153393,0.397929,0.00035281,136,2.789e-13,136.0,4.158e-13
+769,District Court Judge - 1st Judicial District - Oeffler,yes,0.1,385480,152446,0.395473,0.00035281,136,3.402e-13,136.0,9.433e-13
+770,District Court Judge - 1st Judicial District - Russell,yes,0.1,385480,146966,0.381257,0.00035281,136,1.068e-12,136.0,1.872e-12
+771,District Court Judge - 1st Judicial District - Zenisek,yes,0.1,385480,143417,0.37205,0.00035281,136,2.23e-12,136.0,3.347e-12
+772,District Court Judge - 20th Judicial District - Bakke,yes,0.1,205326,115610,0.555911,0.00016559,34,2.531e-05,34.0,3.226e-05
+773,District Court Judge - 20th Judicial District - Butler,yes,0.1,205326,79905,0.384223,0.00016559,34,0.0009579,34.0,0.00147
+774,District Court Judge - 20th Judicial District - LaBuda,yes,0.1,205326,100171,0.481672,0.00016559,34,0.0001278,34.0,0.0002261
+775,District Court Judge - 20th Judicial District - Macdonald,yes,0.1,205326,99235,0.477172,0.00016559,34,0.0001406,34.0,0.0001403
+776,District Court Judge - 20th Judicial District - Salomone,yes,0.1,205326,110761,0.532594,0.00016559,34,4.244e-05,34.0,6.408e-05
+777,District Court Judge - 21st Judicial District - Flynn,yes,0.1,91481,27585,0.301538,0.00021862,20,0.04348,20.0,0.04334
+778,District Court Judge - 21st Judicial District - Larson,yes,0.1,91481,37600,0.411014,0.00021862,20,0.01219,20.0,0.01226
+779,District Court Judge - 2nd Judicial District - Baumann,yes,0.1,398482,188761,0.4737,6.776e-05,27,0.0009256,27.0,0.001158
+780,District Court Judge - 2nd Judicial District - Egelhoff,yes,0.1,398482,165062,0.414227,6.776e-05,27,0.002473,27.0,0.003086
+781,District Court Judge - 2nd Judicial District - Elliff,yes,0.1,398482,150660,0.378085,6.776e-05,27,0.004418,27.0,0.005336
+782,District Court Judge - 2nd Judicial District - Jones,yes,0.1,398482,152909,0.383729,6.776e-05,27,0.004039,27.0,0.004874
+783,District Court Judge - 2nd Judicial District - Vallejos,yes,0.1,398482,185838,0.466365,6.776e-05,27,0.001047,27.0,0.001047
+784,District Court Judge - 2nd Judicial District/Probate - Leith,yes,0.1,398482,207303,0.520232,6.776e-05,27,0.0004182,27.0,0.0005291
+785,District Court Judge - 4th Judicial District - Bain,yes,0.1,400250,163058,0.408019,0.0001649,66,5.429e-07,66.0,8.292e-07
+786,District Court Judge - 4th Judicial District - DuBois,yes,0.1,400250,170696,0.427132,0.0001649,66,2.54e-07,66.0,3.19e-07
+787,District Court Judge - 4th Judicial District - Kane,yes,0.1,400250,153080,0.383051,0.0001649,66,1.446e-06,66.0,1.441e-06
+788,District Court Judge - 4th Judicial District - McHenry,yes,0.1,400250,147648,0.369459,0.0001649,66,2.449e-06,66.0,3.703e-06
+789,District Court Judge - 4th Judicial District - Prince,yes,0.1,400250,164250,0.411002,0.0001649,66,4.824e-07,66.0,4.869e-07
+790,District Court Judge - 4th Judicial District - Sokol,yes,0.1,400250,160851,0.402497,0.0001649,66,6.75e-07,66.0,8.424e-07
+791,District Court Judge - 4th Judicial District - Werner,yes,0.1,400250,43078,0.107794,0.0001649,66,0.02973,66.0,0.03001
+792,District Court Judge - 5th Judicial District - Granger,yes,0.1,58761,25669,0.436875,0.00069774,41,6.274e-05,41.0,7.957e-05
+793,District Court Judge - 5th Judicial District - Thompson,yes,0.1,58761,28299,0.481636,0.00069774,41,2.019e-05,41.0,2.05e-05
+794,District Court Judge - 6th Judicial District - Carlson,yes,0.1,45222,14496,0.320552,0.00103932,47,0.0003805,47.0,0.0004767
+795,District Court Judge - 6th Judicial District - Norvell,yes,0.1,45222,19369,0.428309,0.00103932,47,1.945e-05,47.0,3.432e-05
+796,District Court Judge - 7th Judicial District - Deganhart,yes,0.1,54592,15521,0.284314,0.00080598,44,0.001544,44.0,0.002336
+797,District Court Judge - 7th Judicial District - Jackson,yes,0.1,54592,17677,0.323808,0.00080598,44,0.0005796,44.0,0.0005775
+798,District Court Judge - 7th Judicial District - Patrick,yes,0.1,54592,18636,0.341375,0.00080598,44,0.0003723,44.0,0.0006651
+799,District Court Judge - 8th Judicial District - Blanco,yes,0.1,227569,94523,0.415363,0.00035154,80,1.789e-08,80.0,1.632e-07
+800,District Court Judge - 8th Judicial District - Field,yes,0.1,227569,99135,0.43563,0.00035154,80,6.706e-09,80.0,1.454e-08
+801,District Court Judge - 8th Judicial District - Jouard,yes,0.1,227569,97399,0.428001,0.00035154,80,9.716e-09,80.0,8.587e-08
+802,District Court Judge - 8th Judicial District - Villasenor,yes,0.1,227569,29586,0.13001,0.00035154,80,0.005694,80.2,0.008705
+803,District Court Judge - 9th Judicial District - Lynch,yes,0.1,47036,20857,0.443389,0.0016583,78,7.42e-09,78.0,1.314e-08
+872,Justice of the Colorado Supreme Court - Hart,yes,0.01,3276961,1326203,0.404431,6.714e-05,220,2.093e-21,220.0,1.906e-20
+873,Justice of the Colorado Supreme Court - Samour,yes,0.01,3276961,1250506,0.381347,6.714e-05,220,4.261e-20,220.0,3.678e-19
+950,Presidential Electors,yes,0.01,3276961,436202,0.133022,6.714e-05,220,4.781e-07,220.0,3.873e-06
+951,Proposition 113 (STATUTORY),yes,0.01,3276954,143721,0.043828,6.714e-05,220,0.009191,231.0,0.008944
+952,Proposition 114 (STATUTORY),yes,0.01,3276023,58323,0.017791,0.00016361,536,0.009966,619.0,0.009123
+953,Proposition 115 (STATUTORY),yes,0.01,3276043,561980,0.171427,0.00016361,536,9.095e-21,536.0,1.903e-18
+954,Proposition 116 (STATUTORY),yes,0.01,3276043,494432,0.150822,0.00016361,536,2.89e-18,536.0,6.111e-17
+955,Proposition 117 (STATUTORY),yes,0.01,3276043,153600,0.046854,0.00016361,536,4.914e-06,536.0,0.0001436
+956,Proposition 118 (STATUTORY),yes,0.01,3276040,482027,0.147038,0.00016361,536,8.27e-18,536.0,1.58e-16
+957,Proposition EE (STATUTORY),yes,0.01,3276954,1104173,0.336723,6.714e-05,220,1.288e-17,220.0,1.111e-16
+1000,Regent of the University of Colorado - Congressional District 2,yes,0.05,534202,116033,0.216431,0.00016473,88,6.263e-05,88.0,0.000586
+1001,Regent of the University of Colorado - Congressional District 6,yes,0.05,452867,37769,0.083379,0.00023186,105,0.01357,106.5,0.01465
+1010,Representative to the 117th United States Congress - District 1,yes,0.05,479016,225670,0.471111,6.889e-05,33,0.0002067,33.0,0.0003146
+1011,Representative to the 117th United States Congress - District 2,yes,0.05,534202,134377,0.250647,0.00016473,88,1.224e-05,88.0,3.277e-05
+1012,Representative to the 117th United States Congress - District 3,yes,0.05,428697,29684,0.069241,0.00021927,94,0.04136,99.9,0.04039
+1013,Representative to the 117th United States Congress - District 4,yes,0.05,492131,111654,0.226513,0.00027025,133,2.156e-07,133.0,6.617e-07
+1014,Representative to the 117th United States Congress - District 5,yes,0.05,446271,87430,0.196184,0.00016358,73,0.0007181,73.0,0.0007189
+1015,Representative to the 117th United States Congress - District 6,yes,0.05,452867,75139,0.165877,0.00023186,105,0.0001609,105.0,0.0002829
+1016,Representative to the 117th United States Congress - District 7,yes,0.05,443777,91223,0.20556,0.0002321,103,2.192e-05,103.0,4.424e-05
+1044,State Board of Education Member - Congressional District 1,yes,0.05,479016,222618,0.464739,6.889e-05,33,0.0002356,33.0,0.0003562
+1045,State Board of Education Member - Congressional District 3,yes,0.05,428697,43951,0.102521,0.00021927,94,0.008603,95.6,0.01047
+1046,State Board of Education Member - Congressional District 7,yes,0.05,443777,101178,0.227992,0.0002321,103,6.334e-06,103.0,9.399e-06
+1047,State Representative - District 1,yes,0.1,37070,11136,0.300405,0.00043162,16,0.08223,16.2,0.08238
+1048,State Representative - District 10,yes,0.1,48693,32536,0.663161,0.00016429,8,0.04619,8.1,0.04656
+1049,State Representative - District 11,yes,0.1,51030,16632,0.321038,0.00027435,14,0.09543,14.0,0.09542
+1050,State Representative - District 12,yes,0.1,56710,25447,0.443877,0.00017634,10,0.09046,10.0,0.09001
+1051,State Representative - District 13,yes,0.1,53481,20235,0.37491,0.00022438,12,0.09187,12.2,0.09184
+1052,State Representative - District 14,yes,0.1,58914,14317,0.243395,0.00040737,24,0.0503,24.2,0.0502
+1053,State Representative - District 15,yes,0.1,51974,11410,0.219918,0.00042329,22,0.08537,22.0,0.08545
+1054,State Representative - District 16,yes,0.1,46314,5770,0.1248,0.00084208,39,0.08933,39.5,0.08864
+1055,State Representative - District 17,yes,0.1,29049,5383,0.185595,0.00089504,26,0.08783,26.4,0.08769
+1056,State Representative - District 18,yes,0.1,46919,9974,0.21291,0.00049021,23,0.08323,23.0,0.08323
+1057,State Representative - District 19,yes,0.1,67394,32314,0.480106,0.00017806,12,0.04275,12.1,0.04354
+1058,State Representative - District 2,yes,0.1,60838,34434,0.565995,0.00014793,9,0.05718,9.0,0.05718
+1059,State Representative - District 20,yes,0.1,48750,9573,0.196627,0.00051282,25,0.08333,25.0,0.08347
+1060,State Representative - District 21,yes,0.1,33849,4454,0.131912,0.00109309,37,0.08834,37.5,0.08841
+1061,State Representative - District 22,yes,0.1,54459,2954,0.054245,0.00163426,89,0.09499,91.7,0.09478
+1062,State Representative - District 23,yes,0.1,52301,12489,0.2388,0.0003824,20,0.08704,20.0,0.0859
+1063,State Representative - District 24,yes,0.1,51392,13443,0.261578,0.00036971,19,0.07761,19.2,0.07777
+1064,State Representative - District 25,yes,0.1,60294,3226,0.0535,0.0014761,89,0.09815,96.0,0.09508
+1066,State Representative - District 27,yes,0.1,63532,1892,0.029781,0.00253416,161,0.09789,168.2,0.09378
+1067,State Representative - District 28,yes,0.1,49383,9562,0.193629,0.00050625,25,0.08671,25.3,0.08676
+1068,State Representative - District 29,yes,0.1,49654,8294,0.167039,0.00058404,29,0.08803,29.4,0.08769
+1069,State Representative - District 3,yes,0.1,49746,10065,0.202295,0.00046235,23,0.09484,23.3,0.09407
+1070,State Representative - District 30,yes,0.1,42447,5409,0.127387,0.00087168,37,0.09627,38.0,0.09547
+1072,State Representative - District 32,yes,0.1,33083,10229,0.309192,0.00048363,16,0.07597,16.0,0.07535
+1073,State Representative - District 33,yes,0.1,64220,14731,0.22802,0.00031143,20,0.09783,20.0,0.09751
+1074,State Representative - District 34,yes,0.1,37822,6151,0.16263,0.00079319,30,0.08675,30.1,0.08662
+1075,State Representative - District 35,yes,0.1,46172,10771,0.23328,0.00045482,21,0.08204,21.6,0.08214
+1076,State Representative - District 36,yes,0.1,45879,9758,0.212579,0.00047952,22,0.0931,22.6,0.09318
+1077,State Representative - District 37,yes,0.1,52174,5586,0.107001,0.00084333,44,0.09769,44.9,0.09726
+1078,State Representative - District 38,yes,0.1,58917,6317,0.1072,0.00074681,44,0.09726,45.2,0.0963
+1079,State Representative - District 39,yes,0.1,62879,17400,0.276674,0.00027036,17,0.08814,17.0,0.08793
+1080,State Representative - District 4,yes,0.1,45483,26850,0.59033,0.00017589,8,0.06902,8.0,0.06845
+1081,State Representative - District 40,yes,0.1,45272,9700,0.21418,0.00048595,22,0.09136,22.0,0.09016
+1082,State Representative - District 41,yes,0.1,41931,12669,0.302089,0.00035773,15,0.09477,15.0,0.09477
+1084,State Representative - District 43,yes,0.1,54413,2899,0.053276,0.00163564,89,0.09912,94.6,0.09552
+1085,State Representative - District 44,yes,0.1,63142,8168,0.129333,0.00057014,36,0.09894,36.5,0.09894
+1086,State Representative - District 45,yes,0.1,70773,15639,0.22088,0.00029672,21,0.09443,21.0,0.09443
+1087,State Representative - District 46,yes,0.1,46810,4586,0.097971,0.00104678,49,0.09383,52.4,0.09359
+1088,State Representative - District 47,yes,0.1,44496,3525,0.079221,0.00137091,61,0.0934,62.0,0.09149
+1089,State Representative - District 48,yes,0.1,59308,18870,0.318196,0.00042153,25,0.01569,25.0,0.01578
+1090,State Representative - District 49,yes,0.1,78216,16279,0.208113,0.00035798,28,0.0521,28.0,0.05159
+1091,State Representative - District 5,yes,0.1,51091,27929,0.546652,0.00017616,9,0.06411,9.0,0.06411
+1092,State Representative - District 50,yes,0.1,30269,6411,0.211815,0.00075985,23,0.08437,23.3,0.08369
+1093,State Representative - District 51,yes,0.1,57576,35263,0.612481,0.00034737,20,0.000927,20.0,0.00116
+1094,State Representative - District 52,yes,0.1,60551,15612,0.257832,0.00036333,22,0.05424,22.0,0.05509
+1095,State Representative - District 53,yes,0.1,48056,21643,0.450399,0.00035375,17,0.01572,17.2,0.01727
+1096,State Representative - District 54,yes,0.1,47723,22395,0.469271,0.0002305,11,0.05988,11.0,0.05988
+1097,State Representative - District 55,yes,0.1,49986,15204,0.304165,0.00032009,16,0.07949,16.4,0.0793
+1098,State Representative - District 56,yes,0.1,65483,11731,0.179107,0.00039705,26,0.096,26.1,0.09558
+1099,State Representative - District 57,yes,0.1,42024,10741,0.255568,0.00345041,145,5.448e-09,145.0,5.374e-08
+1100,State Representative - District 58,yes,0.1,47443,13527,0.285127,0.00080096,38,0.003668,38.0,0.005557
+1101,State Representative - District 59,yes,0.1,49912,4827,0.09671,0.00104183,52,0.0839,53.4,0.08372
+1102,State Representative - District 6,yes,0.1,54270,23591,0.434697,0.00020269,11,0.07566,11.0,0.07566
+1103,State Representative - District 60,yes,0.1,51757,12250,0.236683,0.00077284,40,0.007933,40.0,0.007968
+1104,State Representative - District 61,yes,0.1,48103,8565,0.178107,0.00103944,50,0.01133,50.1,0.01194
+1105,State Representative - District 62,yes,0.1,41037,6203,0.151156,0.00077978,32,0.08922,32.1,0.08825
+1106,State Representative - District 63,yes,0.1,61484,14153,0.230123,0.00042287,26,0.04729,26.4,0.04853
+1107,State Representative - District 64,yes,0.1,45704,20031,0.438277,0.00105024,48,1.154e-05,48.0,2.047e-05
+1111,State Representative - District 9,yes,0.1,49284,19622,0.398141,0.00024349,12,0.07791,12.0,0.07791
+1112,State Senator - District 10,yes,0.1,88327,15345,0.174031,0.00040758,36,0.04291,36.0,0.04242
+1113,State Senator - District 12,yes,0.1,81972,16161,0.197555,0.00030498,25,0.08231,25.0,0.08245
+1114,State Senator - District 14,yes,0.1,101583,31687,0.311941,0.00035439,36,0.002865,36.0,0.003623
+1115,State Senator - District 17,yes,0.1,100427,34378,0.338843,0.00017923,18,0.0406,18.0,0.0404
+1116,State Senator - District 18,yes,0.1,95471,59737,0.617022,0.00016759,16,0.003565,16.0,0.004512
+1117,State Senator - District 19,yes,0.1,97275,16953,0.174281,0.0003598,35,0.04662,35.3,0.04696
+1118,State Senator - District 21,yes,0.1,70193,17669,0.251699,0.00025644,18,0.09789,18.0,0.09789
+1119,State Senator - District 23,yes,0.1,136703,13338,0.097567,0.00035113,48,0.09944,49.0,0.09872
+1120,State Senator - District 25,yes,0.1005,77391,1227,0.015853,0.00387642,300,0.1005,403.1,0.09424
+1121,State Senator - District 26,yes,0.1,93323,21297,0.228171,0.00036433,34,0.01917,34.2,0.01989
+1122,State Senator - District 27,yes,0.1,96105,9786,0.101784,0.00047864,46,0.09925,46.3,0.09877
+1123,State Senator - District 28,yes,0.1,86226,19640,0.227671,0.00023195,20,0.0982,20.6,0.09773
+1124,State Senator - District 29,yes,0.1,74256,24923,0.335541,0.00026934,20,0.02954,20.1,0.03023
+1125,State Senator - District 31,yes,0.1,103510,51727,0.499729,0.00019322,20,0.004082,20.0,0.004979
+1126,State Senator - District 33,yes,0.1,93625,68220,0.728652,7.477e-05,7,0.04869,7.0,0.04869
+1127,State Senator - District 35,yes,0.1,75633,14803,0.195721,0.0010313,78,0.0004458,78.0,0.000793
+1128,State Senator - District 4,yes,0.1,124561,32306,0.259246,0.00027296,34,0.01078,34.2,0.01248
+1129,State Senator - District 8,yes,0.1984,88611,990,0.011173,0.00339687,301,0.1974,419.4,0.1856
+1212,United States Senator,yes,0.01,3276961,298586,0.091055,6.714e-05,220,5.237e-05,220.3,0.0002174
+577,Adams County Ballot Issue 1A,no,,239040,145890,0.610275,0.00023064,55.1,4.736e-09,55.1,6.88e-08
+578,Adams County Ballot Issue 1B,no,,239040,110551,0.462448,0.00023064,55.1,9.397e-07,55.1,4.36e-06
+579,Adams County Ballot Issue 1C,no,,239040,40708,0.170286,0.00023064,55.1,0.008972,55.1,0.01084
+580,Adams County Commissioner - District 1,no,,239040,41794,0.174829,0.00023064,55.1,0.007867,55.1,0.009656
+581,Adams County Commissioner - District 2,no,,239040,82468,0.344974,0.00023064,55.1,4.504e-05,55.1,0.0001033
+582,Adams County Commissioner - District 5,no,,239040,31571,0.132065,0.00023064,55.1,0.02678,55.1,0.03953
+583,Adams County Court Judge - Flaum,no,,239040,83319,0.348533,0.00023064,55.1,4.021e-05,55.1,9.813e-05
+584,Adams County Court Judge - Kirby,no,,239040,91199,0.381496,0.00023064,55.1,1.392e-05,55.1,4.594e-05
+585,Alamosa County Ambulance District Ballot Question 6A,no,,7888,1086,0.137677,0.0136115,107.4,0.0006363,106.0,0.001829
+586,Alamosa County Ballot Question 1A,no,,7923,181,0.022845,0.0136115,107.8,0.3036,106.4,0.332
+587,Alamosa County Clerk and Recorder,no,,7923,562,0.070933,0.0136115,107.8,0.02363,106.4,0.0435
+588,Alamosa County Commissioner - District 1,no,,7923,973,0.122807,0.0136115,107.8,0.001403,106.4,0.003083
+589,Alamosa County Commissioner - District 3,no,,7923,93,0.011738,0.0136115,107.8,0.5429,106.4,0.5706
+594,Arapahoe County Commissioner - District 1,no,,79715,8521,0.106877,0.00060713,48.4,0.07766,47.7,0.09362
+596,Arapahoe County Commissioner - District 5,no,,45262,17523,0.387078,0.00025726,11.6,0.09071,11.4,0.1181
+597,Arapahoe County Court Judge - Contiguglia,no,,354231,153319,0.432682,0.00023184,82.1,4.712e-09,82.0,2.575e-08
+598,Arapahoe County Court Judge - Ollada,no,,354231,150501,0.424729,0.00023184,82.1,7.001e-09,82.0,3.47e-08
+599,Arapahoe County Court Judge - Williford,no,,354231,154265,0.435351,0.00023184,82.1,4.124e-09,82.0,2.421e-08
+600,Arapahoe County School District #6 Littleton Public Schools Ballot Issue 4C,no,,66516,9587,0.144109,0.00067134,44.7,0.04039,44.7,0.05319
+601,Archuleta County Commissioner - District 1,no,,9237,994,0.107611,0.00602284,55.6,0.05192,55.9,0.05465
+602,Archuleta County Commissioner - District 2,no,,9237,361,0.039082,0.00602284,55.6,0.3478,55.9,0.3477
+604,Aspen School District No. 1 (RE) Ballot Issue 4A,no,,9370,4020,0.429029,0.0016544,15.5,0.02775,15.7,0.0402
+605,Aspen Springs Metropolitan District Ballot Issue 6A,no,,1031,254,0.246363,0.0146369,15.1,0.1489,15.6,0.1566
+608,Baseline Water District Ballot Issue 6B,no,,281,85,0.280528,0.04841835,13.6,0.139,13.8,0.1644
+609,Bent County Commissioner - District 1,no,,2295,643,0.280174,0.0087146,20.0,0.05522,19.5,0.09844
+611,Bent County Court Judge - Vigil,no,,2295,1012,0.440959,0.0087146,20.0,0.00848,19.5,0.01922
+612,Blue Mountain Water District Ballot Issue 6A,no,,237,196,0.787149,0.02271351,5.4,0.07709,5.7,0.114
+613,Boulder County Commissioner - District 1,no,,205326,88160,0.423917,0.0001635,33.6,0.0004717,34.1,0.001382
+614,Boulder County Commissioner - District 2,no,,205326,91674,0.440815,0.0001635,33.6,0.0003342,34.1,0.001061
+615,Boulder County Court Judge - Martin,no,,205326,108013,0.519381,0.0001635,33.6,6.412e-05,34.1,0.0002354
+616,Broomfield County Ballot Question 2A,no,,47103,7588,0.161094,0.00060061,28.3,0.102,28.9,0.1307
+617,Broomfield County Ballot Question 2B,no,,47103,16384,0.347833,0.00060061,28.3,0.005615,28.9,0.0123
+618,Broomfield County Ballot Question 2C,no,,47103,5821,0.12358,0.00060061,28.3,0.1765,28.9,0.1829
+619,Brush RE-2J School District Ballot Issue 3D,no,,4000,147,0.03675,0.01311901,52.5,0.3921,51.8,0.4046
+620,Buffalo Mountain Metropolitan District Ballot Issue 6A,no,,1201,339,0.282736,0.0112571,13.5,0.1385,13.3,0.1635
+621,Byers School District 32J Ballot Issue 5A,no,,1628,30,0.018428,0.03961689,64.5,0.563,64.4,0.5735
+622,Calhan Fire Protection District Ballot Issue 7B,no,,1803,493,0.273433,0.00770322,13.9,0.1409,13.1,0.1864
+623,Carbondale and Rural Fire Protection District Ballot Issue 7B,no,,8258,3630,0.439148,0.001756,14.5,0.03198,14.5,0.0468
+624,Central Yuma Groundwater Management District Referred Ballot Issue 6B,no,,2174,310,0.142594,0.0106481,23.1,0.1929,23.6,0.1975
+625,Chaffee County Commissioner - District 1,no,,13862,2620,0.189006,0.00144279,20.0,0.1485,18.5,0.1942
+627,Cherry Creek School District No. 5 Ballot Issue 4A,no,,184302,46405,0.251679,0.00025725,47.4,0.002197,47.5,0.003244
+628,Cherry Creek School District No. 5 Ballot Issue 4B,no,,184302,68856,0.373442,0.00025725,47.4,8.341e-05,47.5,0.0002039
+630,Cheyenne County Commissioner - District 3,no,,1146,21,0.018325,0.0562938,64.5,0.5647,63.9,0.5809
+631,City and County of Denver Ballot Measure 2A,no,,397551,91492,0.230139,0.0001635,65.0,0.0004861,63.4,0.001165
+632,City and County of Denver Ballot Measure 2B,no,,397551,95148,0.239335,0.0001635,65.0,0.0003514,63.4,0.001711
+633,City and County of Denver Ballot Measure 2C,no,,397391,19973,0.05026,0.00014255,56.6,0.2498,57.1,0.2658
+634,City and County of Denver Ballot Measure 2D,no,,397391,179751,0.452328,0.00014255,56.6,9.137e-07,57.1,1.557e-05
+635,City and County of Denver Ballot Measure 2E,no,,397391,57385,0.144404,0.00014255,56.6,0.01691,57.1,0.03059
+636,City and County of Denver Ballot Measure 2F,no,,397391,238992,0.601403,0.00014255,56.6,3.933e-09,57.1,2.855e-07
+637,City and County of Denver Ballot Measure 2G,no,,397391,27977,0.070402,0.00014255,56.6,0.1419,57.1,0.1768
+638,City and County of Denver Ballot Measure 2H,no,,397391,231670,0.582977,0.00014255,56.6,7.939e-09,57.1,4.791e-07
+639,City and County of Denver Ballot Measure 2I,no,,397391,33166,0.083459,0.00014255,56.6,0.09807,57.1,0.1179
+640,City and County of Denver Ballot Measure 2J,no,,397391,119606,0.300978,0.00014255,56.6,0.0001415,57.1,0.0007027
+641,City of Aspen Ballot Issue 2B,no,,5010,2685,0.535928,0.0016544,8.3,0.0844,8.3,0.1192
+642,City of Black Hawk Ballot Question 2A,no,,76,44,0.578947,0.09571212,7.3,0.09298,7.2,0.1309
+643,City of Boulder Ballot Issue 2B,no,,62781,9877,0.156569,0.00070116,44.0,0.03181,43.5,0.07672
+644,City of Boulder Ballot Question 2C,no,,62781,3635,0.057622,0.00070116,44.0,0.29,43.5,0.3262
+645,City of Boulder Ballot Question 2D,no,,62781,7763,0.123058,0.00070116,44.0,0.06808,43.5,0.1416
+646,City of Boulder Ballot Question 2E,no,,62781,30812,0.488428,0.00070116,44.0,7.55e-06,43.5,4.822e-05
+647,City of Boulder Ballot Question 2F,no,,62781,37989,0.602197,0.00070116,44.0,2.873e-07,43.5,1.945e-06
+648,City of Canon City Ballot Question 2A,no,,9286,2588,0.278699,0.00147291,13.7,0.1395,13.7,0.1605
+649,City of Castle Pines Ballot Issue 2A,no,,8074,1195,0.148006,0.00274924,22.2,0.194,22.4,0.234
+650,City of Central Alderman,no,,428,34,0.079439,0.07941431,34.0,0.2659,33.2,0.293
+651,City of Central Ballot Question 2B,no,,428,179,0.418224,0.07941431,34.0,0.0004819,33.2,0.001273
+652,City of Colorado Springs Ballot Issue 2A,no,,255171,41290,0.162065,0.00040476,103.3,0.000228,103.0,0.0005434
+653,City of Colorado Springs Ballot Question 2B,no,,255171,41664,0.163533,0.00040476,103.3,0.0002107,103.0,0.000353
+654,City of Colorado Springs Ballot Question 2C,no,,255171,7625,0.029928,0.00040476,103.3,0.2235,103.0,0.247
+655,City of Craig Ballot Question 2B,no,,4370,2195,0.502288,0.00426484,18.6,0.005761,19.1,0.01098
+656,City of Craig Ballot Question 2C,no,,4370,2381,0.544851,0.00426484,18.6,0.003458,19.1,0.007247
+657,City of Craig Ballot Question 2D,no,,4370,2354,0.538673,0.00426484,18.6,0.003727,19.1,0.007696
+658,City of Craig Ballot Question 2E,no,,4370,2137,0.489016,0.00426484,18.6,0.006736,19.1,0.01251
+659,City of Craig Ballot Question 2F,no,,4370,2664,0.609611,0.00426484,18.6,0.001547,19.1,0.003747
+660,City of Cripple Creek 2A,no,,577,269,0.466205,0.01535488,8.9,0.1053,8.6,0.1433
+661,City of Dacono Council Members,no,,3000,369,0.123082,0.00844069,25.3,0.2131,24.5,0.2411
+662,City of Edgewater Ballot Question 2A,no,,2754,633,0.229847,0.00578619,15.9,0.1545,15.6,0.1768
+663,City of Englewood Ballot Issue 2B,no,,19756,5298,0.268145,0.00071804,14.2,0.1409,14.4,0.1605
+664,City of Englewood Ballot Question 2A,no,,19756,10672,0.540136,0.00071804,14.2,0.01398,14.4,0.02601
+665,City of Fort Lupton Ballot Issue 2A,no,,3487,1355,0.388586,0.0126367,44.1,0.0001093,42.9,0.0003609
+666,City of Fort Lupton Ballot Issue 2B,no,,3487,374,0.107256,0.0126367,44.1,0.09681,42.9,0.1191
+667,City of Fort Lupton Ballot Question 2C,no,,3487,674,0.193289,0.0126367,44.1,0.01354,42.9,0.02208
+668,City of Glenwood Springs Ballot Issue 2A,no,,5168,861,0.166602,0.00393815,20.4,0.1825,20.2,0.2098
+669,City of Grand Junction Referred Measure 2A,no,,37767,10093,0.267244,0.00037472,14.2,0.1425,14.2,0.1687
+670,City of Greeley Ballot Issue 2I,no,,46370,19580,0.42232,0.00041858,19.4,0.01216,19.9,0.01543
+671,City of Holyoke Ballot Question 2A,no,,1066,594,0.557223,0.06099762,65.0,1.53e-09,64.8,1.758e-08
+672,City of Holyoke Council Member,no,,1066,109,0.102251,0.06099762,65.0,0.0376,64.8,0.07483
+673,City of Holyoke Mayor,no,,1066,29,0.027205,0.06099762,65.0,0.4245,64.8,0.4497
+674,City of Idaho Springs Ballot Question 2A,no,,1046,251,0.239962,0.01472922,15.4,0.151,15.5,0.1763
+675,City of La Junta Ballot Question 2A,no,,3398,621,0.182755,0.00610424,20.7,0.1482,20.9,0.1567
+676,City of Lakewood Ballot Question 2B,no,,94195,28218,0.299576,0.0003633,34.2,0.004858,34.3,0.0114
+677,City of Littleton Ballot Question 300,no,,29791,8731,0.293016,0.00067134,20.0,0.04785,20.1,0.05737
+678,City of Littleton Ballot Question 3A,no,,29791,16687,0.560023,0.00067134,20.0,0.001873,20.1,0.007369
+679,City of Longmont Ballot Question 3C,no,,56735,31174,0.543944,0.00062563,35.5,2.098e-05,35.8,0.000111
+680,City of Longmont Ballot Question 3D,no,,56735,4252,0.074192,0.00062563,35.5,0.2752,35.8,0.2977
+681,City of Louisville Ballot Issue 2A,no,,14842,3497,0.235013,0.00105516,15.7,0.1527,14.7,0.1997
+683,City of Loveland Ballot Issue 2A,no,,48957,8591,0.175488,0.00039996,19.6,0.1777,19.8,0.1895
+684,City of Montrose Ballot Question 2A,no,,11681,4855,0.415632,0.00083881,9.8,0.1123,10.0,0.144
+685,City of Ouray Ballot Issue 2A,no,,751,422,0.561917,0.01459586,11.0,0.03157,10.6,0.05801
+686,City of Pueblo Ballot Issue 2A,no,,54430,17231,0.316572,0.00075542,41.1,0.001119,40.8,0.002271
+687,City of Woodland Park Councilmember,no,,5422,202,0.037256,0.00961666,52.1,0.3894,52.1,0.4047
+688,City of Yuma Ballot Question 2J,no,,1368,474,0.346491,0.00836205,11.4,0.1241,11.2,0.1479
+689,Clear Creek County Ballot Issue 1A,no,,6608,785,0.118795,0.00496372,32.8,0.145,33.0,0.1609
+691,Clear Creek County Commissioner - District 3,no,,6608,824,0.124697,0.00496372,32.8,0.1314,33.0,0.1457
+692,Clear Creek County Court Judge - Jones,no,,6608,3265,0.494098,0.00496372,32.8,0.0001357,33.0,0.0004117
+695,Colorado River Water Conservation District Ballot Issue 7A,no,,268774,111181,0.413692,0.00021856,58.7,2.171e-06,59.2,6.068e-06
+696,Colorado Springs School District 11 Ballot Issue 4A,no,,129526,57492,0.444551,0.00040476,52.4,3.308e-06,51.8,1.224e-05
+697,Conejos County Commissioner - District 1,no,,4404,323,0.073342,0.00829791,36.5,0.269,36.3,0.276
+698,Conejos County Commissioner - District 3,no,,4404,900,0.20436,0.00829791,36.5,0.02276,36.3,0.03348
+699,Conejos County Court Judge - Cortez,no,,4404,1997,0.453451,0.00829791,36.5,0.0001239,36.3,0.0004564
+701,Costilla County Commissioner - District 3,no,,2139,690,0.322581,0.00935016,20.0,0.03426,19.8,0.04722
+704,Crowley County Court Judge - Medina,no,,1769,204,0.115319,0.01498043,26.5,0.2203,26.4,0.2391
+705,Custer County Commissioner - District 2,no,,3670,1920,0.523161,0.00576646,21.2,0.00216,21.7,0.004098
+706,Custer County Commissioner - District 3,no,,3670,580,0.158038,0.00576646,21.2,0.1875,21.7,0.1947
+707,Deer Mountain Fire Protection District Ballot Issue 6A,no,,1746,228,0.130584,0.01390935,24.3,0.2068,24.6,0.2158
+708,Delta County Ballot Issue 1A,no,,19553,3616,0.184933,0.00102286,20.0,0.155,20.0,0.1787
+710,Delta County Commissioner - District 3,no,,19553,7916,0.404848,0.00102286,20.0,0.01312,20.0,0.02433
+711,Denver County Court Judge - Faragher,no,,398482,193677,0.486037,6.709e-05,26.7,0.0008067,27.4,0.002069
+712,Denver County Court Judge - Pallares,no,,398482,132758,0.333159,6.709e-05,26.7,0.00936,27.4,0.01149
+713,Denver County Court Judge - Rodarte,no,,398482,188424,0.472854,6.709e-05,26.7,0.001006,27.4,0.001671
+714,Denver County Court Judge - Rudolph,no,,398482,185490,0.465492,6.709e-05,26.7,0.001136,27.4,0.002771
+715,Denver County Court Judge - Schwartz,no,,398482,76003,0.190731,6.709e-05,26.7,0.07625,27.4,0.07923
+716,Denver County Court Judge - Simonet,no,,398482,199996,0.501895,6.709e-05,26.7,0.0006172,27.4,0.001156
+717,Denver County Court Judge - Spahn,no,,398482,188053,0.471923,6.709e-05,26.7,0.001021,27.4,0.001773
+718,Denver Public Schools (School District No. 1) Ballot Measure 4A,no,,397391,165802,0.417226,0.00014255,56.6,3.064e-06,57.1,3.829e-05
+719,Denver Public Schools (School District No. 1) Ballot Measure 4B,no,,397391,207779,0.522858,0.00014255,56.6,7.407e-08,57.1,2.491e-06
+805,Dolores County Commissioner - District 3,no,,1463,209,0.142857,0.01866781,27.3,0.143,26.2,0.1824
+806,Donald Wescott Fire Protection District Ballot Issue 6B,no,,6495,1452,0.223867,0.00297805,19.3,0.1103,19.8,0.1299
+807,Donald Wescott Fire Protection District Northern Subdistrict Ballot Issue 6C,no,,6301,1445,0.229657,0.00297805,18.8,0.1111,19.2,0.132
+808,Douglas County Commissioner - District 2,no,,234120,29291,0.125081,0.00027031,63.3,0.01967,62.9,0.03492
+809,Douglas County Commissioner - District 3,no,,234120,38213,0.163181,0.00027031,63.3,0.005654,62.9,0.01279
+810,Durango School District 9-R Ballot Issue 4A,no,,27078,11052,0.408154,0.00055563,15.0,0.03726,14.7,0.05471
+811,Eagle County Ballot Issue 1A,no,,29481,5098,0.172989,0.0007996,23.6,0.1289,22.9,0.1582
+812,Eagle County Commissioner - District 1,no,,29461,6011,0.20397,0.00068298,20.1,0.1251,20.1,0.1386
+813,Eagle County Commissioner - District 2,no,,29461,7059,0.239532,0.00068298,20.1,0.08508,20.1,0.09803
+814,Eagle County Court Judge - Olguin-Fresquez,no,,29461,14701,0.498846,0.00068298,20.1,0.003993,20.1,0.007708
+815,Eagle County School District Re50J Ballot Issue 5B,no,,24995,10811,0.432752,0.0007996,20.0,0.009403,19.5,0.02181
+816,East Grand School District No. 2 Ballot Issue 4A,no,,8181,1660,0.202909,0.00500722,41.0,0.01486,40.8,0.01813
+817,El Paso County Commissioner - District 2,no,,82209,23772,0.289609,0.00021791,17.9,0.06797,17.8,0.09264
+818,El Paso County Commissioner - District 3,no,,85492,7672,0.089853,0.0004853,41.5,0.1598,42.4,0.1587
+819,El Paso County Commissioner - District 4,no,,55499,9444,0.170583,0.00053108,29.5,0.0801,29.9,0.08664
+820,El Paso County Court Judge - Findorff,no,,383163,167373,0.437524,0.0001635,62.6,3.698e-07,62.7,1.937e-06
+821,El Paso County Court Judge - Gerhart,no,,383163,167547,0.437979,0.0001635,62.6,3.634e-07,62.7,1.954e-06
+822,Elbert County Commissioner - District 1,no,,19131,14139,0.739062,0.00104439,20.0,0.0001536,20.0,0.0007263
+823,Elbert County Commissioner - District 3,no,,19131,8620,0.450578,0.00104439,20.0,0.007574,20.0,0.01256
+824,Foothills Park & Recreation District Ballot Issue 6E,no,,65395,33936,0.518947,0.00025027,16.4,0.009074,16.7,0.01858
+825,Forest Hills Metropolitan District Ballot Issue 6C,no,,280,8,0.028269,0.20907488,58.5,0.4485,58.1,0.4825
+826,Forest Hills Metropolitan District Ballot Issue 6D,no,,280,67,0.236749,0.20907488,58.5,0.0008411,58.1,0.002604
+827,Forest Lakes Metropolitan District Ballot Issue 6A,no,,1141,116,0.101665,0.02532079,28.9,0.2348,28.8,0.2583
+828,Fort Lupton Fire Protection District Ballot Issue 6D,no,,5699,78,0.013689,0.0126367,72.0,0.6213,70.4,0.6397
+829,Franktown Fire Protection District Ballot Issue 6A,no,,7675,1816,0.236212,0.00203236,15.6,0.1523,14.9,0.1977
+830,Fraser Valley Metropolitan Recreation District Ballot Issue 6B,no,,4103,233,0.056788,0.01211991,49.7,0.2521,49.4,0.285
+831,Frederick-Firestone Fire Protection District Ballot Issue 6B,no,,18684,1494,0.079923,0.00181209,33.9,0.2651,34.1,0.2936
+832,Frederick-Firestone Fire Protection District Ballot Question 6C,no,,18684,11050,0.59113,0.00181209,33.9,1.198e-05,34.1,5.713e-05
+833,Fremont County Ballot Issue 1A,no,,25791,10330,0.400527,0.00076077,19.6,0.01498,19.7,0.02169
+836,Frenchman Groundwater Management District Ballot Issue 7A,no,,3278,248,0.075656,0.01647293,54.0,0.135,53.3,0.1834
+837,Frenchman School District RE-3 Referred Ballot Question 4A,no,,617,221,0.358185,0.02020747,12.5,0.09454,12.6,0.1102
+838,Garfield County Commissioner - District 2,no,,31245,501,0.016035,0.00344921,107.8,0.434,107.8,0.4772
+839,Garfield County Commissioner - District 3,no,,31245,993,0.031781,0.00344921,107.8,0.19,107.8,0.2163
+840,Gilpin County Ballot Issue 1A,no,,4240,607,0.143194,0.03276624,138.9,4.924e-05,139.2,0.0002396
+841,Gilpin County Ballot Issue 1B,no,,4240,169,0.039868,0.03276624,138.9,0.0678,139.2,0.1145
+842,Gilpin County Commissioner - District 1,no,,4240,105,0.02477,0.03276624,138.9,0.189,139.2,0.2413
+843,Gilpin County Commissioner - District 3,no,,4240,85,0.020052,0.03276624,138.9,0.26,139.2,0.2945
+844,Gilpin County Library District Ballot Issue 6A,no,,4240,1213,0.286152,0.03276624,138.9,1.151e-09,139.2,8.182e-09
+845,Gilpin County RE-1 School District Ballot Issue 4A,no,,2221,33,0.014858,0.03753,83.4,0.5498,82.8,0.5812
+846,Glenwood Springs Rural Fire Protection District Ballot Issue 6A,no,,2164,925,0.427449,0.00441885,9.6,0.1106,9.7,0.1424
+847,Grand County Ballot Issue 1A,no,,9971,35,0.00351,0.00500722,49.9,0.9191,49.5,0.9131
+848,Grand County Commissioner - District 1,no,,9971,2477,0.24842,0.00500722,49.9,0.001736,49.5,0.002815
+849,Grand County Commissioner - District 2,no,,9971,1340,0.13439,0.00500722,49.9,0.03551,49.5,0.04029
+850,Grand County Treasurer,no,,9971,1361,0.136496,0.00500722,49.9,0.03364,49.5,0.05785
+851,Grand Junction Rural Fire Protection District Ballot Issue 6A,no,,15878,375,0.023618,0.00448746,71.3,0.4429,72.5,0.4489
+852,Grand Junction Rural Fire Protection District Redlands Subdistrict Ballot Issue 6B,no,,6686,902,0.134909,0.00448746,30.0,0.1335,30.6,0.1544
+853,Greater Brighton Fire Protection District Ballot Issue 7B,no,,29016,322,0.011091,0.00387592,112.5,0.5478,112.8,0.6015
+854,Hinsdale County Commissioner District 1,no,,640,352,0.55,0.03125,20.0,0.002137,20.8,0.003435
+855,Hinsdale County Commissioner District 3,no,,640,405,0.632812,0.03125,20.0,0.0007011,20.8,0.001391
+856,Hinsdale County Sheriff,no,,640,350,0.546875,0.03125,20.0,0.002226,20.8,0.003553
+857,Holyoke School District RE-1J Ballot Issue 5A,no,,1665,40,0.024038,0.06099762,101.6,0.3068,101.9,0.3404
+858,Hudson Fire Protection District Ballot Issue 6A,no,,4808,121,0.025119,0.014521,69.8,0.4278,69.1,0.4711
+859,Huerfano County Commissioner - District 1,no,,4459,80,0.017941,0.02449612,109.2,0.3879,109.0,0.4033
+860,Huerfano County Commissioner - District 2,no,,4459,917,0.205651,0.02449612,109.2,1.139e-05,109.0,7.806e-05
+861,Huerfano School District RE-1 Ballot Issue 4A,no,,3364,76,0.022592,0.02449612,82.4,0.4063,82.4,0.4343
+864,Jefferson County Commissioner - District 1,no,,381240,29863,0.078331,0.00035025,133.5,0.005913,134.2,0.0078
+865,Jefferson County Commissioner - District 2,no,,381240,39187,0.102789,0.00035025,133.5,0.001144,134.2,0.001967
+866,Jefferson County Court Judge - Burback,no,,381240,130007,0.341012,0.00035025,133.5,4.032e-11,134.2,1.366e-10
+867,Jefferson County Court Judge - Carpenter,no,,381240,140784,0.36928,0.00035025,133.5,4.508e-12,134.2,1.68e-11
+868,Jefferson County Court Judge - Moore,no,,381240,156921,0.411608,0.00035025,133.5,1.583e-13,134.2,7.996e-13
+869,Jefferson County Court Judge - Sargent,no,,381240,142774,0.3745,0.00035025,133.5,2.996e-12,134.2,1.215e-11
+871,Julesburg School District RE-1 Ballot Issue 3A,no,,953,206,0.216159,0.01825417,17.4,0.148,16.9,0.1693
+877,Kiowa Trustee,no,,425,4,0.009412,0.13178541,56.0,0.7755,57.5,0.7669
+879,Kit Carson County Commissioner - District 3,no,,3893,2203,0.566033,0.00513875,20.0,0.001727,19.1,0.005491
+880,Kremmling Fire Protection District Ballot Issue 6A,no,,1673,630,0.376569,0.00740286,12.4,0.08407,12.0,0.1125
+881,La Junta Ward 1,no,,928,213,0.229526,0.01719027,16.0,0.1546,16.1,0.1685
+882,La Plata County Commissioner - District 2,no,,35985,166,0.004613,0.00103919,37.4,0.9203,37.4,0.922
+883,La Plata County Commissioner - District 3,no,,35985,3335,0.092678,0.00103919,37.4,0.1816,37.4,0.1958
+884,Lake County Commissioner - District 2,no,,4010,971,0.242145,0.00742258,29.8,0.02503,29.8,0.0356
+885,Lake County Commissioner - District 3,no,,4010,396,0.098753,0.00742258,29.8,0.2348,29.8,0.2506
+886,Lake County Court Judge - Shamis,no,,4010,1768,0.440898,0.00742258,29.8,0.0008269,29.8,0.001694
+887,Lake Dillon Fire Protection District Ballot Issue 6B,no,,395,254,0.643038,0.01666886,6.6,0.08736,7.0,0.1106
+888,Larimer County Commissioner - District 2,no,,226683,13616,0.060068,0.00034715,78.7,0.09945,78.4,0.1301
+889,Larimer County Commissioner - District 3,no,,226683,11110,0.049012,0.00034715,78.7,0.1529,78.4,0.1822
+890,Larimer County Court Judge - Berenato,no,,226683,96784,0.426967,0.00034715,78.7,1.38e-08,78.4,1.413e-07
+891,Larimer County Court Judge - Ecton,no,,226683,89232,0.393651,0.00034715,78.7,6.645e-08,78.4,4.483e-07
+892,Larimer County Court Judge - Lehman,no,,226683,100747,0.44445,0.00034715,78.7,5.97e-09,78.4,6.848e-08
+893,Larimer County Crystal View Public Improvement District No. 69 Ballot Issue 6I,no,,78,15,0.192308,0.23432989,18.3,0.1695,18.7,0.182
+895,Larimer County Meadows at Rolling Hills Public Improvement District No. 73 Ballot Issue 6H,no,,24,24,1.0,0.17285551,4.1,0.06571,4.2,0.1171
+896,Larimer County Rockview Wildflower Ridge Public Improvement District No. 71 Ballot Issue 6F,no,,100,38,0.38,0.10582014,10.6,0.118,10.3,0.163
+897,Larimer County Trappers Point Public Improvement District No. 70 Ballot Issue 6E,no,,77,29,0.376623,0.13847593,10.7,0.1186,10.5,0.1411
+898,Larimer County Vine Drive Public Improvement District No. 29 Ballot Issue 6G,no,,79,3,0.037975,1.0,79.0,0.0,79.0,0.0
+901,Las Animas County Referred Measure 1A,no,,8062,2027,0.251426,0.00248077,20.0,0.07584,20.5,0.0811
+906,Logan County Court Judge - Brammer,no,,10606,4277,0.403262,0.00187178,19.9,0.0138,20.3,0.02198
+907,Lookout Mountain Water District Ballot Issue 6B,no,,975,281,0.288205,0.01365322,13.3,0.137,12.8,0.1675
+908,Los Pinos Fire Protection District Ballot Issue 7A,no,,3239,849,0.261795,0.00456935,14.8,0.1363,14.3,0.1618
+909,Loveland Rural Fire Protection District Ballot Issue 6A,no,,14564,9941,0.682573,0.00073677,10.7,0.01395,10.6,0.03436
+910,Loveland Rural Fire Protection District Ballot Issue 6B,no,,14564,5496,0.377369,0.00073677,10.7,0.1164,10.6,0.1458
+911,Marks Butte Groundwater Management District Ballot Issue 6A,no,,173,3,0.017341,0.3731079,64.5,0.5822,64.0,0.5794
+912,Mesa County Commissioner - District 1,no,,91481,27542,0.301068,0.00021856,20.0,0.04375,20.2,0.07393
+913,Mesa County Commissioner - District 3,no,,91481,29760,0.325313,0.00021856,20.0,0.03324,20.2,0.0502
+914,Mesa County Court Judge - Grattan,no,,91481,36114,0.39477,0.00021856,20.0,0.01481,20.2,0.02104
+915,Mesa County Court Judge - Henderson,no,,91481,36791,0.402171,0.00021856,20.0,0.01356,20.2,0.0189
+916,Miami Yoder School District JT 60 Ballot Question 5A,no,,1345,628,0.467262,0.00670482,9.0,0.1006,8.8,0.1545
+917,Mineral County Commissioner - District 2,no,,767,26,0.033898,0.07096118,54.4,0.4085,53.7,0.4311
+918,Mineral County Commissioner - District 3,no,,767,233,0.303781,0.07096118,54.4,0.0001838,53.7,0.0004637
+919,Mineral County Court Judge - Acheson,no,,767,447,0.58279,0.07096118,54.4,1.661e-08,53.7,2.425e-07
+920,Moffat County Ballot Question 1A,no,,7074,684,0.096692,0.00426484,30.2,0.2375,30.7,0.2539
+923,Monte Vista Fire Protection District Ballot Issue 6A,no,,3579,1136,0.317407,0.0034375,12.3,0.1301,11.5,0.1702
+925,Montezuma County Commissioner - District 3,no,,15631,2221,0.142089,0.00146261,22.9,0.1981,23.3,0.2003
+928,Montrose County Court Judge - Beckenhauer,no,,25159,8402,0.333956,0.00079494,20.0,0.03008,20.5,0.04162
+930,Morgan County Commissioner - District 1,no,,13860,5966,0.430447,0.001443,20.0,0.009638,20.2,0.01498
+932,Northeast Teller County Fire Protection District Ballot Issue 7A,no,,8644,2827,0.323641,0.00173941,15.0,0.07844,15.5,0.08825
+933,Otero County Commissioner - District 1,no,,9704,3840,0.395713,0.00206101,20.0,0.01463,19.8,0.02417
+935,Ouray County Commissioner - District 1,no,,4050,215,0.053086,0.01459586,59.1,0.2166,58.8,0.2599
+936,Ouray County Commissioner - District 3,no,,4050,354,0.087407,0.01459586,59.1,0.07885,58.8,0.1212
+937,Ouray County Court Judge - Martin,no,,4050,2355,0.581481,0.01459586,59.1,3.742e-09,58.8,1.008e-07
+938,Ouray County Regional Service Authority Ballot Issue 6A,no,,4050,222,0.054815,0.01459586,59.1,0.2059,58.8,0.2416
+939,Park County Ballot Question 1A,no,,12406,508,0.040948,0.00401476,49.8,0.3711,49.0,0.3852
+941,Park County Commissioner - District 2,no,,12406,3312,0.266968,0.00401476,49.8,0.001061,49.0,0.002211
+944,Phillips County Court Judge - Killin,no,,2509,1690,0.673575,0.01647293,41.3,9.293e-08,40.7,1.21e-06
+946,Pitkin County Commissioner - District 4,no,,12086,4533,0.375062,0.0016544,20.0,0.01869,20.2,0.02488
+947,Pitkin County Commissioner - District 5,no,,12086,4731,0.391445,0.0016544,20.0,0.0154,20.2,0.03089
+948,Poudre Canyon Fire Protection District Ballot Issue 6C,no,,414,128,0.309179,0.03036531,12.6,0.132,12.4,0.1501
+949,Prairie School District RE-11J Ballot Question 5E,no,,269,27,0.099631,0.10887754,29.3,0.2372,29.0,0.2516
+960,Pueblo County Commissioner - District 1,no,,89154,57230,0.641923,0.00075542,67.3,1.561e-11,68.1,3.314e-10
+962,Pueblo County Court Judge - Silva,no,,89154,35172,0.394508,0.00075542,67.3,6.956e-07,68.1,2.458e-06
+963,Pueblo County School District 70 Ballot Issue 4A,no,,33452,4147,0.123972,0.00110542,37.0,0.1028,38.4,0.146
+964,Pueblo West Metropolitan District Ballot Issue 6A,no,,19977,2852,0.142764,0.00132422,26.5,0.1522,27.3,0.1699
+965,RE3 South Routt School District Ballot Issue 5A,no,,2150,1364,0.634419,0.00314359,6.8,0.08527,6.8,0.1225
+966,Redlands 360 Metropolitan District No. 1 Ballot Issue 6AB,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+967,Redlands 360 Metropolitan District No. 1 Ballot Issue 6AC,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+968,Redlands 360 Metropolitan District No. 1 Ballot Issue 6AD,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+969,Redlands 360 Metropolitan District No. 1 Ballot Issue 6AE,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+970,Redlands 360 Metropolitan District No. 1 Ballot Issue 6AF,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+971,Redlands 360 Metropolitan District No. 1 Ballot Issue 6AG,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+972,Redlands 360 Metropolitan District No. 1 Ballot Issue 6AH,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+973,Redlands 360 Metropolitan District No. 1 Ballot Issue 6AI,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+974,Redlands 360 Metropolitan District No. 1 Ballot Issue 6AJ,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+975,Redlands 360 Metropolitan District No. 1 Ballot Issue 6AK,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+976,Redlands 360 Metropolitan District No. 1 Ballot Issue 6AL,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+977,Redlands 360 Metropolitan District No. 1 Ballot Issue 6AM,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+978,Redlands 360 Metropolitan District No. 1 Ballot Issue 6AN,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+979,Redlands 360 Metropolitan District No. 1 Ballot Issue 6AO,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+980,Redlands 360 Metropolitan District No. 1 Ballot Issue 6AP,no,,5,4,0.8,1.0,5.0,0.0,5.0,0.0
+981,Redlands 360 Metropolitan District No. 1 Ballot Issue 6AQ,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+982,Redlands 360 Metropolitan District No. 1 Ballot Question 6AA,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+983,Redlands 360 Metropolitan District No. 9 Ballot Issue 6BB,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+984,Redlands 360 Metropolitan District No. 9 Ballot Issue 6BC,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+985,Redlands 360 Metropolitan District No. 9 Ballot Issue 6BD,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+986,Redlands 360 Metropolitan District No. 9 Ballot Issue 6BE,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+987,Redlands 360 Metropolitan District No. 9 Ballot Issue 6BF,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+988,Redlands 360 Metropolitan District No. 9 Ballot Issue 6BG,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+989,Redlands 360 Metropolitan District No. 9 Ballot Issue 6BH,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+990,Redlands 360 Metropolitan District No. 9 Ballot Issue 6BI,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+991,Redlands 360 Metropolitan District No. 9 Ballot Issue 6BJ,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+992,Redlands 360 Metropolitan District No. 9 Ballot Issue 6BK,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+993,Redlands 360 Metropolitan District No. 9 Ballot Issue 6BL,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+994,Redlands 360 Metropolitan District No. 9 Ballot Issue 6BM,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+995,Redlands 360 Metropolitan District No. 9 Ballot Issue 6BN,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+996,Redlands 360 Metropolitan District No. 9 Ballot Issue 6BO,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+997,Redlands 360 Metropolitan District No. 9 Ballot Issue 6BP,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+998,Redlands 360 Metropolitan District No. 9 Ballot Issue 6BQ,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+999,Redlands 360 Metropolitan District No. 9 Ballot Question 6BA,no,,5,5,1.0,1.0,5.0,0.0,5.0,0.0
+1003,Regional Transportation District Director - District A,no,,131814,17597,0.133499,0.00019182,25.3,0.1866,26.6,0.1805
+1007,Regional Transportation District Director - District G,no,,137848,7560,0.054818,0.00050943,70.2,0.153,69.9,0.1828
+1008,Regional Transportation District Director - District H,no,,132612,8388,0.063246,0.00056642,75.1,0.09812,74.9,0.1296
+1017,Rico Fire Protection District Ballot Issue 6A,no,,252,150,0.595238,0.06406905,16.1,0.004302,15.8,0.01139
+1018,Rico Fire Protection District Ballot Question 6B,no,,252,57,0.22619,0.06406905,16.1,0.1556,15.8,0.1753
+1019,Rio Blanco County Ballot Issue 1A,no,,3705,300,0.080884,0.02230273,82.6,0.03761,82.4,0.05446
+1020,Rio Blanco County Ballot Issue 1B,no,,3705,192,0.051766,0.02230273,82.6,0.1244,82.4,0.1452
+1021,Rio Blanco County Ballot Issue 1C,no,,3705,1339,0.361014,0.02230273,82.6,1.419e-07,82.4,9.002e-07
+1022,Rio Blanco County Ballot Issue 1D,no,,3705,468,0.12618,0.02230273,82.6,0.00565,82.4,0.006833
+1023,Rio Blanco County Ballot Issue 1E,no,,3705,165,0.044486,0.02230273,82.6,0.1673,82.4,0.1866
+1024,Rio Blanco County Ballot Issue 1F,no,,3705,96,0.025883,0.02230273,82.6,0.355,82.4,0.3631
+1029,Rocky Ford School District R-2 Ballot Question 4A,no,,2691,547,0.20327,0.00651139,17.5,0.1647,18.0,0.1738
+1031,Routt County Commissioner - District 2,no,,17048,1985,0.116436,0.00338585,57.7,0.03585,58.6,0.05508
+1032,Saguache County Commissioner - District 1,no,,3444,609,0.176829,0.00565325,19.5,0.177,20.0,0.1866
+1035,San Miguel County Commissioner - District 3,no,,5190,3498,0.674118,0.00385431,20.0,0.000392,20.2,0.001058
+1036,San Miguel County Referred Question 1A,no,,5190,1771,0.341299,0.00385431,20.0,0.02763,20.2,0.0337
+1039,Sedgwick County Court Judge - Dolezal,no,,1467,245,0.167007,0.01825416,26.8,0.1061,26.6,0.1134
+1040,South Adams County Fire Protection District No. 4 Ballot Issue 6A,no,,29241,11981,0.409733,0.00045341,13.3,0.05439,13.0,0.08524
+1041,Springfield School District RE-4 Ballot Issue 4A,no,,1214,541,0.445634,0.00891266,10.8,0.07342,11.2,0.1008
+1042,St. Vrain and Left Hand Water Conservancy District Ballot Issue 7A,no,,75826,25424,0.330689,0.00027023,20.5,0.02868,20.9,0.038
+1043,Starwood Metropolitan District Ballot Issue 6A,no,,87,14,0.16092,0.24000685,20.9,0.1858,21.1,0.2161
+1130,Strasburg School District 31J Ballot Issue 5B,no,,3736,204,0.054604,0.01142274,42.7,0.321,43.2,0.3382
+1131,Summit County Commissioner - District 1,no,,18682,5750,0.308014,0.00338585,63.3,3.917e-05,62.8,0.0001036
+1132,Summit County Commissioner - District 2,no,,18682,5196,0.278337,0.00338585,63.3,0.0001121,62.8,0.0002779
+1133,Summit County Commissioner - District 3,no,,18682,5331,0.285569,0.00338585,63.3,8.691e-05,62.8,0.0001782
+1134,Summit County Court Judge - Casias,no,,18682,10954,0.58678,0.00338585,63.3,7.679e-10,62.8,2.422e-08
+1135,Summit County Referred Measure 1A,no,,18682,2800,0.149989,0.00338585,63.3,0.008751,62.8,0.01294
+1136,Sundance Hills Metro District Ballot Issue 6A,no,,744,180,0.241611,0.03528766,26.3,0.03897,26.1,0.04754
+1137,Sundance Hills Metro District Ballot Issue 6B,no,,744,90,0.120805,0.03528766,26.3,0.2076,26.1,0.2191
+1138,Sunshine Fire Protection District Ballot Issue 6A,no,,235,133,0.521569,0.03408339,8.0,0.09879,8.2,0.1279
+1141,Town of Avon Ballot Issue 2E,no,,2523,102,0.04046,0.01997675,50.4,0.3712,50.3,0.3995
+1142,Town of Avon Ballot Question 2F,no,,2523,510,0.202301,0.01997675,50.4,0.00573,50.3,0.01576
+1143,Town of Avon Town Council,no,,2521,65,0.025783,0.02395412,60.4,0.4705,59.1,0.4948
+1144,Town of Berthoud Ballot Question 3B,no,,6988,3621,0.517952,0.00115869,8.1,0.09816,7.9,0.1329
+1145,Town of Buena Vista Ballot Issue 2A,no,,2060,636,0.308738,0.00610969,12.6,0.1321,12.3,0.1729
+1146,Town of Buena Vista Ballot Question 2B,no,,2060,224,0.108738,0.01339657,27.6,0.2269,28.4,0.2315
+1147,Town of Castle Rock Councilmember - District 1,no,,7204,1372,0.19045,0.00255589,18.4,0.1704,18.0,0.1887
+1148,Town of Castle Rock Councilmember - District 2,no,,8651,1104,0.127615,0.0028534,24.7,0.2092,24.4,0.2388
+1149,Town of Castle Rock Councilmember - District 4,no,,6455,472,0.073076,0.00555135,35.8,0.2773,36.9,0.2868
+1150,Town of Castle Rock Councilmember - District 6,no,,7405,992,0.133964,0.00322054,23.8,0.2041,24.4,0.2063
+1151,Town of Cedaredge Ballot Issue 2A,no,,1475,185,0.125424,0.01723667,25.4,0.2054,24.7,0.2326
+1152,Town of Cedaredge Ballot Issue 2B,no,,1475,386,0.261695,0.01723667,25.4,0.03265,24.7,0.04479
+1153,Town of Cokedale Referred Measure 2A,no,,75,15,0.2,0.23654124,17.7,0.1661,18.1,0.1822
+1154,Town of Dinosaur Ballot Issue 2A,no,,140,22,0.157143,0.15177248,21.2,0.1881,21.6,0.201
+1155,Town of Eads Ballot Question 2A,no,,397,36,0.09068,0.07855507,31.2,0.2487,32.0,0.2561
+1156,Town of Eagle Ballot Issue 2A,no,,4288,1265,0.295009,0.00880669,37.8,0.003083,37.8,0.004477
+1157,Town of Eagle Ballot Issue 2B,no,,4288,288,0.067164,0.00880669,37.8,0.2892,37.8,0.2938
+1158,Town of Eagle Ballot Question 2C,no,,35,19,0.542857,0.22061734,7.7,0.09654,7.6,0.1303
+1159,Town of Eaton Ballot Issue 2H,no,,3553,21,0.00591,0.00122792,4.4,0.9877,4.5,0.9872
+1160,Town of Eckley 2L,no,,103,20,0.194175,0.19227226,19.8,0.1433,20.4,0.1547
+1161,Town of Eckley Question 2K,no,,103,26,0.252427,0.19227226,19.8,0.07694,20.4,0.08128
+1162,Town of Fleming Referred Ballot Question 2I,no,,245,126,0.514286,0.09491769,23.3,0.001344,23.1,0.003442
+1163,Town of Fleming Referred Ballot Question 2J,no,,245,34,0.138776,0.09491769,23.3,0.2004,23.1,0.23
+1164,Town of Fraser Ballot Issue 2D,no,,770,135,0.175325,0.02544743,19.6,0.1778,19.8,0.2047
+1166,Town of Gilcrest Trustee,no,,448,1,0.002232,0.00269208,1.2,0.9987,1.2,0.9987
+1167,Town of Granby Board of Trustees,no,,1176,160,0.136054,0.02005592,23.6,0.2025,23.3,0.2244
+1169,Town of Gypsum Ballot Issue 2D,no,,3751,426,0.11357,0.00714012,26.8,0.222,26.1,0.2359
+1170,Town of Haxtun Ballot Question 1A,no,,597,293,0.490787,0.01647293,9.8,0.07069,10.0,0.1153
+1171,Town of Hayden Ballot Issue 2A,no,,1105,126,0.114027,0.03745971,41.4,0.09672,41.7,0.1188
+1172,Town of Hayden Ballot Issue 2B,no,,1105,78,0.070588,0.03745971,41.4,0.2392,41.7,0.2467
+1173,Town of Hayden Councilmember,no,,1107,36,0.03252,0.05005108,55.4,0.4173,56.2,0.416
+1175,Town of Hudson Town Council,no,,793,14,0.017654,0.0814154,64.6,0.5765,65.0,0.5741
+1176,Town of Iliff Referred Ballot Question 2K,no,,145,45,0.310345,0.24144844,35.0,0.003473,34.9,0.005227
+1177,Town of Iliff Referred Question 2L,no,,145,11,0.075862,0.24144844,35.0,0.272,34.9,0.2933
+1178,Town of Kiowa Ballot Issue 2A,no,,425,56,0.131765,0.13178541,56.0,0.0255,57.5,0.03218
+1179,Town of Kiowa Ballot Issue 2C,no,,425,38,0.089412,0.13178541,56.0,0.08516,57.5,0.09293
+1180,Town of Kiowa Ballot Question 2B,no,,425,101,0.237647,0.13178541,56.0,0.001112,57.5,0.00209
+1181,Town of Kremmling Ballot Issue 2A,no,,830,76,0.091566,0.03733319,31.0,0.2475,31.0,0.2535
+1182,Town of Lochbuie Mayor,no,,3310,275,0.083056,0.014521,48.1,0.1408,46.9,0.1696
+1184,Town of Mead Ballot Issue 2D,no,,3070,334,0.108795,0.01162104,35.7,0.1468,35.6,0.1582
+1185,Town of Mead Ballot Issue 2E,no,,3070,298,0.097068,0.01162104,35.7,0.1815,35.6,0.1907
+1186,Town of Milliken Ballot Question 2F,no,,4255,2310,0.542763,0.00299599,12.7,0.02109,12.8,0.03091
+1187,Town of Monument Ballot Issue 2E,no,,6551,922,0.140935,0.00461744,30.2,0.1195,30.2,0.1284
+1188,Town of Monument Ballot Question 2F,no,,6551,1491,0.227912,0.00461744,30.2,0.02978,30.2,0.04641
+1189,Town of Nucla Ballot Issue 2B,no,,360,9,0.025,0.16932924,61.0,0.4782,61.6,0.497
+1190,Town of Palmer Lake Ballot Question 2D,no,,1872,284,0.151628,0.01263022,23.6,0.1667,24.6,0.1672
+1191,Town of Palmer Lake Mayor,no,,1872,397,0.211959,0.01263022,23.6,0.07858,24.6,0.08286
+1193,Town of Paonia Ballot Issue 2C,no,,1016,310,0.305118,0.01392201,14.1,0.1058,14.2,0.1201
+1194,Town of Paonia Ballot Issue 2D,no,,1016,354,0.348425,0.01392201,14.1,0.07458,14.2,0.09416
+1195,Town of Parker Councilmember,no,,34944,275,0.00787,0.00306462,107.1,0.6661,106.6,0.6678
+1196,Town of Parker Mayor,no,,34944,728,0.020833,0.00306462,107.1,0.3399,106.6,0.3669
+1197,Town of Peetz Referred Ballot Question 2H,no,,118,14,0.118644,0.22018208,26.0,0.2171,25.8,0.2355
+1198,Town of Romeo Ballot Question 2A,no,,151,2,0.013245,0.39944906,60.3,0.68,60.6,0.6717
+1199,Town of Severance Ballot Question 2G,no,,4801,2392,0.498022,0.00173961,8.4,0.1014,8.2,0.1577
+1201,Town of Snowmass Village Ballot Issue 2A,no,,1914,961,0.50209,0.02298941,44.0,5.189e-06,44.4,2.008e-05
+1202,Town of Snowmass Village Mayor,no,,1914,140,0.073145,0.01871097,35.8,0.2771,36.1,0.296
+1203,Town of Snowmass Village Town Council,no,,1914,99,0.051724,0.02298941,44.0,0.3299,44.4,0.3235
+1204,Town of Superior Trustee,no,,8093,403,0.048671,0.00562265,45.5,0.3401,45.1,0.3586
+1205,Town of Vail Ballot Issue 2G,no,,3408,300,0.088028,0.00933143,31.8,0.2525,30.8,0.285
+1206,Town of Williamsburg Mayor,no,,434,33,0.076037,0.13429045,58.3,0.1139,59.3,0.1213
+1207,Town of Williamsburg Trustee,no,,434,16,0.036866,0.13429045,58.3,0.3523,59.3,0.3623
+1208,Town of Windsor Ballot Issue 3A,no,,21313,2223,0.104298,0.00133225,28.4,0.2318,28.6,0.2535
+1209,Town of Winter Park Ballot Issue 2B,no,,666,183,0.274775,0.03909181,26.0,0.02491,25.5,0.03478
+1210,Town of Winter Park Ballot Issue 2C,no,,666,80,0.12012,0.03909181,26.0,0.2122,25.5,0.2354
+1211,Triview Metropolitan District Ballot Issue 6A,no,,3911,642,0.164027,0.00526418,20.6,0.184,20.7,0.2011
+1215,Weld County Commissioner - At-Large,no,,168777,39674,0.235044,0.00041858,70.6,0.0002077,70.8,0.0006183
+1216,Weld County Commissioner - District 1,no,,54688,16105,0.294489,0.00122792,67.2,3.494e-05,67.7,0.0001117
+1217,Weld County Commissioner - District 3,no,,50538,7535,0.149063,0.00059396,30.0,0.1071,30.3,0.1172
+1218,Weld County Council - At-Large,no,,168777,10979,0.065044,0.00041858,70.6,0.1058,70.8,0.1364
+1219,Weld County Council - District 1,no,,54688,2080,0.038034,0.00122792,67.2,0.2893,67.7,0.3004
+1220,Weld County School District RE-1 Ballot Question 4A,no,,5401,1399,0.258882,0.00269208,14.5,0.1445,14.9,0.1537
+1221,Weld County School District RE-3J Ballot Issue 5C,no,,8146,2762,0.338688,0.00187806,15.3,0.06576,15.7,0.07514
+1222,Weld County School District RE-5J Ballot Issue 5A,no,,13148,1045,0.07945,0.00299599,39.4,0.2153,39.5,0.2222
+1223,Weld County School District RE-5J Ballot Issue 5B,no,,13148,1379,0.104843,0.00299599,39.4,0.1301,39.5,0.1359
+1224,Weld RE-8 School District Ballot Issue 5D,no,,6864,2419,0.352008,0.00314399,21.6,0.01822,20.7,0.03229
+1225,West Dolores County Cemetery District Ballot Issue 6C,no,,960,236,0.245833,0.01866781,17.9,0.1047,17.1,0.1294
+1226,Yuma County Commissioner - District 2,no,,5019,1176,0.23431,0.00437487,22.0,0.07231,21.8,0.09217
+1227,Yuma County Commissioner - District 3,no,,5019,1473,0.293485,0.00437487,22.0,0.03533,21.8,0.04828
+1228,Yuma County Court Judge - Jones,no,,5019,2290,0.456266,0.00437487,22.0,0.004326,21.8,0.008177

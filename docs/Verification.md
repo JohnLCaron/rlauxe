@@ -1,7 +1,7 @@
 # Verification
 _last changed 12/21/2026_
 
-# Pre Audit verify Contests 
+# Pre Audit Contest verification 
 
 ## ContestInfo correctly formed (preAuditContestCheck)
 
@@ -57,14 +57,13 @@ class DhondtContest(
 
 1. verify that the candidateIds match whats in the ContestInfo
 2. verify that the candidateIds are unique
-3.1 if (not DhondtContest) verify that nwinners == min(ncandidates, info.nwinners)
-3.2 if (DhondtContest) verify that ncandidates = nparties
+3.1 if not DhondtContest, verify that nwinners == min(ncandidates, info.nwinners)
+3.2 if DhondtContest, verify that ncandidates = nparties
 4. if non-IRV, verify that the winners have more votes than the losers (margins > 0 for all assertions)
 5. if non-IRV, check that the top nwinners are in the list of winners
 
-# After the seed is chosen
 
-## AuditableCard verification (VerifyContests.verifyManifest)
+# VerifyElectionCommitment
 
 ````
 data class AuditableCard (
@@ -83,35 +82,34 @@ data class AuditableCard (
 }
 
 ````
+## verifyCardManifest
 
-1. Check that all card (county,id) and indices are unique, and the card prns are in ascending order
+1. Check that all cards' (county,id) and indices are unique, and the card prns are in ascending order
 2. Given the seed and the PRNG, check that the PRNs are correct and are assigned sequentially by index.
+
+3. Check that card tabulation agrees with contest population count
 4. Check that the count of phantom cards containing a contest = Contest.Nc - Contest.Ncast.
+5. Check that the count of non-phantom cards containing a contest = Contest.Ncast.
 
-## Cvr verification
 
-````
-data class Cvr(
-    val id: String, // ballot identifier
-    val votes: Map<Int, IntArray>, // contest -> list of candidates voted for; for IRV, ranked first to last
-    val phantom: Boolean = false,
-    val poolId: Int? = null,
-)
-````
+CLCA:
 
-1. Check that each CVR has a corresponding AuditableCard, where id = location
+1. verifyClcaAgainstCards: Check that card tabulation agrees with each contest's votes.
+2. verifyClcaAssortAvg: For each contest and each assorter, check that its diluted margin agrees with the average assort value across all cards.
 
-For non-IRV contests:
+OneAudit:
 
-2. CLCA: tabulate the cvrs and check totals agree with Contest votes
-3. OneAudit: tabulate the cvrs and the pool votes and check totals agree with Contest votes
+3. verifyOAagainstCards: Check that card tabulation plus pool subtotals agree with each contest's votes
+4. verifyOAassortAvg : For each contest and each assorter, check that its diluted margin agrees with the average assort value across all cards, using the pool average when the card is in a pool.
+5. verifyOApools: check that the OneAudit assorters contain the correct poolAverage for each pool that has the corresponding contest.
 
-For IRV contests:
 
-4. CLCA: tabulate the cvrs and check VoteConsolidations agree with RaireContest
-5. Polling and OneAudit not currently possible
+# VerifyAuditCommitment
 
-## AuditRound verification
+## verifySortedCardManifest
+
+
+# VerifyAuditRoundCommitment
 
 For each audit round, for each contest, verify that the cards selected for auditing have the smallest PRN.
 

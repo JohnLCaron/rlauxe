@@ -56,12 +56,13 @@ class VerifyAuditRoundCommitment(val topdir: String) {
     }
 
     fun verifyRound(round: AuditRoundIF, result: VerifyResults) {
+        println("  verify round = ${round.roundIdx}")
         result.addMessage(" verify round = ${round.roundIdx}")
         round.contestRounds.forEach { verifyContest(it, result) }
     }
 
     fun verifyContest(contest: ContestRound, result: VerifyResults) {
-        result.addMessage("  verify contest = ${contest.id}")
+        // result.addMessage("  verify contest = ${contest.id}")
         contest.assertionRounds.forEach { verifyAssertion(it, result) }
 
         val contestUA = contest.contestUA

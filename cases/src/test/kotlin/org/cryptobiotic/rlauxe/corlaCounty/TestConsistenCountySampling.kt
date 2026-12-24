@@ -1,6 +1,5 @@
 package org.cryptobiotic.rlauxe.co.county
 
-
 import org.cryptobiotic.rlauxe.betting.TestH0Status
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
@@ -23,7 +22,7 @@ class TestConsistenCountySampling {
 
         // fun sampleCountyCvrs(countyAudit: CountyAuditRecord, county: String, wantNmvrs: Map<Int, Int>, maxSamples: Int, ntrials: Int): List<Int>
         println("asking for ${wantNmvrs.values.sum()} nmvrs over ${wantNmvrs.size} contests")
-        val dist = sampleCountyCvrs(countyAudit, county = "Bent", wantNmvrs,  100)
+        val dist = estCountySamples(countyAudit, county = "Bent", wantNmvrs,  100)
         if (dist == null) println("failed") else {
             //println(dist)
             println()
@@ -53,7 +52,7 @@ class TestConsistenCountySampling {
 
         // fun sampleCountyCvrs(countyAudit: CountyAuditRecord, county: String, wantNmvrs: Map<Int, Int>, maxSamples: Int, ntrials: Int): List<Int>
         println("asking for ${wantNmvrs.values.sum()} nmvrs over ${wantNmvrs.size} contests")
-        val dist = sampleStateCvrs(countyAudit, wantNmvrs,  1)
+        val dist = estStateSamples(countyAudit, wantNmvrs,  1)
         if (dist == null) println("failed") else {
             println()
             val ddataset = dist.map { it.toDouble()}

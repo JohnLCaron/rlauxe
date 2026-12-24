@@ -6,7 +6,7 @@ import org.cryptobiotic.rlauxe.betting.estRiskStandardBet
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestSelection
 import org.cryptobiotic.rlauxe.co.corla.pValueApproximation
 import org.cryptobiotic.rlauxe.co.input.ContestMergedInfo
-import org.cryptobiotic.rlauxe.co.county.sampleStateCvrs
+import org.cryptobiotic.rlauxe.co.county.estStateSamples
 import org.cryptobiotic.rlauxe.co.election.Co2020G
 import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.estimate.consistentSampling
@@ -117,7 +117,7 @@ class CompareCorlaAndRlauxe {
             }
         }
         // TODO here we are using ConsistentCountySampling, gives nmvrs distribution
-        val qdist = sampleStateCvrs(auditRecord, wantNmvrs, 10)!!
+        val qdist = estStateSamples(auditRecord, wantNmvrs, 10)!!
 
         // in order to get "opportunistic risk", we have to run the actual sampler
         // THIS WILL MODIFY THE AUDIT ROUND

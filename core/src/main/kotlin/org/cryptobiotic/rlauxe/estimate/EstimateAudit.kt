@@ -222,8 +222,9 @@ class AuditTrialTask(
             VunderBatches(name(), styles, onePool) else null
 
         val contestTrials: List<AssertionTrialIF> = contestsToAudit.map {
-            if (config.isPolling) ContestPollingTrial(run, config.creation.riskLimit, config.round.pollingConfig!!, it.contestUA, it.minAssertion()!!)
-            else ContestClcaTrial(run, config.creation.riskLimit, config.sampleLimit, config.round.clcaConfig!!, config.isOA, it.contestUA, it.minAssertion()!!)
+            val riskLimit = it.auditorWantRisk ?: config.creation.riskLimit
+            if (config.isPolling) ContestPollingTrial(run, riskLimit, config.round.pollingConfig!!, it.contestUA, it.minAssertion()!!)
+            else ContestClcaTrial(run, riskLimit, config.sampleLimit, config.round.clcaConfig!!, config.isOA, it.contestUA, it.minAssertion()!!)
         }
 
         var cardSortedIndex = 1 // 1 based

@@ -7,23 +7,8 @@ import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
 import org.cryptobiotic.rlauxe.persist.Publisher
 import kotlin.random.Random
 
-// TODO this only works when there are cvrs
-// Used by CvContests and CvCountySampling in Colorado viewer.
-// Sample within one county's CVRS, to estimate how many samples would be needed within that county.
-// return est samples for each trial
-fun sampleCountyCvrs(countyAudit: CountyAuditRecord, county: String, wantNmvrs: Map<Int, Int>, ntrials: Int): List<Int>? {
-    val publisher = Publisher(countyAudit.topdir)
-    val result = AuditRecord.readPartialResult(publisher.countyAuditRecordTopdir(county))
-    if (result.isErr) return null
-
-    val sampleDist = sampleFastCvrsFromRecord(result.unwrap(),  wantNmvrs, ntrials)
-    if (sampleDist != null) return sampleDist
-
-    val cvrs = countyAudit.readCountyCards(county, null) // this only reads ~maxSamples if set
-    return sampleFastCvrs(cvrs, wantNmvrs, ntrials)
-}
-
-fun sampleStateCvrs(auditRecord: CountyAuditRecord, wantNmvrs: Map<Int, Int>, ntrials: Int): List<Int>? {
+// sample across the state to get estimate of total samples needed
+fun estStateSamples(auditRecord: CountyAuditRecord, wantNmvrs: Map<Int, Int>, ntrials: Int): List<Int>? {
     return sampleFastCvrsFromRecord(auditRecord, wantNmvrs, ntrials)
 }
 
@@ -41,6 +26,22 @@ private fun sampleFastCvrsFromRecord(auditRecord: AuditRecord, wantNmvrs: Map<In
         }
     }
     return sampleFastCvrs(fastCards, wantNmvrs, ntrials)
+}
+
+// TODO this only works when there are cvrs
+// Used by CvContests and CvCountySampling in Colorado viewer.
+// Sample within one county's CVRS, to estimate how many samples would be needed within that county.
+// return est samples for each trial
+fun estCountySamples(countyAudit: CountyAuditRecord, county: String, wantNmvrs: Map<Int, Int>, ntrials: Int): List<Int>? {
+    val publisher = Publisher(countyAudit.topdir)
+    val result = AuditRecord.readPartialResult(publisher.countyAuditRecordTopdir(county))
+    if (result.isErr) return null
+
+    val sampleDist = sampleFastCvrsFromRecord(result.unwrap(),  wantNmvrs, ntrials)
+    if (sampleDist != null) return sampleDist
+
+    val cvrs = countyAudit.readCountyCards(county, null) // this only reads ~maxSamples if set
+    return sampleFastCvrs(cvrs, wantNmvrs, ntrials)
 }
 
 // wantNmvrs: contestId -> wantCards

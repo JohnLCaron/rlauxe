@@ -83,7 +83,7 @@ class RunPollingContestTask(
                     )
 
                     val testH0Result =
-                        auditPollingAssertion(config, contestRound.contestUA, assertionRound, sampler, roundIdx)
+                        auditPollingAssertion(config, contestRound, assertionRound, sampler, roundIdx)
                     assertionRound.status = testH0Result.status
                     if (testH0Result.status.complete) assertionRound.roundProved = roundIdx
                 }
@@ -100,7 +100,7 @@ class RunPollingContestTask(
 
 fun auditPollingAssertion(
     config: Config,
-    contestUA: ContestWithAssertions,
+    contestRound: ContestRound,
     assertionRound: AssertionRound,
     samplerTracker: SamplerTracker,
     roundIdx: Int,
@@ -111,7 +111,7 @@ fun auditPollingAssertion(
     val eta0 = margin2mean(assorter.dilutedMargin())
 
     val estimFn = TruncShrinkage(
-        N = contestUA.Npop,
+        N = contestRound.contestUA.Npop,
         withoutReplacement = true,
         upperBound = assorter.upperBound(),
         d = config.round.pollingConfig!!.d,
@@ -120,10 +120,10 @@ fun auditPollingAssertion(
 
     val testFn = AlphaMart(
         estimFn = estimFn,
-        N = contestUA.Npop,
+        N = contestRound.contestUA.Npop,
         tracker = samplerTracker,
         withoutReplacement = true,
-        riskLimit = config.riskLimit,
+        riskLimit = contestRound.auditorWantRisk ?: config.riskLimit,
         upperBound = assorter.upperBound(),
     )
     testFn.setDebuggingSequences()

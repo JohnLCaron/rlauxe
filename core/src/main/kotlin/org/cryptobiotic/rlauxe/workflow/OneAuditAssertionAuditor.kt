@@ -43,7 +43,7 @@ class OneAuditAssertionAuditor(val pools: List<CardPoolIF>, val quiet: Boolean =
             bettingFn = bettingFn,
             N = contestUA.Npop,
             sampleUpperBound = oaCassorter.upperBound(),
-            riskLimit = config.riskLimit,
+            riskLimit = contestRound.auditorWantRisk ?: config.riskLimit,
             tracker = samplerTracker
         )
         testFn.setDebuggingSequences()

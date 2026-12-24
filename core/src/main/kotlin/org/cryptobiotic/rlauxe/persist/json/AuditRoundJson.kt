@@ -142,10 +142,11 @@ data class ContestRoundJson(
 
     val haveSampleSize: Int = 0,
     val haveNewSampleSize: Int = 0,
-    val auditorWantNewMvrs: Int? = null,
+    val auditorMaxMvrs: Int? = null,
     val auditorWantRisk: Double? = null,
 
     val breakAt: Int? = null,
+    val targeted: Boolean = true,
 )
 
 fun ContestRound.publishJson() : ContestRoundJson {
@@ -161,10 +162,11 @@ fun ContestRound.publishJson() : ContestRoundJson {
         this.status,
         this.haveSampleSize,
         this.haveNewSampleSize,
-        this.auditorWantNewMvrs,
+        this.auditorMaxMvrs,
         this.auditorWantRisk,
 
         this.breakAt,
+        this.targeted,
     )
 }
 
@@ -181,11 +183,12 @@ fun ContestRoundJson.import(contestUA: ContestWithAssertions, prevContestRound: 
     }
     val contestRound = ContestRound(contestUA, assertionRounds, this.roundIdx)
 
-    contestRound.auditorWantNewMvrs = this.auditorWantNewMvrs
+    contestRound.auditorMaxMvrs = this.auditorMaxMvrs ?: 0
     contestRound.auditorWantRisk = this.auditorWantRisk
 
     contestRound.done = this.done
     contestRound.included = this.included
+    contestRound.targeted = this.targeted
     contestRound.status = this.status
 
     contestRound.estMvrs = this.estMvrs
@@ -218,7 +221,6 @@ data class AssertionRoundJson(
     val estNewSampleSize: Int,
     val estimationResult: EstimationRoundResultJson?,
     val auditResult: AuditRoundResultJson?,
-    // val prevAuditResult: AuditRoundResultJson?,
 
     val status: TestH0Status, // or its own enum ??
     val roundProved: Int,
@@ -232,7 +234,6 @@ fun AssertionRound.publishJson() : AssertionRoundJson {
         this.estNewMvrs,
         this.estimationResult?.publishJson(),
         this.auditResult?.publishJson(),
-        // this.prevAuditResult?.publishJson(),
         this.status,
         this.roundProved,
     )

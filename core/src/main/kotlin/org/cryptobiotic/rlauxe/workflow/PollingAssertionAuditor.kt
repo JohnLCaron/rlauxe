@@ -139,6 +139,7 @@ fun auditPollingAssertion(
         samplesUsed = testH0Result.sampleCount,
         status = testH0Result.status,
         clcaErrorTracker = null,
+        firstBet = testH0Result.firstBet,
     )
 
     return testH0Result

@@ -140,6 +140,7 @@ class AuditCobraAssertion(
             samplesUsed = samplesNeeded,
             status = testH0Result.status,
             clcaErrorTracker = samplerTracker.clcaErrorTracker,
+            firstBet = testH0Result.firstBet,
         )
 
         // println(" ${contest.info.name} ${assertionRound.auditResult}")

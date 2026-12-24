@@ -59,6 +59,7 @@ class OneAuditAssertionAuditor(val pools: List<CardPoolIF>, val quiet: Boolean =
             samplesUsed = testH0Result.sampleCount,
             status = testH0Result.status,
             clcaErrorTracker = samplerTracker.clcaErrorTracker,
+            firstBet = testH0Result.firstBet,
         )
 
         if (!quiet) logger.debug{" ${contestUA.name} auditResult= ${assertionRound.auditResult}"}

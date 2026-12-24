@@ -60,6 +60,7 @@ data class TestH0Result(
     val sampleCount: Int,      // number of samples used in testH0
     val pvalueMin: Double,     // smallest pvalue in the sequence.
     val pvalueLast: Double,    // last pvalue.
+    val firstBet: Double? = null,
     val sequences: DebuggingSequences? = null,
 ) {
     override fun toString() = buildString {

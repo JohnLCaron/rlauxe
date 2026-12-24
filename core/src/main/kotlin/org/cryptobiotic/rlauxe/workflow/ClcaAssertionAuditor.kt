@@ -179,6 +179,7 @@ class ClcaAssertionAuditor(val quiet: Boolean = true): ClcaAssertionAuditorIF {
             samplesUsed = testH0Result.sampleCount,
             status = testH0Result.status,
             clcaErrorTracker = samplerTracker.clcaErrorTracker,
+            firstBet = testH0Result.firstBet,
         )
 
         if (!quiet) {

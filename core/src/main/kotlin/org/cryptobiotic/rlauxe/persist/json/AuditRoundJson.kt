@@ -326,7 +326,8 @@ data class AuditRoundResultJson(
     val samplesUsed: Int,     // sample count when testH0 terminates, usually maxSamples
     val status: TestH0Status, // testH0 status
     val clcaErrorTracker: ClcaErrorTrackerJson?,
-    val params: Map<String, Double>
+    val params: Map<String, Double>,
+    val firstBet: Double? = null,
 )
 
 fun AuditRoundResult.publishJson() = AuditRoundResultJson(
@@ -339,6 +340,7 @@ fun AuditRoundResult.publishJson() = AuditRoundResultJson(
     status = this.status,
     clcaErrorTracker = this.clcaErrorTracker?.publishJson(),
     params = params,
+    firstBet = this.firstBet,
 )
 
 fun AuditRoundResultJson.import() : AuditRoundResult {
@@ -351,6 +353,7 @@ fun AuditRoundResultJson.import() : AuditRoundResult {
         status=this.status,
         clcaErrorTracker=this.clcaErrorTracker?.import(),
         params=params,
+        firstBet = this.firstBet,
     )
 }
 

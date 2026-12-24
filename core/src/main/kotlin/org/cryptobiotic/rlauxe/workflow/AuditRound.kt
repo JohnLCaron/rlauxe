@@ -310,6 +310,7 @@ data class AuditRoundResult(
     val status: TestH0Status,       // testH0 status
     val clcaErrorTracker: ClcaErrorTracker?, // CLCA only; allows to start estimation from where we left off
     val params: Map<String, Double> = emptyMap(),  // TODO is this used ?
+    val firstBet: Double? = null,
 ) {
 
     override fun toString() = buildString {

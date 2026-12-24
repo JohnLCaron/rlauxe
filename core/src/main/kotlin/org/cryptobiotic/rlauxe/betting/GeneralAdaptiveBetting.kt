@@ -91,7 +91,6 @@ data class GeneralAdaptiveBetting(
         val errorTracker = prevSamples as ErrorTracker
         val trackerErrors = errorTracker.measuredClcaErrorCounts()
 
-        // TODO this assumes null mean = 1/2, and so is eta oblivious (?)
         // calling routine should check if mui < 0 or > assorter.upperBound() before calling bet()
         val mui = populationMeanIfH0(Npop, withoutReplacement=true, prevSamples)
         val maxBet = maxLoss / mui

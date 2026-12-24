@@ -155,7 +155,8 @@ class CorlaAuditor(val quiet: Boolean = true): ClcaAssertionAuditorIF {
             pmin = testH0Result.pvalueMin,
             samplesUsed = samplesNeeded,
             status = testH0Result.status,
-            clcaErrorTracker = samplerTracker.clcaErrorTracker,
+            clcaErrorTracker = null,
+            firstBet = testH0Result.firstBet,
         )
 
         if (!quiet) println(" ${contestUA.name} ${assertionRound.auditResult}")

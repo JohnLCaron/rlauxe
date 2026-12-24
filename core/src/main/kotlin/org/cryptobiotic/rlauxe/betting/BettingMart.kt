@@ -37,6 +37,7 @@ class BettingMart(
 
         var pvalueLast = 1.0
         var pvalueMin = 1.0
+        var firstBet : Double? = null
 
         if (showEachSample) println("** $sampleNumber: Tj=${df(testStatistic)} pj=${df(1/testStatistic)}")
 
@@ -50,6 +51,7 @@ class BettingMart(
 
             // choose the bet before you sample
             val lamj = bettingFn.bet(tracker)
+            if (sampleNumber == 0) firstBet = lamj
 
             val xj: Double = drawSample()
             sampleNumber++
@@ -101,6 +103,7 @@ class BettingMart(
             sampleCount = sampleNumber,
             pvalueMin=pvalueMin,
             pvalueLast=pvalueLast,
+            firstBet,
             if (sequences.isOn) sequences else null
         )
     }

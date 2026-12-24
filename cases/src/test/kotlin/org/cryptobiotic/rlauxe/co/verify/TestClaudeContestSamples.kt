@@ -92,7 +92,9 @@ class TestClaudeContestSamples {
             val sample = contestSamples[it.name]
             if (sample != null) {
                 showContest(auditRecord, it, sample)
-            } else missed++
+            } else {
+                missed++
+            }
         }
         println()
         println("\ntargeted, status, rlauxe, claude, diff, riskLimit, rlauxe,   claude, diff:   contest name (id)")
@@ -110,7 +112,7 @@ class TestClaudeContestSamples {
         val risk = auditRecord.contestMeasuredRisk(round.contestUA) ?: 1.0
         val riskLimit = if (sample.risk_limit == null) "missing" else "  ${dfn(sample.risk_limit, 3)}"
         print("${sfn(sample.targeted,3)}, ${trunc(round.status.name, 10)}, ")
-        print("${nfn(round.mvrsUsed, 4)},      ${nfn(roundUp(sample.samples), 4)},  ${nfn(roundUp(round.haveSampleSize - sample.samples), 3)},")
+        print("${nfn(roundUp(sample.samples), 4)},  ${nfn(roundUp(round.haveSampleSize - sample.samples), 3)},")
         print("  $riskLimit,   ${dfn(risk, 3)},    ${dfn(sample.risk_clean, 3)}, ${dfn(risk - sample.risk_clean, 4)}")
         println(":   ${round.name} (${round.id}) ")
 

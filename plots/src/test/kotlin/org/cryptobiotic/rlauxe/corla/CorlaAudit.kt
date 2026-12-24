@@ -140,7 +140,7 @@ class CorlaAuditor(val quiet: Boolean = true): ClcaAssertionAuditorIF {
         //    val p1: Double, val p2: Double, val p3: Double, val p4: Double): RiskTestingFn
         val testFn = Corla(
             N = contestUA.Npop,
-            riskLimit = config.riskLimit,
+            riskLimit = contestRound.auditorWantRisk ?: config.riskLimit,
             reportedMargin = cassertion.assorter.dilutedMargin(),
             noerror = cassorter.noerror(),
             p1 = 0.0, p2 = 0.0, p3 = 0.0, p4 = 0.0, // TODO

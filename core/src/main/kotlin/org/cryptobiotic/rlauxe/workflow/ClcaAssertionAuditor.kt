@@ -107,8 +107,8 @@ class RunClcaContestTask(
             contestRound.status = contestAssertionStatus.minBy { it.rank } // use lowest rank status.
         }
 
-        // also complete if not included
-        return contestRound.done || !contestRound.included
+        // also complete if not targeted
+        return contestRound.done || !contestRound.targeted
     }
 }
 
@@ -158,7 +158,7 @@ class ClcaAssertionAuditor(val quiet: Boolean = true): ClcaAssertionAuditorIF {
             bettingFn = bettingFn,
             N = contestUA.Npop,
             sampleUpperBound = cassorter.upperBound(),
-            riskLimit = config.riskLimit,
+            riskLimit = contestRound.auditorWantRisk ?: config.riskLimit,
             withoutReplacement = true,
             tracker = samplerTracker
         )

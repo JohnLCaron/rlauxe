@@ -3,6 +3,7 @@ package org.cryptobiotic.rlauxe.co.auditcenter
 import com.jsoizo.kotlincsv.csvReader
 import com.jsoizo.kotlincsv.reader.readFromFile
 import com.jsoizo.kotlincsv.reader.withHeader
+import kotlin.text.toDouble
 
 // 2026/primary/finalReports/CountyBallotManifestToCVRcomparison.csv
 // county_name,scanner_id,batch_id,count_per_manifest,count_per_cvr_file,difference
@@ -138,6 +139,64 @@ data class BatchCountComparison(
                 }.toList()
             }
             return result
+        }
+    }
+}
+
+// contest_id,contest,targeted,risk_limit,cards,margin_votes,diluted_margin,threshold,samples,risk_clean,mean_cards,sd_cards,mean_risk,sd_risk,p5_risk,p50_risk,p95_risk
+// 590,Amendment 76 (CONSTITUTIONAL),yes,0.01,3276954,812987,0.247924,6.714e-05,220,7.274e-13,220.0,0.0,6.561e-12,5.147e-11,1e-12,1e-12,2e-12
+data class ContestSamples(
+    val contest_id: Int,
+    val contest:String,
+    val targeted: String,
+    val risk_limit: Double?,
+    val cards: Int,
+    val margin_votes: Int,
+    val diluted_margin: Double,
+    val threshold: Double,
+    val samples: Double,
+    val risk_clean: Double,
+    val mean_cards: Double,
+    val sd_cards: Double,
+    val mean_risk: Double,
+    val sd_risk: Double,
+    val p5_risk: Double,
+    val p50_risk: Double,
+    val p95_risk: Double,
+) {
+
+    companion object {
+        fun readFromFile(filename: String): List<ContestSamples> {
+            var result: List<ContestSamples> = emptyList()
+            val reader = csvReader()
+            reader.readFromFile(filename) { rows ->
+                result = rows.withHeader().map { row ->
+                    ContestSamples(
+                        contest_id = row["contest_id"]!!.trim().toInt(),
+                        contest = row["contest"]!!.trim(),
+                        targeted = row["targeted"]!!.trim(),
+                        risk_limit = doubleOrNull(row["risk_limit"]!!.trim()),
+                        cards = row["cards"]!!.trim().toInt(),
+                        margin_votes = row["margin_votes"]!!.trim().toInt(),
+                        diluted_margin = row["diluted_margin"]!!.trim().toDouble(),
+                        threshold = row["threshold"]!!.trim().toDouble(),
+                        samples = row["samples"]!!.trim().toDouble(),
+                        risk_clean = row["risk_clean"]!!.trim().toDouble(),
+                        mean_cards = row["mean_cards"]!!.trim().toDouble(),
+                        sd_cards = row["sd_cards"]!!.trim().toDouble(),
+                        mean_risk = row["mean_risk"]!!.trim().toDouble(),
+                        sd_risk = row["sd_risk"]!!.trim().toDouble(),
+                        p5_risk = row["p5_risk"]!!.trim().toDouble(),
+                        p50_risk = row["p50_risk"]!!.trim().toDouble(),
+                        p95_risk = row["p95_risk"]!!.trim().toDouble(),
+                    )
+                }.toList()
+            }
+            return result
+        }
+
+        fun doubleOrNull(s: String): Double? {
+            return if (s.isEmpty()) null else s.toDouble()
         }
     }
 }

@@ -4,7 +4,7 @@ import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.workflow.ContestRound
 import org.cryptobiotic.rlauxe.betting.TestH0Status
 import org.cryptobiotic.rlauxe.co.election.Co2026G
-import org.cryptobiotic.rlauxe.co.county.sampleStateCvrs
+import org.cryptobiotic.rlauxe.co.county.estStateSamples
 import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
 import org.cryptobiotic.rlauxe.util.Locations.cases
@@ -75,7 +75,7 @@ class CompareCorlaAndRlauxe2026 {
         println("wantNmvrs = ${wantNmvrs.size}")
         wantNmvrs.toSortedMap().forEach { println(it) }
 
-        val qdist = sampleStateCvrs(auditRecord, wantNmvrs, 10)!!
+        val qdist = estStateSamples(auditRecord, wantNmvrs, 10)!!
 
         val ddist = qdist.map { it.toDouble() }
         val welford = Welford()

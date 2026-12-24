@@ -51,7 +51,7 @@ data class AuditRound(
                 " ncontests=${contestRounds.size} ncontestsDone=${contestRounds.count { it.done }}"
 
     override fun createNextRound(): AuditRound {
-        val nextContests = contestRounds.filter { !it.status.complete }.map { contestRound ->   // audit !included to measure risk limit 12/13/26 TODO filter on status?
+        val nextContests = contestRounds.filter { !it.status.complete && it.targeted }.map { contestRound ->
             val prevContestRound = this.contestRounds.find { it.id == contestRound.id }
             contestRound.createNextRound(prevContestRound)
         }
@@ -75,11 +75,12 @@ data class ContestRound(val contestUA: ContestWithAssertions, val assertionRound
     val name = contestUA.name
     val Npop = contestUA.Npop
 
-    var auditorWantNewMvrs: Int? = null // should be auditorMaxNewMvrs ?? TODO not used ?? seems like it should be, eg Belgium ???
+    var auditorMaxMvrs: Int = 0
     var auditorWantRisk: Double? = null
 
     var done = false     // if done, exclude from durther auditing
     var included = true  // if !included, does not drive what samples are picked, but still audited in order to measure risk
+    var targeted = true  // if !targeted, then the number of samples is limited to auditorMaxMvrs, although opportunistic samples past that are ok
     var status = contestUA.preAuditStatus
 
     // set by EstimateAudit
@@ -103,13 +104,19 @@ data class ContestRound(val contestUA: ContestWithAssertions, val assertionRound
             this(contestUA, contestUA.assertions().map{ AssertionRound(it, roundIdx, null) }, roundIdx)
 
     fun createNextRound(prevContestRound: ContestRound?) : ContestRound {
-        val nextAssertions =  assertionRounds.filter { !it.status.complete}.map{ assertionRound ->
+        val nextAssertions =  assertionRounds.filter { !it.status.complete }.map{ assertionRound ->
             val assertion = assertionRound.assertion
             val prevAssertionRound = prevContestRound?.assertionRounds?.find { it.assertion.assorter.hashcodeDesc() == assertion.assorter.hashcodeDesc() }
             AssertionRound(assertion, roundIdx + 1, prevAssertionRound)
         }
         val nextRound = ContestRound(contestUA, nextAssertions, roundIdx + 1)
-        if (prevContestRound != null) nextRound.included = prevContestRound!!.included
+        if (prevContestRound != null) {
+            nextRound.done = prevContestRound.done
+            nextRound.included = prevContestRound.included
+            nextRound.targeted = prevContestRound.targeted
+            nextRound.auditorWantRisk = prevContestRound.auditorWantRisk
+            nextRound.auditorMaxMvrs = prevContestRound.auditorMaxMvrs
+        }
         return nextRound
     }
 
@@ -134,6 +141,7 @@ data class ContestRound(val contestUA: ContestWithAssertions, val assertionRound
         return assertionRounds.maxOfOrNull { it.auditResult?.samplesUsed ?: 0 } ?: 0
     }
 
+    // for viewer
     fun measuredRisk(): Double {
         // find minimum assertion
         // look through all the rounds for this contest, for min assertion Audit Round, and take the minimum pmin.
@@ -154,9 +162,10 @@ data class ContestRound(val contestUA: ContestWithAssertions, val assertionRound
         if (estNewMvrs != other.estNewMvrs) return false
         if (done != other.done) return false
         if (included != other.included) return false
+        if (targeted != other.targeted) return false
         if (haveSampleSize != other.haveSampleSize) return false
         if (haveNewSampleSize != other.haveNewSampleSize) return false
-        if (auditorWantNewMvrs != other.auditorWantNewMvrs) return false
+        if (auditorMaxMvrs != other.auditorMaxMvrs) return false
         if (auditorWantRisk != other.auditorWantRisk) return false
         if (contestUA != other.contestUA) return false
         if (assertionRounds != other.assertionRounds) return false
@@ -172,9 +181,10 @@ data class ContestRound(val contestUA: ContestWithAssertions, val assertionRound
         result = 31 * result + estNewMvrs
         result = 31 * result + done.hashCode()
         result = 31 * result + included.hashCode()
+        result = 31 * result + targeted.hashCode()
         result = 31 * result + haveSampleSize
         result = 31 * result + haveNewSampleSize
-        result = 31 * result + (auditorWantNewMvrs ?: 0)
+        result = 31 * result + (auditorMaxMvrs ?: 0)
         result = 31 * result + (auditorWantRisk?.hashCode() ?: 0)
         result = 31 * result + contestUA.hashCode()
         result = 31 * result + assertionRounds.hashCode()

@@ -66,8 +66,7 @@ private fun checkSampleLimits(
         contestsNotDone.filter{ it.status == TestH0Status.InProgress }.forEach { contestRound ->
             val pct = contestRound.estMvrs / contestRound.contestUA.Npop.toDouble()
             if (pct > sampleControl.maxSamplePct) {
-                contestRound.status = TestH0Status.MaxSamplePct
-                contestRound.included = false
+                contestRound.status = TestH0Status.FailMaxSamplePct
                 contestRound.done = true
                 logger.info{"*** remove contest ${contestRound.id} with status MaxSamplePct: maxSamplePct ${pct} > ${sampleControl.maxSamplePct}"}
                 removeContests.add(contestRound)
@@ -80,7 +79,6 @@ private fun checkSampleLimits(
         contestsNotDone.filter{ it.status == TestH0Status.InProgress }.forEach { contestRound ->
             if (contestRound.estMvrs > sampleControl.contestSampleCutoff) {
                 contestRound.status = TestH0Status.FailMaxSamplesAllowed
-                contestRound.included = false
                 contestRound.done = true
                 logger.info{" *** too many samples for contest ${contestRound.id}: ${contestRound.estMvrs} > ${sampleControl.contestSampleCutoff}, "}
                 removeContests.add(contestRound)
@@ -98,7 +96,6 @@ private fun checkSampleLimits(
 
             /// remove contest with largest estimation from the audit
             maxContest.status = TestH0Status.FailMaxSamplesAllowed
-            maxContest.included = false
             maxContest.done = true
             logger.info {
                 "*** too many samples in audit: ${auditRound.samplePrns.size} > ${sampleControl.auditSampleCutoff}, " +
@@ -176,7 +173,7 @@ fun consistentSampling(
     while (
         samplingCardIter.hasNext() &&
         sampledPrns.size < maxNewSamples &&
-        contestsIncluded.any { it.haveSampleSize < it.estMvrs }
+        contestsIncluded.any { needMoreSamples(it) }
     ) {
         // get the next card in sorted order
         val card = samplingCardIter.next()
@@ -185,7 +182,7 @@ fun consistentSampling(
         var want = false
         contestsIncluded.forEach { contest ->
             // does this contest want this card ?
-            if (card.hasContest(contest.id) && contest.haveSampleSize < contest.estMvrs) {
+            if (card.hasContest(contest.id) && needMoreSamples(contest)) {
                 want = true
             }
         }
@@ -233,6 +230,11 @@ fun consistentSampling(
 
     logger.debug {" consistentSampling read $cardIndex and chose ${sampledPrns.size} cards; took $stopwatch"}
     return sampledPrns
+}
+
+fun needMoreSamples(countestRound: ContestRound): Boolean {
+    return if (!countestRound.targeted) countestRound.haveSampleSize < countestRound.auditorMaxMvrs
+        else countestRound.haveSampleSize < countestRound.estMvrs
 }
 
 /* TODO withdraw as option

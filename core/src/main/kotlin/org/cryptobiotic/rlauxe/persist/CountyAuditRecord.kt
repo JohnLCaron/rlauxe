@@ -125,7 +125,7 @@ class CountyAuditRecord(
     }
 
     companion object {
-        private val logger = KotlinLogging.logger("CountyAudit")
+        private val logger = KotlinLogging.logger("CountyAuditRecord")
         val countyDataFile = "strata.csv"
         val countyContestDataFile = "countyContestData.csv"
 

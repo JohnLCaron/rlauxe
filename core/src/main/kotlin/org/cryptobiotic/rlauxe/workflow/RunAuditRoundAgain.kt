@@ -165,7 +165,7 @@ fun runPollingAudit(config: Config, cvrPairs: List<Pair<CvrIF, CvrIF>>, contestR
             maxSampleIndex = contestRound.maxSampleAllowed!!
         )
 
-        val testH0Result = auditPollingAssertion(config, contestRound.contestUA, assertionRound, sampler, assertionRound.roundIdx)
+        val testH0Result = auditPollingAssertion(config, contestRound, assertionRound, sampler, assertionRound.roundIdx)
 
         return testH0Result
 

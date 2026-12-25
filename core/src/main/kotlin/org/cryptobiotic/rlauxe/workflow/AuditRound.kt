@@ -79,8 +79,9 @@ data class ContestRound(val contestUA: ContestWithAssertions, val assertionRound
     var auditorWantRisk: Double? = null
 
     var done = false     // if done, exclude from durther auditing
-    var included = true  // if !included, does not drive what samples are picked, but still audited in order to measure risk
+    var included = true  // if !included, does not drive what samples are picked, but still audited in order to measure risk. could be !targeted with auditorMaxMvrs=0
     var targeted = true  // if !targeted, then the number of samples is limited to auditorMaxMvrs, although opportunistic samples past that are ok
+                         // if targeted, then estNmvrs is used
     var status = contestUA.preAuditStatus
 
     // set by EstimateAudit

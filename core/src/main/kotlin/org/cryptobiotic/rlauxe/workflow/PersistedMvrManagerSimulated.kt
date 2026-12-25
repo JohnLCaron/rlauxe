@@ -10,6 +10,7 @@ import org.cryptobiotic.rlauxe.persist.json.readSamplePrns
 private val logger = KotlinLogging.logger("PersistedMvrManagerSimulated")
 
 // TODO Can only be used for CLCA; possibly switch to using Vunder??
+//      not used now
 class PersistedMvrManagerSimulated(auditRecord: AuditRecord): MvrManagerTestIF, PersistedMvrManager(auditRecord) {
 
     // extract the cards with sampleNumbers from the cardManifest, optionally fuzz them, and write them to sampleMvrsFile

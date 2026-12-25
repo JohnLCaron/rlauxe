@@ -42,7 +42,7 @@ import org.cryptobiotic.rlauxe.util.Stopwatch
 
         val mvrManager = mvrManager()
 
-        // estimate how many samples are needed for each contest, to satisfy the risk function,// side effects:
+        // estimate how many samples are needed for each contest, to satisfy the risk function; side effects:
         ////   contestRound.estMvrs = estMvrs
         ////   contestRound.estNewMvrs = newMvrs
         ////

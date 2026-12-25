@@ -131,7 +131,7 @@ class CorlaStateElection(
                 countyContestTabs.sumContestTabulationsFromCandVotes(contest.info, contest.votes, contest.Ncast)
             }
 
-            // used in viewer (maybe?)
+            // used in viewer CountyPoolsTable
             countyAcPools.add(
                 CountyPools(
                     countyName = countyName,
@@ -284,7 +284,7 @@ fun makeCountyElections(
             CorlaCountyElection(countyInput, stateInput, contestInfoBuilder, mvrSource, variantEnum)
         } else {
             logger.info { "county $countyName doesnt have cvrs"}
-            if (variantEnum == ElectionVariantEnum.Sim) {
+            if (variantEnum == ElectionVariantEnum.Sim) { // TODO test
                 val countyAcTabs = stateInput.countyTabsAllContests()[countyName]!!
                 val converter = CountyTabsConverter(countyName, countyAcTabs, stateInput, contestInfoBuilder.infosByName)
                 val styles = estCountyCards.forCounty(countyName, converter, countyInput.countyPopulation())
@@ -296,7 +296,6 @@ fun makeCountyElections(
                         contestNCards[id] = contestCount + style.ncards()
                     }
                 }
-
                 CorlaCountyElectionSimCvrs(countyInput, stateInput, contestInfoBuilder, mvrSource, contestNCards, styles)
             } else
                 CorlaCountyElectionNoCvrs(countyInput, stateInput, contestInfoBuilder, mvrSource)

@@ -14,8 +14,8 @@ import org.cryptobiotic.rlauxe.util.CardBuilder
 // VunderPools: multiple contests, multiple pools; pass in cards that have a poolId to say what pool to use
 // class VunderPools(pools: List<CardPool>) {
 
-// for multiple styles, multiple contests and one "pool" of subtotaled votes
-// used for estimation for OneAudit; generating cards for CorlaCountyElectionSimCvrs; genererating cards for redacted pools
+// VunderBatches: for multiple styles and multiple contests, and one "pool" of subtotaled votes
+// used for estimation for OneAudit; generating cards for CorlaCountyElectionSimCvrs; generating cards for redacted pools
 class VunderBatches(val name: String, styles: List<StyleIF>, val onePool: VunderPool) {
     val styleMap: Map<Pair<String, Int>, StyleIF> = styles.associate{ it.id() to it }
 

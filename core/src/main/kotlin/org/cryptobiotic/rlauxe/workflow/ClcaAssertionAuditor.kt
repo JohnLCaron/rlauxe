@@ -28,7 +28,7 @@ fun runClcaAuditRound(
     val cvrPairs = mvrManager.makeMvrCardPairsForRound(roundIdx)
 
     // parallelize over contests
-    val contestsNotDone = auditRound.contestRounds.filter{ !it.done }
+    val contestsNotDone = auditRound.contestRounds.filter { !it.done }
     val auditContestTasks = mutableListOf<RunClcaContestTask>()
     contestsNotDone.forEach { contest ->
         auditContestTasks.add( RunClcaContestTask(config, contest, cvrPairs, auditor, roundIdx, parameters, onlyTask) )
@@ -189,4 +189,4 @@ class ClcaAssertionAuditor(val quiet: Boolean = true): ClcaAssertionAuditorIF {
     }
 }
 
-val showFail = false
+private const val showFail = false

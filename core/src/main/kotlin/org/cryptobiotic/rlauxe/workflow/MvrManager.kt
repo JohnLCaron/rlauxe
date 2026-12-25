@@ -9,11 +9,10 @@ import org.cryptobiotic.rlauxe.util.CloseableIterator
 
 // use MvrManager for auditing, not creating an audit
 interface MvrManager {
-    // TODO why does mvrManager manage these ?? maybe let AuditWorkflow ??
+    //// TODO why does mvrManager manage these ?? maybe let AuditWorkflow ??
     fun sortedManifest(): SortedManifest
     fun pools(): List<CardPool>?
     fun styles(): List<StyleIF>?
-
     // for viewer
     fun countyAcPools(): List<CountyPools>? = null
     fun countyCvrPools(): List<CountyPools>? = null

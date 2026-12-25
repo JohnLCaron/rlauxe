@@ -35,7 +35,7 @@ data class AuditableCard (
     var style: StyleIF? = null
     fun setStyle(style: StyleIF): AuditableCard {
         if (styleId() != style.id() && !phantom)
-            logger.warn{"AuditableCard.setStyle $styleId != ${style.id()}"}
+            logger.warn{"AuditableCard.setStyle ${styleId()} != ${style.id()}"}
         require(styleId() == style.id() || phantom) //  || style.name() == "unknown")
         this.style = style
         return this
@@ -183,7 +183,7 @@ data class AuditableCard (
         }
 
         fun empty(id: String, phantom: Boolean, styleId: Pair<String, Int>): AuditableCard {
-            return fromVotes(id, "", styleId.first, 0, 0, phantom, styleId.second, null, null)
+            return fromVotes(id, styleId.first, "", 0, 0, phantom, styleId.second, null, null)
         }
 
         fun removeVotes(org: AuditableCard): AuditableCard {

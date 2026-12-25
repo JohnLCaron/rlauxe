@@ -684,7 +684,7 @@ fun showDeciles(distribution: List<Double>, n: Int) = buildString {
     }
 }
 
-fun showDecilesShort(distribution: List<Double>, n: Int) = buildString {
+fun showDecilesShort(distribution: List<Double>) = buildString {
     val raw = calcDeciles(distribution)
     if (raw != null) {
         val rawShort = buildString { raw.forEach { append("${dfn(it.value, 2)}, ") } }

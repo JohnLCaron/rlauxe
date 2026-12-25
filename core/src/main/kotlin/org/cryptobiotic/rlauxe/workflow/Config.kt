@@ -145,6 +145,13 @@ data class Config(
             )
             return Config(electionInfo, creation, round)
         }
+
+        fun changeAuditType(org: Config, auditType: AuditType): Config {
+            val election = org.election.copy( auditType=auditType)
+            val creation = org.creation.copy( auditType=auditType)
+
+            return Config(election, creation, org.round, org.version)
+        }
     }
 }
 

@@ -58,7 +58,7 @@ private val showBet = false
 // wont work when there are no CVRs
 // TODO fail if nsamples > contestSampleCutoff ??
 class EstimateAudit(
-    val topdir: String,
+    val topdir: String, // for debug messages
     val config: Config,
     val roundIdx: Int,
     val contests: List<ContestRound>,
@@ -70,7 +70,7 @@ class EstimateAudit(
 ) {
     val auditType = config.auditType
 
-    // return contestId -> List<nmvrs>, ie distibution of estimated nmvrs. dist size controlled by config.round.simulation.nsimTrials
+    // return contestId -> List<nmvrs>, ie distribution of estimated nmvrs. dist size controlled by config.round.simulation.nsimTrials
     fun run(): Map<Int, List<Int>> {
         val contestsToAudit = if (contestOnly == null) contests.filter { !it.done && it.included } // only use include?? but for first round, all have estimates...
                               else listOf( contests.find { it.id == contestOnly}!! )
@@ -116,7 +116,6 @@ class EstimateAudit(
             // hard to get a one-size-fits-all. could try letting user have more control....
             val pct = config.round.simulation.percentile(roundIdx) // this is an integer
 
-            //  TODO use quantile ?
             val distribution: List<Int> = contestResults.map { it.nmvrs() }.sorted()
             val newMvrs = if (distribution.isEmpty()) 0 else
                 roundUp(percentiles().index(pct).compute(*distribution.toIntArray()))
@@ -195,7 +194,7 @@ class AuditTrialTask(
     val contestsToAudit: List<ContestRound>,
     val pools: List<CardPool>?,
     val styles: List<StyleIF>?,
-    val cardIterator: CloseableIterator<AuditableCard> // can we just give the iterator ??
+    val cardIterator: CloseableIterator<AuditableCard>
 ) : ConcurrentTask<List<AssertionTrialIF>> {
 
     override fun name() = "roundIdx $roundIdx Run $run"

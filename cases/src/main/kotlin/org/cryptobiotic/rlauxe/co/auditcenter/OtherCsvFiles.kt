@@ -5,6 +5,8 @@ import com.jsoizo.kotlincsv.reader.readFromFile
 import com.jsoizo.kotlincsv.reader.withHeader
 import kotlin.text.toDouble
 
+// TODO use apache commons
+
 // 2026/primary/finalReports/CountyBallotManifestToCVRcomparison.csv
 // county_name,scanner_id,batch_id,count_per_manifest,count_per_cvr_file,difference
 data class ManifestCompare(

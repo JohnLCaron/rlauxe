@@ -3,10 +3,7 @@ package org.cryptobiotic.rlauxe.co.simulate
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.betting.TestH0Status
 import org.cryptobiotic.rlauxe.core.SamplingCardIF
-import org.cryptobiotic.rlauxe.estimate.EstimateAudit
 import org.cryptobiotic.rlauxe.estimate.EstimateFastAudit
-import org.cryptobiotic.rlauxe.estimate.VunderBatches
-import org.cryptobiotic.rlauxe.estimate.VunderPool
 import org.cryptobiotic.rlauxe.estimate.removeContestsAndSample
 import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
 import org.cryptobiotic.rlauxe.util.CloseableIterable
@@ -18,21 +15,21 @@ import org.cryptobiotic.rlauxe.workflow.AuditType
 import org.cryptobiotic.rlauxe.workflow.ClcaAssertionAuditor
 import org.cryptobiotic.rlauxe.workflow.Config
 import org.cryptobiotic.rlauxe.workflow.ContestRound
-import org.cryptobiotic.rlauxe.workflow.PersistedWorkflow
 import org.cryptobiotic.rlauxe.workflow.runClcaAuditRound
+import kotlin.math.sqrt
 
-class SimElection(topdir: String) {
+class SimElection(val topdir: String, errorRate: Double?) {
     val auditRecord = CountyAuditRecord.readFrom(topdir)!!
-    val contestsUA = auditRecord.contests
+    val contestsUAs = auditRecord.contests
     val config: Config
     val cardStyles = auditRecord.readCardStyles()
     val cardPools = auditRecord.readCardPools()
-    // val fastIter: CloseableIterable<SamplingCardIF>
 
     val simManager: SimMvrManager
     val auditRounds = mutableListOf<AuditRound>()
 
     init {
+        println("-----------------------------------------------------\nerrorRate = $errorRate")
         config = Config.changeAuditType(auditRecord.config, AuditType.CLCA)
 
         val fastIteratorOrNull: CloseableIterable<SamplingCardIF>? = auditRecord.readFastSamplingCards(cardStyles)
@@ -42,17 +39,9 @@ class SimElection(topdir: String) {
         val countyPools = auditRecord.readCountyCardPools(cardStyles)
         if (countyPools == null) throw RuntimeException("no countyPools")
 
-        val countyBatches = countyPools.map { countyPool ->
-            val vunders = countyPool.contestTabs.mapValues {
-                it.value.votesAndUndervotes(null, it.value.ncards(), true)
-            }
-            val onePool = VunderPool(vunders, Pair(countyPool.countyName, countyPool.countyPoolId), true)
-            VunderBatches(countyPool.countyName, countyPool.styles, onePool)
-        }
-
-        val infos = contestsUA.map { it.contest.info() }
-        val errorRate = config.round.simulation.errorRate
-        simManager = SimMvrManager(auditRecord, auditRounds, fastIter.iterator(), infos, countyBatches, errorRate)
+        val infos = contestsUAs.map { it.contest.info() }
+        // val errorRate = config.round.simulation.errorRate
+        simManager = SimMvrManager(auditRecord, auditRounds, fastIter.iterator(), infos, countyPools, errorRate)
 
         // we already have these.....
         // Vunder: CreateCardIteratorForCountyPools(val countyPool: CountyPools, val startCardno: Int) : Iterator<AuditableCard> {
@@ -61,51 +50,42 @@ class SimElection(topdir: String) {
         // CorlaStateElection.cardToMvrTransformer
     }
 
-    fun contestRounds(successOnly: Boolean = false): Pair<Map<Int, ContestRound>, Int> {
-        val contestsMap = mutableMapOf<Int, ContestRound>() // Map<id, round>, nmvrs
-        var nmvrs = 0
-        auditRounds.forEach { auditRound ->
-            auditRound.contestRounds.forEach { contestRound ->
-                if (!successOnly || contestRound.status.success)
-                    contestsMap[contestRound.id] = contestRound
-            }
-            nmvrs += auditRound.newmvrs
+    fun run(ntrials: Int): List<AuditResult>  {
+        val stopwatch = Stopwatch()
+        val results = mutableListOf<AuditResult>()
+        repeat(ntrials) {
+            simManager.permute()
+            auditRounds.clear()
+            results.add(simulateAudit())
         }
-        return Pair(contestsMap, nmvrs)
+        println("took $stopwatch for $ntrials trials")
+        return results
     }
 
-    fun simulate(start: Boolean = false) {
+    fun simulateAudit(): AuditResult {
         val stopwatch = Stopwatch()
 
         var roundIdx = 1
         val previousSamples = emptySet<Long>()
 
-        val firstRound = if (start) {
-            val workflow = PersistedWorkflow(auditRecord)
-            val mvrManager = workflow.mvrManager()
-
-            // first time, create the round
-            val contestRounds = contestsUA
-                .filter { it.preAuditStatus == TestH0Status.InProgress }
-                .map { ContestRound(it, roundIdx) }
-            val auditRound = AuditRound(roundIdx, contestRounds = contestRounds, samplePrns = emptyList())
-            val estimate = EstimateAudit(
-                topdir = mvrManager.topdir(),
-                config,
-                auditRound.roundIdx,
-                auditRound.contestRounds,
-                mvrManager.pools(),
-                mvrManager.styles(),
-                mvrManager.sortedManifest(), // wants a sorted manifest ....
-                // contestOnly = onlyTask?.contestId,
-            )
-            estimate.run()
-            auditRound
-        } else {
-            // just use the first round; already prepped
-            auditRecord.rounds.first()
-        }
+        // cant reuse auditRecord;  we are changing something in it
+        val localAuditRecord = CountyAuditRecord.readFrom(topdir)!!
+        val firstRound = localAuditRecord.rounds.first()
         auditRounds.add(firstRound)
+
+        // restimate need based on the currrent permutation
+        val estimate = EstimateFastAudit(
+            topdir = "simulate round $roundIdx",
+            config,
+            firstRound.roundIdx,
+            firstRound.contestRounds,
+            cardPools,
+            cardStyles,
+            simManager.samplingCards(),
+            simManager.batchMap,
+        )
+        val need: Map<Int, List<Int>> = estimate.run()
+        // need.toSortedMap().forEach { println(it) }
 
         var currentRound = firstRound
         var complete = false
@@ -123,8 +103,7 @@ class SimElection(topdir: String) {
                 config, currentRound, simManager, currentRound.roundIdx,
                 auditor = ClcaAssertionAuditor(), onlyTask = null
             )
-            println("auditRound = ${currentRound}")
-            println("took ${roundStopwatch}")
+            // println("auditRound = $currentRound")
 
             if (!complete) {
                 currentRound = currentRound.createNextRound() // !targeted dont go on
@@ -132,7 +111,7 @@ class SimElection(topdir: String) {
                 auditRounds.add(currentRound)
 
                 // lightweight version that uses FastCards
-                val estimate = EstimateFastAudit(
+                EstimateFastAudit(
                     topdir = "simulate round $roundIdx",
                     config,
                     currentRound.roundIdx,
@@ -145,37 +124,63 @@ class SimElection(topdir: String) {
             }
         }
 
+        val roundNmvrs = mutableListOf<Int>()
+        auditRounds.forEach{ roundNmvrs.add(it.newmvrs)}
+
         val riskTargeted = mutableListOf<Double>()
-        val riskUnTargeted = mutableListOf<Double>()
+        val riskUntargeted = mutableListOf<Double>()
         val stati = mutableMapOf< TestH0Status, Int>()
 
-        val (contestRounds, nmvrs) = contestRounds()
-        contestRounds.values.forEach { contestRound ->
+        val (allRounds, nmvrs) = contestRounds()
+        allRounds.values.forEach { contestRound ->
             val accum = stati.getOrDefault(contestRound.status, 0)
             stati[contestRound.status] = accum + 1
             val risk: Double = contestRound.assertionRounds.maxOf { it.auditResult?.pmin ?: 0.0 }
-            if (contestRound.status == TestH0Status.LimitReached) {
-                if (contestRound.targeted) riskTargeted.add(risk) else riskUnTargeted.add(risk)
-            }
+            // if (contestRound.status == TestH0Status.LimitReached) {
+                if (contestRound.targeted) riskTargeted.add(risk) else riskUntargeted.add(risk)
+            // }
         }
-        println("\ntotal mvrs = $nmvrs")
-        stati.toSortedMap().forEach { println(it) }
 
-        println()
-        println("targeted risk > riskLimit")
-        println(riskTargeted.sorted())
-        println()
-        println("untargeted risk")
-        val welford = Welford()
-        riskUnTargeted.forEach { welford.update(it)}
-        println(welford)
-        println(riskUnTargeted.sorted())
-        println(showDecilesShort(riskUnTargeted))
-        println("\ntook $stopwatch")
+        val sumSq = riskUntargeted.sumOf { it * it }
+        val rmsRisk = sqrt( sumSq / riskUntargeted.size )
+
+        if (show) {
+            println("\ntotal mvrs = $nmvrs")
+            stati.toSortedMap().forEach { println(it) }
+            println()
+            println("targeted risk > riskLimit")
+            println(riskTargeted.sorted())
+            println()
+            println("untargeted risk")
+            val welford = Welford()
+            riskUntargeted.forEach { welford.update(it) }
+            println(welford)
+            println(riskUntargeted.sorted())
+            println(showDecilesShort(riskUntargeted))
+        }
+        // println("one simulation took $stopwatch")
+
+        return AuditResult(roundNmvrs, rmsRisk)
+    }
+
+    data class AuditResult(val roundMvrs: List<Int>, val rmsRisk: Double) // val riskUntargeted: Map<Int, Double>) // , val riskUntargeted: Welford)
+
+    fun contestRounds(successOnly: Boolean = false): Pair<Map<Int, ContestRound>, Int> {
+        val contestsMap = mutableMapOf<Int, ContestRound>() // Map<id, round>, nmvrs
+        var nmvrs = 0
+        auditRounds.forEach { auditRound ->
+            auditRound.contestRounds.forEach { contestRound ->
+                if (!successOnly || contestRound.status.success)
+                    contestsMap[contestRound.id] = contestRound
+            }
+            nmvrs += auditRound.newmvrs
+        }
+        return Pair(contestsMap, nmvrs)
     }
 
     companion object {
         private val logger = KotlinLogging.logger("SimElection")
+        private val show = false
     }
 
 }

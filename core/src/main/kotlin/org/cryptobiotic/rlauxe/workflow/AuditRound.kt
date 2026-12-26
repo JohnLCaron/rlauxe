@@ -47,8 +47,8 @@ data class AuditRound(
     override fun toString() = show()
 
     override fun show() =
-        "AuditState(round = $roundIdx, nmvrs=$nmvrs, auditWasDone=$auditWasDone, auditIsComplete=$auditIsComplete)" +
-                " ncontests=${contestRounds.size} ncontestsDone=${contestRounds.count { it.done }}"
+        "AuditRound(round = $roundIdx, nmvrs=$nmvrs, auditWasDone=$auditWasDone, auditIsComplete=$auditIsComplete)" +
+                " ncontests=${contestRounds.size} ncontestsDone=${contestRounds.count { it.done }})"
 
     override fun createNextRound(): AuditRound {
         val nextContests = contestRounds.filter { !it.status.complete && it.targeted }.map { contestRound ->

@@ -1,0 +1,54 @@
+package org.cryptobiotic.rlauxe.corla
+
+import io.github.oshai.kotlinlogging.KotlinLogging
+import org.apache.commons.csv.CSVFormat
+import org.apache.commons.csv.CSVParser
+import org.cryptobiotic.rlauxe.co.election.defaultCharset
+import java.io.File
+import kotlin.text.toDouble
+import kotlin.text.toInt
+
+private val logger = KotlinLogging.logger("ReadCsvFiles")
+
+//         writer.write("error, trial, rmsRisk, round1, round2, round3, round4, ... \n")
+data class CoSimResult(
+    val error: Double,
+    val trial: Int,
+    val rmsRisk: Double,
+    val nmvrsByRound: List<Int>,
+) {
+
+    val nmvrs = nmvrsByRound.sum()
+
+    companion object {
+        fun readFromFile(filename: String): List<CoSimResult> {
+            val results = mutableListOf<CoSimResult>()
+
+            val file = File(filename)
+            val format = CSVFormat.DEFAULT.builder()
+                .setHeader()
+                .setSkipHeaderRecord(true)
+                .setIgnoreSurroundingSpaces(true) // Automatically trims leading and trailing spaces
+                .get()
+
+            CSVParser.parse(file, defaultCharset, format).use { parser ->
+                for (record in parser) {
+                    val error = record.get("error").toDouble()
+                    val trial = record.get("trial").toInt()
+                    val rmsRisk = record.get("rmsRisk").toDouble()
+
+                    val nmvrsByRound = mutableListOf<Int>()
+                    var idx = 3
+                    while (idx < record.size()) {
+                        nmvrsByRound.add(record.get(idx).toInt())
+                        idx++
+                    }
+                    val result = CoSimResult(error, trial, rmsRisk, nmvrsByRound)
+                    // println(result)
+                    results.add(result)
+                }
+            }
+            return results
+        }
+    }
+}

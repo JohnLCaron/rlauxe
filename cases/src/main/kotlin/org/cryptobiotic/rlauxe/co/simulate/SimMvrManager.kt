@@ -5,7 +5,9 @@ import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.core.CvrIF
 import org.cryptobiotic.rlauxe.co.state.replaceVotes
 import org.cryptobiotic.rlauxe.estimate.VunderBatches
+import org.cryptobiotic.rlauxe.estimate.VunderPool
 import org.cryptobiotic.rlauxe.persist.AuditRecord
+import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
 import org.cryptobiotic.rlauxe.persist.bin.FastSamplingCard
 import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.util.CloseableIterator
@@ -22,12 +24,12 @@ class SimMvrManager(val auditRecord: AuditRecord,
                     val auditRounds: List<AuditRound>,
                     fastCardsIter: CloseableIterator<SamplingCardIF>,
                     infos: List<ContestInfo>,
-                    vunderBatches: List<VunderBatches>,
+                    val countyPools: List<CountyPools>,
                     val errorRate: Double?): MvrManager {
 
+    val topdir = auditRecord.topdir
     val fastCards = mutableListOf<SamplingCardIF>()
-    val batchMap = vunderBatches.associateBy { it.name }
-
+    var batchMap: Map<String, VunderBatches>
     val contestCandIds = infos.associate { it.id to it.candidateIds.toIntArray() }
     val everyNth = if (errorRate != null) roundUp(1.0 / errorRate) else 0
     val random = Random.Default
@@ -46,6 +48,25 @@ class SimMvrManager(val auditRecord: AuditRecord,
 
     init {
         fastCardsIter.forEach { fastCards.add(it) }
+        batchMap = makeVunders()
+    }
+
+    // each county gets a VunderPool that holds the county contest vote totals
+    fun makeVunders(): Map<String, VunderBatches> {
+        val vunderBatches = countyPools.map { countyPool ->
+            val vunders = countyPool.contestTabs.mapValues {
+                it.value.votesAndUndervotes(null, it.value.ncards(), true)
+            }
+            val onePool = VunderPool(vunders, Pair(countyPool.countyName, countyPool.countyPoolId), true)
+            VunderBatches(countyPool.countyName, countyPool.styles, onePool)
+        }
+        return vunderBatches.associateBy { it.name }
+    }
+
+    fun permute() {
+        fastCards.shuffle()
+        previousPairs.clear()
+        batchMap = makeVunders() // start over
     }
 
     override fun samplingCards(): CloseableIterable<SamplingCardIF> = CloseableIterable { fastCards.iterator() }

@@ -7,10 +7,9 @@ import org.cryptobiotic.rlauxe.co.state.replaceVotes
 import org.cryptobiotic.rlauxe.estimate.VunderBatches
 import org.cryptobiotic.rlauxe.estimate.VunderPool
 import org.cryptobiotic.rlauxe.persist.AuditRecord
-import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
+import org.cryptobiotic.rlauxe.persist.SortedManifest
 import org.cryptobiotic.rlauxe.persist.bin.FastSamplingCard
 import org.cryptobiotic.rlauxe.util.CloseableIterable
-import org.cryptobiotic.rlauxe.util.CloseableIterator
 import org.cryptobiotic.rlauxe.util.roundUp
 import org.cryptobiotic.rlauxe.workflow.AuditRound
 import org.cryptobiotic.rlauxe.workflow.MvrManager
@@ -19,35 +18,34 @@ import kotlin.random.Random
 
 private val logger = KotlinLogging.logger("SimMvrManager")
 
-// TODO Can only be used for CLCA; possibly switch to using Vunder??
 class SimMvrManager(val auditRecord: AuditRecord,
-                    val auditRounds: List<AuditRound>,
-                    fastCardsIter: CloseableIterator<SamplingCardIF>,
+                    val auditRounds: List<AuditRound>, // needded ??
+                    fastCards: List<SamplingCardIF>,
                     infos: List<ContestInfo>,
+                    val pools: List<CardPool>?,
+                    val styles: List<StyleIF>,
+                    val sortedManifest: SortedManifest,
                     val countyPools: List<CountyPools>,
                     val errorRate: Double?): MvrManager {
 
     val topdir = auditRecord.topdir
-    val fastCards = mutableListOf<SamplingCardIF>()
+    var simfastCards: List<SamplingCardIF>
     var batchMap: Map<String, VunderBatches>
+
     val contestCandIds = infos.associate { it.id to it.candidateIds.toIntArray() }
     val everyNth = if (errorRate != null) roundUp(1.0 / errorRate) else 0
     val random = Random.Default
 
-    val previousPairs = mutableListOf<Pair<CvrIF, AuditableCard>>()
-
-    override fun styles() = styles
-    val styles by lazy { auditRecord.readCardStyles() }
+    val previousPairs = mutableListOf<Pair<CvrIF, AuditableCard>>() // needed ??
 
     override fun sortedManifest() = sortedManifest
-    val sortedManifest by lazy { auditRecord.readSortedManifest(styles) }
-
-    override fun pools() = auditRecord.readCardPools() // could test if batches are cardPools
+    override fun styles() = styles
+    override fun pools() = pools
     override fun countyAcPools() = auditRecord.readCountyCardPools(styles)
     override fun countyCvrPools() = auditRecord.readCountyCvrPools(styles)
 
     init {
-        fastCardsIter.forEach { fastCards.add(it) }
+        simfastCards = fastCards.shuffled()
         batchMap = makeVunders()
     }
 
@@ -63,13 +61,14 @@ class SimMvrManager(val auditRecord: AuditRecord,
         return vunderBatches.associateBy { it.name }
     }
 
+    // not needed ??
     fun permute() {
-        fastCards.shuffle()
+        simfastCards = simfastCards.shuffled()
         previousPairs.clear()
         batchMap = makeVunders() // start over
     }
 
-    override fun samplingCards(): CloseableIterable<SamplingCardIF> = CloseableIterable { fastCards.iterator() }
+    override fun samplingCards(): CloseableIterable<SamplingCardIF> = CloseableIterable { simfastCards.iterator() }
 
     override fun makeMvrCardPairsForRound(round: Int): List<Pair<CvrIF, AuditableCard>> {
         val auditRound = auditRounds[round-1]
@@ -102,7 +101,7 @@ class SimMvrManager(val auditRecord: AuditRecord,
 
     fun findSamples(samplePrns: List<Long>): List<FastSamplingCard> {
         val result = mutableListOf<FastSamplingCard>()
-        val cardIter = fastCards.iterator()
+        val cardIter = simfastCards.iterator()
         samplePrns.forEach { sampleNum ->
             while (cardIter.hasNext()) {
                 val card = cardIter.next() as FastSamplingCard

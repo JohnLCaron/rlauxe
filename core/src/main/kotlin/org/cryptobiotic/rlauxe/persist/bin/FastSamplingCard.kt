@@ -10,6 +10,9 @@ import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.OutputStream
 
+// TODO. If the pools were included in the styles, the fastCards would have access to them.
+//  Could allow Estimate to use fastCards?? And more quickly estimate the variance.
+
 data class FastSamplingCard(val prn : Long, val style: StyleIF) : SamplingCardIF {
     override fun prn() = prn
     override fun hasContest(contestId: Int) = style.hasContest( contestId)
@@ -53,8 +56,11 @@ data class PhantomStyle(val contestId: Int): StyleIF {
     override fun ncards() = -1
 }
 
-// could use varint encoding
-// this requres that the style list is in the same order when reading, since we are storing the index into that list.
+// this requires that the style list is in the same order when reading, since we are storing the index into that list.
+// prns are full 8 bytes, and could conside using ByteString(8)
+// 10 bytes = long(8) and short(2); \
+// using negetives for phantoms, so only have 32K style indices. use int(4) ids rather than index?
+// could use varint encoding: we need minimum in-memory size.
 fun writeFastSamplingCards(cards: CloseableIterator<AuditableCard>, styles: List<StyleIF>, filenameOut: String, limit: Int? = null): Int {
     val stylePairs: List<Pair<String, Int>> = styles.map { it.id() }
     val styleMap: Map<Pair<String, Int>, Int> = stylePairs.mapIndexed { idx, pair -> Pair(pair, idx) }.toMap()
@@ -65,7 +71,7 @@ fun writeFastSamplingCards(cards: CloseableIterator<AuditableCard>, styles: List
     DataOutputStream(outputStream).use { dos ->
         while (cards.hasNext() && (limit == null || count < limit)) {
             val card = cards.next()
-            dos.writeLong(card.prn()) // 8 bytes; might switch to normalized bytearray, see electionguard
+            dos.writeLong(card.prn()) // 8 bytes; might switch to normalized bytearray, see electionguard ByteString(8)
             if (card.phantom && (card.styleId < 0)) { // card.styleId = phantomStyle.id = -2; TODO dont need this check
                 dos.writeShort(-card.contestIds[0]) // phantom has a single contest
             } else {

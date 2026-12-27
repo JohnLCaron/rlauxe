@@ -18,14 +18,6 @@ import kotlin.use
 private val logger = KotlinLogging.logger("EstimateFastAudit")
 private val showWork = false
 
-// estimator of samples needed. Closely mimic a real audit with betting strategy.
-// puts estimation results into the contestRound.
-// this just runs until risk limit is satisfied, doesnt look at "samples wanted"
-
-// TODO  round > 1 we want to incorporate the measured errors from previous rounds
-//   cant use vunderPool to do so, that only uses fuzz
-//   just change the assortValue randomly p percent of the time? can do the same for clca. (??)
-
 // see SimElection; only for CLCA
 class EstimateFastAudit(
     val topdir: String, // for debug messages
@@ -202,14 +194,13 @@ class FastAuditTrialTask(
                 if (!contestTrials.any { it.wantsMore() })
                     break
 
-                // get the next card in sorted order
+                // generate card from fastCard
                 val fastCard = sortedCardIter.next() as FastSamplingCard
                 val style = fastCard.style
                 val county = style.id().first
                 val vunderBatch = batchMap[county]
-                if (vunderBatch == null) throw RuntimeException("Cant fint $county in vunderBatches")
+                if (vunderBatch == null) throw RuntimeException("Cant find $county in vunderBatches")
                 val emptyCard = AuditableCard.empty("huey-dewey-louie", false, style.id())
-
                 val card = vunderBatch.simulatePooledCard(emptyCard)
                 card.setStyle(style)
 
@@ -220,6 +211,7 @@ class FastAuditTrialTask(
                     (onePool != null) -> onePool.simulatePooledCard(card)
                     else -> card
                 }
+
                 // feeding all the contests at once
                 var include = false
                 contestTrials.filter{ it.wantsMore() }.forEach { contestTrial ->

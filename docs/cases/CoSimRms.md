@@ -6,7 +6,7 @@ Following  [Proposal: style-based sampling, a targeting rule, and optimal opport
 
 ### Variance of Nmvrs for targeted Contests
 
-Trials are sorted by total Nmvrs, for several values of error rate. 
+Trials are sorted by total Nmvrs (targeted and non-targeted), for several values of error rate. 
 
 <a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/sim2020.Linear.html" rel="NmvrVariance">![NmvrVariance](Corla20/sim2020.Linear.png)</a>
 

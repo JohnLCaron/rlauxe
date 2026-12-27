@@ -18,14 +18,6 @@ import kotlin.use
 private val logger = KotlinLogging.logger("EstimateFastAudit")
 private val showWork = false
 
-// estimator of samples needed. Closely mimic a real audit with betting strategy.
-// puts estimation results into the contestRound.
-// this just runs until risk limit is satisfied, doesnt look at "samples wanted"
-
-// TODO  round > 1 we want to incorporate the measured errors from previous rounds
-//   cant use vunderPool to do so, that only uses fuzz
-//   just change the assortValue randomly p percent of the time? can do the same for clca. (??)
-
 // see SimElection; only for CLCA
 class EstimateFastAudit(
     val topdir: String, // for debug messages

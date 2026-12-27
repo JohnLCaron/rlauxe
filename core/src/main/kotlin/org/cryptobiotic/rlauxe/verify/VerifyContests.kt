@@ -528,7 +528,7 @@ fun verifyOApools(
 
             // the pools
             cardPools.forEach { pool ->
-                val poolAvg = cassorter.poolAverages.assortAverage[pool.id()]
+                val poolAvg = cassorter.poolAverages.assortAverage[pool.countyId()]
                 if (poolAvg != null) {
                     assortAvg.totalAssort += poolAvg * pool.ncards()
                     assortAvg.ncards += pool.ncards()

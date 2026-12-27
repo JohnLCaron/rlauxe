@@ -24,7 +24,7 @@ class VunderPoolsFuzzer(
 
     init {
         val mvrs = cards.map { card ->
-            val onecard = if (card.poolId() != null) {
+            val onecard = if (card.inPool()) {
                 vunderPools.simulatePooledCard(card)
             } else if (card.votes() != null) {
                 makeFuzzedCardFromCard(infos, isIRV, card, fuzzPct)  // in ClcaFuzzSamplerTracker

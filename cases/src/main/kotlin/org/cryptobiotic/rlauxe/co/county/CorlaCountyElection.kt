@@ -97,7 +97,7 @@ class CorlaCountyElection(
                 index++, 0, false,
                 styleId = poolId ?: cardStyleMap[countyCard.style] ?: throw RuntimeException(" cant find style name '${countyCard.style}'"),
                 votes = converter.convertCountyVotes(countyCard.votes),
-                poolId = poolMap[countyCard.poolName],
+                // poolId = poolMap[countyCard.poolName],
             )
 
             // keep track of the contest populations

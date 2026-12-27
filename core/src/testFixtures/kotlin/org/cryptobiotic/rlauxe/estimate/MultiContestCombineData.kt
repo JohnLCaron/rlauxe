@@ -43,7 +43,7 @@ data class MultiContestCombineData(
     private fun makeCard(nextCardId: Int, fcontests: List<ContestVoteTracker>, cardStyle:String?): AuditableCard {
         //         constructor(location: String, index: Int, poolId: Int?, cardStyle: String?):
         val cardBuilder = CardBuilder(COUNTY, "card${nextCardId}", "", nextCardId, 0, false,
-            styleId=style.id, poolId=poolId, votesIn = null, style=style)
+            styleId=style.id, votesIn = null, style=style)
         fcontests.forEach { fcontest -> fcontest.addContestToCard(cardBuilder) }
         return cardBuilder.build()
     }
@@ -133,9 +133,9 @@ data class MultiContestCombinePools(
         val vunders = pool.possibleContests().associate { contestId ->
             Pair( contestId, pool.votesAndUndervotes(contestId))
         }
-        VunderPool(vunders, pool.id(), pool.hasExactContests)
+        VunderPool(vunders, pool.countyId(), pool.hasExactContests)
     }
-    val poolMap = pools.associateBy { it.id() }
+    val poolMap = pools.associateBy { it.countyId() }
 
     // multicontest cards
     fun makeCardsFromContests(): Pair<List<AuditableCard>, List<StyleIF>> {
@@ -157,7 +157,7 @@ data class MultiContestCombinePools(
 
     private fun makeCard(nextCardId: Int, vunderPool: VunderPool, pool:CardPool): AuditableCard {
         val card = AuditableCard.fromVotes("card${nextCardId}", COUNTY, "", nextCardId, 0L, false,
-            styleId=pool.poolId, poolId=pool.poolId, votes=null).setStyle(pool)
+            styleId=pool.id, votes=null).setStyle(pool)
         val cvrb2 = CardBuilder.fromCard(card)
         vunderPool.simulatePooledCard(cvrb2)
         return cvrb2.build().setStyle(pool)
@@ -213,7 +213,7 @@ data class MultiContestFromBallotStyles(
 
         ballotPools = pbm.values.map { pb -> BallotPool(pb.ballotStyle, infos, pb.tabs, pb.ballotStyle.nballots) }
 
-        vunderPoolsMap = ballotPools.associate { it.poolId to it.makeVunderPools() }
+        vunderPoolsMap = ballotPools.associate { it.id to it.makeVunderPools() }
 
         cardPools = ballotPools.map { it.cardPools }.flatten().toSet().toList()
 
@@ -232,18 +232,18 @@ data class MultiContestFromBallotStyles(
         val result = mutableListOf<AuditableCard>()
 
         ballotPools.forEach { ballotPool ->
-            val vunderPoolMap = vunderPoolsMap[ballotPool.poolId]!!
+            val vunderPoolMap = vunderPoolsMap[ballotPool.id]!!
 
             // for each ballot we have to make a card for each CardPool
             repeat(ballotPool.nballots) {
                 ballotPool.cardPools.forEachIndexed { cardIndex, cardPool ->
-                    val vunderPool = vunderPoolMap[cardPool.poolId]!!
+                    val vunderPool = vunderPoolMap[cardPool.id]!!
                     val cardStyle = when (csd) {
                         CSDtype.cardStyles -> cardPool
                         CSDtype.ballotStyles -> ballotPool
                         else -> noCardStyle
                     }
-                    val cardName = "${ballotPool.name()}-ballot$nextBallotIdx-card$cardIndex"
+                    val cardName = "${ballotPool.name}-ballot$nextBallotIdx-card$cardIndex"
                     result.add(makeCard(cardName, nextCardIdx, vunderPool, cardStyle))
                     nextCardIdx++
                 }
@@ -264,7 +264,7 @@ data class MultiContestFromBallotStyles(
 
     private fun makeCard(cardName: String, cardId: Int, vunderPool: VunderPool, cardStyle:StyleIF): AuditableCard {
         val card = AuditableCard.fromVotes(cardName, COUNTY, "", cardId, 0L, false,
-            styleId=cardStyle.id().second, poolId=null, votes=null)
+            styleId=cardStyle.countyId().second, votes=null)
         val cvrb2 = CardBuilder.fromCard(card)
         vunderPool.simulatePooledCard(cvrb2)
         return cvrb2.build().setStyle(cardStyle)

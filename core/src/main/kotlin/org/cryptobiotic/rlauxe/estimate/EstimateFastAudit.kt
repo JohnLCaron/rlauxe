@@ -197,16 +197,16 @@ class FastAuditTrialTask(
                 // generate card from fastCard
                 val fastCard = sortedCardIter.next() as FastSamplingCard
                 val style = fastCard.style
-                val county = style.id().first
+                val county = style.countyId().first
                 val vunderBatch = batchMap[county]
                 if (vunderBatch == null) throw RuntimeException("Cant find $county in vunderBatches")
-                val emptyCard = AuditableCard.empty("huey-dewey-louie", false, style.id())
+                val emptyCard = AuditableCard.empty("huey-dewey-louie", false, style.countyId())
                 val card = vunderBatch.simulatePooledCard(emptyCard)
                 card.setStyle(style)
 
                 // on-the-fly simulation of mvrs: pretty cool
                 val mvr = when  {
-                    (card.poolId() != null && vunderPools != null) -> vunderPools.simulatePooledCard(card)
+                    (card.inPool() && vunderPools != null) -> vunderPools.simulatePooledCard(card)
                     (vunderBatches != null) -> vunderBatches.simulatePooledCard(card)
                     (onePool != null) -> onePool.simulatePooledCard(card)
                     else -> card
@@ -225,7 +225,7 @@ class FastAuditTrialTask(
                 if (include) {
                     // sampledCards.add(card)
                     countEstimatedCards++
-                    if (card.poolId() != null) countPoolCards++
+                    if (card.inPool()) countPoolCards++
                 }
                 cardSortedIndex++
 

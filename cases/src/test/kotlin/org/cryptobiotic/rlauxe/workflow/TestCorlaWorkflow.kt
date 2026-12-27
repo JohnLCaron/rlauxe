@@ -30,7 +30,7 @@ class TestCorlaWorkflow {
         val assortAvg = oacassorter.poolAverages.assortAverage[Pair("Baca", 2)]!!
         val vunderPools = VunderPools(pools)
 
-        val poolBaca = pools.find { it.id() == Pair("Baca", 2)}!!
+        val poolBaca = pools.find { it.countyId() == Pair("Baca", 2)}!!
         val tab = poolBaca.contestTab(472)!!
         val calcMargin = passorter.calcMarginFromRegVotes(tab.votes, poolBaca.ncards())
         val calcAvg = margin2mean(calcMargin)
@@ -48,7 +48,7 @@ class TestCorlaWorkflow {
         cardIterator.use { sortedCardIter ->
             while (sortedCardIter.hasNext()) {
                 val card = sortedCardIter.next()
-                if (card.poolId() != null && card.hasContest(472)) {
+                if (card.inPool() && card.hasContest(472)) {
                     val mvr = vunderPools.simulatePooledCard(card)
                     val bassortValue = oacassorter.bassort(mvr, card)
                     bwelford.update(bassortValue)

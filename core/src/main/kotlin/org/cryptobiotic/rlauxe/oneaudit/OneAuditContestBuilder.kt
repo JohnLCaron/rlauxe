@@ -59,7 +59,7 @@ fun setPoolAssorterAverages(
                         } else {
                             assertion.assorter.calcMarginFromRegVotes(tab.votes, cardPool.ncards())
                         }
-                        assortAverages[cardPool.id()] = margin2mean(poolMargin)
+                        assortAverages[cardPool.countyId()] = margin2mean(poolMargin)
                     }
                 }
             }

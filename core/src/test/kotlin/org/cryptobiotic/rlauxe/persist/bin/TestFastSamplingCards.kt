@@ -63,7 +63,7 @@ class TestFastSamplingCards {
         val votes = mapOf( 42 to intArrayOf() )
 
         val phantomCard = AuditableCard.fromVotes(id = "testing123", CardStyle.phantomStyle.county, location = "", index = 0, prn = 666L, phantom = true,
-            styleId=CardStyle.phantomStyle.id, poolId = null, votes=votes).setStyle(CardStyle.phantomStyle)
+            styleId=CardStyle.phantomStyle.id, votes=votes).setStyle(CardStyle.phantomStyle)
         val cards = listOf(phantomCard)
 
         val stopwatch = Stopwatch()

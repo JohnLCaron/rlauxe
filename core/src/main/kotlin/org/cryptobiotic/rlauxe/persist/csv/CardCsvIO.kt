@@ -2,7 +2,6 @@ package org.cryptobiotic.rlauxe.persist.csv
 
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.persist.validateOutputDirOfFile
 import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.util.CloseableIterator
@@ -15,14 +14,14 @@ import kotlin.io.path.Path
 
 private val logger = KotlinLogging.logger("CardCsv")
 
-val CardHeader = "id, county, location, index, prn, phantom, styleId, poolId, cvr contests, candidates0, candidates1, ...\n"
+val CardHeader = "id, county, location, index, prn, phantom, styleId, cvr contests, candidates0, candidates1, ...\n"
 
 fun writeCardCsv(card: AuditableCard) = buildString {
     append("${card.id()}, ${card.county}, ")
     if (card.id() == card.location()) append(", ") else append("${card.location()}, ")
     append("${card.index()}, ${card.prn().toString(radix=16)}, ${if(card.phantom()) "yes," else ","} ")
     append("${card.styleId}, ")
-    if (card.poolId() == null) append(", ") else append("${card.poolId}, ")
+    // if (card.poolId() == null) append(", ") else append("${card.poolId}, ")
 
     if (card.votes() != null) {
         val votes = card.votes()!!
@@ -98,8 +97,8 @@ fun readCardCsv(line: String): AuditableCard {
         val sampleNum = ttokens[idx++].trim().toLong(radix = 16)
         val phantom = ttokens[idx++].trim() == "yes"
         val styleId = ttokens[idx++].trim().toInt()
-        val poolIdToken = ttokens[idx++].trim()
-        val poolId = if (poolIdToken.isEmpty()) null else poolIdToken.toInt()
+        // val poolIdToken = ttokens[idx++].trim()
+        // val poolId = if (poolIdToken.isEmpty()) null else poolIdToken.toInt()
 
         // if clca, list of actual contests and their votes
         if (idx < ttokens.size - 1) {
@@ -126,11 +125,11 @@ fun readCardCsv(line: String): AuditableCard {
             }
             return AuditableCard(
                 id, county, location, index, sampleNum, phantom, styleId,
-                contestIds.toIntArray(), contestStarts.toIntArray(), candidates.toIntArray(), poolId,
+                contestIds.toIntArray(), contestStarts.toIntArray(), candidates.toIntArray(),
             )
         }
         return AuditableCard(id, county, location, index, sampleNum, phantom, styleId,
-            intArrayOf(), intArrayOf(), intArrayOf(), poolId,)
+            intArrayOf(), intArrayOf(), intArrayOf())
 
     } catch (e: Throwable) {
         logger.error(e) { "Error while reading $line tokens=$tokens" }
@@ -208,7 +207,7 @@ fun readCardsAndMergeToList(filename: String, styles: List<StyleIF>): List<Audit
 }
 
 class AddStyles(val styles: List<StyleIF>): (AuditableCard) -> AuditableCard {
-    val styleMap: Map<Pair<String, Int>, StyleIF> = styles.associate{ it.id() to it }
+    val styleMap: Map<Pair<String, Int>, StyleIF> = styles.associate{ it.countyId() to it }
     override fun invoke(card: AuditableCard): AuditableCard {
         val style = styleMap[card.styleId()]
         return if (style == null) card else card.setStyle(style)

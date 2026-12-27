@@ -126,9 +126,9 @@ class EstCountyStyleNcards(val input: ElectionInput) {
 }
 
 data class EstMvrStyle(
-    val county: String,
-    val name: String,
-    val id: Int,
+    override val county: String,
+    override val name: String,
+    override val id: Int,
     val possibleContests: IntArray,      // the list of possible contests.
     val hasExactContests: Boolean,
     val mvrCards: Int,
@@ -148,11 +148,10 @@ data class EstMvrStyle(
     }
 
     // override fun county() = county
-    override fun name() = name
-    override fun id() = Pair(county, id)
     override fun possibleContests() = possibleContests
     override fun hasExactContests() = hasExactContests
     override fun ncards() = ncards
+    override fun isPool() = false
 
     override fun hasContest(contestId: Int) = bitset.get(contestId) // optimize bottleneck
 }

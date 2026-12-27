@@ -15,9 +15,9 @@ import org.cryptobiotic.rlauxe.util.ContestTabulation
 
 // multicard ballot
 data class BallotStyle(
-    val county: String,
-    val name: String,
-    val id: Int,
+    override val county: String,
+    override val name: String,
+    override val id: Int,
     val hasExactContests: Boolean,     // aka hasStyle: if all cards have exactly the contests in possibleContests
     val cardStyles: List<CardStyle>,      // one for each card; contests are disjoint
     val nballots: Int,                    // does this belong ?? or just for BallotPool
@@ -27,12 +27,11 @@ data class BallotStyle(
         cardStyles.forEach { cs -> cs.possibleContests.forEach { contests.add(it) } }
     }
     // override fun county() = county
-    override fun name() = name
-    override fun id() = Pair(county, id)
     override fun hasExactContests() = hasExactContests
     override fun hasContest(contestId: Int) = contests.contains(contestId)
     override fun possibleContests() = contests.toList().sorted().toIntArray()
     override fun ncards() = cardStyles.size
+    override fun isPool() = false
 }
 
 // multicard ballot pool
@@ -43,16 +42,17 @@ data class BallotPool(
     val nballots: Int,
 ): CardPoolIF {
     // override fun county() = ballotStyle.county
-    override fun name() = ballotStyle.name
-    override fun id() = ballotStyle.id()
+    override val name = ballotStyle.name
+    override fun countyId() = ballotStyle.countyId()
     override fun hasExactContests() = ballotStyle.hasExactContests
     override fun ncards() = nballots * ballotStyle.ncards()
 
     override fun hasContest(contestId: Int) = ballotStyle.hasContest(contestId)
     override fun possibleContests() = ballotStyle.possibleContests()
 
-    override val poolName = ballotStyle.name
-    override val poolId = ballotStyle.id
+    override val id = ballotStyle.id
+    override val county = ballotStyle.county
+    override fun isPool() = true
 
     val cardPools: List<CardPool> // cardPools have disjoint contests
 
@@ -70,19 +70,19 @@ data class BallotPool(
     override fun contestTab(contestId: Int) = contestTabs[contestId]
     override fun votesAndUndervotes(contestId: Int): Vunder {
         val contestTab = contestTabs[contestId]!!
-        return contestTab.votesAndUndervotes(id(), ncards(), hasExactContests())
+        return contestTab.votesAndUndervotes(countyId(), ncards(), hasExactContests())
     }
 
     // one for each CardPool
     fun makeVunderPools() : Map<Int, VunderPool> {
-        return cardPools.associate { it.poolId to makeVunderPool(it) }
+        return cardPools.associate { it.id to makeVunderPool(it) }
     }
 
     fun makeVunderPool(cardPool: CardPool) : VunderPool {
         val vunders = cardPool.possibleContests().associate { contestId ->
             Pair( contestId, cardPool.votesAndUndervotes(contestId))
         }
-        return VunderPool(vunders, cardPool.id(), cardPool.hasExactContests)
+        return VunderPool(vunders, cardPool.countyId(), cardPool.hasExactContests)
     }
 }
 

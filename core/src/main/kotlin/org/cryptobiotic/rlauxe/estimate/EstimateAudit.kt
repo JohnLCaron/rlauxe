@@ -241,7 +241,7 @@ class AuditTrialTask(
                 // on-the-fly simulation of mvrs: pretty cool
                 // TODO insert expected errors, to get the correct variance
                 val mvr = when  {
-                    (card.poolId() != null && vunderPools != null) -> vunderPools.simulatePooledCard(card)
+                    (card.inPool() && vunderPools != null) -> vunderPools.simulatePooledCard(card)
                     (vunderBatches != null) -> vunderBatches.simulatePooledCard(card)
                     (onePool != null) -> onePool.simulatePooledCard(card)
                     else -> card
@@ -260,7 +260,7 @@ class AuditTrialTask(
                 if (include) {
                     // sampledCards.add(card)
                     countEstimatedCards++
-                    if (card.poolId() != null) countPoolCards++
+                    if (card.inPool()) countPoolCards++
                     if (keepSimMvrs) simMvrs.add(mvr)
                 }
                 cardSortedIndex++
@@ -421,11 +421,11 @@ class ContestClcaTrial(val run: Int,
             print("$countUsed, ${dfn(assortValue, 8)}, ${dfn(bet, 8)}")
             print(", ${dfn(oaTerm, 8)}")
             print(", ${dfn(payoff, 8)}, ${dfn(testStatistic, 8)}, ${sfn(card.location(), locWidth)}, ${mvrVotes}")
-            if (card.poolId() != null) print(", pool=${card.poolId()}, poolAvg=${df(oaAssorter?.poolAverage(card.poolId()!!))}")
+            if (card.inPool()) print(", pool=${card.styleId()}, poolAvg=${df(oaAssorter?.poolAverage(card.styleId()!!))}")
             else print(", votes=${cardVotes}")
             println()
         }
-        errorTracker.addSample(assortValue, card.poolId() == null)
+        errorTracker.addSample(assortValue, !card.inPool())
 
         //     fun add(x: Double, bet: Double, mj: Double, tj: Double, testStatistic: Double) {
         // seq.add(assortValue, bet, mui, payoff, testStatistic)

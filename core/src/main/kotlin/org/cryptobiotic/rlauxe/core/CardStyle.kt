@@ -12,23 +12,25 @@ import java.util.BitSet
  * batch.hasExactContests = true if all cards in the batch have a single known CardStyle = "we know exactly what contests are on each card".
  */
 interface StyleIF {
-    // fun county(): String
-    fun name(): String
-    fun id(): Pair<String, Int> // county, id
+    val county: String
+    val id: Int
+    val name: String
+    fun countyId() = Pair(county, id)
     fun possibleContests(): IntArray // the set of contests that might be on any card in the batch
     fun hasExactContests(): Boolean // aka hasStyle: if all cards have exactly the contests in possibleContests()
     fun hasContest(contestId: Int): Boolean // "is in possibleContests()"
     fun contestIdSet(): Set<Int> = possibleContests().toList().toSet()
     fun ncards(): Int
+    fun isPool(): Boolean
 
     // if you have these, then you're a CardPool
     //   fun votesAndUndervotes(contestId: Int): Vunder
 }
 
 data class CardStyle(
-    val county: String,
-    val name: String,
-    val id: Int,
+    override val county: String,
+    override val name: String,
+    override val id: Int,
     val possibleContests: IntArray,      // the list of possible contests.
     val hasExactContests: Boolean,       // aka hasStyle: if all cards have exactly the contests in possibleContests;
 ) : StyleIF {
@@ -44,15 +46,14 @@ data class CardStyle(
     constructor(county:String, id: Int, contestIds: Set<Int>, hasExactContests: Boolean):
             this(county, "style$id", id, contestIds.toList().sorted().toIntArray(), hasExactContests)
 
+    override fun isPool() = false
     override fun ncards() = ncards
     fun setNcards(ncards:Int): CardStyle {
         this.ncards = ncards
         return this
     }
 
-    // override fun county() = county
-    override fun name() = name
-    override fun id() = Pair(county, id)
+    override fun countyId() = Pair(county, id)
     override fun hasExactContests() = hasExactContests
     override fun hasContest(contestId: Int) = bitset.get(contestId) // optimize bottleneck
     override fun possibleContests() = possibleContests

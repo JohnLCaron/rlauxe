@@ -9,11 +9,7 @@ import kotlin.collections.component2
 import kotlin.collections.forEach
 import kotlin.collections.set
 
-const val unpooled = "unpooled"
-
 interface CardPoolIF: StyleIF {
-    val poolName: String
-    val poolId: Int
     fun contestTab(contestId: Int): ContestTabulationIF?
     fun votesAndUndervotes(contestId: Int): Vunder // throws exception if bad contest id
 }
@@ -24,16 +20,17 @@ interface CardPoolIF: StyleIF {
 
 // CardPool is immutable
 data class CardPool(
-    val county: String,
-    override val poolName: String,
-    override val poolId: Int,
+    override val county: String,
+    override val name: String, // remove
+    override val id: Int, // remove
     val hasExactContests: Boolean,    // aka single style
     val contestTabs: Map<Int, ContestTabulationIF>,  // contestId -> ContestTabulation
     val totalCards: Int,
 ): CardPoolIF {
-    // override fun county() = county
-    override fun name() = poolName
-    override fun id() = Pair(county, poolId)
+    // override val id = poolId
+    override fun isPool() = true
+    // override val name = poolName
+    override fun countyId() = Pair(county, id)
     override fun hasExactContests() = hasExactContests
     override fun ncards() = totalCards
 
@@ -43,11 +40,11 @@ data class CardPool(
 
     override fun votesAndUndervotes(contestId: Int): Vunder {
         val contestTab = contestTabs[contestId]!!
-        return contestTab.votesAndUndervotes(id(), ncards(), hasExactContests)
+        return contestTab.votesAndUndervotes(countyId(), ncards(), hasExactContests)
     }
 
     override fun toString() = buildString {
-        append("CardPool($county:$poolName, poolId=$poolId, totalCards=$totalCards)")
+        append("CardPool($county:$name, poolId=$id, totalCards=$totalCards)")
     }
 }
 
@@ -175,13 +172,13 @@ class CardPoolBuilder(
 // we use it to record the auditcenter's county tab, and the county cvr's tab
 data class CountyPools (
     val countyName: String,
-    val countyPoolId: Int,
+    val countyPoolsId: Int,
     val contestTabs: Map<Int, ContestTabulation>,
     val cardCount: Int,
     val styles: List<StyleIF>,
 ) {
     override fun toString() = buildString {
-        appendLine("CountyPools(countyName='$countyName', countyPoolId=$countyPoolId, totalCards=$cardCount")
+        appendLine("CountyPools(countyName='$countyName', countyPoolsId=$countyPoolsId, totalCards=$cardCount")
         styles.forEach{ appendLine("cardStyle:  $it")}
         contestTabs.forEach{ appendLine("  $it")}
     }

@@ -55,7 +55,7 @@ class SimMvrManager(val auditRecord: AuditRecord,
             val vunders = countyPool.contestTabs.mapValues {
                 it.value.votesAndUndervotes(null, it.value.ncards(), true)
             }
-            val onePool = VunderPool(vunders, Pair(countyPool.countyName, countyPool.countyPoolId), true)
+            val onePool = VunderPool(vunders, Pair(countyPool.countyName, countyPool.countyPoolsId), true)
             VunderBatches(countyPool.countyName, countyPool.styles, onePool)
         }
         return vunderBatches.associateBy { it.name }
@@ -77,13 +77,13 @@ class SimMvrManager(val auditRecord: AuditRecord,
         val result = mutableListOf<Pair<CvrIF, AuditableCard>>()
         sampledCards.forEach { fastCard ->
             val style = fastCard.style
-            val county = style.id().first
+            val county = style.countyId().first
             val vunderBatch = batchMap[county]
             if (vunderBatch == null) throw RuntimeException("Cant fint $county in vunderBatches")
 
             // convert to auditableCard
             //         fun empty(id: String, phantom: Boolean, styleId: Pair<String, Int>): AuditableCard {
-            val card = AuditableCard.empty("huey-dewey-louie", false, style.id())
+            val card = AuditableCard.empty("huey-dewey-louie", false, style.countyId())
             val cvr = vunderBatch.simulatePooledCard(card)
             cvr.setStyle(style)
 

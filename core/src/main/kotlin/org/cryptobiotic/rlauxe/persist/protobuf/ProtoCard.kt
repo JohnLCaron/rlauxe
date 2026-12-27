@@ -8,7 +8,6 @@ import kotlinx.serialization.decodeFromByteArray
 import kotlinx.serialization.encodeToByteArray
 import kotlinx.serialization.protobuf.ProtoBuf
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.util.CloseableIterator
 import java.io.BufferedInputStream
@@ -37,7 +36,7 @@ class ProtoCard (
     val contestIds: IntArray? = null,
     val contestStarts: IntArray? = null,
     val candidates: IntArray? = null,
-    val poolId: Int? = null, // must be set if its from a CardPool
+    // val poolId: Int? = null, // must be set if its from a CardPool
 )
 
 fun AuditableCard.publishProto() : ProtoCard {
@@ -67,7 +66,7 @@ fun AuditableCard.publishProto() : ProtoCard {
             contestIdas,
             contestStarts.toIntArray(),
             candidates.toIntArray(),
-            this.poolId,
+            // this.poolId,
         )
     } else {
         return ProtoCard(
@@ -81,7 +80,7 @@ fun AuditableCard.publishProto() : ProtoCard {
             null,
             null,
             null,
-            this.poolId,
+            // this.poolId,
         )
     }
 }
@@ -111,7 +110,7 @@ fun ProtoCard.import(styleMap: Map<Pair<String, Int>, StyleIF> ): AuditableCard 
         this.contestIds ?: intArrayOf(),
         this.contestStarts ?: intArrayOf(),
         this.candidates ?: intArrayOf(),
-        this.poolId,
+        // this.poolId,
     ).setStyle(style)
 }
 
@@ -168,7 +167,7 @@ class ProtoCardIterable(val protoFilename: String, val bufferSize: Int = 100_000
 }
 
 class ProtoCardIterator(val filename: String, bufferSize: Int = 100_000, val styles: List<StyleIF>): CloseableIterator<AuditableCard> {
-    val styleMap: Map<Pair<String, Int>, StyleIF> = styles.associate{ it.id() to it }
+    val styleMap: Map<Pair<String, Int>, StyleIF> = styles.associate{ it.countyId() to it }
     val inputStream: InputStream
     var nextMessageSize = -1
 

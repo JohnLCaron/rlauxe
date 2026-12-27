@@ -5,7 +5,6 @@ import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.co.state.CorlaStateContestInfoBuilder
-import org.cryptobiotic.rlauxe.co.county.CountyInput
 import org.cryptobiotic.rlauxe.estimate.VunderBatches
 import org.cryptobiotic.rlauxe.estimate.VunderPool
 import org.cryptobiotic.rlauxe.irv.IrvContest
@@ -46,7 +45,7 @@ class CorlaCountyElectionSimCvrs(
 
         val countyPool = CountyPools(
             countyName = county,
-            countyPoolId = countyPoolId++, // ??
+            countyPoolsId = countyPoolId++, // ??
             contestTabs = convertedCountyAcTabs,
             cardCount = countyInput.countyPopulation(),
             styles = styles,  // CardPool or CardStyle ??
@@ -57,7 +56,7 @@ class CorlaCountyElectionSimCvrs(
                 print("")
             it.value.votesAndUndervotes(null, it.value.ncards(), true)
         }
-        val onePool = VunderPool(vunders, Pair(countyPool.countyName, countyPool.countyPoolId), true)
+        val onePool = VunderPool(vunders, Pair(countyPool.countyName, countyPool.countyPoolsId), true)
         val vunderBatches = VunderBatches(countyPool.countyName, countyPool.styles, onePool)
 
         // use
@@ -107,9 +106,8 @@ class CorlaCountyElectionSimCvrs(
                 index++, 0, false,
                 // counts on having the styleId already set ...
                 //         val style = styleMap[Pair(card.county, card.styleId)]
-                styleId = currentStyle.id().second,
+                styleId = currentStyle.countyId().second,
                 IntArray(0), IntArray(0),IntArray(0),
-                poolId = null, // ??
             )
             val cardWithSimVotes = vunderBatches.simulatePooledCard(card)
             cards.add(cardWithSimVotes)

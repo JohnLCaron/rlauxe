@@ -79,7 +79,6 @@ class CardManifestAttack {
                     0L,
                     false,
                     styleId=CardStyle.fromCvrStyle.id,
-                    poolId = null,
                     votes = mapOf(2 to intArrayOf(1)),
                 )
             )
@@ -98,7 +97,6 @@ class CardManifestAttack {
                     0L,
                     false,
                     styleId=CardStyle.fromCvrStyle.id,
-                    poolId = 1,
                     votes=null,
                 )
             )
@@ -119,7 +117,6 @@ class CardManifestAttack {
                 0L,
                 false,
                 styleId=CardStyle.fromCvrStyle.id,
-                poolId=null,
                 votes = mapOf(2 to intArrayOf(1)),  // move the 50-100 votes to here
                 )
             )
@@ -130,14 +127,14 @@ class CardManifestAttack {
         // these are Bobs pooled votes that match the mvrs
         repeat(25) {
             // mvr has Bob's votes
-            mcards.add(AuditableCard.fromVotes("Pool1-$poolCount", COUNTY, "", index, 0L, false, styleId=1, poolId=1, votes=null))
+            mcards.add(AuditableCard.fromVotes("Pool1-$poolCount", COUNTY, "", index, 0L, false, styleId=1, votes=null))
             poolCount++
             index++
         }
         // these are contestB pooled votes that match the mvrs
         repeat(25) {
             // mvr doesnt contain contest 1
-            mcards.add(AuditableCard.fromVotes("Pool1-$poolCount", COUNTY, "", index, 0L, false, styleId=1, poolId=1, votes=null))
+            mcards.add(AuditableCard.fromVotes("Pool1-$poolCount", COUNTY, "", index, 0L, false, styleId=1, votes=null))
             poolCount++
             index++
         }
@@ -275,11 +272,11 @@ fun ContestWithAssertions.showSimple() = buildString {
 
 ////////////////////////////////////////////
 // TODO get rid of
-data class OneAuditPoolForAttack(override val poolName: String, override val poolId: Int, val hasExactContests: Boolean,
+data class OneAuditPoolForAttack(override val name: String, override val id: Int, val hasExactContests: Boolean,
                         val ncards: Int, val regVotes: Map<Int, ContestVotes>) : CardPoolIF {
-    // override fun county() = COUNTY
-    override fun name() = poolName
-    override fun id() = Pair(COUNTY, poolId)
+    override val county = COUNTY
+    override fun isPool() = true
+
     override fun hasExactContests() = hasExactContests
 
     override fun hasContest(contestId: Int) = regVotes[contestId] != null

@@ -16,29 +16,29 @@ fun mvrsToAuditableCardsList(
     mvrs: List<Cvr>,
     styles: List<StyleIF>?,
 ): List<AuditableCard> {
-    val styleMap = styles?.associateBy{ it.id() } ?: emptyMap()
+    val styleMap = styles?.associateBy{ it.countyId() } ?: emptyMap()
     var cardIndex = 0 // 0 based index
 
     return mvrs.map { org ->
         val style = styleMap[org.poolId]  // hijack poolId
 
         val styleId = when {
-            (style != null) -> style.id()
-            org.phantom() -> CardStyle.phantomStyle.id()
-            else -> CardStyle.fromCvrStyle.id()
+            (style != null) -> style.countyId()
+            org.phantom() -> CardStyle.phantomStyle.countyId()
+            else -> CardStyle.fromCvrStyle.countyId()
         }
 
         val (contestIds, contestStarts, candidates) = makeFromVotes(org.votes)
         AuditableCard(
             org.id,
-            COUNTY,
+            styleId.first,
             "",
             cardIndex++,
             0,
             phantom = org.phantom,
             styleId = styleId.second,
             contestIds, contestStarts, candidates,
-            poolId = org.poolId?.second,
+            // poolId = org.poolId?.second,
         )
     }
 }
@@ -76,14 +76,14 @@ class CvrsToCardStylesIterator(
         val votes = if (hasCvr) org.votes else null  // removes votes for pooled data
 
         val styleId = when {
-            (style != null) -> style.id()
-            org.phantom() -> CardStyle.phantomStyle.id()
-            else -> CardStyle.fromCvrStyle.id()
+            (style != null) -> style.countyId()
+            org.phantom() -> CardStyle.phantomStyle.countyId()
+            else -> CardStyle.fromCvrStyle.countyId()
         }
         val (contestIds, contestStarts, candidates) = makeFromVotes(votes)
         val cardm = AuditableCard(
             id = org.id,
-            county = COUNTY,
+            county = styleId.first,
             location = "",
             index = cardIndex++,
             prn = 0,
@@ -92,7 +92,7 @@ class CvrsToCardStylesIterator(
             contestIds = contestIds,
             contestStarts = contestStarts,
             candidates = candidates,
-            poolId = if (type.isClca()) null else org.poolId?.second,
+            // poolId = if (type.isClca()) null else org.poolId?.second,
         )
         if (style != null) cardm.setStyle(style)
         return cardm

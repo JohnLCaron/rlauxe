@@ -71,7 +71,9 @@ class CorlaStateElection(
         val stateContests = mutableMapOf<Int, MutableList<Pair<String, Contest>>>() // contestId -> countyName, countyContest
 
         var totalCvrCardCount = 0
-        var countyPoolId = 1
+        var stateStyleId = 1
+
+        var countyPoolsId = 1
         var stateCardIndex = 1
 
         for (countyName in stateInput.counties()) {
@@ -84,33 +86,53 @@ class CorlaStateElection(
             }
             val countyAuditRecord = result.unwrap()
 
+            // the county cards reference the county pool and style Ids....
+            val modifiedCountyStyles = mutableListOf<StyleIF>()
+            val countyStyleIdMap = mutableMapOf<Int, Int>()
             val countyCardPools = countyAuditRecord.readCardPools()
-            if (countyCardPools != null) statePools.addAll(countyCardPools)
+            if (countyCardPools != null) {
+                val poolsModified = countyCardPools.map { cardPool ->
+                    val nextStyleId = stateStyleId++
+                    countyStyleIdMap[cardPool.id] = nextStyleId
+                    cardPool.copy(id=nextStyleId) // global style id
+                }
+                statePools.addAll(poolsModified)
+                modifiedCountyStyles.addAll(poolsModified)
+            }
 
             val countyStyles = countyAuditRecord.readCardStyles()
-            stateStyles.addAll(countyStyles)
-            val countyStyleMap = countyStyles.associateBy { it.id() }
+            val stylesModified = countyStyles.map { cardStyleIF ->
+                val cardStyle = cardStyleIF as CardStyle
+                val nextStyleId = stateStyleId++
+                countyStyleIdMap[cardStyle.id] = nextStyleId
+                cardStyle.copy(id=nextStyleId) // global style id
+            }
+            stateStyles.addAll(stylesModified)
+            modifiedCountyStyles.addAll(stylesModified)
 
             // read county cvrs (already canonicalized) and write out unsorted card manifest
             // not adding the styles, but existing style and pools ids are correct
             // need to add styles to tabulate ??
+            // TODO existing style and pools ids are no longer correct, as they must be merged into unique ids....
+            //   problem is that the cards reference the local county ids.
 
+            // convenient to count population here; pools can make pop > ncards
             val countyPop = mutableMapOf<Int, Int>() // contestId -> ncards
             countyPops[countyName] = countyPop
             val countyPublisher = Publisher(countyDir)
-            val countyCardsIter = readCardsCsvIterator(countyPublisher.cardManifestFile()) { org ->
 
-                // convenient to count population here; pools can make pop > ncards
-                if (countyStyleMap[org.styleId()] == null)
+            val countyStyleMap = countyStyles.associateBy { it.id }
+            val countyCardsIter = readCardsCsvIterator(countyPublisher.cardManifestFile()) { org ->
+                if (countyStyleMap[org.styleId] == null)
                     logger.error { "cant find ${org.styleId} in countyStyleMap" }
-                val style = countyStyleMap[org.styleId()]!!
+                val style = countyStyleMap[org.styleId]!!
                 style.possibleContests().forEach { contestId ->
                     val accum = countyPop.getOrDefault(contestId, 0)
                     countyPop[contestId] = accum + 1
                 }
 
-                // the only change is to reindex it.
-                org.copy(index = stateCardIndex++)
+                // reindex and assign global styleId
+                org.copy(index = stateCardIndex++, styleId = countyStyleIdMap[org.styleId]!!)
             }
 
             // append county cards to the cardManifest
@@ -135,10 +157,10 @@ class CorlaStateElection(
             countyAcPools.add(
                 CountyPools(
                     countyName = countyName,
-                    countyPoolId = countyPoolId++,
+                    countyPoolsId = countyPoolsId++,
                     contestTabs = countyContestTabs,
                     cardCount = countyCardCount,
-                    styles = countyStyles,
+                    styles = modifiedCountyStyles,
                 )
             )
         } // end loop over counties
@@ -179,9 +201,9 @@ class CorlaStateElection(
             }
 
             if (Ncast > Nc) { // why is Ncast > Nc ?? For 2020, Nc = CorlaNc doesnt include Gunnison votes.
-                val hasGunnison = counties.contains("Gunnison")
+                // val hasGunnison = counties.contains("Gunnison")
                 // off by one error somewhere
-                if (Ncast > Nc+1) logger.warn{"${info.name} (${info.id}): Ncast $Ncast > $Nc Nc; set Nc= Ncast; hasGunnison = $hasGunnison"}
+                if (Ncast > Nc+1) logger.warn{"${info.name} (${info.id}): Ncast $Ncast > $Nc Nc; set Nc= Ncast;"}
                 // should actually be Ncast = Nc, but only if you exclude Gunnison
                 Nc = Ncast
             }
@@ -200,11 +222,11 @@ class CorlaStateElection(
         require(totalCvrCardCount == stateCardIndex - 1)
         this.ncards = totalCvrCardCount // or totalPoolCardCount? */
 
-        stateStyleMap = stateStyles.associate { it.id() to it }
+        stateStyleMap = stateStyles.associate { it.countyId() to it }
         // this can only be used once, else must be reinitialized....
         vunderPoolMap = statePools.map { cardPool ->
             val vunders = cardPool.possibleContests().associate { Pair(it, cardPool.votesAndUndervotes(it)) }.toMap()
-            VunderPool(vunders, cardPool.id(), cardPool.hasExactContests)
+            VunderPool(vunders, cardPool.countyId(), cardPool.hasExactContests)
         }.associateBy { it.poolId }
 
         contestCandIds = contestsUA.associate { it.id to it.contest.info().candidateIds.toIntArray() }
@@ -226,12 +248,12 @@ class CorlaStateElection(
     // convert card to mvr on the fly. 0.0011 error rate, randomly change the choice.
     override fun cardToMvrTransformer(): ((AuditableCard) -> AuditableCard) {
         return { card ->
-            if (card.poolId == null) {
+            if (!card.inPool()) {
                 if (errorRate != null) flipChoices(card) else card
             } else {
                 val style = stateStyleMap[card.styleId()]!!
                 card.setStyle(style)
-                val vunderPool = vunderPoolMap[card.poolId()]!! // the poolId should match a VunderPool
+                val vunderPool = vunderPoolMap[card.styleId()]!! // the poolId should match a VunderPool
                 vunderPool.simulatePooledCard(card)
             }
         }

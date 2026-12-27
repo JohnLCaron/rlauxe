@@ -20,7 +20,6 @@ class TestAuditableCardsCsv {
             true,
             styleId=11,
             votes=mapOf(19 to intArrayOf(1,2,3), 23 to intArrayOf(), 99 to intArrayOf(1,2,3,4,5,6,7,8,9,0), 123456 to intArrayOf(23498724)),
-            poolId=null
         )
 
         val csv = writeCardCsv(target)
@@ -42,7 +41,6 @@ class TestAuditableCardsCsv {
             false,
             styleId = 2222,
             votes=null,
-            poolId=null,
         )
 
         val csv = writeCardCsv(target)
@@ -56,12 +54,12 @@ class TestAuditableCardsCsv {
     @Test
     fun testRoundtripIO() {
         val target = listOf(
-            AuditableCard.fromVotes ( COUNTY, "deets", "dots", 42, 43L, false, styleId=678, votes=null, null),
-            AuditableCard.fromVotes (COUNTY, "deeks","docs",  42, 43L, false, styleId=678, votes=null, null),
+            AuditableCard.fromVotes ( COUNTY, "deets", "dots", 42, 43L, false, styleId=678, votes=null),
+            AuditableCard.fromVotes (COUNTY, "deeks","docs",  42, 43L, false, styleId=678, votes=null),
             AuditableCard.fromVotes (COUNTY, "id", "info to find card", 42, 43L, true,
-                votes=mapOf(19 to intArrayOf(1,2,3), 23 to intArrayOf(), 99 to intArrayOf(1,2,3,4,5,6,7,8,9,0), 123456 to intArrayOf(23498724)), poolId=11, styleId=678),
+                votes=mapOf(19 to intArrayOf(1,2,3), 23 to intArrayOf(), 99 to intArrayOf(1,2,3,4,5,6,7,8,9,0), 123456 to intArrayOf(23498724)), styleId=678),
             AuditableCard.fromVotes (COUNTY, "id1", "info2 to find card", 42, 43L, true,
-                votes=mapOf(19 to intArrayOf(1,2,3), 23 to intArrayOf(), 99 to intArrayOf(1,2,3,4,5,6,7,8,9,0), 123456 to intArrayOf(23498724)), poolId=null, styleId=678),
+                votes=mapOf(19 to intArrayOf(1,2,3), 23 to intArrayOf(), 99 to intArrayOf(1,2,3,4,5,6,7,8,9,0), 123456 to intArrayOf(23498724)), styleId=678),
         )
 
         val scratchFile = kotlin.io.path.createTempFile().toFile()

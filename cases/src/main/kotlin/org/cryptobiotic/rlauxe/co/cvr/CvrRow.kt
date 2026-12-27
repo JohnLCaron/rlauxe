@@ -198,8 +198,8 @@ data class CvrRow(
         val votes = this.contestVotes.map { cv -> Pair(cv.contestId, cv.votedFor.toIntArray()) }.toMap()
 
         // TODO location
-        return AuditableCard.fromVotes(this.imprintedId, county, "", 0, 0L, false, styleId = CardStyle.fromCvrStyle.id().second,
-            votes=votes, poolId=null)
+        return AuditableCard.fromVotes(this.imprintedId, county, "", 0, 0L, false, styleId = CardStyle.fromCvrStyle.countyId().second,
+            votes=votes)
     }
 
     companion object {

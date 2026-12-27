@@ -23,8 +23,8 @@ data class Cvr(
 
     fun toCard(index: Int, prn: Long): AuditableCard {
         val county = if (this.poolId != null)  this.poolId.first else CardStyle.fromCvrStyle.county
-        return AuditableCard.fromVotes(this.id, county, "", index, prn, this.phantom, styleId = CardStyle.fromCvrStyle.id,
-            votes=this.votes, poolId=this.poolId?.second, ) // .setStyle(CardStyle.fromCvrStyle) TODO we dont know the style
+        return AuditableCard.fromVotes(this.id, county, "", index, prn, this.phantom, styleId = this.poolId?.second ?: CardStyle.fromCvrStyle.id,
+            votes=this.votes) // .setStyle(CardStyle.fromCvrStyle) TODO we dont know the style
     }
 
     val poolIdInt: Int? = if (poolId == null) null else poolId.second

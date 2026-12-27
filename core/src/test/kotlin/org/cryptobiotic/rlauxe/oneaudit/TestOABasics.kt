@@ -67,7 +67,7 @@ class TestOABasics {
 
         val pools = oaAssorter.poolAverages
         pools.assortAverage.forEach{ println(" avg for pool $it") }
-        val poolAverage = pools.assortAverage[pool.id()]!!
+        val poolAverage = pools.assortAverage[pool.countyId()]!!
 
         val poolAvgFromCvrs = assorter.calcAssortAvgFromCvrs(contestUA.id, mvrs.filter { it.poolIdInt == 1})
         println("poolAvgFromCvrs = $poolAvgFromCvrs avgFromPools=$poolAverage")
@@ -87,11 +87,11 @@ class TestOABasics {
         // println("loserVoteAt=${at.trans(loserVote)}, otherVoteAt=${at.trans(otherVote)}, winnerVoteAt=${at.trans(winnerVote)} ")
         println()
 
-        val winnerPool = Cvr("winner", mapOf(contestId to intArrayOf(0)), poolId=pool.id())
-        val loserPool = Cvr("loser", mapOf(contestId to intArrayOf(1)), poolId=pool.id())
-        val otherPool = Cvr("other", mapOf(contestId to intArrayOf(2)), poolId=pool.id())
-        val underPool = Cvr("under", mapOf(contestId to intArrayOf()), poolId=pool.id())
-        val missingContest = Cvr("under", mapOf(99 to intArrayOf(2)), poolId=pool.id())
+        val winnerPool = Cvr("winner", mapOf(contestId to intArrayOf(0)), poolId=pool.countyId())
+        val loserPool = Cvr("loser", mapOf(contestId to intArrayOf(1)), poolId=pool.countyId())
+        val otherPool = Cvr("other", mapOf(contestId to intArrayOf(2)), poolId=pool.countyId())
+        val underPool = Cvr("under", mapOf(contestId to intArrayOf()), poolId=pool.countyId())
+        val missingContest = Cvr("under", mapOf(99 to intArrayOf(2)), poolId=pool.countyId())
 
         // it doesnt matter what the cvr is, it just matters that its in the pool, so cvr_assort always = poolAverage
         // bassort(mvr: Cvr, cvr: Cvr)

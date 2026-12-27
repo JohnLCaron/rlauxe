@@ -50,8 +50,8 @@ class TestReadPopulations {
 
         println("read ${cardPools.size} cardPools (original)")
         val pool = cardPools.first()
-        assertEquals(42, pool.poolId) // bogus
-        assertEquals("pool42", pool.poolName)
+        assertEquals(42, pool.id) // bogus
+        assertEquals("pool42", pool.name)
 
         val scratchFile = createTempFile().toFile()
         writeCardPoolCsvFile(cardPools, scratchFile.toString())

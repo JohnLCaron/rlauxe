@@ -1,7 +1,6 @@
 package org.cryptobiotic.rlauxe.oneaudit
 
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.util.doubleIsClose
 import kotlin.collections.component1
 import kotlin.collections.component2
@@ -30,7 +29,7 @@ class OneAuditRatesFromPools(val pools: List<CardPoolIF>) {
         val pairs = mutableListOf<Pair<Double, Double>>()
         var totalInPools = 0
         pools.filter { it.hasContest(contestUA.id) }.forEach { pool ->
-            val poolAvg = oaCassorter.poolAverages.assortAverage[pool.id()]
+            val poolAvg = oaCassorter.poolAverages.assortAverage[pool.countyId()]
             if (poolAvg != null) {
                 val taus = TausOA(oaCassorter.assorter.upperBound(), poolAvg)
                 val tab = pool.contestTab(contestUA.id)!!

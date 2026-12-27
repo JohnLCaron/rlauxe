@@ -16,7 +16,7 @@ fun makeFuzzedCvrsForClca(infoList: List<ContestInfo>, cvrs: List<Cvr>, fuzzPct:
     var countChanged = 0
     val result =  cvrs.map { cvr ->
         val card = AuditableCard.fromVotes( cvr.id, COUNTY, "", 0, prn=0, cvr.phantom,  styleId = CardStyle.fromCvrStyle.id,
-            votes=cvr.votes, poolId=null)
+            votes=cvr.votes)
         val fuzzedCard = makeFuzzedCardFromCard(infos, isIRV, card, fuzzPct)
         val fuzzedCvr = Cvr( cvr.id, fuzzedCard.votes()!!, cvr.phantom, cvr.poolId)
         if (fuzzedCvr != cvr)

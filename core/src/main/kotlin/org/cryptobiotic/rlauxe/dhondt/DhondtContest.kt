@@ -243,16 +243,16 @@ class DhondtContest(
         this.votes.forEach { (candid, nvotes) ->
             repeat(nvotes) {
                 count++
-                cvrs.add( AuditableCard.fromVotes("cvr$count", info.name, "", count, 0, false, styleId=info.id, mapOf(id to intArrayOf(candid)), null))
+                cvrs.add( AuditableCard.fromVotes("cvr$count", info.name, "", count, 0, false, styleId=info.id, mapOf(id to intArrayOf(candid))))
             }
         }
         repeat(undervotes) {
             count++
-            cvrs.add( AuditableCard.fromVotes("undervote$count", info.name, "", count, 0, false, styleId=info.id, null, null))
+            cvrs.add( AuditableCard.fromVotes("undervote$count", info.name, "", count, 0, false, styleId=info.id, null))
         }
         repeat(Nphantoms()) {
             count++
-            cvrs.add( AuditableCard.fromVotes("phantom$count", info.name, "", count, 0, true, styleId=info.id, null, null))
+            cvrs.add( AuditableCard.fromVotes("phantom$count", info.name, "", count, 0, true, styleId=info.id, null))
         }
         cvrs.shuffle()
         return cvrs

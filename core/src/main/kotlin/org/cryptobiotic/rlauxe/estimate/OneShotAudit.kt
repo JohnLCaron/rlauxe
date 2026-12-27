@@ -77,7 +77,7 @@ class OneShotAudit(
 
                 if (include) {
                     countCardsIncluded++
-                    if (card.poolId() != null) countPoolCards++
+                    if (card.inPool()) countPoolCards++
                 }
                 countCards++
 

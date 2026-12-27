@@ -2,7 +2,6 @@ package org.cryptobiotic.rlauxe.persist.csv
 
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import java.io.*
 
@@ -21,10 +20,10 @@ private val logger = KotlinLogging.logger("CountyCardPoolCsv")
 val CountyCardPoolHeader = "countyPoolId, countyName, totalCards, cardStyles, contestId, voteForN, cands, ncards, novote, undervotes, overvotes, nphantoms, isIrv, votes:count ... \n"
 
 fun writeCountyCardPoolCsv(pool: CountyPools) = buildString {
-    val styleIds = pool.styles.map{ it.id().second }.joinToString(" ")
-    append("${pool.countyPoolId}, ${pool.countyName}, ${pool.cardCount}, $styleIds, ")
+    val styleIds = pool.styles.map{ it.countyId().second }.joinToString(" ")
+    append("${pool.countyPoolsId}, ${pool.countyName}, ${pool.cardCount}, $styleIds, ")
     pool.contestTabs.values.forEachIndexed { index, contestTab ->
-        if (index > 0) { append("${pool.countyPoolId},,,, ") }
+        if (index > 0) { append("${pool.countyPoolsId},,,, ") }
         append(writeContestTabulationCsv(contestTab))
     }
 }
@@ -75,7 +74,7 @@ fun readCountyCardPoolContinuation(line: String, current: CountyPoolBuilder): Bo
 }
 
 fun readCountyPoolsCsvFile(filename: String, styles: List<StyleIF>): List<CountyPools> {
-    val styleMap = styles.associateBy { it.id() }
+    val styleMap = styles.associateBy { it.countyId() }
     val pools = mutableListOf<CountyPools>()
 
     try {

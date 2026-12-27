@@ -3,7 +3,6 @@ package org.cryptobiotic.rlauxe.persist.csv
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.core.ContestInfo
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import java.io.*
 
@@ -21,9 +20,9 @@ private val logger = KotlinLogging.logger("CardPoolCsv")
 val CardPoolHeader = "county, poolId, poolName, hasExactContests, totalCards, contestId, voteForN, cands, ncards, novote, undervotes, overvotes, nphantoms, isIrv, votes:count ... \n"
 
 fun writeCardPoolCsv(pool: CardPoolIF) = buildString {
-    append("${pool.id().first}, ${pool.poolId}, ${pool.poolName}, ${pool.hasExactContests()}, ${pool.ncards()}, ")
+    append("${pool.countyId().first}, ${pool.id}, ${pool.name}, ${pool.hasExactContests()}, ${pool.ncards()}, ")
     pool.possibleContests().forEachIndexed { index, contestId ->
-        if (index > 0) { append("${pool.id().first},${pool.poolId},,,, ") }
+        if (index > 0) { append("${pool.countyId().first},${pool.id},,,, ") }
         val tab = pool.contestTab(contestId)!!
         if (tab is ContestTabulation)
             append(writeContestTabulationCsv(tab))

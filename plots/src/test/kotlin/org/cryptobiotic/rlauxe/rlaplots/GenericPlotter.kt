@@ -200,7 +200,7 @@ fun <T> genericPlotter(
                 points {
                     x(xname) { scale = xScale }
                     y(yname) { scale = yScale }
-                    size = 2.0
+                    size = 1.0
                     symbol = Symbol.CIRCLE
                     color = Color.BLACK
 

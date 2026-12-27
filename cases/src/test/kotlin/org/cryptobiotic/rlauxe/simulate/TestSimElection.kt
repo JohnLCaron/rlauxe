@@ -3,6 +3,7 @@ package org.cryptobiotic.rlauxe.simulate
 import org.cryptobiotic.rlauxe.co.simulate.SimElection
 import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.util.Locations.plotsDir
+import org.cryptobiotic.rlauxe.util.Stopwatch
 import org.cryptobiotic.rlauxe.util.Welford
 import java.io.FileOutputStream
 import java.io.OutputStreamWriter
@@ -10,26 +11,47 @@ import kotlin.test.Test
 
 
 class TestSimElection {
+    val nthreads = 30
 
     @Test
     fun testSimElection() {
-        val ntrials = 100
-        val fileout = "$plotsDir/corla/sim2020/sim2020.$ntrials.csv"
-        // TODO protobuf ??
-        val writer: OutputStreamWriter = FileOutputStream(fileout).writer()
-        writer.write("error, trial, rmsRisk, round1, round2, round3, round4, ... \n")
+        val stopwatch = Stopwatch()
+        val ntrials = 10
 
-        val errors = listOf(0.0, .0005, .001, .002, .003, .004, .005)
-        errors.forEach { error ->
+        val fileout1 = "$plotsDir/corla/sim2020/nmvrs.$ntrials.csv"
+        val writer1: OutputStreamWriter = FileOutputStream(fileout1).writer()
+        writer1.write("error, trial, round1, round2, round3, round4, ... \n")
+
+        val fileout2 = "$plotsDir/corla/sim2020/risk.$ntrials.csv"
+        val writer2: OutputStreamWriter = FileOutputStream(fileout2).writer()
+        writer2.write("error, trial, rmsRisk, contest1, contest2, contest3, contest4, contest5, ... \n")
+
+        var first = true
+        var firstIds = emptyList<Int>()
+        for (error in listOf(0.0, .00025, .0005, .001, .002, .003, .004, .005)) {
             println("\nerror=$error")
             val sim = SimElection("$cases/corla/2020", error)
-            val results = sim.run(ntrials)
-            results.forEach { println(it) }
+            val results = sim.run(ntrials, nthreads) // concurrrent
+            // results.forEach { println(it) }
 
-            results.forEachIndexed { trial, result ->
-                writer.write("$error, ${trial+1}, ${result.rmsRisk}")
-                result.roundMvrs.forEach { writer.write(", ${it}")}
-                writer.write("\n")
+            results.forEach { result ->
+                writer1.write("$error, ${result.trial}")
+                result.roundMvrs.forEach { writer1.write(", ${it}")}
+                writer1.write("\n")
+
+                val contestIds = result.riskUntargeted.keys.sorted()
+                if (first) {
+                    first = false
+                    firstIds = contestIds
+                    writer2.write(",,")
+                    contestIds.forEach { writer2.write(", ${it}")}
+                    writer2.write("\n")
+                }
+
+                if (contestIds != firstIds) throw RuntimeException("wrong contest ids")
+                writer2.write("$error, ${result.trial}")
+                result.riskUntargeted.values.forEach { writer2.write(", ${it}")}
+                writer2.write("\n")
             }
 
             var round = 0
@@ -43,8 +65,14 @@ class TestSimElection {
             val welford2 = Welford()
             results.forEach { welford2.update(it.rmsRisk) }
             println("         rmsRisk: ${welford2.show()}")
+            println("untargeted contests= ${firstIds.size}")
+
+            // TODO write the contest risks to separate file
         }
-        writer.close()
+        writer1.close()
+        writer2.close()
+
+        println("everything took $stopwatch")
     }
 }
 

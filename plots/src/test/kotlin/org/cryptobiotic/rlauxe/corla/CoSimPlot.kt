@@ -1,24 +1,27 @@
 package org.cryptobiotic.rlauxe.corla
 
+import org.cryptobiotic.rlauxe.estimate.makeHistogram
 import org.cryptobiotic.rlauxe.rlaplots.ScaleType
 import org.cryptobiotic.rlauxe.rlaplots.genericPlotter
+import org.cryptobiotic.rlauxe.rlaplots.genericScatter
+import org.cryptobiotic.rlauxe.rlaplots.plotHistogram
 import org.cryptobiotic.rlauxe.util.Locations.plotsDir
 import org.cryptobiotic.rlauxe.util.Welford
+import org.cryptobiotic.rlauxe.util.calcDecilesFromInt
+import org.cryptobiotic.rlauxe.util.calcHistogram
 import org.cryptobiotic.rlauxe.util.dfn
+import org.jetbrains.kotlinx.kandy.letsplot.settings.Symbol
+import org.jetbrains.kotlinx.kandy.util.color.Color
 import kotlin.test.Test
 
 // show incremental costs of including close contests
 // first run in viewer to set up the include flags and risk levels; run "Resample" to write to audit record
 class CoSimPlot {
-    val name = "Corla2020Marginal"
-    val corlaNmvrs = 8162
-    val corlaSuccess = 353
-    val risk = .04
 
     @Test
     fun makeCoSimNmvrPlot() {
         val topdir = "$plotsDir/corla/sim2020"
-        val fileinp = "$topdir/sim2020.csv"
+        val fileinp = "$topdir/sim2020.100.csv"
         val name = "sim2020"
 
         val coSimResults: Map<Double, List<CoSimResult>> = CoSimResult.readFromFile(fileinp).groupBy { it.error }
@@ -26,17 +29,17 @@ class CoSimPlot {
         val allPlotData = mutableListOf<NmvrData>()
 
         coSimResults.forEach { (error, results) ->
-            val cat = "${dfn(100*error, 2)}%"
+            val cat = "${dfn(100 * error, 2)}%"
             val sresults = results.sortedBy { it.nmvrs }
             sresults.forEachIndexed { idx, coSimResult ->
-                allPlotData.add(NmvrData(idx+1, coSimResult.nmvrs, cat ))
+                allPlotData.add(NmvrData(idx + 1, coSimResult.nmvrs, cat))
             }
         }
 
         val title = "Colorado2020G simulated nmvrs by error rate"
         val subtitle = "optimal rms sampling"
-        val scaleType = ScaleType.LogLinear
-        val writeFile = "$topdir/$name"
+        val scaleType = ScaleType.Linear
+        val writeFile = "$topdir/$name.$scaleType"
 
         genericPlotter(
             titleS = title,
@@ -73,41 +76,92 @@ class CoSimPlot {
     } */
 
     @Test
-    fun makeCoSimRmsPlot() {
+    fun makeCoSimRiskPlot() {
         val topdir = "$plotsDir/corla/sim2020"
-        val fileinp = "$topdir/sim2020.csv"
-        val name = "rms"
+        val fileinp = "$topdir/risk.10.csv"
+        val name = "risk"
 
-        val coSimResults: Map<Double, List<CoSimResult>> = CoSimResult.readFromFile(fileinp).groupBy { it.error }
+        val riskResults: Map<Double, List<CoSimRiskResult>> = CoSimRiskResult.readFromFile(fileinp).groupBy { it.error }
+        val ntrials = riskResults.values.first().size
+        val ncontests = riskResults.values.first().first().riskByContest.size
 
-        val allPlotData = mutableListOf<RmsData>()
+        val wantKeys = listOf(0.0, 0.001, 0.003, 0.005)
+        val selectedErrors = riskResults.filterKeys { it in wantKeys }
 
-        coSimResults.forEach { (error, results) ->
-            val cat = "${dfn(100*error, 2)}%"
-            val welford = Welford()
-            results.forEach { welford.update(it.rmsRisk) }
-            allPlotData.add(RmsData(error, welford.mean, "ever"))
+        val allPlotData = mutableListOf<RiskData>()
+
+        selectedErrors.forEach { (error, trials) ->
+            val cat = "${dfn(100 * error, 2)}%"
+            val sums = DoubleArray(ncontests)
+            trials.forEach { riskResult ->
+                riskResult.riskByContest.forEachIndexed { idx, risk ->
+                    sums[idx] += risk
+                }
+            }
+            val means = sums.map { it / trials.size }.sorted()
+            means.forEachIndexed { idx, meanRisk ->
+                allPlotData.add(RiskData(idx + 1, meanRisk, cat))
+            }
         }
-        val ntrials = coSimResults.values.first().size
 
-        val title = "Colorado2020G measured risk, RMS over non-targeted contests"
-        val subtitle = "optimal rms sampling, ntrials = $ntrials"
-        val scaleType = ScaleType.Linear
-        val writeFile = "$topdir/$name"
+        val title = "Colorado2020G measured risk for non-targeted contests"
+        val subtitle = "optimal rms sampling, avg over $ntrials trials"
+        val scaleType = ScaleType.LogLinear
+        val writeFile = "$topdir/$name.scatter.$scaleType"
 
-        genericPlotter(
+        val color = listOf(Color.RED, Color.GREEN, Color.YELLOW, Color.PURPLE)
+        val colors = wantKeys.mapIndexed { idx, it -> Pair("${dfn(100 * it, 2)}%", color[idx]) }
+        val symbols = wantKeys.mapIndexed { idx, it -> Pair("${dfn(100 * it, 2)}%", Symbol.CIRCLE_SMALL) }
+        genericScatter(
+            titleS = title,
+            subtitleS = subtitle,
+            writeFile = writeFile,
+            data = allPlotData,
+            catName = "error rate",
+            xname = "contests", xfld = { it.id.toDouble() },
+            yname = "risk", yfld = { it.meanRisk },
+            catfld = { it.cat },
+            scaleType = scaleType,
+            symbols = symbols.toMap(),
+            colors = colors.toMap(),
+        )
+
+        /* genericPlotter(
             titleS = title,
             subtitleS = subtitle,
             writeFile = writeFile,
             scaleType = scaleType,
             data = allPlotData,
-            xname = "error rate %", xfld = { 100 * it.error },
-            yname = "RMS risk", yfld = { it.rms },
-            catName = "what", catfld = { it.cat },
-            addPoints = true,
-        )
+            xname = "contests", xfld = { it.id.toDouble() },
+            yname = "risk", yfld = { it.meanRisk },
+            catName = "error rate", catfld = { it.cat },
+            addPoints = false,
+        ) */
     }
 
-    data class RmsData(var error: Double, val rms: Double, val cat: String)
+    // meanRisk over trials for each contest
+    data class RiskData(val id: Int, val meanRisk: Double, val cat: String)
+
+
+    @Test
+    fun plotNmvrsHistogram() {
+        val topdir = "$plotsDir/corla/sim2020"
+        val fileinp = "$topdir/sim2020.100.csv"
+        val name = "NmvrsNoErrors"
+        val writeFile = "$topdir/$name"
+
+        val allResults: Map<Double, List<CoSimResult>> = CoSimResult.readFromFile(fileinp).groupBy { it.error }
+        val zeroResults = allResults[0.0]!!
+        val nmvrs = zeroResults.map { it.nmvrs }
+
+        plotHistogram(
+            "Colorado2020G simulated nmvrs variance for error rate = 0",
+            "Optimal rms sampling",
+             writeFile = writeFile,
+            "number of nmvrs needed",
+            "ntrials",
+            xvalues = nmvrs,
+        )
+    }
 
 }

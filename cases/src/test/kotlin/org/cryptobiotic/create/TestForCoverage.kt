@@ -6,12 +6,19 @@ import org.cryptobiotic.rlauxe.cli.RunVerifyAuditRecord
 import org.cryptobiotic.rlauxe.cli.RunVerifyContests
 import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.co.county.ElectionVariantEnum
+import org.cryptobiotic.rlauxe.co.county.readCorlaCvrs
+import org.cryptobiotic.rlauxe.co.cvr.Anonomicer
+import org.cryptobiotic.rlauxe.co.election.Co2020G
 import org.cryptobiotic.rlauxe.co.election.Co2023
 import org.cryptobiotic.rlauxe.co.state.createCorlaStateElection
+import org.cryptobiotic.rlauxe.cvr.compareTwoRedactions
+import org.cryptobiotic.rlauxe.util.Stopwatch
 import org.cryptobiotic.rlauxe.verify.VerifyAuditRecord
+import org.cryptobiotic.rlauxe.verify.verifyAll
 import org.cryptobiotic.rlauxe.workflow.AuditCreationConfig
 import org.cryptobiotic.rlauxe.workflow.AuditType
 import org.cryptobiotic.rlauxe.workflow.runRound
+import kotlin.io.path.createTempDirectory
 import kotlin.test.Test
 import kotlin.test.fail
 
@@ -25,6 +32,7 @@ import kotlin.test.fail
  */
 // TODO add this to the "complete coverage calculation"
 class TestForCoverage {
+    val tempDir = createTempDirectory()
 
     @Test
     fun createOneBelgiumElection() {
@@ -82,26 +90,26 @@ class TestForCoverage {
     }
 
     @Test
-    fun verifyCorla() {
-        val topdir = "$cases/corla/2023"
+    fun testVerifyCorla2020() {
+        verifyAll("$cases/corla/2020")
+    }
 
-        println("============================================================")
-        val resultsvc = RunVerifyContests.runVerifyContests(topdir, null, false)
-        println()
-        print(resultsvc)
+    @Test
+    fun testAnonymizeOne() {
+        val stopwatch = Stopwatch()
 
-        println("============================================================")
-        var done = false
-        while (!done) {
-            val lastRound = runRound(inputDir = topdir)
-            done = lastRound == null || lastRound.auditIsComplete || lastRound.roundIdx > 5
-        }
+        val input = Co2020G()
+        val county = "Bent"
+        val countyInput = input.corlaCountyInput(county)!!
+        println("County $county from ${countyInput.cvrsSource}")
 
-        println("============================================================")
-        val results = RunVerifyAuditRecord.runVerifyAuditRecord(inputDir = topdir)
-        println(results)
+        val output = "$tempDir/$county.csv"
 
-        if (results.hasErrors) fail()
+        val cvrs = countyInput.readCorlaCvrs()
+        Anonomicer(cvrs, styleOnly = false).writeRedactedFile(output)
+            .verify(readCorlaCvrs(countyInput.year, countyInput.countyName, output))
+
+        println("that took $stopwatch")
     }
 
 }

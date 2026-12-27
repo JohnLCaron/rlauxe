@@ -52,3 +52,55 @@ data class CoSimResult(
         }
     }
 }
+
+data class CoSimRiskResult(
+    val error: Double,
+    val trial: Int,
+    val rmsRisk: Double,
+    val riskByContest: List<Double>,
+) {
+
+    companion object {
+        fun readFromFile(filename: String): List<CoSimRiskResult> {
+            val results = mutableListOf<CoSimRiskResult>()
+
+            val file = File(filename)
+            val format = CSVFormat.DEFAULT.builder()
+                .setHeader()
+                .setSkipHeaderRecord(true)
+                .setIgnoreSurroundingSpaces(true) // Automatically trims leading and trailing spaces
+                .get()
+
+            var first = true
+            CSVParser.parse(file, defaultCharset, format).use { parser ->
+                for (record in parser) {
+                    if (first) {
+                        val ids = mutableListOf<Int>()
+                        var idx = 3
+                        while (idx < record.size()) {
+                            ids.add(record.get(idx).toInt())
+                            idx++
+                        }
+                        println("ncontests = ${ids.size}")
+                        first = false
+                    } else {
+                        val error = record.get("error").toDouble()
+                        val trial = record.get("trial").toInt()
+                        val rmsRisk = record.get("rmsRisk").toDouble()
+
+                        val riskByContest = mutableListOf<Double>()
+                        var idx = 3
+                        while (idx < record.size()) {
+                            riskByContest.add(record.get(idx).toDouble())
+                            idx++
+                        }
+                        val result = CoSimRiskResult(error, trial, rmsRisk, riskByContest)
+                        // println(result)
+                        results.add(result)
+                    }
+                }
+            }
+            return results
+        }
+    }
+}

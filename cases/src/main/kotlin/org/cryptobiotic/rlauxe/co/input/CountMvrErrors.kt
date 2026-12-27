@@ -224,4 +224,9 @@ class CountMvrErrors(val stateInput: ElectionInput, minfos: Map<String, ContestM
         return mcounty.mvrMap.values.toList() // or mvrs ??
     }
 
+    fun getMvrs(): Iterator<MvrFromActivity> {
+        // TODO make lazy
+        return mcounties.values.map { it.mvrs }.flatten().iterator()
+    }
+
 }

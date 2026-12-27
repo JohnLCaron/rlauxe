@@ -87,7 +87,7 @@ class EstimateAudit(
         // for OneAudit, cvr == mvr and the variation comes from which pool it comes from ??
         val ntrials = if (auditType.isClca()) 1 else config.round.simulation.nsimTrials
         repeat(ntrials) { run ->
-            // each trial gets their own card iterator
+            // each trial gets their own card iterator; but we keep the actual permutation
             tasks.add(AuditTrialTask(topdir, roundIdx, run+1, config, contestsToAudit, pools, styles, sortedManifest.cardIterable.iterator()))
         }
 
@@ -237,13 +237,16 @@ class AuditTrialTask(
 
                 // get the next card in sorted order
                 val card = sortedCardIter.next()
+
                 // on-the-fly simulation of mvrs: pretty cool
+                // TODO insert expected errors, to get the correct variance
                 val mvr = when  {
                     (card.poolId() != null && vunderPools != null) -> vunderPools.simulatePooledCard(card)
                     (vunderBatches != null) -> vunderBatches.simulatePooledCard(card)
                     (onePool != null) -> onePool.simulatePooledCard(card)
                     else -> card
                 }
+
                 // feeding all the contests at once
                 var include = false
                 contestTrials.filter{ it.wantsMore() }.forEach { contestTrial ->

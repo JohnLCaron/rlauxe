@@ -194,14 +194,13 @@ class FastAuditTrialTask(
                 if (!contestTrials.any { it.wantsMore() })
                     break
 
-                // get the next card in sorted order
+                // generate card from fastCard
                 val fastCard = sortedCardIter.next() as FastSamplingCard
                 val style = fastCard.style
                 val county = style.id().first
                 val vunderBatch = batchMap[county]
-                if (vunderBatch == null) throw RuntimeException("Cant fint $county in vunderBatches")
+                if (vunderBatch == null) throw RuntimeException("Cant find $county in vunderBatches")
                 val emptyCard = AuditableCard.empty("huey-dewey-louie", false, style.id())
-
                 val card = vunderBatch.simulatePooledCard(emptyCard)
                 card.setStyle(style)
 
@@ -212,6 +211,7 @@ class FastAuditTrialTask(
                     (onePool != null) -> onePool.simulatePooledCard(card)
                     else -> card
                 }
+
                 // feeding all the contests at once
                 var include = false
                 contestTrials.filter{ it.wantsMore() }.forEach { contestTrial ->

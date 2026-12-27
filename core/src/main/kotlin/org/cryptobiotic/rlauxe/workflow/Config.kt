@@ -284,7 +284,7 @@ data class SimulationControl(
     val estPercentile: List<Int> = listOf(50, 80), // use this percentile of the distribution of estimated sample sizes
     val simFuzzPct: Double? = null, // for estimation fuzzing
     val simulationStrategy: SimulationStrategy = SimulationStrategy.optimistic,
-    val errorRate: Double? = null, // introduce random errors beteen mvr and cvr at this rate
+    val errorRate: Double? = null, // introduce random errors between mvr and cvr at this rate
 ) {
     fun percentile(roundIdx: Int): Int {
         return when {

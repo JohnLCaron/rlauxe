@@ -51,6 +51,7 @@ fun createAuditRecord(config: Config,
 
         // save Mvrs for testing and diagnostics
         // cant write the sorted mvrs until after sortedCards is written
+        // TODO perhaps we should always just modify on the fly, instead of storing ?? makes things simpler
         if (config.election.mvrSource == MvrSource.testPrivateMvrs) {
             val transform = election.cardToMvrTransformer()
             if (transform != null) {

@@ -4,6 +4,7 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import org.apache.commons.csv.CSVRecord
 import org.cryptobiotic.rlauxe.core.AuditableCard
 import org.cryptobiotic.rlauxe.core.CardStyle
+import org.cryptobiotic.rlauxe.core.ManifestCard
 
 // votedFor - list of candidate ids voted for, means candidate got 1 vote
 // note that these contestIds and candIds are internal to this file, and must be cross referenced
@@ -193,14 +194,18 @@ data class CvrRow(
         return imprintedId == "${tabulatorNum}-${batchId}-${recordId}"
     }
 
-    //// use CorlaCvrConverter when mapping to corla canonical contests
+    /* use CorlaCvrConverter when mapping to corla canonical contests
     fun convertToCard(county: String): AuditableCard {
         val votes = this.contestVotes.map { cv -> Pair(cv.contestId, cv.votedFor.toIntArray()) }.toMap()
-
-        // TODO location
+        // location comes from Manifest
         return AuditableCard.fromVotes(this.imprintedId, county, "", 0, 0L, false, styleId = CardStyle.fromCvrStyle.countyId().second,
             votes=votes)
     }
+
+    fun convertToMCard(county: String): ManifestCard {
+        val votes = this.contestVotes.map { cv -> Pair(cv.contestId, cv.votedFor.toIntArray()) }.toMap()
+        return ManifestCard.fromVotes(county=county, this.imprintedId, "", styleId = CardStyle.fromCvrStyle.countyId().second, phantom=false, votes=votes)
+    } */
 
     companion object {
         val tableHeader = "|cvrNumber|tabulatorNum|batchId|recordId|imprintedId|ballotType|precinctPortion|contest:votes|\n" +

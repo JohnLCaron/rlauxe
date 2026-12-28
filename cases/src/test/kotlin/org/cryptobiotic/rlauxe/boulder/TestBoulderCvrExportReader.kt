@@ -3,6 +3,7 @@ package org.cryptobiotic.rlauxe.boulder
 import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.core.toCvr
 import org.cryptobiotic.rlauxe.co.cvr.RedactionBoulder
+import org.cryptobiotic.rlauxe.co.cvr.convertToCard
 import org.cryptobiotic.rlauxe.co.cvr.readCountyCvrsFromFile
 import kotlin.test.assertTrue
 import kotlin.test.Test

@@ -224,7 +224,7 @@ data class AuditCreationConfig(
     val riskLimit: Double = 0.05, // TODO eliminate default value
 
     // allow OurPrng or CorlaPrng
-    val seed: String = secureRandom.nextLong().toString(radix=16),
+    val seed: String = secureRandom.nextLong().toString(radix=16), // TODO not part of configuration
     val prng: String = "OurPrng", // "OurPrng" or "CorlaPrng"
     val maximum: Int? = null,
 

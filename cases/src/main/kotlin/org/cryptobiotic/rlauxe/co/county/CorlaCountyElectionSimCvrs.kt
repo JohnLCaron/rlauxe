@@ -5,6 +5,7 @@ import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.co.state.CorlaStateContestInfoBuilder
+import org.cryptobiotic.rlauxe.core.CardStyle.Companion.dummyStyle
 import org.cryptobiotic.rlauxe.estimate.VunderBatches
 import org.cryptobiotic.rlauxe.estimate.VunderPool
 import org.cryptobiotic.rlauxe.irv.IrvContest
@@ -13,6 +14,7 @@ import kotlin.collections.forEach
 
 // suppose we have county -> style -> ncards
 // then we can simulate cvrs using Vunder
+// here they are all simulated ...
 class CorlaCountyElectionSimCvrs(
     val countyInput: CountyInput,
     val stateInput: ElectionInput, // in order to do missing correctly, we need the countyTabs from stateInput,
@@ -106,11 +108,23 @@ class CorlaCountyElectionSimCvrs(
                 index++, 0, false,
                 // counts on having the styleId already set ...
                 //         val style = styleMap[Pair(card.county, card.styleId)]
-                styleId = currentStyle.countyId().second,
+                styleId = currentStyle.id,
                 IntArray(0), IntArray(0),IntArray(0),
+                dummyStyle
             )
             val cardWithSimVotes = vunderBatches.simulatePooledCard(card)
             cards.add(cardWithSimVotes)
+
+            val mcard = ManifestCard.fromVotes(
+                county=county,
+                manifestEntry.imprintedId(),
+                manifestEntry.location(),
+                styleId = currentStyle.id,
+                phantom=false,
+                votes = null,
+            )
+            //val mcardWithSimVotes = vunderBatches.simulatePooledCard(mcard)
+            //mcards.add(mcardWithSimVotes)
         }
 
         // val npops = mutableMapOf<Int, Int>() // count contests' population size TODO where do we get this ??

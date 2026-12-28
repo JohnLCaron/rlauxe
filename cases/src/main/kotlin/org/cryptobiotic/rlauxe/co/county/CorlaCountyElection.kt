@@ -50,6 +50,7 @@ class CorlaCountyElection(
 
     val contests: List<ContestIF>
     val cards = mutableListOf<AuditableCard>()
+    val mcards = mutableListOf<ManifestCard>()
     val cardPools = mutableListOf<CardPool>()
     val poolMap = mapOf("AGGREGATED" to 1, "missing" to 2)
     val cardStyles: List<StyleIF>
@@ -97,7 +98,15 @@ class CorlaCountyElection(
                 index++, 0, false,
                 styleId = poolId ?: cardStyleMap[countyCard.style] ?: throw RuntimeException(" cant find style name '${countyCard.style}'"),
                 votes = converter.convertCountyVotes(countyCard.votes),
-                // poolId = poolMap[countyCard.poolName],
+            )
+
+            val mcard = ManifestCard.fromVotes(
+                county=county,
+                countyCard.imprintedId,
+                countyCard.location,
+                styleId = poolId ?: cardStyleMap[countyCard.style] ?: throw RuntimeException(" cant find style name '${countyCard.style}'"),
+                phantom=false,
+                votes = converter.convertCountyVotes(countyCard.votes),
             )
 
             // keep track of the contest populations
@@ -107,7 +116,9 @@ class CorlaCountyElection(
                     npops[contestId] = pop + 1
                 }
             }
+
             cards.add(card)
+            mcards.add(mcard)
         }
         ncards = countyCards.manifestCount
 
@@ -150,6 +161,7 @@ class CorlaCountyElection(
     override fun unsortedMvrsExternal() = null
 
     override fun cards() = Closer(cards.iterator())
+    override fun mcards() = Closer(mcards.iterator())
     override fun ncards() = ncards
 
     fun makeContests(

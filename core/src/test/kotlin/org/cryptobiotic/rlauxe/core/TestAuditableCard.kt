@@ -1,5 +1,6 @@
 package org.cryptobiotic.rlauxe.core
 
+import org.cryptobiotic.rlauxe.core.CardStyle.Companion.dummyStyle
 import kotlin.test.Test
 import kotlin.random.Random
 import kotlin.test.assertEquals
@@ -45,7 +46,7 @@ class TestAuditableCard {
             card1.toString())
 
         val card2 = AuditableCard ("cvr$id", COUNTY, "loc$id", 42, 4422L, true, styleId=42,
-            card1.contestIds, card1.contestStarts, card1.candidates)
+            card1.contestIds, card1.contestStarts, card1.candidates, dummyStyle)
         assertEquals("""AuditableCard(id='cvr$id', county='county', location='loc$id', index=42, prn=4422, styleId=42, phantom=true, votes= 1:1, 2:2, 3:[1, 2, 3], 4:[4, 5, 6], 11:[], 42:[],)""",
             card2.toString())
 

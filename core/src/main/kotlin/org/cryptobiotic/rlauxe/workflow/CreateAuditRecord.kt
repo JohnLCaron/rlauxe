@@ -6,6 +6,7 @@ import org.cryptobiotic.rlauxe.persist.Publisher
 import org.cryptobiotic.rlauxe.persist.bin.writeFastSamplingCards
 import org.cryptobiotic.rlauxe.persist.csv.AddStyles
 import org.cryptobiotic.rlauxe.persist.csv.readCardsCsvIterator
+import org.cryptobiotic.rlauxe.persist.csv.readManifestCards
 import org.cryptobiotic.rlauxe.persist.csv.writeCardCsvFile
 import org.cryptobiotic.rlauxe.persist.json.writeAuditCreationConfigJsonFile
 import org.cryptobiotic.rlauxe.persist.json.writeAuditRoundConfigJsonFile
@@ -41,9 +42,9 @@ fun createAuditRecord(config: Config,
 
     if (sortManifest) { // sortManifest false for uniform sampling
         if (externalSortDir == null) { // TODO make explicit
-            sortManifestInternal(publisher, config.createPrng())
+            sortManifestInternal(publisher, config)
         } else {
-            sortManifestExternal(externalSortDir, publisher, config.createPrng())
+            sortManifestExternal(externalSortDir, publisher, config)
         }
         if (fastSampling) {
             makeFastCards(publisher, election.cardStyles())
@@ -88,12 +89,12 @@ fun createAuditRecord(config: Config,
 }
 
 // assumes that the CardManifest has already been written
-fun sortManifestInternal(publisher: Publisher, prng: Prng,) {
+fun sortManifestInternal(publisher: Publisher, config: Config,) {
     val unsortedCards = readCardsCsvIterator(publisher.cardManifestFile()) { it }
-    val sortedCards = createSortedCardsInternal(unsortedCards, prng)
+    val sortedCards = createSortedCardsInternal(unsortedCards, config.createPrng())
     val countCards = writeCardCsvFile(Closer(sortedCards.iterator()), publisher.sortedCardsFile())
     // createZipFile(publisher.sortedCardsFile(), delete = true)
-    logger.info{"sortManifestInternal ${countCards} cards to ${publisher.sortedCardsFile()} prng= $prng"}
+    logger.info{"sortManifestInternal ${countCards} cards to ${publisher.sortedCardsFile()}"}
 }
 
 fun createSortedCardsInternal(unsortedCards: CloseableIterator<AuditableCard>, prng: Prng,) : List<AuditableCard> {
@@ -109,9 +110,12 @@ fun createSortedCardsInternal(unsortedCards: CloseableIterator<AuditableCard>, p
 }
 
 // assumes that the CardManifest has already been written
-fun sortManifestExternal(topdir: String, publisher: Publisher, prng: Prng) {
+fun sortManifestExternal(topdir: String, publisher: Publisher, config: Config) {
     val unsortedCards = readCardsCsvIterator(publisher.cardManifestFile()) { it } // no transform needed
-    externalSortAndWrite(topdir, publisher.sortedCardsFile(), unsortedCards, prng)
+    externalSortAndWrite(topdir, publisher.sortedCardsFile(), unsortedCards, config.createPrng())
+
+    val unsortedManifestCards = readManifestCards(publisher.manifestCardFile()) { it } // no transform needed
+    externalSortAndWriteManifestCards(topdir, publisher.sortedManifestCardsFile(), unsortedManifestCards, config.createPrng())
 }
 
 fun makeFastCards(publisher: Publisher, styles: List<StyleIF>): Int {
@@ -143,6 +147,14 @@ fun externalSortAndWrite(topdir: String, outputFile: String, unsortedCards: Clos
     sorter.run(
         cardIter = unsortedCards,
         toCard = { from: AuditableCard, index: Int, prn: Long -> from.copy(index = index, prn = prn) }
+    )
+}
+
+fun externalSortAndWriteManifestCards(topdir: String, outputFile: String, unsortedCards: CloseableIterator<ManifestCard>, prng: Prng) {
+    val sorter = SortMerge<ManifestCard>("$topdir/sortMChunks", outputFile = outputFile, prng = prng)
+    sorter.run(
+        cardIter = unsortedCards,
+        toCard = { from: ManifestCard, index: Int, prn: Long -> from.toAuditableCard(index = index, prn = prn) }
     )
 }
 

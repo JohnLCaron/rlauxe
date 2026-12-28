@@ -4,6 +4,7 @@ import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.co.state.CorlaStateContestInfoBuilder
+import org.cryptobiotic.rlauxe.core.CardStyle.Companion.dummyStyle
 import org.cryptobiotic.rlauxe.irv.IrvContest
 import org.cryptobiotic.rlauxe.util.*
 import kotlin.collections.forEach
@@ -22,6 +23,7 @@ class CorlaCountyElectionNoCvrs(
     val county: String = countyInput.countyName
     val contests: List<ContestIF>
     val cards = mutableListOf<AuditableCard>()
+    val mcards = mutableListOf<ManifestCard>()
     val cardPool: CardPool
     // val cardStyle: CardStyle
 
@@ -57,9 +59,20 @@ class CorlaCountyElectionNoCvrs(
                 index++, 0, false,
                 styleId = 2,
                 IntArray(0), IntArray(0),IntArray(0),
-                // poolId = 2,
+                dummyStyle,
             )
             cards.add(card)
+
+            val mcard = ManifestCard.fromVotes(
+                county=county,
+                manifestEntry.imprintedId(),
+                manifestEntry.location(),
+                styleId = 2,
+                phantom=false,
+                votes = null,
+            )
+            mcards.add(mcard)
+
         }
 
         // val npops = mutableMapOf<Int, Int>() // count contests' population size TODO where do we get this ??
@@ -90,6 +103,7 @@ class CorlaCountyElectionNoCvrs(
     override fun unsortedMvrsExternal() = null
 
     override fun cards() = Closer(cards.iterator())
+    override fun mcards() = Closer(mcards.iterator())
     override fun ncards() = ncards
 
     fun makeContests(

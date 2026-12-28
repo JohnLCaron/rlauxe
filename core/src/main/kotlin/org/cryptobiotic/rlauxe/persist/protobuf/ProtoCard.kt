@@ -36,7 +36,6 @@ class ProtoCard (
     val contestIds: IntArray? = null,
     val contestStarts: IntArray? = null,
     val candidates: IntArray? = null,
-    // val poolId: Int? = null, // must be set if its from a CardPool
 )
 
 fun AuditableCard.publishProto() : ProtoCard {
@@ -85,9 +84,9 @@ fun AuditableCard.publishProto() : ProtoCard {
     }
 }
 
-fun ProtoCard.import(styleMap: Map<Pair<String, Int>, StyleIF> ): AuditableCard {
+fun ProtoCard.import(styleMap: Map<Int, StyleIF> ): AuditableCard {
 
-    var style = styleMap[Pair(this.county, this.styleId)]
+    var style = styleMap[this.styleId]
     if (style == null) {
         if (this.phantom)
             style = CardStyle.phantomStyle
@@ -110,8 +109,8 @@ fun ProtoCard.import(styleMap: Map<Pair<String, Int>, StyleIF> ): AuditableCard 
         this.contestIds ?: intArrayOf(),
         this.contestStarts ?: intArrayOf(),
         this.candidates ?: intArrayOf(),
-        // this.poolId,
-    ).setStyle(style)
+        style
+    )
 }
 
 /////////////////////////////////////////////////////////
@@ -167,7 +166,7 @@ class ProtoCardIterable(val protoFilename: String, val bufferSize: Int = 100_000
 }
 
 class ProtoCardIterator(val filename: String, bufferSize: Int = 100_000, val styles: List<StyleIF>): CloseableIterator<AuditableCard> {
-    val styleMap: Map<Pair<String, Int>, StyleIF> = styles.associate{ it.countyId() to it }
+    val styleMap: Map<Int, StyleIF> = styles.associateBy{ it.id }
     val inputStream: InputStream
     var nextMessageSize = -1
 

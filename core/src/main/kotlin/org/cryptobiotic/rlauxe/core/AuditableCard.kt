@@ -1,6 +1,7 @@
 package org.cryptobiotic.rlauxe.core
 
 import io.github.oshai.kotlinlogging.KotlinLogging
+import org.cryptobiotic.rlauxe.core.CardStyle.Companion.dummyStyle
 import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.collections.iterator
@@ -23,7 +24,7 @@ data class AuditableCard (
     val contestIds: IntArray,   // these 3 form the cvr.votes map. will be empty if no cvr.
     val contestStarts: IntArray,
     val candidates: IntArray,
-    // val poolId: Int?, // must be set if its from a OneAudit CardPool; if not OneAudit, ok to set anyway for visibility
+    var style: StyleIF  // mutable is a temporary kludge I hope
 ): CvrIF, SamplingCardIF {
 
     // TODO or put dummy style for pre-audit
@@ -32,7 +33,6 @@ data class AuditableCard (
     // After construction, ie during the audit, it always has a style. This allows us to delegate "possible contests"
     // to the style or cvr.votes.
     // you can change the style but not null it; could also prevent changing altogether after its set
-    var style: StyleIF? = null
     fun setStyle(style: StyleIF): AuditableCard {
         if (styleId() != style.countyId() && !phantom)
             logger.warn{"AuditableCard.setStyle ${styleId()} != ${style.countyId()}"}
@@ -115,19 +115,8 @@ data class AuditableCard (
         if (phantom) append(" phantom=$phantom,")
         if (inPool()) append(" inPool,")
         append(" votes=")
-        append(voteString())
+        append(voteString(votes))
         append(")")
-    }
-
-    fun voteString() = buildString {
-        if (votes == null) append("null") else {
-            votes!!.forEach { (key, value) ->
-                if (value.size == 1)
-                    append(" $key:${value[0]},") // remove the bracket
-                else
-                    append(" $key:${value.contentToString()},") //show bracket for 0 or > 1
-            }
-        }
     }
 
     override fun equals(other: Any?): Boolean {
@@ -177,10 +166,11 @@ data class AuditableCard (
                       phantom: Boolean,
                       styleId: Int,
                       votes: Map<Int, IntArray>?, // if null, then empty votes
-                      // poolId: Int?, // must be set if its from a CardPool
+                      style: StyleIF? = null
         ): AuditableCard {
             val (contestIds, contestStarts, candidates) = makeFromVotes(votes)
-            return AuditableCard(id, county, location, index, prn, phantom, styleId, contestIds, contestStarts, candidates)
+            return AuditableCard(id, county, location, index, prn, phantom, styleId,
+                contestIds, contestStarts, candidates, style ?: dummyStyle)
         }
 
         fun empty(id: String, phantom: Boolean, styleId: Pair<String, Int>): AuditableCard {
@@ -189,14 +179,25 @@ data class AuditableCard (
 
         fun removeVotes(org: AuditableCard): AuditableCard {
             return AuditableCard(org.id, org.county, org.location, org.index, org.prn, org.phantom, org.styleId,
-                IntArray(0), IntArray(0),IntArray(0))
+                IntArray(0), IntArray(0), IntArray(0), org.style)
         }
         fun removeVotesReplaceStyle(org: AuditableCard, replaceStyleId: Int): AuditableCard {
             return AuditableCard(org.id, org.county, org.location, org.index, org.prn, org.phantom, replaceStyleId,
-                IntArray(0), IntArray(0),IntArray(0))
+                IntArray(0), IntArray(0),IntArray(0), org.style)
         }
     }
 
+}
+
+fun voteString(votes: Map<Int, IntArray>?) = buildString {
+    if (votes == null) append("null") else {
+        votes.forEach { (key, value) ->
+            if (value.size == 1)
+                append(" $key:${value[0]},") // remove the bracket
+            else
+                append(" $key:${value.contentToString()},") //show bracket for 0 or > 1
+        }
+    }
 }
 
 //         val (contestIds, contestStarts, candidates) = makeFromVotes(cvrExport.votes)

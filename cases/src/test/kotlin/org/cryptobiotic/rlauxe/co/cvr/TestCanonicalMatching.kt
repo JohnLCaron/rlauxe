@@ -1,6 +1,5 @@
-package org.cryptobiotic.rlauxe.cvr
+package org.cryptobiotic.rlauxe.co.cvr
 
-import org.cryptobiotic.rlauxe.co.cvr.SchemaContestInfo
 import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.co.election.isWriteIn
 import kotlin.test.Test

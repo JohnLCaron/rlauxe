@@ -1,7 +1,5 @@
-package org.cryptobiotic.rlauxe.cvr
+package org.cryptobiotic.rlauxe.co.cvr
 
-import org.cryptobiotic.rlauxe.co.cvr.Anonomicer
-import org.cryptobiotic.rlauxe.co.cvr.readCountyCvrs
 import org.cryptobiotic.rlauxe.util.Locations.cases
 import kotlin.test.Test
 

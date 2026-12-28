@@ -29,7 +29,7 @@ interface AuditRecordIF {
     val contests: List<ContestWithAssertions>
     val rounds: List<AuditRoundIF>
 
-    fun readSortedManifest(styles: List<StyleIF>): SortedManifest
+    // fun readSortedManifest(styles: List<StyleIF>): SortedManifest
     fun readFastSamplingCards(styles: List<StyleIF>): CloseableIterable<SamplingCardIF>?
 
     fun readOneShotMvrs(): Map<Int, Int>
@@ -63,6 +63,7 @@ open class AuditRecord(
         }
     }
 
+    /*
     override fun readSortedManifest(styles: List<StyleIF>): SortedManifest {
         // first look for sortedCardsProtoFile, use if present, else use sortedCardsFile
         if ( Files.exists(Path(publisher.sortedCardsProtoFile()))) {
@@ -72,7 +73,7 @@ open class AuditRecord(
 
         val mergedCards = CloseableIterable { readCardsCsvIterator(publisher.sortedCardsFile(), AddStyles(styles)) }
         return SortedManifest(mergedCards, electionInfo.totalCardCount)
-    }
+    } */
 
     override fun readCardStyles2(): List<StyleIF> {
         if (Files.exists(Path(publisher.cardStylesFile()))) {

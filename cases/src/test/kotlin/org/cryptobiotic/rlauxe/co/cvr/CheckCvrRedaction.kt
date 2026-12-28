@@ -1,12 +1,7 @@
-package org.cryptobiotic.rlauxe.corlaInput
+package org.cryptobiotic.rlauxe.co.cvr
 
 import org.cryptobiotic.rlauxe.co.county.makeContestInfo
-import org.cryptobiotic.rlauxe.co.cvr.Anonomicer
 import org.cryptobiotic.rlauxe.co.cvr.Anonomicer.Companion.NEAR_UNANIMOUS_THRESHOLD
-import org.cryptobiotic.rlauxe.co.cvr.checkEquivilentVotes
-import org.cryptobiotic.rlauxe.co.cvr.findPrecinctStyles
-import org.cryptobiotic.rlauxe.co.cvr.readCountyCvrsFromFile
-import org.cryptobiotic.rlauxe.co.cvr.tabulate
 import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.util.Locations.votedatabase
 import kotlin.test.Test

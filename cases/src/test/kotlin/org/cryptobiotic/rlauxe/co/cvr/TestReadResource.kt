@@ -1,6 +1,5 @@
-package org.cryptobiotic.rlauxe.cvr
+package org.cryptobiotic.rlauxe.co.cvr
 
-import org.cryptobiotic.rlauxe.co.cvr.readCountyCvrs
 import java.io.IOException
 import kotlin.test.Test
 

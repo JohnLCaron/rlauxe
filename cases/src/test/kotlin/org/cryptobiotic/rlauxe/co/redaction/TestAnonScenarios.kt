@@ -1,4 +1,4 @@
-package org.cryptobiotic.rlauxe.cvr
+package org.cryptobiotic.rlauxe.co.redaction
 
 import org.cryptobiotic.rlauxe.co.county.RedactionCount
 import org.cryptobiotic.rlauxe.co.cvr.Anonomicer
@@ -6,7 +6,7 @@ import org.cryptobiotic.rlauxe.co.cvr.readCountyCvrs
 import org.cryptobiotic.rlauxe.co.cvr.tabulate
 import org.cryptobiotic.rlauxe.co.county.makeContestInfo
 import org.cryptobiotic.rlauxe.co.county.readCorlaCvrs
-import org.cryptobiotic.rlauxe.corlaInput.CheckCvrRedaction
+import org.cryptobiotic.rlauxe.co.cvr.CheckCvrRedaction
 import org.cryptobiotic.rlauxe.persist.validateOutputDirOfFile
 import org.junit.jupiter.api.Disabled
 import kotlin.test.Test

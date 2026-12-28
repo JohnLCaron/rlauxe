@@ -1,10 +1,10 @@
-package org.cryptobiotic.rlauxe.corlaInput
+package org.cryptobiotic.rlauxe.co.state
 
 import org.cryptobiotic.rlauxe.co.election.*
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-// if the manisests are wrong, they wont agree wioth the MvrComparisions
+// if the manifests are wrong, they wont agree with the MvrComparisions
 class TestManifestsAreCorrect {
 
     @Test

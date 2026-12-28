@@ -17,12 +17,10 @@ class TestCountyAuditRecord {
 
         val workflow = PersistedWorkflow(countyAuditRecord, mvrWrite = false)
         val manager = workflow.auditManager()
-        val manifest = manager.sortedManifest()
+        val manifest = manager.cardManifest()
 
         assertEquals(19, manager.pools()?.size ?: 0)
         assertEquals(971, manager.styles()?.size ?: 0)
-        println("manifest.ncards = ${manifest.ncards}")
-        assertEquals(4125914, manifest.ncards)
 
         val countyPools = manager.countyTabulations()
         println("countyPools size = ${ countyPools?.size ?: 0 }")

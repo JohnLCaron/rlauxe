@@ -1,7 +1,5 @@
-package org.cryptobiotic.rlauxe.cvr
+package org.cryptobiotic.rlauxe.co.cvr
 
-import org.cryptobiotic.rlauxe.co.cvr.CvrCardStyle
-import org.cryptobiotic.rlauxe.co.cvr.createCardStylesAndUnion
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

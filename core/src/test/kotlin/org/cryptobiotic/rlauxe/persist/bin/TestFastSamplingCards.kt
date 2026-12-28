@@ -29,9 +29,9 @@ class TestFastSamplingCards {
         val countyAudit = AuditRecord.read(topdir) as CountyAuditRecord
         val mvrManager = PersistedAuditManager(countyAudit)
         val styles = mvrManager.styles()
-        val cardManifest = countyAudit.readSortedManifest(styles)
+        val cardManifest = mvrManager.cardManifest()
 
-        var cardIter = cardManifest.cardIterable.iterator()
+        var cardIter = cardManifest.iterator()
 
         val stopwatch = Stopwatch()
         val ncards = writeFastSamplingCards(cardIter, styles, testFastSamplingFile)
@@ -41,7 +41,7 @@ class TestFastSamplingCards {
 
         stopwatch.start()
         var count = 0
-        cardIter = cardManifest.cardIterable.iterator()
+        cardIter = cardManifest.iterator()
 
         val fastIter = FastSamplingCardIterator(testFastSamplingFile, styles, 100_000)
         while (fastIter.hasNext() && cardIter.hasNext()) { //  && ncards < 1000_000) {

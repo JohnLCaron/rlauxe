@@ -15,7 +15,7 @@ class PersistedAuditManagerSimulated(auditRecord: AuditRecord): MvrManagerTestIF
 
     // extract the cards with sampleNumbers from the cardManifest, optionally fuzz them, and write them to sampleMvrsFile
     override fun setMvrsBySampleNumber(sampleNumbers: List<Long>, round: Int): List<AuditableCard> {
-        val cards = findSamples(sampleNumbers, auditableCards)
+        val cards = findSamples(sampleNumbers, cardManifest().iterator())
 
         var lastRN = 0L
         cards.forEachIndexed { idx, mvr ->

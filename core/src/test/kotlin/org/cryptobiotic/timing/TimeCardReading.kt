@@ -410,7 +410,7 @@ class TimeCardReading {
         val countyAudit = AuditRecord.read(topdir) as CountyAuditRecord
         // val contestNameMap = countyAudit.contests.associate { it.contest.info().name to it }
         val mvrManager = PersistedAuditManager(countyAudit)
-        val cards: CloseableIterable<AuditableCard> = mvrManager.sortedManifest().cardIterable
+        val cardManifest: CloseableIterable<AuditableCard> = mvrManager.cardManifest()
         val contestsUA = mvrManager.contestsUA
 
         val stopwatch = Stopwatch()
@@ -422,7 +422,7 @@ class TimeCardReading {
         var haveNewSampleSize = 0
         val previousSamples = emptySet<Long>()
 
-        val sortedCardIter = cards.iterator()
+        val sortedCardIter = cardManifest.iterator()
         while (sortedCardIter.hasNext()) {
             // get the next card in sorted order
             val card = sortedCardIter.next()

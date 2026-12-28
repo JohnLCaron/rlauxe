@@ -3,7 +3,6 @@ package org.cryptobiotic.rlauxe.workflow
 import com.github.michaelbull.result.unwrap
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.persist.SortedManifest
 import org.cryptobiotic.rlauxe.persist.Publisher
 import org.cryptobiotic.rlauxe.persist.csv.AddStyles
 import org.cryptobiotic.rlauxe.persist.csv.readCardPoolCsvFile
@@ -22,7 +21,6 @@ private val logger = KotlinLogging.logger("MvrManagerForTesting")
 
 // simulated cvrs, mvrs for testing are sorted and kept here in memory
 // not persistent; no AuditRecord
-// TODO can we redo this as a MvrSource?
 class MvrManagerForTesting(
     cvrs: List<Cvr>,
     mvrs: List<Cvr>,
@@ -40,12 +38,11 @@ class MvrManagerForTesting(
         sortedMvrs = sortedCards.map { mvrs[it.index].toCard(it.index, it.prn) }
     }
 
-    override fun sortedManifest(): SortedManifest {
-        return SortedManifest.createFromAList(sortedCards)
-    }
-
     override fun pools() = pools
     override fun styles() = pools!!
+
+    override fun cardManifest() = CloseableIterable { sortedCards.iterator() }
+    override fun samplingCards()  = CloseableIterable { sortedCards.iterator() }
 
     override fun makeMvrCardPairsForRound(round: Int): List<Pair<CvrIF, AuditableCard>> {
         if (mvrsForRound.isEmpty()) {
@@ -109,9 +106,8 @@ class MvrManagerForTestingA(
         sortedMvrs = sortedCards.map { mvrs[it.index].copy(index = it.index, prn = it.prn) }
     }
 
-    override fun sortedManifest(): SortedManifest {
-        return SortedManifest.createFromAList(sortedCards)
-    }
+    override fun cardManifest() = CloseableIterable { sortedCards.iterator() }
+    override fun samplingCards()  = CloseableIterable { sortedCards.iterator() }
 
     override fun pools() = pools
     override fun styles() = pools!!
@@ -199,17 +195,15 @@ fun runTestAuditToCompletion(name: String, workflow: AuditWorkflow, quiet: Boole
 /////////////////////////////////////////////////////////////////
 // no AuditRecord, pass in publisher...
 
-fun readSortedManifest(publisher: Publisher, infos: Map<Int, ContestInfo>, ncards: Int): SortedManifest {
+fun readSortedManifest(publisher: Publisher, infos: Map<Int, ContestInfo>): CloseableIterable<AuditableCard> {
     val styles = readStyles(publisher) ?: readCardPools(publisher, infos) ?: emptyList() // which is preferrred ?
 
     // first look for sortedCardsProtoFile, use if present, else use sortedCardsFile
     if (Files.exists(Path(publisher.sortedCardsProtoFile()))) {
-        val sortedCardsIter = CloseableIterable { ProtoCardIterator(publisher.sortedCardsProtoFile(), styles = styles) }
-        return SortedManifest(sortedCardsIter, ncards)
+        return CloseableIterable { ProtoCardIterator(publisher.sortedCardsProtoFile(), styles = styles) }
     }
 
-    val mergedCards = CloseableIterable { readCardsCsvIterator(publisher.sortedCardsFile(), AddStyles(styles)) }
-    return SortedManifest(mergedCards, ncards)
+    return CloseableIterable { readCardsCsvIterator(publisher.sortedCardsFile(), AddStyles(styles)) }
 }
 
 fun readStyles(publisher: Publisher): List<CardStyle>? {

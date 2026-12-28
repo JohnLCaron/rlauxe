@@ -17,8 +17,7 @@ class TestCompositeRecord {
         val manager = workflow.auditManager()
         println("pools = ${manager.pools()}")
         println("batches = ${manager.styles()}")
-        val manifest = manager.sortedManifest()
-        println("manifest.ncards = ${manifest.ncards}")
+        val manifest = manager.cardManifest()
 
         val anvers = compositeRecord.findComponentWithName("Anvers")
         println(anvers)
@@ -34,8 +33,7 @@ class TestCompositeRecord {
         val manager = workflow.auditManager()
         println("pools = ${manager.pools()}")
         println("batches = ${manager.styles()}")
-        val manifest = manager.sortedManifest()
-        println("manifest.ncards = ${manifest.ncards}")
+        val manifest = manager.cardManifest()
 
         val anvers = compositeRecord.findComponentWithName("Anvers")
         println(anvers)

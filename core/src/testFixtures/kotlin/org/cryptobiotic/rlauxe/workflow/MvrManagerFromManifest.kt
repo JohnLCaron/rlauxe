@@ -1,7 +1,7 @@
 package org.cryptobiotic.rlauxe.workflow
 
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.persist.SortedManifest
+import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.util.Closer
 import org.cryptobiotic.rlauxe.util.Prng
 
@@ -30,9 +30,8 @@ class MvrManagerFromManifest(
         sortedMvrs = sortedPairs.map { it.second }
     }
 
-    override fun sortedManifest() : SortedManifest {
-        return SortedManifest.createFromAList(sortedCards)
-    }
+    override fun cardManifest() = CloseableIterable { sortedCards.iterator() }
+    override fun samplingCards()  = CloseableIterable { sortedCards.iterator() }
 
     override fun pools() = pools
     override fun styles() = pools!!

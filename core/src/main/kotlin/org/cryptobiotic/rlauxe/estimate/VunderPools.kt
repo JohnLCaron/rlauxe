@@ -1,7 +1,6 @@
 package org.cryptobiotic.rlauxe.estimate
 
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
 import org.cryptobiotic.rlauxe.util.CardBuilder
 import kotlin.Int
@@ -18,13 +17,13 @@ class VunderPools(pools: List<CardPool>) {
             val vunders = pool.possibleContests().associate { contestId ->
                 Pair( contestId, pool.votesAndUndervotes(contestId))
             }
-            VunderPool(vunders, pool.id(), pool.hasExactContests)
+            VunderPool(vunders, pool.countyId(), pool.hasExactContests)
         }.associateBy { it.poolId }
     }
 
     // for the given pooled card with no votes, simulate one with votes, staying within the pool vote totals.
     fun simulatePooledCard(card: AuditableCard): AuditableCard {
-        val vunderPool = vunderPools[card.poolId()]
+        val vunderPool = vunderPools[card.styleId()]
         return vunderPool!!.simulatePooledCard(card)
     }
 }
@@ -39,7 +38,7 @@ class VunderPool(val vunders: Map<Int, Vunder>, val poolId: Pair<String, Int>, v
     // pass in a card from the manifest, and generate an Mvr from it with votes constrained by the contest tabs in Vunder
     // used in Estimation
     fun simulatePooledCard(card: AuditableCard): AuditableCard {
-        require (card.poolId() == poolId)
+        require (card.styleId() == poolId)
         val cardb = CardBuilder.fromCard(card)
 
         card.possibleContests().forEach { contestId ->

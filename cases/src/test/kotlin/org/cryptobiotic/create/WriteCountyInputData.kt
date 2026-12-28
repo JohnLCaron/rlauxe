@@ -26,7 +26,7 @@ class WriteCountyInputData {
     fun testOneCounty() {
         val county = "Otero"
         val stateInput = Statewide2020Redacted()
-        val countyInput = stateInput.corlaCountyInput(county)
+        val countyInput = stateInput.countyInput(county)
         if (countyInput != null) {
             val data = makeCountyInputData(county, stateInput, countyInput)
             println("made ${data}")
@@ -45,7 +45,7 @@ class WriteCountyInputData {
 
         val stateInput = Co2020G()
         stateInput.counties().forEach { county ->
-            val countyInput = stateInput.corlaCountyInput(county)
+            val countyInput = stateInput.countyInput(county)
             if (countyInput != null) {
                 val sourceFile = countyInput.cvrsSource
                 val targetFile = "$baseOutput/$county.csv"
@@ -79,7 +79,7 @@ class WriteCountyInputData {
         val stopwatch = Stopwatch()
         val data = mutableListOf<CountyInputData>()
         stateInput.counties().forEach { county ->
-            val countyInput = stateInput.corlaCountyInput(county)
+            val countyInput = stateInput.countyInput(county)
             if (countyInput != null) {
                 data.add(makeCountyInputData(county, stateInput, countyInput))
                 println("made ${data.last()}")

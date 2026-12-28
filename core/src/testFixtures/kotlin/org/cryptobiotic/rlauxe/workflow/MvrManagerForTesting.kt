@@ -2,7 +2,6 @@ package org.cryptobiotic.rlauxe.workflow
 
 import com.github.michaelbull.result.unwrap
 import io.github.oshai.kotlinlogging.KotlinLogging
-import org.cryptobiotic.rlauxe.workflow.AuditRoundIF
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.persist.SortedManifest
 import org.cryptobiotic.rlauxe.persist.Publisher
@@ -29,7 +28,7 @@ class MvrManagerForTesting(
     mvrs: List<Cvr>,
     prng: Prng,
     val pools: List<CardPool>? = null,
-) : MvrManager, MvrManagerTestIF {
+) : AuditManager, MvrManagerTestIF {
 
     val sortedCards: List<AuditableCard>
     val sortedMvrs: List<AuditableCard> // the mvrs in the same order as the sorted cards
@@ -97,7 +96,7 @@ class MvrManagerForTestingA(
     mvrs: List<AuditableCard>,
     seed: Long,
     val pools: List<CardPool>? = null,
-) : MvrManager, MvrManagerTestIF {
+) : AuditManager, MvrManagerTestIF {
 
     val sortedCards: List<AuditableCard>
     val sortedMvrs: List<AuditableCard> // the mvrs in the same order as the sorted cards
@@ -178,7 +177,7 @@ fun runTestAuditToCompletion(name: String, workflow: AuditWorkflow, quiet: Boole
             stopwatch.start()
 
             // workflow MvrManager must implement MvrManagerTest, else Exception
-            (workflow.mvrManager() as MvrManagerTestIF).setMvrsBySampleNumber(nextRound.samplePrns, nextRound.roundIdx)
+            (workflow.auditManager() as MvrManagerTestIF).setMvrsBySampleNumber(nextRound.samplePrns, nextRound.roundIdx)
 
             logger.debug {"runTestAuditToCompletion $name round=${roundidx}"}
             complete = workflow.runAuditRound(nextRound, quiet=quiet)

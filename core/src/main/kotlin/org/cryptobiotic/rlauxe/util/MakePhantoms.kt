@@ -18,7 +18,7 @@ fun makePhantomCards(
         val votes = mapOf( contestId to intArrayOf() )
         repeat(nphantoms) {
             val card = AuditableCard.fromVotes(id = "${prefix}${idx}", county, "", index = idx, prn = 0L, phantom = true,
-                styleId=CardStyle.phantomStyle.id, poolId = null, votes=votes).setStyle(CardStyle.phantomStyle)
+                styleId=CardStyle.phantomStyle.id, votes=votes).setStyle(CardStyle.phantomStyle)
             phantoms.add(card)
             idx++
         }
@@ -39,7 +39,7 @@ fun makePhantomCards(
         val votes = mapOf( contest.id to intArrayOf() )
         repeat(contest.Nphantoms()) {
             val card = AuditableCard.fromVotes(id = "${prefix}${idx}", CardStyle.phantomStyle.county, location = "", index = idx, prn = 0L, phantom = true,
-                    styleId=CardStyle.phantomStyle.id, poolId = null, votes=votes).setStyle(CardStyle.phantomStyle)
+                    styleId=CardStyle.phantomStyle.id, votes=votes).setStyle(CardStyle.phantomStyle)
             phantoms.add(card)
             idx++
         }

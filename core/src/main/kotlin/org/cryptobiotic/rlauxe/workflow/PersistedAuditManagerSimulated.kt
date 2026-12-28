@@ -11,7 +11,7 @@ private val logger = KotlinLogging.logger("PersistedMvrManagerSimulated")
 
 // TODO Can only be used for CLCA; possibly switch to using Vunder??
 //      not used now
-class PersistedMvrManagerSimulated(auditRecord: AuditRecord): MvrManagerTestIF, PersistedMvrManager(auditRecord) {
+class PersistedAuditManagerSimulated(auditRecord: AuditRecord): MvrManagerTestIF, PersistedAuditManager(auditRecord) {
 
     // extract the cards with sampleNumbers from the cardManifest, optionally fuzz them, and write them to sampleMvrsFile
     override fun setMvrsBySampleNumber(sampleNumbers: List<Long>, round: Int): List<AuditableCard> {

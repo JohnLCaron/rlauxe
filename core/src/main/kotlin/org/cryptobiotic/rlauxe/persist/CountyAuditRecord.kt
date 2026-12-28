@@ -34,7 +34,7 @@ class CountyAuditRecord(
     val countyContestData: List<CountyContestData>, // used by viewer
 ): AuditRecord(topdir, config, contests, rounds, nmvrs)  {
 
-    private val styles by lazy { readCardStyles() }
+    private val styles by lazy { readCardStyles2() }
 
     /* for viewer
     // same as strata?
@@ -101,7 +101,7 @@ class CountyAuditRecord(
             else -> 1
         }
 
-        val countyStyles = countyRecord.readCardStyles()
+        val countyStyles = countyRecord.readCardStyles2()
 
         val countyPublisher = Publisher(countyTopdir)
         val countyCvrFile = countyPublisher.cardManifestFile() // we dont have sorted; good idea to mix it up

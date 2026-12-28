@@ -2,7 +2,6 @@ package org.cryptobiotic.rlauxe.estimate
 
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.util.CardBuilder
 
 // Vunder: One Contest, one pool
@@ -17,7 +16,7 @@ import org.cryptobiotic.rlauxe.util.CardBuilder
 // VunderBatches: for multiple styles and multiple contests, and one "pool" of subtotaled votes
 // used for estimation for OneAudit; generating cards for CorlaCountyElectionSimCvrs; generating cards for redacted pools
 class VunderBatches(val name: String, styles: List<StyleIF>, val onePool: VunderPool) {
-    val styleMap: Map<Pair<String, Int>, StyleIF> = styles.associate{ it.id() to it }
+    val styleMap: Map<Pair<String, Int>, StyleIF> = styles.associate{ it.countyId() to it }
 
     // for the given pooled card with no votes, simulate one with votes, using card.styleName
     fun simulatePooledCard(card: AuditableCard): AuditableCard {
@@ -54,8 +53,8 @@ class VunderBatches(val name: String, styles: List<StyleIF>, val onePool: Vunder
 
 // from CountyElectionSansCvrs TODO not used
 // use VunderBatches to constrain the votes to the CountyPools' Tabulation
-// does all of one style first, you better be permuting ...
-class CreateCardIteratorForCountyPools(val countyPool: CountyPools, val startCardno: Int) : Iterator<AuditableCard> {
+/* does all of one style first, you better be permuting ...
+class CreateCardIteratorForCountyPools(val countyPool: CountyTabulation, val startCardno: Int) : Iterator<AuditableCard> {
     val vunderBatches: VunderBatches // tracks all the cvrs for this county
     var cardPoolIter = countyPool.styles.iterator()
     var innerIter = CardsFromStyle(cardPoolIter.next())
@@ -65,7 +64,7 @@ class CreateCardIteratorForCountyPools(val countyPool: CountyPools, val startCar
         // use tabulation ncards as npop
         val vunders =
             countyPool.contestTabs.mapValues { it.value.votesAndUndervotes(null, it.value.ncards(), true) }
-        val onePool = VunderPool(vunders, Pair(countyPool.countyName, countyPool.countyPoolId), true)
+        val onePool = VunderPool(vunders, Pair(countyPool.countyName, countyPool.countyPoolsId), true)
         vunderBatches = VunderBatches(countyPool.countyName, countyPool.styles, onePool)
     }
 
@@ -100,18 +99,18 @@ class CreateCardIteratorForCountyPools(val countyPool: CountyPools, val startCar
     // create cardPool.ncards() cards of the given style; constrain the votes to a common batch
     inner class CardsFromStyle(val cardPool: StyleIF) : Iterator<AuditableCard> {
         var countCards = 0
-        val poolName = cardPool.name()
+        val poolName = cardPool.name
 
         override fun next(): AuditableCard {
             countCards++
             // TODO use county manifests for location
-            val card = AuditableCard.empty(id = "${poolName}.index-${cardno++}", phantom = false, styleId=cardPool.id())
+            val card = AuditableCard.empty(id = "${poolName}.index-${cardno++}", phantom = false, styleId=cardPool.countyId())
             return vunderBatches.simulatePooledCard(card)
         }
 
         override fun hasNext() = countCards < cardPool.ncards()
     }
-}
+} */
 
 /////////////////////////////////////////////////////////////////////////////////
 // not used I think
@@ -127,20 +126,20 @@ fun simulateCards(cardPool: CardPool, startCardno: Int = 0): List<AuditableCard>
 class CvrIteratorFromCardPool(val cardPool: CardPool, startCardno: Int) : Iterator<AuditableCard> {
     val vunderBatches: VunderBatches // tracks all the cvrs for this county
     var cardno = startCardno
-    val poolName = cardPool.name()
+    val poolName = cardPool.name
     var countCards = 0
 
     init {
         // use tab ncards as npop
         val vunders =
             cardPool.contestTabs.mapValues { it.value.votesAndUndervotes(null, it.value.ncards(), true) }
-        val onePool = VunderPool(vunders, cardPool.id(), true)
-        vunderBatches = VunderBatches(cardPool.poolName, listOf(cardPool), onePool)
+        val onePool = VunderPool(vunders, cardPool.countyId(), true)
+        vunderBatches = VunderBatches(cardPool.name, listOf(cardPool), onePool)
     }
 
     override fun next(): AuditableCard {
         countCards++
-        val card = AuditableCard.empty(id = "${poolName}.index-${cardno++}", phantom = false, styleId=cardPool.id())
+        val card = AuditableCard.empty(id = "${poolName}.index-${cardno++}", phantom = false, styleId=cardPool.countyId())
         return vunderBatches.simulatePooledCard(card)
     }
 

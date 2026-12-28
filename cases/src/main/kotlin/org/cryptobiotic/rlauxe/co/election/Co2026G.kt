@@ -57,7 +57,7 @@ open class Co2026G(val ac:String?=auditcenter): ElectionInput() {
 
     //////////////////////////////////////////////////////
     // override fun counties() = counties
-    override fun corlaCountyInput(countyName: String): CountyInput? {
+    override fun countyInput(countyName: String): CountyInput? {
         return if (countyName in cvrsPresent) CountyInput2026(cvrdir, manifestDir, year, countyName)
           else CountyInputNoCvrs(countyName, manifestFile(countyName), year)
     }

@@ -203,7 +203,7 @@ data class MultiContestTestData(
     }
 
     private fun makeCard(nextCardId: Int, fcontests: List<ContestTestDataBuilder>, poolId: Int?, styleId: Int): AuditableCard {
-        val cardBuilder = CardBuilder("card${nextCardId}", COUNTY, "", nextCardId, poolId = poolId, styleId = styleId)
+        val cardBuilder = CardBuilder("card${nextCardId}", COUNTY, "", nextCardId, styleId = styleId)
         fcontests.forEach { fcontest -> fcontest.addContestToCard(cardBuilder) }
         return cardBuilder.build()
     }

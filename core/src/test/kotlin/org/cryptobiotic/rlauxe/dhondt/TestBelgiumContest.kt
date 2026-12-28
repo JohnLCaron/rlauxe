@@ -10,7 +10,7 @@ import org.cryptobiotic.rlauxe.core.ContestWithAssertions
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.util.doublePrecision
 import org.cryptobiotic.rlauxe.persist.SortedManifest
-import org.cryptobiotic.rlauxe.workflow.PersistedMvrManager
+import org.cryptobiotic.rlauxe.workflow.PersistedAuditManager
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -24,7 +24,7 @@ class TestBelgiumContest {
     init {
         val topdir = "$cases/belgium/belgium2024/Bruxelles"
         val auditRecord = AuditRecord.read(topdir) as AuditRecord
-        val mvrManager = PersistedMvrManager(auditRecord)
+        val mvrManager = PersistedAuditManager(auditRecord)
         sortedManifest = mvrManager.sortedManifest()
         config = auditRecord.config
         contests = auditRecord.contests

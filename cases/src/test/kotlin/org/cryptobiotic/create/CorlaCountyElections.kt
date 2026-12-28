@@ -17,7 +17,7 @@ class CorlaCountyElections {
         val top2020dir2 = "$cases/corla/2020"
         val countydir2 = "$top2020dir2/county/Baca"
         val stateInput = Co2020G()
-        val countyInput = stateInput.corlaCountyInput("Baca")!!
+        val countyInput = stateInput.countyInput("Baca")!!
 
         // fun createCorlaCountyElection(
         //    countyInput: CountyInput,
@@ -61,7 +61,7 @@ class CorlaCountyElections {
     fun createBoulder20() {
         val stateInput = Co2020G()
         createCorlaCountyVariants("$cases/corlaCounty/boulder20",
-            stateInput.corlaCountyInput("Boulder")!!,
+            stateInput.countyInput("Boulder")!!,
             stateInput,
         )
     }
@@ -70,7 +70,7 @@ class CorlaCountyElections {
     fun createPitkin20() {
         val stateInput = Co2020G()
         createCorlaCountyVariants("$cases/corlaCounty/pitkin20",
-            stateInput.corlaCountyInput("Pitkin")!!,
+            stateInput.countyInput("Pitkin")!!,
             stateInput,
         )
     }
@@ -79,7 +79,7 @@ class CorlaCountyElections {
     fun createDenver20r() {
         val stateInput = Statewide2020Redacted()
         createCorlaCountyVariants("$cases/corlaCounty/denver20r",
-            stateInput.corlaCountyInput("Denver")!!,
+            stateInput.countyInput("Denver")!!,
             stateInput,
         )
     }
@@ -88,7 +88,7 @@ class CorlaCountyElections {
     fun createEagle20r() {
         val stateInput = Statewide2020Redacted()
         createCorlaCountyVariants("$cases/corlaCounty/eagle20r",
-            stateInput.corlaCountyInput("Eagle")!!,
+            stateInput.countyInput("Eagle")!!,
             stateInput,
         )
     }

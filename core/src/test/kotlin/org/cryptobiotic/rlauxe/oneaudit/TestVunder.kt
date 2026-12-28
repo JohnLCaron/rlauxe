@@ -176,7 +176,7 @@ class TestVunder {
         val limitedPool = calcOneAuditPoolsFromMvrs(
             COUNTY,
             infos,
-            listOf(CardStyle( COUNTY,cardPool.name(), cardPool.poolId, intArrayOf(1,2), false )),
+            listOf(CardStyle( COUNTY,cardPool.name, cardPool.id, intArrayOf(1,2), false )),
             limitedMvrs.map { it.toCvr() },
         )
         println("limitedPool= ${limitedPool.first()}")

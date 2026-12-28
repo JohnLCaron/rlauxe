@@ -2,7 +2,6 @@ package org.cryptobiotic.rlauxe.oneaudit
 
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.core.ContestInfo
 import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.estimate.Vunder
@@ -16,19 +15,15 @@ private val logger = KotlinLogging.logger("OneAuditPoolFromCvrs")
 // build pool from CVRs
 // used in makeOneAuditTestContests
 data class OneAuditPoolFromCvrs(
-    val county: String,
-    override val poolName: String,
-    override val poolId: Int,
+    override val county: String,
+    override val name: String,
+    override val id: Int,
     val hasExactContests: Boolean,
     val infos: Map<Int, ContestInfo>,
 ): CardPoolIF {
 
     val contestTabs = mutableMapOf<Int, ContestTabulation>()  // contestId -> ContestTabulation
     var totalCards = 0
-
-    // override fun county() = county
-    override fun name() = poolName
-    override fun id() = Pair(county, poolId)
     override fun hasExactContests() = hasExactContests
 
     override fun hasContest(contestId: Int) = contestTabs.contains(contestId)
@@ -36,6 +31,9 @@ data class OneAuditPoolFromCvrs(
     override fun contestTab(contestId: Int) = contestTabs[contestId]
 
     override fun ncards() = totalCards
+    override fun isPool(): Boolean {
+        TODO("Not yet implemented")
+    }
 
     fun accumulateVotes(cvr : Cvr) {
         cvr.votes.forEach { (contestId, candIds) ->
@@ -51,7 +49,7 @@ data class OneAuditPoolFromCvrs(
 
     override fun votesAndUndervotes(contestId: Int): Vunder {
         val contestTab = contestTabs[contestId]!!
-        return contestTab.votesAndUndervotes(id(), ncards(), hasExactContests) // good reason for cardPool to always have contestTabs
+        return contestTab.votesAndUndervotes(countyId(), ncards(), hasExactContests) // good reason for cardPool to always have contestTabs
     }
 
     // every cvr has to have every contest in the pool
@@ -90,36 +88,36 @@ data class OneAuditPoolFromCvrs(
         if (this === other) return true
         if (other !is OneAuditPoolFromCvrs) return false
 
-        if (poolId != other.poolId) return false
+        if (id != other.id) return false
         if (totalCards != other.totalCards) return false
-        if (poolName != other.poolName) return false
+        if (name != other.name) return false
         if (contestTabs != other.contestTabs) return false
 
         return true
     }
 
     override fun hashCode(): Int {
-        var result = poolId
+        var result = id
         result = 31 * result + totalCards
-        result = 31 * result + poolName.hashCode()
+        result = 31 * result + name.hashCode()
         result = 31 * result + contestTabs.hashCode()
         return result
     }
 
     override fun toString() = buildString {
-        appendLine("OneAuditPoolFromCvrs(poolName='$poolName', poolId=$poolId, totalCards=$totalCards")
+        appendLine("OneAuditPoolFromCvrs(poolName='$name', poolId=$id, totalCards=$totalCards")
     }
 
     fun showTabs() = buildString {
-        appendLine("OneAuditPoolFromCvrs(poolName='$poolName', poolId=$poolId, totalCards=$totalCards")
+        appendLine("OneAuditPoolFromCvrs(poolName='$name', poolId=$id, totalCards=$totalCards")
         contestTabs.values.forEach { appendLine("  $it")}
     }
 
     fun toOneAuditPool(): CardPool {
         return CardPool(
             this.county,
-            this.poolName,
-            this.poolId,
+            this.name,
+            this.id,
             this.hasExactContests,
             this.contestTabs,
             this.totalCards

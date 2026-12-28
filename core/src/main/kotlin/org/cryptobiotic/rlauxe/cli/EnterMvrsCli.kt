@@ -12,7 +12,7 @@ import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.persist.csv.CardCsvReader
 import org.cryptobiotic.rlauxe.persist.existsOrZip
 import org.cryptobiotic.rlauxe.util.ErrorMessages
-import org.cryptobiotic.rlauxe.workflow.PersistedMvrManager
+import org.cryptobiotic.rlauxe.workflow.PersistedAuditManager
 import java.nio.file.Files.notExists
 import java.nio.file.Path
 
@@ -59,7 +59,7 @@ fun enterMvrs(inputDir: String, mvrFile: String): Result<Boolean, ErrorMessages>
     val auditRecord = result.unwrap()
     val lastRoundIdx = if (auditRecord.rounds.isEmpty()) 1 else auditRecord.rounds.last().roundIdx
 
-    val mvrManager = PersistedMvrManager(auditRecord)
+    val mvrManager = PersistedAuditManager(auditRecord)
 
     val mvrs = CardCsvReader(mvrFile, mvrManager.styles())
 

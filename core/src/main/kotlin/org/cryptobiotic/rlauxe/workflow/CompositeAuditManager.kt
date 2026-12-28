@@ -11,25 +11,17 @@ import java.nio.file.Files
 import kotlin.io.path.Path
 
 // TODO generalize using more than just first component
-open class CompositeMvrManager(
+open class CompositeAuditManager(
     val auditRecord: CompositeRecordIF,
     val config: Config,
     val contestsUA: List<ContestWithAssertions>,
     val mvrWrite: Boolean = true
-): MvrManager {
+): AuditManager, MvrManager {
 
     val publisher = Publisher(auditRecord.componentRecords.first().topdir)
 
     override fun styles(): List<StyleIF> {
         return readBatchesComposite(publisher)
-    }
-
-    override fun makeMvrCardPairsForRound(round: Int): List<Pair<CvrIF, AuditableCard>> {
-        TODO("Not yet implemented")
-    }
-
-    override fun writeMvrsForRound(round: Int): Int {
-        TODO("Not yet implemented")
     }
 
     override fun sortedManifest(): SortedManifest {
@@ -51,6 +43,14 @@ open class CompositeMvrManager(
             val infos = contestsUA.associate { it.id to it.contest.info() }
             readCardPoolCsvFile(publisher.cardPoolsFile(), infos)
         }
+    }
+
+    override fun makeMvrCardPairsForRound(round: Int): List<Pair<CvrIF, AuditableCard>> {
+        TODO("Not yet implemented")
+    }
+
+    override fun writeMvrsForRound(round: Int): Int {
+        TODO("Not yet implemented")
     }
 
     companion object {

@@ -10,7 +10,6 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.decodeFromStream
 import kotlinx.serialization.json.encodeToStream
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.util.ErrorMessages
 import java.io.FileOutputStream
 import java.nio.file.Files
@@ -42,9 +41,9 @@ class CardStyleJson(
 )
 
 fun StyleIF.publishJson() = CardStyleJson(
-    this.id().first,
-    this.name(),
-    this.id().second,
+    this.countyId().first,
+    this.name,
+    this.countyId().second,
     this.possibleContests(),
     this.hasExactContests(),
     this.ncards(),

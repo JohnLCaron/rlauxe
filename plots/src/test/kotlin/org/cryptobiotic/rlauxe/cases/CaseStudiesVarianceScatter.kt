@@ -220,7 +220,7 @@ fun readAuditRecord(topdir: String, cat: String, marginOverride:Map<Int, Double>
         println(auditRecordResult)
         return null
     }
-    val auditRecord = auditRecordResult.unwrap() as AuditRecord
+    val auditRecord = auditRecordResult.unwrap()
     val auditRounds = auditRecord.rounds
 
     var totalMvrs = 0

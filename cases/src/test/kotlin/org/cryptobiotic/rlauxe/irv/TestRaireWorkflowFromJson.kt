@@ -51,7 +51,7 @@ class TestRaireWorkflowFromJson {
         val nassertions = raireResults.contests.sumOf { it.rassertions.size }
 
         val manager = MvrManagerForTesting(testCvrs, testCvrs, config.createPrng())
-        val workflow = WorkflowTesterClca(config, emptyList(), raireResults.contests, manager)
+        val workflow = WorkflowTesterClca(config, emptyList(), raireResults.contests, manager, manager)
 
         runComparisonWorkflowR(workflow, Closer(manager.sortedCards.iterator()), nassertions)
     }

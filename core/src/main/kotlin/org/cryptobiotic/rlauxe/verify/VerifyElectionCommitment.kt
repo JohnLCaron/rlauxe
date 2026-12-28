@@ -47,7 +47,7 @@ class VerifyElectionCommitment(val topdir: String) {
         val errs = ErrorMessages("readElectionRecord from '${topdir}'")
 
         val auditRecord = AuditRecord.read(topdir) as AuditRecord
-        val mvrManager = PersistedMvrManager(auditRecord)
+        val mvrManager = PersistedAuditManager(auditRecord)
 
         val electionInfo = auditRecord.electionInfo
         val contests = auditRecord.contests

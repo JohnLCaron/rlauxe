@@ -60,7 +60,7 @@ fun runRoundAgain(topdir: String, contestRound: ContestRound, assertionRound: As
         val testH0Result =  when (config.auditType) {
             AuditType.CLCA -> runClcaAudit(config, cvrPairs, contestRound, assertionRound)
             AuditType.POLLING -> runPollingAudit(config, cvrPairs, contestRound, assertionRound)
-            AuditType.ONEAUDIT -> runOneAudit(config, cvrPairs, workflow.mvrManager().pools()!!, contestRound, assertionRound)
+            AuditType.ONEAUDIT -> runOneAudit(config, cvrPairs, workflow.auditManager().pools()!!, contestRound, assertionRound)
         }
 
         return if (testH0Result == null) "failed" else buildString {

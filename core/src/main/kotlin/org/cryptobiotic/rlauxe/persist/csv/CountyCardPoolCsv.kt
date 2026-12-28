@@ -2,7 +2,6 @@ package org.cryptobiotic.rlauxe.persist.csv
 
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import java.io.*
 
@@ -20,16 +19,16 @@ private val logger = KotlinLogging.logger("CountyCardPoolCsv")
 
 val CountyCardPoolHeader = "countyPoolId, countyName, totalCards, cardStyles, contestId, voteForN, cands, ncards, novote, undervotes, overvotes, nphantoms, isIrv, votes:count ... \n"
 
-fun writeCountyCardPoolCsv(pool: CountyPools) = buildString {
-    val styleIds = pool.styles.map{ it.id().second }.joinToString(" ")
-    append("${pool.countyPoolId}, ${pool.countyName}, ${pool.cardCount}, $styleIds, ")
+fun writeCountyCardPoolCsv(pool: CountyTabulation) = buildString {
+    val styleIds = pool.styles.map{ it.countyId().second }.joinToString(" ")
+    append("${pool.countyPoolsId}, ${pool.countyName}, ${pool.cardCount}, $styleIds, ")
     pool.contestTabs.values.forEachIndexed { index, contestTab ->
-        if (index > 0) { append("${pool.countyPoolId},,,, ") }
+        if (index > 0) { append("${pool.countyPoolsId},,,, ") }
         append(writeContestTabulationCsv(contestTab))
     }
 }
 
-fun writeCountyCardPoolCsvFile(pools: List<CountyPools>, outputFilename: String) {
+fun writeCountyCardPoolCsvFile(pools: List<CountyTabulation>, outputFilename: String) {
     val writer: OutputStreamWriter = FileOutputStream(outputFilename).writer()
     writer.write(CountyCardPoolHeader)
     pools.forEach {
@@ -74,9 +73,9 @@ fun readCountyCardPoolContinuation(line: String, current: CountyPoolBuilder): Bo
     return true
 }
 
-fun readCountyPoolsCsvFile(filename: String, styles: List<StyleIF>): List<CountyPools> {
-    val styleMap = styles.associateBy { it.id() }
-    val pools = mutableListOf<CountyPools>()
+fun readCountyPoolsCsvFile(filename: String, styles: List<StyleIF>): List<CountyTabulation> {
+    val styleMap = styles.associateBy { it.countyId() }
+    val pools = mutableListOf<CountyTabulation>()
 
     try {
         val reader: BufferedReader = File(filename).bufferedReader()
@@ -121,10 +120,15 @@ class CountyPoolBuilder(
     //    // val cardStylesCount: List<Int>, // or CardStyleWithNCards ??
     //)
 
-    fun build(styleMap: Map<Pair<String, Int>, StyleIF>): CountyPools {
+    fun build(styleMap: Map<Pair<String, Int>, StyleIF>): CountyTabulation {
         val cardStyleIds = if (cardStyless.isEmpty()) emptyList() else cardStyless.split(" ").map { it.trim().toInt() }
-        val cardStyles = cardStyleIds.map { styleMap[Pair(countyName, it)]!! }
-        return CountyPools(countyName, poolId, contestTabs, totalCards, cardStyles, )
+        val cardStyles = mutableListOf<StyleIF>()
+        cardStyleIds.forEach {
+            val style = styleMap[Pair(countyName, it)]
+            if (style == null) logger.error { "cant find style ${Pair(countyName, it)}"}
+            else cardStyles.add(style)
+        }
+        return CountyTabulation(countyName, poolId, contestTabs, totalCards, cardStyles, )
     }
 }
 

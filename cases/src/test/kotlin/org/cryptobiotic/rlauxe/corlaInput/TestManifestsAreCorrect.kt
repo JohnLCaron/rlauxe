@@ -50,7 +50,7 @@ class TestManifestsAreCorrect {
             }
 
             if (county == "Teller") {
-                val countyInput = input.corlaCountyInput(county)!!
+                val countyInput = input.countyInput(county)!!
                 println("  state population = ${input.countyPopulation()["Teller"]}")
                 println("  countyInput population = ${countyInput.countyPopulation()}")
             }

@@ -15,7 +15,7 @@ import org.cryptobiotic.rlauxe.util.CloseableIterator
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import org.cryptobiotic.rlauxe.util.ErrorMessages
 import org.cryptobiotic.rlauxe.util.Prng
-import org.cryptobiotic.rlauxe.workflow.PersistedMvrManager
+import org.cryptobiotic.rlauxe.workflow.PersistedAuditManager
 
 class VerifyAuditCommitment(val topdir: String, contestId: Int? = null, show: Boolean = false) {
     val audit: AuditCommitment
@@ -60,7 +60,7 @@ fun readAuditCommitment(topdir: String): Result<AuditCommitment, ErrorMessages> 
     val errs = ErrorMessages("readElectionRecord from '${topdir}'")
 
     val auditRecord = AuditRecord.read(topdir) as AuditRecord
-    val mvrManager = PersistedMvrManager(auditRecord)
+    val mvrManager = PersistedAuditManager(auditRecord)
 
     val electionInfo = auditRecord.electionInfo
     val config = auditRecord.config

@@ -20,7 +20,7 @@ import org.cryptobiotic.rlauxe.util.pfn
 import org.cryptobiotic.rlauxe.util.tabulateOneAuditPools
 import org.cryptobiotic.rlauxe.persist.SortedManifest
 import org.cryptobiotic.rlauxe.util.sumContestTabulations
-import org.cryptobiotic.rlauxe.workflow.PersistedMvrManager
+import org.cryptobiotic.rlauxe.workflow.PersistedAuditManager
 import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.collections.forEach
@@ -48,7 +48,7 @@ class VerifyContests(val auditRecordLocation: String, val show: Boolean = false)
         allContests = auditRecord.contests.sortedBy { it.id }
         allInfos = allContests.map{ it.contest.info() }.associateBy { it.id }
 
-        val mvrManager = PersistedMvrManager(auditRecord)
+        val mvrManager = PersistedAuditManager(auditRecord)
 
         sortedManifest = mvrManager.sortedManifest()
         cardPools = mvrManager.pools()
@@ -528,7 +528,7 @@ fun verifyOApools(
 
             // the pools
             cardPools.forEach { pool ->
-                val poolAvg = cassorter.poolAverages.assortAverage[pool.id()]
+                val poolAvg = cassorter.poolAverages.assortAverage[pool.countyId()]
                 if (poolAvg != null) {
                     assortAvg.totalAssort += poolAvg * pool.ncards()
                     assortAvg.ncards += pool.ncards()

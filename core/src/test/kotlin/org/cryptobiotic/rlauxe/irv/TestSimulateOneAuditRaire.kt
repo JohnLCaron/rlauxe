@@ -153,13 +153,13 @@ class TestSimulateOneAuditRaire {
 
         // pool margin
         pools.forEach {
-            println("cassorter.poolAverages.assortAverage = ${cassorter.poolAverages.assortAverage[it.id()]}")
-            val cassorterPoolMargin = mean2margin(cassorter.poolAverages.assortAverage[it.id()]!!)
+            println("cassorter.poolAverages.assortAverage = ${cassorter.poolAverages.assortAverage[it.countyId()]}")
+            val cassorterPoolMargin = mean2margin(cassorter.poolAverages.assortAverage[it.countyId()]!!)
             println("cassorter.poolAverages.assortMargin = ${cassorterPoolMargin}")
         }
 
         val pool = pools.first()
-        val cassorterPoolMargin = mean2margin(cassorter.poolAverages.assortAverage[pool.id()]!!)
+        val cassorterPoolMargin = mean2margin(cassorter.poolAverages.assortAverage[pool.countyId()]!!)
         val poolIrvVotes = pool.contestTab(rcontestUA.id)!!.irvVotes.makeVotes(rcontestUA.ncandidates)
         val poolIrvMargin = rassorter.calcMarginFromVotes(poolIrvVotes, pool.ncards())
         println("rassorter pool calcMargin = ${poolIrvMargin}")
@@ -180,7 +180,7 @@ class TestSimulateOneAuditRaire {
             val pool = pools.first()
             assertEquals(pool.ncards(), target.ncardsInPools)
 
-            val poolAvg = oaCassorter.poolAverages.assortAverage[pool.id()]
+            val poolAvg = oaCassorter.poolAverages.assortAverage[pool.countyId()]
             assertNotNull(poolAvg)
 
             val taus = TausOA(oaCassorter.assorter.upperBound(), poolAvg)

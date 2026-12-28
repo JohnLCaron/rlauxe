@@ -6,8 +6,9 @@ import org.cryptobiotic.rlauxe.util.OnlyTask
 class WorkflowTesterOneAudit(
     val config: Config,
     val contestsUA: List<ContestWithAssertions>,
+    val auditManager: AuditManager,
     val mvrManager: MvrManager,
-): AuditWorkflow() {
+    ): AuditWorkflow() {
     private val auditRounds = mutableListOf<AuditRoundIF>()
 
     init {
@@ -16,7 +17,7 @@ class WorkflowTesterOneAudit(
 
     override fun runAuditRound(auditRound: AuditRound, onlyTask: OnlyTask?, quiet: Boolean): Boolean  {
         val complete = runClcaAuditRound(config, auditRound, mvrManager, auditRound.roundIdx,
-            auditor = OneAuditAssertionAuditor(mvrManager.pools()!!)
+            auditor = OneAuditAssertionAuditor(auditManager.pools()!!)
         )
         auditRound.auditWasDone = true
         auditRound.auditIsComplete = complete
@@ -27,6 +28,7 @@ class WorkflowTesterOneAudit(
     override fun auditRounds() = auditRounds
     override fun contestsUA(): List<ContestWithAssertions> = contestsUA
 
+    override fun auditManager() = auditManager
     override fun mvrManager() = mvrManager
 }
 

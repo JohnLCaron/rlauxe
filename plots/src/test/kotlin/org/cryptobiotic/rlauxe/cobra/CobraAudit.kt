@@ -85,6 +85,7 @@ class CobraAudit(
     override fun config() = this.auditConfig
     override fun auditRounds() = auditRounds
     override fun contestsUA(): List<ContestWithAssertions> = contestsUA
+    override fun auditManager() = mvrManagerForTesting
     override fun mvrManager() = mvrManagerForTesting
 }
 

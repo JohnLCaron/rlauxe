@@ -50,7 +50,7 @@ class CompareVoteDatabaseAndAuditCenter {
     }
 
     fun matchNames(county: String, input: ElectionInput): Int {
-        val countyInput = input.corlaCountyInput(county)
+        val countyInput = input.countyInput(county)
         if (countyInput == null) {
             println("\n-----------------------------------")
             println("$county countyInput is null")

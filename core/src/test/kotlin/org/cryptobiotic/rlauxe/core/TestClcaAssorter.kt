@@ -321,7 +321,6 @@ class TestClcaAssorter {
 
         assertEquals(1.0 / (2.0 - margin), noerror, doublePrecision)
         assertEquals(1.0 / (3 - 2 * awinnerAvg), noerror, doublePrecision)
-        println("noerror = $noerror")
 
         //     open fun bassort(mvr: CvrIF, cvr:CvrIF): Double { // }, hasStyle:Boolean? = null): Double {
 

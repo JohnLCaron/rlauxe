@@ -33,7 +33,7 @@ open class Co2023(val ac:String?=auditcenter): ElectionInput () {
         return "$manifestDir/${noblanks}.csv"
     }
 
-    override fun corlaCountyInput(countyName: String): CountyInput? {
+    override fun countyInput(countyName: String): CountyInput? {
         if (countyName == "Boulder") return Boulder23Input()
         if (missingManifests.contains(countyName)) return CountyInputNoManifest(countyName, year, 4211) // TODO get population
         if (!skipCounty(countyName)) return CountyInputNoCvrs(countyName, manifestFile(countyName), year)
@@ -73,7 +73,7 @@ open class Co2023(val ac:String?=auditcenter): ElectionInput () {
     }
 
     override fun contestNameCleanup(county: String, exportContestName: String): String {
-        val countyInput = corlaCountyInput(county)
+        val countyInput = countyInput(county)
         return countyInput?.contestNameCleanup(exportContestName) ?: exportContestName
     }
 
@@ -81,7 +81,7 @@ open class Co2023(val ac:String?=auditcenter): ElectionInput () {
         return when (exportCandidateName) {
             "Bryon Charles Colvin" -> "Byron Charles Colvin"
             else -> {
-                val countyInput = corlaCountyInput(county)
+                val countyInput = countyInput(county)
                 countyInput?.candidateNameCleanup(exportCandidateName) ?: exportCandidateName
             }
         }

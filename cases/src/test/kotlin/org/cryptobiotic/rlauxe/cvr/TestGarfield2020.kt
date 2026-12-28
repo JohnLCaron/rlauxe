@@ -43,7 +43,7 @@ class TestGarfield2020 {
     @Test
     fun testRedacted() {
         val input = Statewide2020Redacted()
-        val countyInput = input.corlaCountyInput("Garfield")!!
+        val countyInput = input.countyInput("Garfield")!!
         val corlaCvrs = countyInput.readCorlaCvrs()
         var count = 0
         corlaCvrs.cvrs().forEach { row ->

@@ -163,7 +163,7 @@ class ClcaSingleRoundWorkflowTaskGeneratorG(
         // now form the mvrs with the flips
         var countFlips = 0
         val mvrCards = modifiedCards.map { mcard ->
-            if (mcard.style()!!.name() == "group2" && mcard.votes()!!.contains(1)) { // find the flips
+            if (mcard.style()!!.name == "group2" && mcard.votes()!!.contains(1)) { // find the flips
                 countFlips++
                 val org = mcard
                 val mvotes = mcard.votes()!!.toMutableMap()
@@ -190,7 +190,7 @@ class ClcaSingleRoundWorkflowTaskGeneratorG(
                 OurPrng(Random.nextLong()), simFuzzPct=fuzzPct)
 
         return Pair(
-            WorkflowTesterClca(config, listOf(contestB), emptyList(), mvrManager, Npops = Nbs),
+            WorkflowTesterClca(config, listOf(contestB), emptyList(), mvrManager, mvrManager, Npops = Nbs),
             mvrManager
         )
     }
@@ -205,7 +205,7 @@ class CardsWithStylesAttack(
     val wantFlips: Int
 ): CloseableIterator<AuditableCard> {
 
-    val poolMap = styles.associateBy{ it.name() }
+    val poolMap = styles.associateBy{ it.name }
     val allCards: Iterator<AuditableCard>
     var cardIndex = 1
     var flipCount = 0
@@ -237,7 +237,6 @@ class CardsWithStylesAttack(
         val votes = if (hasCvr) org.votes() else null
 
         return AuditableCard.fromVotes(org.id(), COUNTY, org.location(), cardIndex++, 0, phantom=org.phantom(),
-            poolId=org.poolId()!!.second,
             votes=votes,
             styleId=org.styleId,
         ).setStyle(org.style()!!)

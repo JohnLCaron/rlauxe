@@ -41,8 +41,8 @@ class ClcaContestAuditTaskGenerator(
             testMvrs = testMvrs + otherCvrs
         }
 
-        val clcaWorkflow = WorkflowTesterClca(useConfig, listOf(cu.contest), emptyList(),
-            MvrManagerForTesting(testCvrs, testMvrs, prng=useConfig.createPrng()))
+        val manager = MvrManagerForTesting(testCvrs, testMvrs, prng=useConfig.createPrng())
+        val clcaWorkflow = WorkflowTesterClca(useConfig, listOf(cu.contest), emptyList(), manager, manager)
 
         return SingleContestAuditTask(
             name(),
@@ -89,8 +89,8 @@ class ClcaSingleRoundAuditTaskGenerator(
         countGeneratedTasks++ // multithreaded?
 
         // TODO not adding the Nbs...
-        val clcaWorkflow = WorkflowTesterClca(useConfig, listOf(cu.contest), emptyList(),
-            MvrManagerForTesting(testCvrs, testMvrs, prng=useConfig.createPrng()))
+        val manager = MvrManagerForTesting(testCvrs, testMvrs, prng=useConfig.createPrng())
+        val clcaWorkflow = WorkflowTesterClca(useConfig, listOf(cu.contest), emptyList(), manager, manager)
 
         /* make sure margins are below 0
         if (p2flips != null || p1flips != null) {

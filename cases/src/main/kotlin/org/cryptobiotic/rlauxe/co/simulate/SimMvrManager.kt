@@ -12,6 +12,7 @@ import org.cryptobiotic.rlauxe.persist.bin.FastSamplingCard
 import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.util.roundUp
 import org.cryptobiotic.rlauxe.workflow.AuditRound
+import org.cryptobiotic.rlauxe.workflow.AuditManager
 import org.cryptobiotic.rlauxe.workflow.MvrManager
 import kotlin.collections.mutableListOf
 import kotlin.random.Random
@@ -25,7 +26,7 @@ class SimMvrManager(val auditRecord: AuditRecord,
                     val pools: List<CardPool>?,
                     val styles: List<StyleIF>,
                     val sortedManifest: SortedManifest,
-                    val countyPools: List<CountyPools>,
+                    val countyPools: List<CountyTabulation>,
                     val errorRate: Double?): MvrManager {
 
     val topdir = auditRecord.topdir
@@ -38,11 +39,12 @@ class SimMvrManager(val auditRecord: AuditRecord,
 
     val previousPairs = mutableListOf<Pair<CvrIF, AuditableCard>>() // needed ??
 
-    override fun sortedManifest() = sortedManifest
-    override fun styles() = styles
-    override fun pools() = pools
-    override fun countyAcPools() = auditRecord.readCountyCardPools(styles)
-    override fun countyCvrPools() = auditRecord.readCountyCvrPools(styles)
+    fun sortedManifest() = sortedManifest
+    fun styles() = styles
+    fun pools() = pools
+    fun countyTabulations() = auditRecord.readCountyCardPools(styles)
+    fun countyCvrTabulations() = auditRecord.readCountyCvrPools(styles)
+    fun samplingCards(): CloseableIterable<SamplingCardIF> = CloseableIterable { simfastCards.iterator() }
 
     init {
         simfastCards = fastCards.shuffled()
@@ -55,7 +57,7 @@ class SimMvrManager(val auditRecord: AuditRecord,
             val vunders = countyPool.contestTabs.mapValues {
                 it.value.votesAndUndervotes(null, it.value.ncards(), true)
             }
-            val onePool = VunderPool(vunders, Pair(countyPool.countyName, countyPool.countyPoolId), true)
+            val onePool = VunderPool(vunders, Pair(countyPool.countyName, countyPool.countyPoolsId), true)
             VunderBatches(countyPool.countyName, countyPool.styles, onePool)
         }
         return vunderBatches.associateBy { it.name }
@@ -68,8 +70,6 @@ class SimMvrManager(val auditRecord: AuditRecord,
         batchMap = makeVunders() // start over
     }
 
-    override fun samplingCards(): CloseableIterable<SamplingCardIF> = CloseableIterable { simfastCards.iterator() }
-
     override fun makeMvrCardPairsForRound(round: Int): List<Pair<CvrIF, AuditableCard>> {
         val auditRound = auditRounds[round-1]
         val sampledCards = findSamples(auditRound.samplePrns)
@@ -77,13 +77,13 @@ class SimMvrManager(val auditRecord: AuditRecord,
         val result = mutableListOf<Pair<CvrIF, AuditableCard>>()
         sampledCards.forEach { fastCard ->
             val style = fastCard.style
-            val county = style.id().first
+            val county = style.countyId().first
             val vunderBatch = batchMap[county]
             if (vunderBatch == null) throw RuntimeException("Cant fint $county in vunderBatches")
 
             // convert to auditableCard
             //         fun empty(id: String, phantom: Boolean, styleId: Pair<String, Int>): AuditableCard {
-            val card = AuditableCard.empty("huey-dewey-louie", false, style.id())
+            val card = AuditableCard.empty("huey-dewey-louie", false, style.countyId())
             val cvr = vunderBatch.simulatePooledCard(card)
             cvr.setStyle(style)
 

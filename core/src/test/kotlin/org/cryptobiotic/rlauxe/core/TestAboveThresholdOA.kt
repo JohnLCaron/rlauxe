@@ -70,7 +70,7 @@ class TestAboveThresholdOA {
         val sumTabs = mutableMapOf<Int, ContestTabulation>()
         pools.forEach {
             sumTabs.sumContestTabulations(it.contestTabs)
-            println("pool ${it.poolId} = ${it.contestTabs}")
+            println("pool ${it.id} = ${it.contestTabs}")
         }
         println("sumTabs = ${sumTabs}")
 
@@ -108,14 +108,14 @@ class TestAboveThresholdOA {
             println("  no contest on ballot = ${assorter.assort(makeUndervoteForContest(99))}")
             println()
 
-            val taus1 = TausOA(assorter.upperBound(), oaAssorter.poolAverage(cardPool1.id())!!)
-            val taus2 = TausOA(assorter.upperBound(), oaAssorter.poolAverage(cardPool2.id())!!)
-            val taus3 = TausOA(assorter.upperBound(), oaAssorter.poolAverage(cardPool3.id())!!)
+            val taus1 = TausOA(assorter.upperBound(), oaAssorter.poolAverage(cardPool1.countyId())!!)
+            val taus2 = TausOA(assorter.upperBound(), oaAssorter.poolAverage(cardPool2.countyId())!!)
+            val taus3 = TausOA(assorter.upperBound(), oaAssorter.poolAverage(cardPool3.countyId())!!)
 
             val oaAssorter = it.cassorter as OneAuditClcaAssorter
-            println("pool1 avg = ${oaAssorter.poolAverage(cardPool1.id())} TausOA = $taus1")
-            println("pool2 avg = ${oaAssorter.poolAverage(cardPool2.id())} TausOA = $taus2")
-            println("pool3 avg = ${oaAssorter.poolAverage(cardPool3.id())} TausOA = $taus3")
+            println("pool1 avg = ${oaAssorter.poolAverage(cardPool1.countyId())} TausOA = $taus1")
+            println("pool2 avg = ${oaAssorter.poolAverage(cardPool2.countyId())} TausOA = $taus2")
+            println("pool3 avg = ${oaAssorter.poolAverage(cardPool3.countyId())} TausOA = $taus3")
 
             // "The loser term here is always larger than the winner term in absolute value" ??
             // is it true that payoff(loser) > payoff(winner) in absolute value ??
@@ -137,7 +137,7 @@ class TestAboveThresholdOA {
             var wAvg = 0.0
             pools.forEach {
                 val ncards = it.ncards()
-                val avg = oaAssorter.poolAverage(it.id())!!
+                val avg = oaAssorter.poolAverage(it.countyId())!!
                 sumCards += ncards
                 wAvg += ncards * avg
             }
@@ -151,11 +151,11 @@ class TestAboveThresholdOA {
             pools.forEach { pool ->
                 repeat(3) { cand ->
                 val mvr = CardBuilder(
-                    "cvrId", COUNTY, "", 42, 0, phantom = false, styleId = pool.poolId, poolId = pool.poolId,
+                    "cvrId", COUNTY, "", 42, 0, phantom = false, styleId = pool.id,
                     votesIn = if (cand == 2) mapOf(0 to intArrayOf()) else mapOf(0 to intArrayOf(cand))
                 ).build()
                 val cvr = AuditableCard.removeVotesReplaceStyle(mvr, 1)
-                println("  pool ${pool.poolId} mvr vote for cand ${terms[cand]} = ${oaAssorter.bassort(mvr, cvr)}")
+                println("  pool ${pool.id} mvr vote for cand ${terms[cand]} = ${oaAssorter.bassort(mvr, cvr)}")
             }
         }
 
@@ -250,11 +250,11 @@ fun makeMvrsFromPools(cardPools: List<CardPoolIF>) : List<AuditableCard> { // co
     cardPools.forEach { cardPool ->
         var poolIndex = 0
         val poolVunders = cardPool.possibleContests().map {  Pair(it, cardPool.votesAndUndervotes(it)) }.toMap()
-        val vunderPool = VunderPool(poolVunders, cardPool.id(), cardPool.hasExactContests())
+        val vunderPool = VunderPool(poolVunders, cardPool.countyId(), cardPool.hasExactContests())
         val poolCards = vunderPool.makeCardsForOneAuditPool {
             poolIndex++
-            val cvrId = "${cardPool.poolName}-${poolIndex}"
-            CardBuilder(cvrId, COUNTY, "", cardIndex++, 0, phantom = false, styleId=cardPool.poolId, poolId=cardPool.poolId, votesIn=null)
+            val cvrId = "${cardPool.name}-${poolIndex}"
+            CardBuilder(cvrId, COUNTY, "", cardIndex++, 0, phantom = false, styleId=cardPool.id, votesIn=null)
         }
         cards.addAll( poolCards)
     }

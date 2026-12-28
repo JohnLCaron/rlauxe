@@ -45,7 +45,7 @@ class TestOAShangrla {
             phantomFraction = 0.0
         )
         val contestId= contestUA.id
-        val poolId= pools.first().poolId
+        val poolId= pools.first().id
 
         // val contestOA: OneAuditContest = makeContestOA(N, margin, poolPct = 0.66, poolMargin = mean2margin(0.625))
         // fun makeContestOA(margin: Double, Nc: Int, cvrPercent: Double, skewVotesPercent: Double, undervotePercent: Double, phantomPercent: Double): OneAuditContest {
@@ -125,8 +125,7 @@ class TestOAShangrla {
         assertEquals(otherVoteNoCvr, cassorter.bassort(otherNoCvr, winnerNoCvr), .0001)
 
         val expect = """OneAuditClcaAssorter for contest OneAuditTest (1) assorterMargin=0.6572 noerror=0.74471254
-  assorter= Plurality winner=0 loser=1 reportedMargin=65.7200% dilutedMargin=65.7200%
-"""
+  assorter= Plurality winner=0 loser=1 reportedMargin=65.7200% dilutedMargin=65.7200%"""
         assertEquals(expect, cassorter.toString())
     }
 

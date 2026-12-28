@@ -24,7 +24,7 @@ class TestReadTabulateCounty {
     fun writeGunnisonAddendum() {
         val county = "Gunnison"
         // Gunnison not in round file; hack in from the cvrs
-        val countyInput = input.corlaCountyInput("Gunnison")!!
+        val countyInput = input.countyInput("Gunnison")!!
 
         val gunnisonCvrs = countyInput.readCorlaCvrs()
         val infos = gunnisonCvrs.makeContestInfo()
@@ -60,7 +60,7 @@ class TestReadTabulateCounty {
 
     @Test
     fun readGunnisonCvrs() {
-        val countyInput = input.corlaCountyInput("Gunnison")!!
+        val countyInput = input.countyInput("Gunnison")!!
         val gunnisonCvrs = countyInput.readCorlaCvrs()
         val infos = gunnisonCvrs.makeContestInfo()
         val gunnisonTabulate: CvrTabulations = tabulate(gunnisonCvrs, infos)
@@ -80,7 +80,7 @@ class TestReadTabulateCounty {
 
     @Test
     fun testCountyCardsFromManifest() {
-        val countyInput = input.corlaCountyInput("Weld")!!
+        val countyInput = input.countyInput("Weld")!!
         val countyCards = CountyCardsFromManifest(countyInput)
         println("testCountyCardsFromManifest from ${countyInput.countyName}")
         println("corlaCvrs.nrows = ${countyCards.corlaCvrs.nrows()}")
@@ -99,7 +99,7 @@ class TestReadTabulateCounty {
 
     @Test
     fun testCorlaCountyElection() {
-        val countyInput = input.corlaCountyInput("Weld")!!
+        val countyInput = input.countyInput("Weld")!!
 
         val cce = CorlaCountyElection(
             countyInput,

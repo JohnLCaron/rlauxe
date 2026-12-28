@@ -9,6 +9,7 @@ import org.cryptobiotic.rlauxe.persist.Publisher
 import org.cryptobiotic.rlauxe.persist.protobuf.ProtoCardIterator
 import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.util.Stopwatch
+import org.cryptobiotic.rlauxe.workflow.PersistedAuditManager
 import java.util.concurrent.TimeUnit
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -21,7 +22,7 @@ class TimeCountyCards {
         val stopwatch = Stopwatch()
 
         val stateInput = Co2020G()
-        val countyInput = stateInput.corlaCountyInput(county)!!
+        val countyInput = stateInput.countyInput(county)!!
 
         println("readCorlaCvrs from ${countyInput.manifestSource} and ${countyInput.cvrsSource}")
         val countyCvrs = readCountyCvrs(countyInput.cvrsSource, readRows = false)
@@ -36,7 +37,7 @@ class TimeCountyCards {
         val stopwatch = Stopwatch()
 
         val stateInput = Co2020G()
-        val countyInput = stateInput.corlaCountyInput(county)!!
+        val countyInput = stateInput.countyInput(county)!!
         println("readCorlaCvrs from ${countyInput.manifestSource} and ${countyInput.cvrsSource}")
 
         val countyCards = CountyCardsFromManifest(countyInput)
@@ -60,7 +61,8 @@ class TimeCountyCards {
         assertEquals(count, readCountyCvrs.size)
 
         stopwatch.start()
-        val protoIter = ProtoCardIterator(countyPublisher.unsortedCardsProtoFile(), styles=auditRecord.readCardStyles())
+        val styles = PersistedAuditManager(auditRecord).styles()
+        val protoIter = ProtoCardIterator(countyPublisher.unsortedCardsProtoFile(), styles=styles)
         var countp = 0
         protoIter.iterator().forEach {
             countp++

@@ -17,8 +17,8 @@ class TestOneAudit {
         println(contestOA)
 
         val config = Config.from(AuditType.ONEAUDIT, nsimTrials=10)
-        val workflow = WorkflowTesterOneAudit(config, listOf(contestOA),
-            MvrManagerForTesting(mvrs, mvrs, config.createPrng(), pools=pools))
+        val manager = MvrManagerForTesting(mvrs, mvrs, config.createPrng(), pools=pools)
+        val workflow = WorkflowTesterOneAudit(config, listOf(contestOA), manager, manager)
 
         runTestAuditToCompletion("testOneAuditContestSmall", workflow)
     }
@@ -35,7 +35,8 @@ class TestOneAudit {
         println(contestOA)
 
         val config = Config.from(AuditType.ONEAUDIT, nsimTrials=10)
-        val workflow = WorkflowTesterOneAudit(config, listOf(contestOA), MvrManagerForTesting(mvrs, mvrs, config.createPrng(), pools=pools))
+        val manager = MvrManagerForTesting(mvrs, mvrs, config.createPrng(), pools=pools)
+        val workflow = WorkflowTesterOneAudit(config, listOf(contestOA), manager, manager)
 
         runTestAuditToCompletion("testOneAuditContest", workflow)
     }
@@ -52,7 +53,8 @@ class TestOneAudit {
         println(contestOA)
 
         val config = Config.from(AuditType.ONEAUDIT, nsimTrials=10)
-        val workflow = WorkflowTesterOneAudit(config, listOf(contestOA), MvrManagerForTesting(testCvrs, testCvrs, config.createPrng(), pools=pools))
+        val manager = MvrManagerForTesting(testCvrs, testCvrs, config.createPrng(), pools=pools)
+        val workflow = WorkflowTesterOneAudit(config, listOf(contestOA), manager, manager)
 
         runTestAuditToCompletion("testOneAuditContest", workflow)
     }
@@ -70,7 +72,8 @@ class TestOneAudit {
 
         val config = Config.from(AuditType.ONEAUDIT, nsimTrials=10)
 
-        val workflow = WorkflowTesterOneAudit(config, listOf(contestOA), MvrManagerForTesting(testCvrs, testCvrs, config.createPrng(), pools=pools))
+        val manager = MvrManagerForTesting(testCvrs, testCvrs, config.createPrng(), pools=pools)
+        val workflow = WorkflowTesterOneAudit(config, listOf(contestOA), manager, manager)
         runTestAuditToCompletion("testOneAuditContestSmall", workflow)
     }
 

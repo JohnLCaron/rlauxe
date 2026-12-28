@@ -34,8 +34,8 @@ class PollingContestAuditTaskGenerator(
         )
         val testMvrs = makeFuzzedCvrsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct)
 
-        val ballotCards = MvrManagerForTesting(testMvrs, testMvrs, useConfig.createPrng())
-        val pollingWorkflow = WorkflowTesterPolling(useConfig, listOf(cu.contest), ballotCards)
+        val manager = MvrManagerForTesting(testMvrs, testMvrs, useConfig.createPrng())
+        val pollingWorkflow = WorkflowTesterPolling(useConfig, listOf(cu.contest), manager, manager)
         return SingleContestAuditTask(
             name(),
             pollingWorkflow,
@@ -72,8 +72,8 @@ class PollingSingleRoundAuditTaskGenerator(
         )
         val testMvrs = makeFuzzedCvrsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct)
 
-        val ballotCards = MvrManagerForTesting(testCvrs, testMvrs, useConfig.createPrng())
-        val pollingWorkflow = WorkflowTesterPolling(useConfig, listOf(cu.contest), ballotCards)
+        val manager = MvrManagerForTesting(testCvrs, testMvrs, useConfig.createPrng())
+        val pollingWorkflow = WorkflowTesterPolling(useConfig, listOf(cu.contest), manager, manager)
 
         return PollingSingleRoundAuditTask(
             name(),

@@ -1,7 +1,6 @@
 package org.cryptobiotic.rlauxe.persist.bin
 
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.util.CloseableIterator
 import java.io.BufferedInputStream
 import java.io.DataInputStream
@@ -47,13 +46,14 @@ class FastSamplingCardIterator(inputFile: String, val styles: List<StyleIF>, buf
 }
 
 data class PhantomStyle(val contestId: Int): StyleIF {
-    // override fun county() = ""
-    override fun name() = "PhantomForContest$contestId"
-    override fun id() = Pair("", -contestId)
+    override val county = ""
+    override val id = -contestId
+    override val name = "PhantomForContest$contestId"
     override fun possibleContests() = intArrayOf(contestId)
     override fun hasExactContests() = true
     override fun hasContest(contestId: Int) = (contestId == this.contestId)
     override fun ncards() = -1
+    override fun isPool() = false
 }
 
 // this requires that the style list is in the same order when reading, since we are storing the index into that list.
@@ -62,7 +62,7 @@ data class PhantomStyle(val contestId: Int): StyleIF {
 // using negetives for phantoms, so only have 32K style indices. use int(4) ids rather than index?
 // could use varint encoding: we need minimum in-memory size.
 fun writeFastSamplingCards(cards: CloseableIterator<AuditableCard>, styles: List<StyleIF>, filenameOut: String, limit: Int? = null): Int {
-    val stylePairs: List<Pair<String, Int>> = styles.map { it.id() }
+    val stylePairs: List<Pair<String, Int>> = styles.map { it.countyId() }
     val styleMap: Map<Pair<String, Int>, Int> = stylePairs.mapIndexed { idx, pair -> Pair(pair, idx) }.toMap()
 
     val outputStream: OutputStream = FileOutputStream(filenameOut)

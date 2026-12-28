@@ -123,7 +123,7 @@ class CompareCorlaAndRlauxe {
         // THIS WILL MODIFY THE AUDIT ROUND
         //   writes contestRound.haveSampleSize, haveNewSampleSize, maxSampleAllowed
         //   writes auditRound.nmvrs, newmvrs, samplePrns
-        val samplingCards = PersistedMvrManager(auditRecord).samplingCards()
+        val samplingCards = PersistedAuditManager(auditRecord).samplingCards()
         consistentSampling(auditRound, samplingCards, emptySet<Long>())
 
         var success = 0 // all we want is if it gets to the risk limit

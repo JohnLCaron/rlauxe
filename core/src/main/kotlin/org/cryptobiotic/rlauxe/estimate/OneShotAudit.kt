@@ -18,7 +18,7 @@ class OneShotAudit(
     val record = AuditRecord.read(topdir) as AuditRecord
     val config = record.config
 
-    val mvrManager = PersistedMvrManager(record, false)
+    val mvrManager = PersistedAuditManager(record, false)
     val cardManifest = mvrManager.sortedManifest()
     val cardPools = mvrManager.pools()
     val mvrs = mvrManager.readCardsAndMerge(Publisher(topdir).sortedMvrsFile())
@@ -77,7 +77,7 @@ class OneShotAudit(
 
                 if (include) {
                     countCardsIncluded++
-                    if (card.poolId() != null) countPoolCards++
+                    if (card.inPool()) countPoolCards++
                 }
                 countCards++
 

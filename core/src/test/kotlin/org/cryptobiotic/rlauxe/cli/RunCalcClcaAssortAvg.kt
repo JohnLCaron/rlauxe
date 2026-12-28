@@ -15,7 +15,7 @@ import org.cryptobiotic.rlauxe.util.doubleIsClose
 import org.cryptobiotic.rlauxe.util.doublePrecision
 import org.cryptobiotic.rlauxe.util.margin2mean
 import org.cryptobiotic.rlauxe.persist.SortedManifest
-import org.cryptobiotic.rlauxe.workflow.PersistedMvrManager
+import org.cryptobiotic.rlauxe.workflow.PersistedAuditManager
 import kotlin.String
 import kotlin.use
 
@@ -96,7 +96,7 @@ object RunCalcAssortAvg {
                 }.flatten()
             }
 
-            val mvrManager = PersistedMvrManager(auditRecord)
+            val mvrManager = PersistedAuditManager(auditRecord)
             val cardManifest = mvrManager.sortedManifest()
             val publisher = Publisher(topdir)
             println("cardManifest has ${cardManifest.ncards} cards")

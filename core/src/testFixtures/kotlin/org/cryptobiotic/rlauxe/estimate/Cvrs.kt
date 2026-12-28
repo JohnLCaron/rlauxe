@@ -183,8 +183,8 @@ fun makeCvrsForVunderPool(pool: CardPool, vunderpool: VunderPool): List<Cvr> {
     val rcvrs = mutableListOf<Cvr>()
     var count = 1
     while (!vunderpool.done()) {
-        val cvrId = "${pool.name()}-${count}"
-        val cvb2 = CvrBuilder2(cvrId, phantom = false, poolId = pool.id())
+        val cvrId = "${pool.name}-${count}"
+        val cvb2 = CvrBuilder2(cvrId, phantom = false, poolId = pool.countyId())
         vunderpool.simulatePooledCvr(cvb2)
         rcvrs.add(cvb2.build())
         count++

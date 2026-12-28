@@ -177,8 +177,9 @@ class TestAuditRoundJson {
             // fuzzPct of the Mvrs have their votes randomly changed ("fuzzed")
             else makeFuzzedCvrsForClca(contests.map { it.info }, testCvrs, fuzzMvrs)
 
-        val clcaWorkflow = WorkflowTesterClca(config, contests, emptyList(),
-            MvrManagerForTesting(testCvrs, testMvrs, config.createPrng()))
+        val manager = MvrManagerForTesting(testCvrs, testMvrs, config.createPrng())
+
+        val clcaWorkflow = WorkflowTesterClca(config, contests, emptyList(), manager, manager)
         val lastRound = runTestAuditToCompletion("testComparisonWorkflow", clcaWorkflow, quiet = true) as AuditRound
         val prevRound = if (lastRound.roundIdx > 1) clcaWorkflow.auditRounds()[lastRound.roundIdx-2] as AuditRound else null
         assertNotNull(lastRound)
@@ -256,8 +257,8 @@ class TestAuditRoundJson {
         val testMvrs = if (fuzzMvrs == 0.0) testCvrs
             else makeFuzzedCvrsForClca(contests.map { it.info }, testCvrs, fuzzMvrs)
 
-        val clcaWorkflow = WorkflowTesterClca(config, contests, listOf(rcontest),
-            MvrManagerForTesting(testCvrs, testMvrs, config.createPrng()))
+        val manager = MvrManagerForTesting(testCvrs, testMvrs, config.createPrng())
+        val clcaWorkflow = WorkflowTesterClca(config, contests, listOf(rcontest), manager, manager)
         val nextRound = clcaWorkflow.startNewRound()
         clcaWorkflow.runAuditRound(nextRound)
 
@@ -305,8 +306,8 @@ class TestAuditRoundJson {
         val testMvrs = if (fuzzMvrs == 0.0) testCvrs
             else makeFuzzedCardsForClca(listOf(contestd.info), testCvrs, fuzzMvrs)
 
-        val clcaWorkflow = WorkflowTesterClca(config, contests, emptyList(),
-            MvrManagerForTestingA(testCvrs, testMvrs, config.creation.seed()))
+        val manager = MvrManagerForTestingA(testCvrs, testMvrs, config.creation.seed())
+        val clcaWorkflow = WorkflowTesterClca(config, contests, emptyList(), manager, manager)
         val nextRound = clcaWorkflow.startNewRound()
         clcaWorkflow.runAuditRound(nextRound)
 

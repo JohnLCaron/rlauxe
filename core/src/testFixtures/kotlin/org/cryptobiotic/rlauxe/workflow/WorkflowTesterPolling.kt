@@ -7,6 +7,7 @@ import org.cryptobiotic.rlauxe.util.OnlyTask
 class WorkflowTesterPolling(
     val auditConfig: Config,
     contestsToAudit: List<ContestIF>, // the contests you want to audit
+    val auditManager: AuditManager,
     val mvrManager: MvrManager,
 ): AuditWorkflow() {
     private val contestsUA: List<ContestWithAssertions> = contestsToAudit.map { ContestWithAssertions(it, isClca=false).addStandardAssertions() }
@@ -27,4 +28,5 @@ class WorkflowTesterPolling(
     override fun auditRounds() = auditRounds
     override fun contestsUA(): List<ContestWithAssertions> = contestsUA
     override fun mvrManager() = mvrManager
+    override fun auditManager() = auditManager
 }

@@ -60,7 +60,7 @@ open class Co2020G(val ac:String?=auditcenter): ElectionInput() {
     //    }
     //}
 
-    override fun corlaCountyInput(countyName: String): CountyInput? {
+    override fun countyInput(countyName: String): CountyInput? {
         if (cvrsMissing.contains(countyName)) return CountyInputNoCvrs(countyName, manifestFile(countyName), year)
 
         return if (counties().contains(countyName)) County2020Input(countyName)
@@ -71,7 +71,7 @@ open class Co2020G(val ac:String?=auditcenter): ElectionInput() {
     // Gunnison was left out of the statewide manifest
     private val statewideManifest: StateManifest by lazy {
         val countyManifests = counties().filter { it != "Gunnison" }.map { county ->
-            val countyInput = corlaCountyInput(county)!!
+            val countyInput = countyInput(county)!!
             val mainfestList = countyInput.readManifestEntries().manifestBatches
             CountyManifest(county, mainfestList)
         }

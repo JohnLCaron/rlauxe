@@ -2,7 +2,6 @@ package org.cryptobiotic.rlauxe.estimate
 
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.util.CardBuilder
 import kotlin.Int
 import kotlin.collections.iterator
@@ -221,12 +220,12 @@ class VunderPicker(val vunder: Vunder) {
 
 // does this duplicate VunderPool ?? or its the same but doesnt add a poolId ??
 fun makeCardsForOnePoolV(vunders: Map<Int, Vunder>, pool: CardPool, startIdx: Int = 1, visit: ((CardBuilder) -> Unit)? = null): List<AuditableCard> {
-    val vunderpool = VunderPool(vunders, pool.id(), pool.hasExactContests)
+    val vunderpool = VunderPool(vunders, pool.countyId(), pool.hasExactContests)
 
     val rcvrs = mutableListOf<AuditableCard>()
     var count = startIdx
     while (!vunderpool.done()) {
-        val cardId = "${pool.poolName}.index-${count}"
+        val cardId = "${pool.name}.index-${count}"
         //     val id: String,
         //    val location: String?,
         //    val index: Int,
@@ -237,7 +236,7 @@ fun makeCardsForOnePoolV(vunders: Map<Int, Vunder>, pool: CardPool, startIdx: In
         //    votesIn: Map<Int, IntArray>?,
         //    val style: StyleIF? = null,
         val cvb2 = CardBuilder(cardId, pool.county, location="", index=count, prn=0L, phantom=false,
-            styleId = pool.poolId, poolId=pool.poolId, votesIn=null, style=pool)
+            styleId = pool.id, votesIn=null, style=pool)
         vunderpool.simulatePooledCard(cvb2)
         if (visit != null) visit(cvb2)
         rcvrs.add(cvb2.build())

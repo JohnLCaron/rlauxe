@@ -1,10 +1,8 @@
 package org.cryptobiotic.rlauxe.workflow
 
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.persist.SortedManifest
 import org.cryptobiotic.rlauxe.util.Closer
-import org.cryptobiotic.rlauxe.util.OurPrng
 import org.cryptobiotic.rlauxe.util.Prng
 
 // used in OneAuditSingleRoundWithDilutedMargin and attacks
@@ -15,7 +13,7 @@ class MvrManagerFromManifest(
     prng: Prng,
     val simFuzzPct: Double?,
     val pools: List<CardPool>? = null,
-) : MvrManager {
+) : MvrManager, AuditManager {
 
     private var mvrsRound: List<AuditableCard> = emptyList()
     val sortedCards: List<AuditableCard>

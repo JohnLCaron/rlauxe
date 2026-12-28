@@ -1,27 +1,30 @@
 package org.cryptobiotic.rlauxe.workflow
 
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.core.CvrIF
 import org.cryptobiotic.rlauxe.persist.SortedManifest
 import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.util.CloseableIterator
 
-// use MvrManager for auditing, not creating an audit
-interface MvrManager {
-    //// TODO why does mvrManager manage these ?? maybe let AuditWorkflow ??
-    fun sortedManifest(): SortedManifest
+interface AuditManager {
+    fun sortedManifest(): SortedManifest // TODO
     fun pools(): List<CardPool>?
     fun styles(): List<StyleIF>?
-    // for viewer
-    fun countyAcPools(): List<CountyPools>? = null
-    fun countyCvrPools(): List<CountyPools>? = null
 
-    fun makeMvrCardPairsForRound(round: Int): List<Pair<CvrIF, AuditableCard>>  // Pair(mvr, cvr)
-    fun writeMvrsForRound(round: Int): Int
+    fun countyTabulations(): List<CountyTabulation>? = null
+    fun countyCvrTabulations(): List<CountyTabulation>? = null
+
+    // fun makeMvrCardPairsForRound(round: Int): List<Pair<CvrIF, AuditableCard>>  // Pair(mvr, cvr)
+    // fun writeMvrsForRound(round: Int): Int
     fun topdir() = "none"
 
+    fun cardIterable(): CloseableIterable<AuditableCard> = sortedManifest().cardIterable
     fun samplingCards(): CloseableIterable<SamplingCardIF> = sortedManifest().cardIterable
+}
+
+interface MvrManager {
+    fun makeMvrCardPairsForRound(round: Int): List<Pair<CvrIF, AuditableCard>>  // Pair(mvr, cvr)
+    fun writeMvrsForRound(round: Int): Int
 }
 
 // when the MvrManager supplies the audited mvrs, its a test

@@ -5,6 +5,7 @@ import org.cryptobiotic.rlauxe.core.SamplingCardIF
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
 import org.cryptobiotic.rlauxe.persist.Publisher
+import org.cryptobiotic.rlauxe.workflow.PersistedAuditManager
 import kotlin.random.Random
 
 // sample across the state to get estimate of total samples needed
@@ -13,7 +14,7 @@ fun estStateSamples(auditRecord: CountyAuditRecord, wantNmvrs: Map<Int, Int>, nt
 }
 
 private fun sampleFastCvrsFromRecord(auditRecord: AuditRecord, wantNmvrs: Map<Int, Int>, ntrials: Int): List<Int>? {
-    val styles = auditRecord.readCardStyles()
+    val styles = PersistedAuditManager(auditRecord).styles()
     val cardIter = auditRecord.readFastSamplingCards(styles)
     if (cardIter == null) return null
 

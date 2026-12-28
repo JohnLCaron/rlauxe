@@ -23,7 +23,7 @@ data class AuditableCard (
     val contestIds: IntArray,   // these 3 form the cvr.votes map. will be empty if no cvr.
     val contestStarts: IntArray,
     val candidates: IntArray,
-    val poolId: Int?, // must be set if its from a OneAudit CardPool; if not OneAudit, ok to set anyway for visibility
+    // val poolId: Int?, // must be set if its from a OneAudit CardPool; if not OneAudit, ok to set anyway for visibility
 ): CvrIF, SamplingCardIF {
 
     // TODO or put dummy style for pre-audit
@@ -34,13 +34,14 @@ data class AuditableCard (
     // you can change the style but not null it; could also prevent changing altogether after its set
     var style: StyleIF? = null
     fun setStyle(style: StyleIF): AuditableCard {
-        if (styleId() != style.id() && !phantom)
-            logger.warn{"AuditableCard.setStyle ${styleId()} != ${style.id()}"}
-        require(styleId() == style.id() || phantom) //  || style.name() == "unknown")
+        if (styleId() != style.countyId() && !phantom)
+            logger.warn{"AuditableCard.setStyle ${styleId()} != ${style.countyId()}"}
+        require(styleId() == style.countyId() || phantom) //  || style.name() == "unknown")
         this.style = style
         return this
     }
     fun styleId() = Pair(county, styleId)
+    fun inPool(): Boolean = style?.isPool() ?: false
 
     private val votes: Map<Int, IntArray>? by lazy {
         if (contestIds.isEmpty()) null else {
@@ -68,7 +69,7 @@ data class AuditableCard (
     // CvrIF
     override fun id() = id
     override fun phantom() = phantom
-    override fun poolId() = if (poolId != null) Pair(county, poolId) else null
+    override fun poolId() = if (inPool()) Pair(county, styleId) else null
 
     //// TODO seems like you are waffling on whether a card always has a style.
 
@@ -112,7 +113,7 @@ data class AuditableCard (
         if (location.isNotEmpty()) append(" location='$location',")
         append(" index=$index, prn=$prn, styleId=$styleId,")
         if (phantom) append(" phantom=$phantom,")
-        if (poolId != null) append(" poolId=$poolId,")
+        if (inPool()) append(" inPool,")
         append(" votes=")
         append(voteString())
         append(")")
@@ -137,7 +138,7 @@ data class AuditableCard (
         if (prn != other.prn) return false
         if (phantom != other.phantom) return false
         if (styleId != other.styleId) return false
-        if (poolId != other.poolId) return false
+        if (inPool() != other.inPool()) return false
         if (id != other.id) return false
         if (county != other.county) return false
         if (location != other.location) return false
@@ -154,7 +155,7 @@ data class AuditableCard (
         result = 31 * result + prn.hashCode()
         result = 31 * result + phantom.hashCode()
         result = 31 * result + styleId
-        result = 31 * result + (poolId ?: 0)
+        result = 31 * result + if (inPool()) 1 else 0
         result = 31 * result + id.hashCode()
         result = 31 * result + county.hashCode()
         result = 31 * result + location.hashCode()
@@ -176,25 +177,23 @@ data class AuditableCard (
                       phantom: Boolean,
                       styleId: Int,
                       votes: Map<Int, IntArray>?, // if null, then empty votes
-                      poolId: Int?, // must be set if its from a CardPool
+                      // poolId: Int?, // must be set if its from a CardPool
         ): AuditableCard {
             val (contestIds, contestStarts, candidates) = makeFromVotes(votes)
-            return AuditableCard(id, county, location, index, prn, phantom, styleId, contestIds, contestStarts, candidates, poolId)
+            return AuditableCard(id, county, location, index, prn, phantom, styleId, contestIds, contestStarts, candidates)
         }
 
         fun empty(id: String, phantom: Boolean, styleId: Pair<String, Int>): AuditableCard {
-            return fromVotes(id, styleId.first, "", 0, 0, phantom, styleId.second, null, null)
+            return fromVotes(id, styleId.first, "", 0, 0, phantom, styleId.second, null)
         }
 
         fun removeVotes(org: AuditableCard): AuditableCard {
             return AuditableCard(org.id, org.county, org.location, org.index, org.prn, org.phantom, org.styleId,
-                IntArray(0), IntArray(0),IntArray(0),
-                org.poolId,)
+                IntArray(0), IntArray(0),IntArray(0))
         }
         fun removeVotesReplaceStyle(org: AuditableCard, replaceStyleId: Int): AuditableCard {
             return AuditableCard(org.id, org.county, org.location, org.index, org.prn, org.phantom, replaceStyleId,
-                IntArray(0), IntArray(0),IntArray(0),
-                org.poolId,)
+                IntArray(0), IntArray(0),IntArray(0))
         }
     }
 

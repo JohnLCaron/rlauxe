@@ -57,7 +57,7 @@ class TestSf2024OneAuditIrv() {
         println("  ${rcontest.showCandidates()}")
 
         val poolId = 3464
-        val cardPool = cardPools.find { it.poolId == poolId }!! //random pool with contest 24 in it
+        val cardPool = cardPools.find { it.id == poolId }!! //random pool with contest 24 in it
         val poolTab = cardPool.contestTab(24)!!
 
         rcontestUA.clcaAssertions.forEach { assertion ->
@@ -67,7 +67,7 @@ class TestSf2024OneAuditIrv() {
 
             val wlvotes = rassorter.winnerLoserVotes(poolTab.irvVotes.makeVotes(rcontestUA.ncandidates))
             println("   and ${wlvotes.first} winners and ${wlvotes.second} loser votes in pool $poolId")
-            println("   and ${cassorter.assortValuesForPool(cardPool.id())}")
+            println("   and ${cassorter.assortValuesForPool(cardPool.countyId())}")
 
             val assortValues = mvrs.map { rassorter.assort(it) }
             println("   average assort value = ${assortValues.average()}")

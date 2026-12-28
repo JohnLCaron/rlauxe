@@ -147,7 +147,7 @@ fun makeMvrs(
     // add the regular cvrs
     if (cvrNcards > 0) {
         val vunderCvrs = Vunder.fromNpop(contest.id, cvrUndervotes, cvrNcards, cvrVotes, info.voteForN)
-        val cvrCvrs = makeCvrsForOnePoolV(mapOf(info.id to vunderCvrs), pool.id(), pool.hasExactContests())
+        val cvrCvrs = makeCvrsForOnePoolV(mapOf(info.id to vunderCvrs), pool.countyId(), pool.hasExactContests())
         mvrs.addAll(cvrCvrs) // makes a new, independent set of simulated Cvrs with the contest's votes, undervotes, and phantoms.
     }
 
@@ -156,7 +156,7 @@ fun makeMvrs(
         val vunderPool = pool.votesAndUndervotes(contestId)
         val poolCvrs = makeCvrsForOnePoolV(
             mapOf(info.id to vunderPool),
-            poolId = pool.id(),
+            poolId = pool.countyId(),
             pool.hasExactContests()
         )
         require(pool.ncards() == poolCvrs.size)
@@ -172,7 +172,7 @@ fun makeMvrs(
     // add the extra cvrs: these are also in the pool, and they cause the margin to be diluted
     val extraContestId = contest.id+1
     repeat(extraInPool) {
-        mvrs.add( Cvr("extra$it", mapOf(extraContestId to intArrayOf()), false, poolId=pool.id()))
+        mvrs.add( Cvr("extra$it", mapOf(extraContestId to intArrayOf()), false, poolId=pool.countyId()))
     }
 
     mvrs.shuffle()
@@ -221,10 +221,10 @@ fun calcOneAuditPoolsFromMvrs(
 
     // The styles have the name, poolId, and contest list
     val poolsFromCvrs = populations.map { style ->
-        val poolFromCvr = OneAuditPoolFromCvrs(county, style.name(), style.id().second, style.hasExactContests(), infos)
+        val poolFromCvr = OneAuditPoolFromCvrs(county, style.name, style.countyId().second, style.hasExactContests(), infos)
         style.possibleContests().forEach { poolFromCvr.contestTabs[it]  = ContestTabulation( infos[it]!!) }
         poolFromCvr
-    }.associateBy { it.poolId }
+    }.associateBy { it.id }
 
     // populate the pool counts from the mvrs
     mvrs.filter{ it.poolId != null }.forEach {
@@ -236,17 +236,19 @@ fun calcOneAuditPoolsFromMvrs(
 }
 
 class CardPoolTest(
-    override val poolName: String,
-    override val poolId: Int,
+    override val name: String,
+    override val id: Int,
     val possibleContests: IntArray,      // the list of possible contests.
     val hasExactContests: Boolean,
     val totalCards: Int,
 ): CardPoolIF, StyleIF {
-    // override fun county() = COUNTY
-    override fun name() = poolName
-    override fun id() = Pair(CardStyle.fromCvrStyle.county, poolId)
+    override val county = ""
+    override fun isPool() = true
+
+    override fun countyId() = Pair(CardStyle.fromCvrStyle.county, id)
     override fun hasExactContests() = hasExactContests
     override fun ncards() = totalCards
+
     override fun hasContest(contestId: Int) = possibleContests.contains(contestId)
     override fun possibleContests() = possibleContests
 

@@ -3,47 +3,33 @@ package org.cryptobiotic.rlauxe.co.simulate
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.core.CvrIF
-import org.cryptobiotic.rlauxe.co.state.replaceVotes
+import org.cryptobiotic.rlauxe.estimate.SimulateErrors
 import org.cryptobiotic.rlauxe.estimate.VunderBatches
 import org.cryptobiotic.rlauxe.estimate.VunderPool
-import org.cryptobiotic.rlauxe.persist.AuditRecord
-import org.cryptobiotic.rlauxe.persist.SortedManifest
 import org.cryptobiotic.rlauxe.persist.bin.FastSamplingCard
 import org.cryptobiotic.rlauxe.util.CloseableIterable
-import org.cryptobiotic.rlauxe.util.roundUp
 import org.cryptobiotic.rlauxe.workflow.AuditRound
 import org.cryptobiotic.rlauxe.workflow.AuditManager
 import org.cryptobiotic.rlauxe.workflow.MvrManager
 import kotlin.collections.mutableListOf
-import kotlin.random.Random
 
 private val logger = KotlinLogging.logger("SimMvrManager")
 
-class SimMvrManager(val auditRecord: AuditRecord,
-                    val auditRounds: List<AuditRound>, // needded ??
-                    fastCards: List<SamplingCardIF>,
-                    infos: List<ContestInfo>,
-                    val pools: List<CardPool>?,
-                    val styles: List<StyleIF>,
-                    val sortedManifest: SortedManifest,
-                    val countyPools: List<CountyTabulation>,
-                    val errorRate: Double?): MvrManager {
+class SimMvrManager(
+    manager: AuditManager,
+    val auditRounds: List<AuditRound>, // needded ??
+    val flipper: SimulateErrors,
+    fastCards: List<SamplingCardIF>,
+    val errorRate: Double?
+) : MvrManager {
 
-    val topdir = auditRecord.topdir
+    val topdir = manager.topdir()
     var simfastCards: List<SamplingCardIF>
+
+    val countyTabulations = manager.countyTabulations()!!
     var batchMap: Map<String, VunderBatches>
-
-    val contestCandIds = infos.associate { it.id to it.candidateIds.toIntArray() }
-    val everyNth = if (errorRate != null) roundUp(1.0 / errorRate) else 0
-    val random = Random.Default
-
     val previousPairs = mutableListOf<Pair<CvrIF, AuditableCard>>() // needed ??
 
-    fun sortedManifest() = sortedManifest
-    fun styles() = styles
-    fun pools() = pools
-    fun countyTabulations() = auditRecord.readCountyCardPools(styles)
-    fun countyCvrTabulations() = auditRecord.readCountyCvrPools(styles)
     fun samplingCards(): CloseableIterable<SamplingCardIF> = CloseableIterable { simfastCards.iterator() }
 
     init {
@@ -53,7 +39,7 @@ class SimMvrManager(val auditRecord: AuditRecord,
 
     // each county gets a VunderPool that holds the county contest vote totals
     fun makeVunders(): Map<String, VunderBatches> {
-        val vunderBatches = countyPools.map { countyPool ->
+        val vunderBatches = countyTabulations.map { countyPool ->
             val vunders = countyPool.contestTabs.mapValues {
                 it.value.votesAndUndervotes(null, it.value.ncards(), true)
             }
@@ -71,7 +57,7 @@ class SimMvrManager(val auditRecord: AuditRecord,
     }
 
     override fun makeMvrCardPairsForRound(round: Int): List<Pair<CvrIF, AuditableCard>> {
-        val auditRound = auditRounds[round-1]
+        val auditRound = auditRounds[round - 1]
         val sampledCards = findSamples(auditRound.samplePrns)
 
         val result = mutableListOf<Pair<CvrIF, AuditableCard>>()
@@ -88,7 +74,7 @@ class SimMvrManager(val auditRecord: AuditRecord,
             cvr.setStyle(style)
 
             // optional fuzz see cardToMvrTransformer
-            val mvr = if (errorRate != null) flipChoices(cvr) else cvr
+            val mvr = if (errorRate != null) flipper.flipChoices(cvr) else cvr
             result.add(Pair(mvr, cvr))
         }
         previousPairs.addAll(result)
@@ -116,21 +102,4 @@ class SimMvrManager(val auditRecord: AuditRecord,
         return result
     }
 
-    fun flipChoices(org: AuditableCard): AuditableCard {
-        var changed = false
-        val votes = org.contestIds.map { id ->
-            val candIds = contestCandIds[id]!!
-            // I think if there are multiple winners, we just change to a single winner, and so get an error (?).
-            if (candIds.size > 1 && random.nextInt(everyNth) == 0) {
-                changed = true
-                val choiceIdx = random.nextInt(candIds.size) // the index of the random choice
-                var newVotes = intArrayOf(candIds[choiceIdx]) // the cand id of the new choice
-                if (newVotes.contentEquals(org.votes(id)!!)) newVotes = intArrayOf() // if equals old vote, change to undervote
-                Pair(id, newVotes)
-            } else {
-                Pair(id, org.votes(id)!!)
-            }
-        }
-        return if (!changed) org else org.replaceVotes(votes.toMap())
-    }
 }

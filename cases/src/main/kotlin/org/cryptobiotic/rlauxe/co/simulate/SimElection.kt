@@ -6,12 +6,10 @@ import org.cryptobiotic.rlauxe.core.CardPool
 import org.cryptobiotic.rlauxe.core.ContestInfo
 import org.cryptobiotic.rlauxe.core.CountyTabulation
 import org.cryptobiotic.rlauxe.core.SamplingCardIF
-import org.cryptobiotic.rlauxe.core.StyleIF
 import org.cryptobiotic.rlauxe.estimate.EstimateFastAudit
+import org.cryptobiotic.rlauxe.estimate.SimulateErrors
 import org.cryptobiotic.rlauxe.estimate.removeContestsAndSample
-import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
-import org.cryptobiotic.rlauxe.persist.SortedManifest
 import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.util.ConcurrentTask
 import org.cryptobiotic.rlauxe.util.ConcurrentTaskRunner
@@ -27,33 +25,31 @@ import kotlin.math.sqrt
 
 // all the trials for one error rate
 class SimElection(val topdir: String, val errorRate: Double?) {
-    val auditRecord = CountyAuditRecord.readFrom(topdir)!!
-    val contestsUAs = auditRecord.contests
-    val config: Config
-    val cardStyles = PersistedAuditManager(auditRecord).styles()
-    val cardPools = auditRecord.readCardPools()
+    // val auditRecord = CountyAuditRecord.readFrom(topdir)!!
+    val manager = PersistedAuditManager(CountyAuditRecord.readFrom(topdir)!!)
+    val contestsUAs = manager.contestsUA
+    val cardStyles = manager.styles()
+    val cardPools = manager.pools()
 
+    val config: Config
     val fastCards: List<SamplingCardIF>
     val infos: List<ContestInfo>
-    val sortedManifest: SortedManifest
     val countyPools: List<CountyTabulation>?
 
     init {
         println("-----------------------------------------------------\nerrorRate = $errorRate")
-        config = Config.changeAuditType(auditRecord.config, AuditType.CLCA)
+        config = Config.changeAuditType(manager.config, AuditType.CLCA)
 
-        val fastIteratorOrNull: CloseableIterable<SamplingCardIF>? = auditRecord.readFastSamplingCards(cardStyles)
-        if (fastIteratorOrNull == null) throw RuntimeException("no FastSamplingCards")
-        val fastIter = fastIteratorOrNull
+        val fastIter: CloseableIterable<SamplingCardIF> = manager.samplingCards()
 
         // can we share one set of fastCards, and just have different permutations ??
         fastCards = mutableListOf<SamplingCardIF>()
         fastIter.iterator().forEach { fastCards.add(it) }
 
-        countyPools = auditRecord.readCountyCardPools(cardStyles)
+        countyPools = manager.countyTabulations()
         if (countyPools == null) throw RuntimeException("no countyPools")
 
-        sortedManifest = auditRecord.readSortedManifest(cardStyles) // needed ??
+        // sortedManifest = manager.sortedManifest // needed ??
         infos = contestsUAs.map { it.contest.info() }
     }
 
@@ -62,7 +58,7 @@ class SimElection(val topdir: String, val errorRate: Double?) {
 
         val tasks = mutableListOf<SimulationTrialTask>()
         repeat(ntrials) { run ->
-            tasks.add(SimulationTrialTask(topdir, run+1, config, auditRecord, fastCards, infos, cardPools, cardStyles, sortedManifest, countyPools!!, errorRate))
+            tasks.add(SimulationTrialTask(config, run+1, manager, fastCards, errorRate))
         }
 
         // run concurrently
@@ -74,33 +70,19 @@ class SimElection(val topdir: String, val errorRate: Double?) {
 
     // runs all the rounds of one trial
     class SimulationTrialTask(
-        val topdir: String,
-        val trial: Int,
         val config: Config,
-        val auditRecord: AuditRecord,
+        val trial: Int,
+        val manager: PersistedAuditManager,
         fastCards: List<SamplingCardIF>,
-        infos: List<ContestInfo>,
-        val pools: List<CardPool>?,
-        val styles: List<StyleIF>,
-        val sortedManifest: SortedManifest,
-        val countyPools: List<CountyTabulation>,
-        val errorRate: Double?,
+        errorRate: Double?,
     ) : ConcurrentTask<AuditResult> {
 
         val simManager: SimMvrManager
         val auditRounds = mutableListOf<AuditRound>()
 
         init {
-            // SimMvrManager(val auditRecord: AuditRecord,
-            //                    val auditRounds: List<AuditRound>,
-            //                    fastCards: List<SamplingCardIF>,
-            //                    infos: List<ContestInfo>,
-            //                    val pools: List<CardPool>,
-            //                    val styles: List<StyleIF>,
-            //                    val sortedManifest: SortedManifest,
-            //                    val countyPools: List<CountyPools>,
-            //                    val errorRate: Double)
-            simManager = SimMvrManager(auditRecord, auditRounds, fastCards, infos, pools, styles, sortedManifest, countyPools, errorRate)
+            val flipper = SimulateErrors(manager.config.round.simulation.errorRate, manager.contestsUA.map { it.contest.info()})
+            simManager = SimMvrManager(manager, auditRounds, flipper, fastCards, errorRate)
         }
 
         override fun name() = "SimulationTask-$trial"
@@ -113,7 +95,7 @@ class SimElection(val topdir: String, val errorRate: Double?) {
 
             // cant reuse firstRound;  we are changing something in it
             // read first round in from disk for each trial
-            val localAuditRecord = CountyAuditRecord.readFrom(topdir)!!
+            val localAuditRecord = CountyAuditRecord.readFrom(manager.topdir())!!
             val firstRound = localAuditRecord.rounds.first()
             auditRounds.add(firstRound)
 
@@ -123,8 +105,8 @@ class SimElection(val topdir: String, val errorRate: Double?) {
                 config,
                 firstRound.roundIdx,
                 firstRound.contestRounds,
-                pools,
-                styles,
+                manager.pools(),
+                manager.styles(),
                 simManager.samplingCards(),
                 simManager.batchMap,
             )
@@ -136,14 +118,14 @@ class SimElection(val topdir: String, val errorRate: Double?) {
 
             while (!complete) {
                 removeContestsAndSample(
-                    config.round.sampling,
+                    manager.config.round.sampling,
                     simManager.samplingCards(),
                     currentRound,
                     previousSamples = previousSamples,
                 )
 
                 complete = runClcaAuditRound(
-                    config, currentRound, simManager, currentRound.roundIdx,
+                    manager.config, currentRound, simManager, currentRound.roundIdx,
                     auditor = ClcaAssertionAuditor(), onlyTask = null
                 )
                 // println("auditRound = $currentRound")
@@ -159,8 +141,8 @@ class SimElection(val topdir: String, val errorRate: Double?) {
                         config,
                         currentRound.roundIdx,
                         currentRound.contestRounds,
-                        pools,
-                        styles,
+                        manager.pools(),
+                        manager.styles(),
                         simManager.samplingCards(),
                         simManager.batchMap,
                     ).run()

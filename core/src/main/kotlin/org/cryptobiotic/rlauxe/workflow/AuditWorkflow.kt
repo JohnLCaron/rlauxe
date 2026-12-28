@@ -58,7 +58,8 @@ import org.cryptobiotic.rlauxe.util.Stopwatch
             auditRound.contestRounds,
             auditManager().pools(),
             auditManager().styles(),
-            auditManager.sortedManifest(),
+            auditManager.samplingCards(),
+            auditManager,
             contestOnly = onlyTask?.contestId,
         )
         val need: Map<Int, List<Int>> = estimate.run()

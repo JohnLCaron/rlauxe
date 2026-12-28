@@ -76,7 +76,7 @@ fun writeAuditCreationConfigJsonFile(creation: AuditCreationConfig, filename: St
 }
 
 fun readAuditCreationConfigJsonFile(filename: String): Result<AuditCreationConfig, ErrorMessages> {
-    val errs = ErrorMessages("readAuditConfigJsonFile '${filename}'")
+    val errs = ErrorMessages("readAuditCreationConfigJsonFile '${filename}'")
     val filepath = Path.of(filename)
     if (!Files.exists(filepath)) {
         return errs.add("file does not exist")

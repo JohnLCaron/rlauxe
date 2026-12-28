@@ -40,7 +40,8 @@ class TestOneShot {
             auditRound.contestRounds,
             pools = mvrManager.pools(),
             styles = mvrManager.styles(),
-            sortedManifest = mvrManager.sortedManifest(),
+            sortedManifest = mvrManager.samplingCards(),
+            auditManager = mvrManager,
         )
         estaudit.run()
     }

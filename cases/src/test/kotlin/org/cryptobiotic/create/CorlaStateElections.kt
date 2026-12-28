@@ -228,7 +228,7 @@ fun testStartNewRound() {
 fun corlaRoundSettings(year: String): AuditRoundConfig {
     val errorRate = if (year == "2020") 0.0011 else null
     return AuditRoundConfig(
-        SimulationControl(nsimTrials = 10, estPercentile = listOf(50, 80), errorRate=errorRate),
+        SimulationControl(nsimTrials = 20, estPercentile = listOf(50, 80), errorRate=errorRate),
         ContestSampleControl(minRecountMargin = .005, minMargin = 0.005, minSize = 10, maxSamplePct = .50),
         ClcaConfig(), null)
 }

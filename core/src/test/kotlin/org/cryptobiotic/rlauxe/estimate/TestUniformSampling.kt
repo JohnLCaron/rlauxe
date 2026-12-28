@@ -117,7 +117,8 @@ class TestUniformSampling {
                 auditRound.contestRounds,
                 mvrManager.pools(),
                 mvrManager.styles(),
-                mvrManager.sortedManifest()
+                mvrManager.samplingCards(),
+                auditManager = mvrManager,
             )
             estimate.run()
 

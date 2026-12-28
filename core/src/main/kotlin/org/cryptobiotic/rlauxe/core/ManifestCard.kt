@@ -3,6 +3,7 @@ package org.cryptobiotic.rlauxe.core
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.core.CardStyle.Companion.dummyStyle
 
+// used in the unsorted manifest, before the seed is chosen
 data class ManifestCard (
     val county: String, // the county that the card belongs to.
     val id: String,     // enough info to find the card for a manual audit.

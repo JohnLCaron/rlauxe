@@ -10,6 +10,8 @@ import kotlin.collections.iterator
 interface SamplingCardIF {
     fun hasContest(contestId: Int): Boolean
     fun prn(): Long
+    fun isPhantom(): Boolean
+    fun inPool(): Boolean
 }
 
 // AuditableCard are used for the CardManifest, and also for the Mvrs when being audited.
@@ -41,7 +43,8 @@ data class AuditableCard (
         return this
     }
     fun styleId() = Pair(county, styleId)
-    fun inPool(): Boolean = style?.isPool() ?: false
+    override fun inPool(): Boolean = style.isPool() ?: false
+    override fun isPhantom(): Boolean = phantom
 
     private val votes: Map<Int, IntArray>? by lazy {
         if (contestIds.isEmpty()) null else {
@@ -76,11 +79,11 @@ data class AuditableCard (
     // override fun styleIsExact(): Boolean = if (contestIds.isNotEmpty()) true else style?.hasExactContests() ?: true /// TODO wtf contestIds.isNotEmpty() ?
     // maybe means possibleContests == actual contests in votes
     override fun styleIsExact(): Boolean {
-      return style?.hasExactContests() ?: false  // could fail on no style ??
+      return style.hasExactContests() ?: false  // could fail on no style ??
     }
 
     fun possibleContests() : IntArray { // could fail on no style ??
-        return style?.possibleContests() ?: votes!!.keys.toList().sorted().toIntArray()
+        return style.possibleContests() ?: votes!!.keys.toList().sorted().toIntArray()
 
         //return when {
         //    (!useCvr && style != null) -> style!!.possibleContests()
@@ -91,7 +94,7 @@ data class AuditableCard (
     override fun votes(contestId: Int): IntArray? = votes?.get(contestId) // use instead of votes()
 
     override fun hasContest(contestId: Int): Boolean {
-        return style?.hasContest(contestId) ?: contestIds.contains(contestId)
+        return style.hasContest(contestId) ?: contestIds.contains(contestId)
     }
     override fun hasMarkFor(contestId: Int, candidateId: Int): Int {
         val contestVotes = votes(contestId)
@@ -106,7 +109,11 @@ data class AuditableCard (
     fun index() = index
 
     fun votes(): Map<Int, IntArray>? = votes
-    // TODO fun sumVotes(): Int = if (votes == null) 0 else votes!!.values.map { it.sum() }.sum()
+
+    fun replaceVotes(replaceVotes: Map<Int, IntArray>): AuditableCard {
+        val (contestIds, contestStarts, candidates) = makeFromVotes(replaceVotes)
+        return this.copy(contestIds=contestIds, contestStarts=contestStarts, candidates=candidates)
+    }
 
     override fun toString() = buildString {
         append("AuditableCard(id='$id', county='$county',")
@@ -151,7 +158,7 @@ data class AuditableCard (
         result = 31 * result + contestIds.contentHashCode()
         result = 31 * result + contestStarts.contentHashCode()
         result = 31 * result + candidates.contentHashCode()
-        result = 31 * result + (style?.hashCode() ?: 0)
+        result = 31 * result + style.hashCode()
         return result
     }
 

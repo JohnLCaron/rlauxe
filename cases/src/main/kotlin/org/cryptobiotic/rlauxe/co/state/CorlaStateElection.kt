@@ -10,13 +10,9 @@ import org.cryptobiotic.rlauxe.co.county.writeCountyContestData
 import org.cryptobiotic.rlauxe.estimate.VunderPool
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.persist.Publisher
-import org.cryptobiotic.rlauxe.persist.bin.writeFastSamplingCards
-import org.cryptobiotic.rlauxe.persist.csv.AddStyles
 import org.cryptobiotic.rlauxe.persist.csv.ManifestCardHeader
-import org.cryptobiotic.rlauxe.persist.csv.readCardsCsvIterator
 import org.cryptobiotic.rlauxe.persist.csv.readManifestCards
 import org.cryptobiotic.rlauxe.persist.csv.writeManifestCardCsv
-import org.cryptobiotic.rlauxe.persist.protobuf.writeProtoCards
 import org.cryptobiotic.rlauxe.persist.validateOutputDir
 import org.cryptobiotic.rlauxe.persist.validateOutputDirOfFile
 import org.cryptobiotic.rlauxe.strata.writeStrataData
@@ -258,10 +254,11 @@ class CorlaStateElection(
 
     override fun countyAcPools(): List<CountyTabulation> = countyAcPools // used by viewer
 
-    // these are the mvrs, we need to simulate the cvrs when they dont exist...
     override fun unsortedMvrsInternal() = null
     override fun unsortedMvrsExternal() = null
 
+    // the only way to get repeatable results is if the mvrs are created once and always used.
+    // simulation, OTOH, can just introduce random errors; you dont know the mvrs in advance
     // convert card to mvr on the fly. 0.0011 error rate, randomly change the choice.
     override fun cardToMvrTransformer(): ((AuditableCard) -> AuditableCard) {
         return { card ->
@@ -297,12 +294,6 @@ class CorlaStateElection(
         }
         return if (!changed) org else org.replaceVotes(votes.toMap())
     }
-}
-
-
-fun AuditableCard.replaceVotes(replaceVotes: Map<Int, IntArray>): AuditableCard {
-    val (contestIds, contestStarts, candidates) = makeFromVotes(replaceVotes)
-    return this.copy(contestIds=contestIds, contestStarts=contestStarts, candidates=candidates)
 }
 
 fun makeCountyElections(

@@ -19,9 +19,10 @@ import org.cryptobiotic.rlauxe.util.Welford
 import org.cryptobiotic.rlauxe.util.dfn
 import org.cryptobiotic.rlauxe.util.margin2mean
 import org.cryptobiotic.rlauxe.util.roundUp
-import org.cryptobiotic.rlauxe.persist.SortedManifest
 import org.cryptobiotic.rlauxe.persist.Publisher
+import org.cryptobiotic.rlauxe.persist.bin.FastSamplingCard
 import org.cryptobiotic.rlauxe.persist.csv.writeCardCsvFile
+import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.util.CloseableIterator
 import org.cryptobiotic.rlauxe.util.Quantiles.percentiles
 import org.cryptobiotic.rlauxe.util.df
@@ -63,8 +64,9 @@ class EstimateAudit(
     val roundIdx: Int,
     val contests: List<ContestRound>,
     val pools: List<CardPool>?,
-    val styles: List<StyleIF>?,
-    val sortedManifest: SortedManifest,
+    val styles: List<StyleIF>,
+    val sortedManifest: CloseableIterable<SamplingCardIF>,
+    val auditManager: AuditManager,
     val nthreads: Int? = null,
     val contestOnly: Int? = null
 ) {
@@ -88,7 +90,8 @@ class EstimateAudit(
         val ntrials = if (auditType.isClca()) 1 else config.round.simulation.nsimTrials
         repeat(ntrials) { run ->
             // each trial gets their own card iterator; but we keep the actual permutation
-            tasks.add(AuditTrialTask(topdir, roundIdx, run+1, config, contestsToAudit, pools, styles, sortedManifest.cardIterable.iterator()))
+            // each trial gets their own VunderBatches
+            tasks.add(AuditTrialTask(topdir, roundIdx, run+1, config, contestsToAudit, pools, styles, sortedManifest.iterator(), auditManager.makeVunders()))
         }
 
         val trialResults: List<List<AssertionTrialIF>> = ConcurrentTaskRunner<List<AssertionTrialIF>>().run(tasks, nthreads)
@@ -194,8 +197,11 @@ class AuditTrialTask(
     val contestsToAudit: List<ContestRound>,
     val pools: List<CardPool>?,
     val styles: List<StyleIF>?,
-    val cardIterator: CloseableIterator<AuditableCard>
+    val cardIterator: CloseableIterator<SamplingCardIF>,
+    val batchMap: Map<String, VunderBatches>
 ) : ConcurrentTask<List<AssertionTrialIF>> {
+
+    val flipper = SimulateErrors(config.round.simulation.errorRate, contestsToAudit.map { it.contestUA.contest.info()})
 
     override fun name() = "roundIdx $roundIdx Run $run"
 
@@ -235,17 +241,29 @@ class AuditTrialTask(
                 if (!contestTrials.any { it.wantsMore() })
                     break
 
+                //// generate card from fastCard
+                val fastCard = sortedCardIter.next() as FastSamplingCard
+                val style = fastCard.style
+                val county = style.countyId().first
+                val vunderBatch = batchMap[county]
+                if (vunderBatch == null) throw RuntimeException("Cant find $county in vunderBatches")
+                val emptyCard = AuditableCard.empty("emptiness", false, style.countyId())
+                val card = vunderBatch.simulatePooledCard(emptyCard)
+                card.setStyle(style)
+                ////
+
                 // get the next card in sorted order
-                val card = sortedCardIter.next()
+                //val card = sortedCardIter.next()
 
                 // on-the-fly simulation of mvrs: pretty cool
                 // TODO insert expected errors, to get the correct variance
-                val mvr = when  {
+                var mvr = when  {
                     (card.inPool() && vunderPools != null) -> vunderPools.simulatePooledCard(card)
                     (vunderBatches != null) -> vunderBatches.simulatePooledCard(card)
                     (onePool != null) -> onePool.simulatePooledCard(card)
                     else -> card
                 }
+                mvr = flipper.flipChoices(mvr)
 
                 // feeding all the contests at once
                 var include = false

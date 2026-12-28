@@ -2,6 +2,7 @@ package org.cryptobiotic.rlauxe.persist.csv
 
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.core.*
+import org.cryptobiotic.rlauxe.core.CardStyle.Companion.dummyStyle
 import org.cryptobiotic.rlauxe.persist.validateOutputDirOfFile
 import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.util.CloseableIterator
@@ -97,8 +98,6 @@ fun readCardCsv(line: String): AuditableCard {
         val sampleNum = ttokens[idx++].trim().toLong(radix = 16)
         val phantom = ttokens[idx++].trim() == "yes"
         val styleId = ttokens[idx++].trim().toInt()
-        // val poolIdToken = ttokens[idx++].trim()
-        // val poolId = if (poolIdToken.isEmpty()) null else poolIdToken.toInt()
 
         // if clca, list of actual contests and their votes
         if (idx < ttokens.size - 1) {
@@ -126,10 +125,11 @@ fun readCardCsv(line: String): AuditableCard {
             return AuditableCard(
                 id, county, location, index, sampleNum, phantom, styleId,
                 contestIds.toIntArray(), contestStarts.toIntArray(), candidates.toIntArray(),
+                dummyStyle,
             )
         }
         return AuditableCard(id, county, location, index, sampleNum, phantom, styleId,
-            intArrayOf(), intArrayOf(), intArrayOf())
+            intArrayOf(), intArrayOf(), intArrayOf(), dummyStyle,)
 
     } catch (e: Throwable) {
         logger.error(e) { "Error while reading $line tokens=$tokens" }
@@ -147,57 +147,6 @@ class CardCsvReader(filename: String, val styles: List<StyleIF>): CloseableItera
         return readCardsCsvIterator(useFilename, AddStyles(styles))
     }
 }
-
-/*
-
-class IteratorCardsCsvStream(input: InputStream, bufferSize: Int, val styles: List<StyleIF>): CloseableIterator<AuditableCard> {
-    val styleMap: Map<Pair<String, Int>, StyleIF> = styles.associate{ Pair(it.county(), it.id()) to it }
-    val reader = BufferedReader(InputStreamReader(input),bufferSize)
-    var nextLine: String? = null
-    var countLines  = 0
-
-    init {
-        reader.readLine() // get rid of header line
-    }
-
-    override fun hasNext() : Boolean {
-        if (nextLine == null) {
-            countLines++
-            nextLine = reader.readLine()
-        }
-        return nextLine != null
-    }
-
-    override fun next(): AuditableCard {
-        if (!hasNext()) throw NoSuchElementException()
-        val cardm: AuditableCard =  readCardCsv(nextLine!!)
-        val style = styleMap[Pair(cardm.county,cardm.styleId)]!!
-        nextLine = null
-        return cardm.setStyle(style)
-    }
-
-    override fun close() {
-        reader.close()
-    }
-}
-
-fun readCardsCsvIterator(csvFile: String, styles: List<StyleIF>): CloseableIterator<AuditableCard> {
-    val useFilename: String = if (Files.exists(Path(csvFile))) csvFile
-    else if (Files.exists(Path("$csvFile.zip"))) "$csvFile.zip" // TODO unzip
-    else {
-        println("readAndMergeCards $csvFile or $csvFile.zip does not exist")
-        return emptyCloseableIterator()
-    }
-
-    // TODO time with and without zip
-    return if (useFilename.endsWith(".zip")) {
-        val reader = ZipReader(useFilename)
-        val input = reader.inputStream()
-        IteratorCardsCsvStream(input, 8192, styles)
-    } else {
-        IteratorCardsCsvStream(File(useFilename).inputStream(), 8192, styles)
-    }
-} */
 
 fun readCardsAndMergeToList(filename: String, styles: List<StyleIF>): List<AuditableCard> {
     val mergedMvrIter = readCardsCsvIterator(filename, AddStyles(styles))
@@ -260,6 +209,58 @@ class IteratorCardStreamTransform(input: InputStream, bufferSize: Int, val trans
         reader.close()
     }
 }
+
+
+/*
+
+class IteratorCardsCsvStream(input: InputStream, bufferSize: Int, val styles: List<StyleIF>): CloseableIterator<AuditableCard> {
+    val styleMap: Map<Pair<String, Int>, StyleIF> = styles.associate{ Pair(it.county(), it.id()) to it }
+    val reader = BufferedReader(InputStreamReader(input),bufferSize)
+    var nextLine: String? = null
+    var countLines  = 0
+
+    init {
+        reader.readLine() // get rid of header line
+    }
+
+    override fun hasNext() : Boolean {
+        if (nextLine == null) {
+            countLines++
+            nextLine = reader.readLine()
+        }
+        return nextLine != null
+    }
+
+    override fun next(): AuditableCard {
+        if (!hasNext()) throw NoSuchElementException()
+        val cardm: AuditableCard =  readCardCsv(nextLine!!)
+        val style = styleMap[Pair(cardm.county,cardm.styleId)]!!
+        nextLine = null
+        return cardm.setStyle(style)
+    }
+
+    override fun close() {
+        reader.close()
+    }
+}
+
+fun readCardsCsvIterator(csvFile: String, styles: List<StyleIF>): CloseableIterator<AuditableCard> {
+    val useFilename: String = if (Files.exists(Path(csvFile))) csvFile
+    else if (Files.exists(Path("$csvFile.zip"))) "$csvFile.zip" // TODO unzip
+    else {
+        println("readAndMergeCards $csvFile or $csvFile.zip does not exist")
+        return emptyCloseableIterator()
+    }
+
+    // TODO time with and without zip
+    return if (useFilename.endsWith(".zip")) {
+        val reader = ZipReader(useFilename)
+        val input = reader.inputStream()
+        IteratorCardsCsvStream(input, 8192, styles)
+    } else {
+        IteratorCardsCsvStream(File(useFilename).inputStream(), 8192, styles)
+    }
+} */
 
 
 

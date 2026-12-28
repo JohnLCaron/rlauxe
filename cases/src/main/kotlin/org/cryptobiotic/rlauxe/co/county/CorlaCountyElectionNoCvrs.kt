@@ -4,6 +4,7 @@ import org.cryptobiotic.rlauxe.workflow.*
 import org.cryptobiotic.rlauxe.co.election.ElectionInput
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.co.state.CorlaStateContestInfoBuilder
+import org.cryptobiotic.rlauxe.core.CardStyle.Companion.dummyStyle
 import org.cryptobiotic.rlauxe.irv.IrvContest
 import org.cryptobiotic.rlauxe.util.*
 import kotlin.collections.forEach
@@ -58,7 +59,7 @@ class CorlaCountyElectionNoCvrs(
                 index++, 0, false,
                 styleId = 2,
                 IntArray(0), IntArray(0),IntArray(0),
-                // poolId = 2,
+                dummyStyle,
             )
             cards.add(card)
 

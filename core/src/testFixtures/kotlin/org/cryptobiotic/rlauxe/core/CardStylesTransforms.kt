@@ -1,5 +1,6 @@
 package org.cryptobiotic.rlauxe.core
 
+import org.cryptobiotic.rlauxe.core.CardStyle.Companion.dummyStyle
 import org.cryptobiotic.rlauxe.estimate.COUNTY
 import org.cryptobiotic.rlauxe.persist.csv.AddStyles
 import org.cryptobiotic.rlauxe.util.CloseableIterable
@@ -38,7 +39,7 @@ fun mvrsToAuditableCardsList(
             phantom = org.phantom,
             styleId = styleId.second,
             contestIds, contestStarts, candidates,
-            // poolId = org.poolId?.second,
+            style ?: dummyStyle,
         )
     }
 }
@@ -92,9 +93,8 @@ class CvrsToCardStylesIterator(
             contestIds = contestIds,
             contestStarts = contestStarts,
             candidates = candidates,
-            // poolId = if (type.isClca()) null else org.poolId?.second,
+            style ?: dummyStyle,
         )
-        if (style != null) cardm.setStyle(style)
         return cardm
     }
 

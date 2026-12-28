@@ -143,14 +143,6 @@ class CorlaStateElection(
             val countyManifestCards = readManifestCards(countyPublisher.manifestCardFile()) { org ->
                 if (countyStyleMap[org.styleId] == null)
                     logger.error { "cant find ${org.styleId} in countyStyleMap" }
-                val style = countyStyleMap[org.styleId]!!
-                style.possibleContests().forEach { contestId ->
-                    val accum = countyPop.getOrDefault(contestId, 0)
-                    countyPop[contestId] = accum + 1
-                }
-
-                // reindex and assign global styleId
-                // org.copy(index = stateCardIndex++, styleId = countyStyleIdMap[org.styleId]!!)
                 org.copy(styleId = countyStyleIdMap[org.styleId]!!)
             }
 

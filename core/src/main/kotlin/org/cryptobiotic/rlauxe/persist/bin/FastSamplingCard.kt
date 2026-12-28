@@ -19,6 +19,7 @@ data class FastSamplingCard(val prn : Long, val style: StyleIF) : SamplingCardIF
 
 // reading from file: style list is in the same order when writing; max Short.MAX_VALUE styles
 class FastSamplingCardIterator(inputFile: String, val styles: List<StyleIF>, bufferSize: Int): CloseableIterator<SamplingCardIF> {
+    val styleMap = styles.associateBy { it. id }
     val binputStream = BufferedInputStream( FileInputStream(inputFile), bufferSize)
     val dos = DataInputStream(binputStream)
 
@@ -29,12 +30,12 @@ class FastSamplingCardIterator(inputFile: String, val styles: List<StyleIF>, buf
 
     override fun hasNext(): Boolean {
         val prn = dos.readLong()
-        val styleIdx = dos.readShort()
-        if (styleIdx == Short.MIN_VALUE) {
+        val styleId = dos.readInt()
+        if (styleId == Int.MIN_VALUE) {
             nextCard = null
             return false
         }
-        val style = if (styleIdx < 0) PhantomStyle(-styleIdx.toInt()) else styles[styleIdx.toInt()]
+        val style = if (styleId < 0) PhantomStyle(-styleId) else styleMap[styleId]!!
         nextCard = FastSamplingCard(prn, style)
         return true
     }
@@ -62,8 +63,7 @@ data class PhantomStyle(val contestId: Int): StyleIF {
 // using negetives for phantoms, so only have 32K style indices. use int(4) ids rather than index?
 // could use varint encoding: we need minimum in-memory size.
 fun writeFastSamplingCards(cards: CloseableIterator<AuditableCard>, styles: List<StyleIF>, filenameOut: String, limit: Int? = null): Int {
-    val stylePairs: List<Pair<String, Int>> = styles.map { it.countyId() }
-    val styleMap: Map<Pair<String, Int>, Int> = stylePairs.mapIndexed { idx, pair -> Pair(pair, idx) }.toMap()
+    val styleMap = styles.associateBy { it.id }
 
     val outputStream: OutputStream = FileOutputStream(filenameOut)
     var count = 0
@@ -75,15 +75,15 @@ fun writeFastSamplingCards(cards: CloseableIterator<AuditableCard>, styles: List
             if (card.phantom && (card.styleId < 0)) { // card.styleId = phantomStyle.id = -2; TODO dont need this check
                 dos.writeShort(-card.contestIds[0]) // phantom has a single contest
             } else {
-                if (styleMap[Pair(card.county, card.styleId)] == null)
-                    throw RuntimeException("No styles for card.county, card.styleId")
-                dos.writeShort(styleMap[card.styleId()]!! )  // 2 bytes
+                if (styleMap[card.styleId] == null)
+                    throw RuntimeException("No styles for ${card.county}, ${styleMap[card.styleId]}")
+                dos.writeInt(card.styleId)  // 4 bytes
             }
             count++
         }
         // EOF
         dos.writeLong(0L)
-        dos.writeShort(Short.MIN_VALUE.toInt())
+        dos.writeInt(Int.MIN_VALUE)
     }
     outputStream.close() // probably dos closes it
     cards.close()

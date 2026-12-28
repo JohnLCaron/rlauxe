@@ -1,9 +1,7 @@
 package org.cryptobiotic.rlauxe.core
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import kotlin.collections.component1
-import kotlin.collections.component2
-import kotlin.collections.iterator
+import org.cryptobiotic.rlauxe.core.CardStyle.Companion.dummyStyle
 
 data class ManifestCard (
     val county: String, // the county that the card belongs to.
@@ -56,7 +54,7 @@ data class ManifestCard (
     //    // val poolId: Int?, // must be set if its from a OneAudit CardPool; if not OneAudit, ok to set anyway for visibility
     //)
     fun toAuditableCard(index: Int, prn: Long): AuditableCard {
-        return AuditableCard(id, county, location, index, prn, phantom, styleId, contestIds, contestStarts, candidates)
+        return AuditableCard(id, county, location, index, prn, phantom, styleId, contestIds, contestStarts, candidates, dummyStyle)
     }
 
     override fun equals(other: Any?): Boolean {

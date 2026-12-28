@@ -47,10 +47,8 @@ class CardBuilder(
             id, county, location, index, prn, phantom,
             styleId = styleId,
             votes = votes,
-            // poolId = poolId,
+            style = style
         )
-        if (style != null)
-            cardm.setStyle(style)
         return cardm
     }
 
@@ -65,7 +63,7 @@ class CardBuilder(
             card.styleId,
             // card.poolId,
             card.votes(),
-            style=card.style,  // dont use style()
+            style=card.style,
         )
     }
 }

@@ -95,11 +95,12 @@ data class CardStyle(
         // dont use these names for other batches
         val fromCvr = "_fromCvr"
         val phantoms = "_phantoms"
-        // val unknown = CardStyle("unknown", -1, intArrayOf(), true) // kludge
+        val dummy = "_dummy"
 
         //  assumes cvrsContainUndervotes, use regular batch if not.
         val fromCvrStyle = CardStyle("", fromCvr, -1, intArrayOf(), true) // TODO get rid of
         val phantomStyle = CardStyle("", phantoms, -2, intArrayOf(), true)
+        val dummyStyle = CardStyle("", dummy, -3, intArrayOf(), true) // temporary place holder
 
         // card must contain votes if fromCvrStyle or phantomStyle
         fun useVotes(styleId: Int): Boolean = styleId == -1 ||  styleId == -2

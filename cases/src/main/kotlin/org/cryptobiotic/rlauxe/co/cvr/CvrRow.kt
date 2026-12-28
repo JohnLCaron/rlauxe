@@ -194,7 +194,7 @@ data class CvrRow(
         return imprintedId == "${tabulatorNum}-${batchId}-${recordId}"
     }
 
-    //// use CorlaCvrConverter when mapping to corla canonical contests
+    /* use CorlaCvrConverter when mapping to corla canonical contests
     fun convertToCard(county: String): AuditableCard {
         val votes = this.contestVotes.map { cv -> Pair(cv.contestId, cv.votedFor.toIntArray()) }.toMap()
         // location comes from Manifest
@@ -205,7 +205,7 @@ data class CvrRow(
     fun convertToMCard(county: String): ManifestCard {
         val votes = this.contestVotes.map { cv -> Pair(cv.contestId, cv.votedFor.toIntArray()) }.toMap()
         return ManifestCard.fromVotes(county=county, this.imprintedId, "", styleId = CardStyle.fromCvrStyle.countyId().second, phantom=false, votes=votes)
-    }
+    } */
 
     companion object {
         val tableHeader = "|cvrNumber|tabulatorNum|batchId|recordId|imprintedId|ballotType|precinctPortion|contest:votes|\n" +

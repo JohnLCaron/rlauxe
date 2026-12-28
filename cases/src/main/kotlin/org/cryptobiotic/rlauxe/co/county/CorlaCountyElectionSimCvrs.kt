@@ -13,6 +13,7 @@ import kotlin.collections.forEach
 
 // suppose we have county -> style -> ncards
 // then we can simulate cvrs using Vunder
+// here they are all simulated ...
 class CorlaCountyElectionSimCvrs(
     val countyInput: CountyInput,
     val stateInput: ElectionInput, // in order to do missing correctly, we need the countyTabs from stateInput,
@@ -111,6 +112,17 @@ class CorlaCountyElectionSimCvrs(
             )
             val cardWithSimVotes = vunderBatches.simulatePooledCard(card)
             cards.add(cardWithSimVotes)
+
+            val mcard = ManifestCard.fromVotes(
+                county=county,
+                manifestEntry.imprintedId(),
+                manifestEntry.location(),
+                styleId = currentStyle.countyId().second,
+                phantom=false,
+                votes = null,
+            )
+            //val mcardWithSimVotes = vunderBatches.simulatePooledCard(mcard)
+            //mcards.add(mcardWithSimVotes)
         }
 
         // val npops = mutableMapOf<Int, Int>() // count contests' population size TODO where do we get this ??

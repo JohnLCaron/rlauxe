@@ -8,6 +8,7 @@ import org.cryptobiotic.rlauxe.persist.clearDirectory
 import org.cryptobiotic.rlauxe.persist.csv.writeCardCsvFile
 import org.cryptobiotic.rlauxe.persist.csv.writeCardPoolCsvFile
 import org.cryptobiotic.rlauxe.persist.csv.writeCountyCardPoolCsvFile
+import org.cryptobiotic.rlauxe.persist.csv.writeManifestCardCsvFile
 import org.cryptobiotic.rlauxe.persist.json.writeContestsJsonFile
 import org.cryptobiotic.rlauxe.persist.json.writeElectionInfoJsonFile
 import org.cryptobiotic.rlauxe.persist.json.writeCardStylesJsonFile
@@ -30,6 +31,7 @@ interface ElectionBuilder {
     // does not include the votes unless the cvr exists.
     // null means it was already written
     fun cards() : CloseableIterator<AuditableCard>?
+    fun mcards() : CloseableIterator<ManifestCard>? = null
     fun ncards(): Int
 
     fun cardStyles(): List<StyleIF>
@@ -100,6 +102,12 @@ fun createElectionRecord(election: ElectionBuilder, topdir: String, control: Con
         val countCvrs = writeCardCsvFile(cards, publisher.cardManifestFile())
         // createZipFile(publisher.cardManifestFile(), delete = true)
         logger.info { "createElectionRecord write ${countCvrs} cards to ${publisher.cardManifestFile()}" }
+    }
+
+    val mcards = election.mcards()
+    if (mcards != null) {
+        val countCvrs = writeManifestCardCsvFile(mcards, publisher.manifestCardFile())
+        logger.info { "createElectionRecord write ${countCvrs} mcards to ${publisher.manifestCardFile()}" }
     }
 
     // by calling preAuditContestCheck here, we change the contest.preAuditStatus before the contests are written

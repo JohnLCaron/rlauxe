@@ -115,19 +115,8 @@ data class AuditableCard (
         if (phantom) append(" phantom=$phantom,")
         if (inPool()) append(" inPool,")
         append(" votes=")
-        append(voteString())
+        append(voteString(votes))
         append(")")
-    }
-
-    fun voteString() = buildString {
-        if (votes == null) append("null") else {
-            votes!!.forEach { (key, value) ->
-                if (value.size == 1)
-                    append(" $key:${value[0]},") // remove the bracket
-                else
-                    append(" $key:${value.contentToString()},") //show bracket for 0 or > 1
-            }
-        }
     }
 
     override fun equals(other: Any?): Boolean {
@@ -197,6 +186,17 @@ data class AuditableCard (
         }
     }
 
+}
+
+fun voteString(votes: Map<Int, IntArray>?) = buildString {
+    if (votes == null) append("null") else {
+        votes!!.forEach { (key, value) ->
+            if (value.size == 1)
+                append(" $key:${value[0]},") // remove the bracket
+            else
+                append(" $key:${value.contentToString()},") //show bracket for 0 or > 1
+        }
+    }
 }
 
 //         val (contestIds, contestStarts, candidates) = makeFromVotes(cvrExport.votes)

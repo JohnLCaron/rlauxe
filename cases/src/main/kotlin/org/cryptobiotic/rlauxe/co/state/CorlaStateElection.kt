@@ -13,8 +13,11 @@ import org.cryptobiotic.rlauxe.persist.Publisher
 import org.cryptobiotic.rlauxe.persist.bin.writeFastSamplingCards
 import org.cryptobiotic.rlauxe.persist.csv.AddStyles
 import org.cryptobiotic.rlauxe.persist.csv.CardHeader
+import org.cryptobiotic.rlauxe.persist.csv.ManifestCardHeader
 import org.cryptobiotic.rlauxe.persist.csv.readCardsCsvIterator
+import org.cryptobiotic.rlauxe.persist.csv.readManifestCards
 import org.cryptobiotic.rlauxe.persist.csv.writeCardCsv
+import org.cryptobiotic.rlauxe.persist.csv.writeManifestCardCsv
 import org.cryptobiotic.rlauxe.persist.protobuf.writeProtoCards
 import org.cryptobiotic.rlauxe.persist.validateOutputDir
 import org.cryptobiotic.rlauxe.persist.validateOutputDirOfFile
@@ -67,6 +70,8 @@ class CorlaStateElection(
         validateOutputDirOfFile(publisher.cardManifestFile())
         val cardManifestWriter: OutputStreamWriter = FileOutputStream(publisher.cardManifestFile()).writer()
         cardManifestWriter.write(CardHeader)
+        val manifestCardWriter: OutputStreamWriter = FileOutputStream(publisher.manifestCardFile()).writer()
+        manifestCardWriter.write(ManifestCardHeader)
 
         val stateContests = mutableMapOf<Int, MutableList<Pair<String, Contest>>>() // contestId -> countyName, countyContest
 
@@ -100,7 +105,7 @@ class CorlaStateElection(
                 modifiedCountyStyles.addAll(poolsModified)
             }
 
-            val countyStyles = PersistedAuditManager(countyAuditRecord).styles()
+            val countyStyles = countyAuditRecord.readCardStyles2()
             val stylesModified = countyStyles.map { cardStyleIF ->
                 val cardStyle = cardStyleIF as CardStyle
                 val nextStyleId = stateStyleId++
@@ -135,6 +140,20 @@ class CorlaStateElection(
                 org.copy(index = stateCardIndex++, styleId = countyStyleIdMap[org.styleId]!!)
             }
 
+            val countyManifestCards = readManifestCards(countyPublisher.manifestCardFile()) { org ->
+                if (countyStyleMap[org.styleId] == null)
+                    logger.error { "cant find ${org.styleId} in countyStyleMap" }
+                val style = countyStyleMap[org.styleId]!!
+                style.possibleContests().forEach { contestId ->
+                    val accum = countyPop.getOrDefault(contestId, 0)
+                    countyPop[contestId] = accum + 1
+                }
+
+                // reindex and assign global styleId
+                // org.copy(index = stateCardIndex++, styleId = countyStyleIdMap[org.styleId]!!)
+                org.copy(styleId = countyStyleIdMap[org.styleId]!!)
+            }
+
             // append county cards to the cardManifest
             var countyCardCount = 0
             countyCardsIter.use { cardIter ->
@@ -144,6 +163,12 @@ class CorlaStateElection(
                 }
             }
             totalCvrCardCount += countyCardCount
+
+            countyManifestCards.use { cardIter ->
+                while (cardIter.hasNext()) {
+                    manifestCardWriter.write(writeManifestCardCsv(cardIter.next()))
+                }
+            }
 
             // these are the auditcenter tabs
             val countyContestTabs = mutableMapOf<Int, ContestTabulation>()
@@ -165,6 +190,7 @@ class CorlaStateElection(
             )
         } // end loop over counties
         cardManifestWriter.close()
+        manifestCardWriter.close()
 
         val contests = stateContests.map { (contestId, countyList) ->
             var Ncast = 0

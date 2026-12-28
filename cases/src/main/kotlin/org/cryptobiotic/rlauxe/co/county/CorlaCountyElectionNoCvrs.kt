@@ -22,6 +22,7 @@ class CorlaCountyElectionNoCvrs(
     val county: String = countyInput.countyName
     val contests: List<ContestIF>
     val cards = mutableListOf<AuditableCard>()
+    val mcards = mutableListOf<ManifestCard>()
     val cardPool: CardPool
     // val cardStyle: CardStyle
 
@@ -60,6 +61,17 @@ class CorlaCountyElectionNoCvrs(
                 // poolId = 2,
             )
             cards.add(card)
+
+            val mcard = ManifestCard.fromVotes(
+                county=county,
+                manifestEntry.imprintedId(),
+                manifestEntry.location(),
+                styleId = 2,
+                phantom=false,
+                votes = null,
+            )
+            mcards.add(mcard)
+
         }
 
         // val npops = mutableMapOf<Int, Int>() // count contests' population size TODO where do we get this ??
@@ -90,6 +102,7 @@ class CorlaCountyElectionNoCvrs(
     override fun unsortedMvrsExternal() = null
 
     override fun cards() = Closer(cards.iterator())
+    override fun mcards() = Closer(mcards.iterator())
     override fun ncards() = ncards
 
     fun makeContests(

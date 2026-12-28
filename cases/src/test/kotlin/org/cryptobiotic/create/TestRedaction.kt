@@ -97,7 +97,7 @@ class TestRedaction {
 
         val input = Co2020G() // thius now has arapahoe redacted fix
         val county = "Bent"
-        val countyInput = input.corlaCountyInput(county)!!
+        val countyInput = input.countyInput(county)!!
         println("County $county from ${countyInput.cvrsSource}")
 
         val output = "$baseRedactedCount/$county.csv"
@@ -136,7 +136,7 @@ class TestRedaction {
         val countNredacted = mutableMapOf<String, RedactionCount>()
         input.counties().filter{ it != "Garfield" && it != "El Paso" }.forEach { county ->
             try {
-                val countyInput = input.corlaCountyInput(county)!!
+                val countyInput = input.countyInput(county)!!
                 println("===========================================================================================")
                 println("County $county from ${countyInput.cvrsSource}")
 
@@ -162,7 +162,7 @@ class TestRedaction {
         val input = Co2026PwithCvrs()
         val countNredacted = mutableMapOf<String, RedactionCount>()
         input.counties().forEach { county ->
-            val countyInput = input.corlaCountyInput(county)!!
+            val countyInput = input.countyInput(county)!!
             println("===========================================================================================")
             println("County $county from ${countyInput.cvrsSource}")
 

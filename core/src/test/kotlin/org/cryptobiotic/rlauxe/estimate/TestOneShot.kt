@@ -2,8 +2,7 @@ package org.cryptobiotic.rlauxe.estimate
 
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.persist.Publisher
-import org.cryptobiotic.rlauxe.util.Locations.cases
-import org.cryptobiotic.rlauxe.workflow.PersistedMvrManager
+import org.cryptobiotic.rlauxe.workflow.PersistedAuditManager
 import kotlin.test.Test
 
 class TestOneShot {
@@ -30,7 +29,7 @@ class TestOneShot {
         val record = AuditRecord.read(topdir)
         if (record == null) throw RuntimeException("record is null")
         require (record is AuditRecord)
-        val mvrManager = PersistedMvrManager(record)
+        val mvrManager = PersistedAuditManager(record)
 
         val roundIdx = 4
         val auditRound = record.rounds[roundIdx-1]

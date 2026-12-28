@@ -33,7 +33,7 @@ interface AuditRecordIF {
     fun readFastSamplingCards(styles: List<StyleIF>): CloseableIterable<SamplingCardIF>?
 
     fun readOneShotMvrs(): Map<Int, Int>
-    fun readCardStyles(): List<StyleIF>
+    fun readCardStyles2(): List<StyleIF>
     fun name(): String
 }
 
@@ -63,7 +63,6 @@ open class AuditRecord(
         }
     }
 
-    // TODO should styles be optional ?
     override fun readSortedManifest(styles: List<StyleIF>): SortedManifest {
         // first look for sortedCardsProtoFile, use if present, else use sortedCardsFile
         if ( Files.exists(Path(publisher.sortedCardsProtoFile()))) {
@@ -75,8 +74,7 @@ open class AuditRecord(
         return SortedManifest(mergedCards, electionInfo.totalCardCount)
     }
 
-    // I think cant be null
-    override fun readCardStyles(): List<StyleIF> {
+    override fun readCardStyles2(): List<StyleIF> {
         if (Files.exists(Path(publisher.cardStylesFile()))) {
             val stylesResult = readCardStylesJsonFile(publisher.cardStylesFile())
             if (stylesResult.isOk) return stylesResult.unwrap() else {
@@ -93,12 +91,12 @@ open class AuditRecord(
                else readCardPoolCsvFile(publisher.cardPoolsFile(), infos)
     }
 
-    fun readCountyCardPools(styles: List<StyleIF>): List<CountyPools>? {
+    fun readCountyCardPools(styles: List<StyleIF>): List<CountyTabulation>? {
         return if (!Files.exists(Path(publisher.countyCardPoolsFile()))) null
         else readCountyPoolsCsvFile(publisher.countyCardPoolsFile(), styles)
     }
 
-    fun readCountyCvrPools(styles: List<StyleIF>): List<CountyPools>? {
+    fun readCountyCvrPools(styles: List<StyleIF>): List<CountyTabulation>? {
         return if (!Files.exists(Path(publisher.countyCvrPoolsFile()))) null
         else readCountyPoolsCsvFile(publisher.countyCvrPoolsFile(), styles)
     }

@@ -35,11 +35,12 @@ class OneAuditContestAuditTaskGenerator(
 
         // TODO should be OneAuditPairFuzzer ??
         val oaMvrs = makeFuzzedCvrsForClca(listOf(contestUA.contest.info()), mvrs, mvrsFuzzPct)
+        val manager = MvrManagerForTesting(mvrs, oaMvrs, config.createPrng(), pools=pools)
 
         val oneaudit = WorkflowTesterOneAudit(
             config=config,
             listOf(contestUA),
-            MvrManagerForTesting(mvrs, oaMvrs, config.createPrng(), pools=pools)
+            manager, manager
         )
 
         return SingleContestAuditTask(
@@ -85,8 +86,8 @@ class OneAuditSingleRoundAuditTaskGenerator(
             makeFuzzedCvrsForClca(listOf(contestUA.contest.info()), mvrs, mvrsFuzzPct)
         }
 
-        val oneaudit = WorkflowTesterOneAudit(config=config, listOf(contestUA),
-            MvrManagerForTesting(mvrs, oaMvrs, config.createPrng(), pools=pools))
+        val manager = MvrManagerForTesting(mvrs, oaMvrs, config.createPrng(), pools=pools)
+        val oneaudit = WorkflowTesterOneAudit(config=config, listOf(contestUA), manager, manager)
 
         return ClcaSingleRoundWorkflowTask(
             name(),
@@ -135,7 +136,7 @@ class OneAuditSingleRoundWithDilutedMargin(
             simFuzzPct=mvrsFuzzPct,
             pools=pools)
 
-        val oneaudit = WorkflowTesterOneAudit(config=config, listOf(contestUA), manager)
+        val oneaudit = WorkflowTesterOneAudit(config=config, listOf(contestUA), manager, manager)
 
         // // AuditWorkflow is given, audit one contest in a single round
         //class ClcaSingleRoundWorkflowTask(

@@ -11,9 +11,7 @@ import org.cryptobiotic.rlauxe.co.cvr.Anonomicer
 import org.cryptobiotic.rlauxe.co.election.Co2020G
 import org.cryptobiotic.rlauxe.co.election.Co2023
 import org.cryptobiotic.rlauxe.co.state.createCorlaStateElection
-import org.cryptobiotic.rlauxe.cvr.compareTwoRedactions
 import org.cryptobiotic.rlauxe.util.Stopwatch
-import org.cryptobiotic.rlauxe.verify.VerifyAuditRecord
 import org.cryptobiotic.rlauxe.verify.verifyAll
 import org.cryptobiotic.rlauxe.workflow.AuditCreationConfig
 import org.cryptobiotic.rlauxe.workflow.AuditType
@@ -100,7 +98,7 @@ class TestForCoverage {
 
         val input = Co2020G()
         val county = "Bent"
-        val countyInput = input.corlaCountyInput(county)!!
+        val countyInput = input.countyInput(county)!!
         println("County $county from ${countyInput.cvrsSource}")
 
         val output = "$tempDir/$county.csv"

@@ -33,7 +33,7 @@ class Co2024G(val ac:String?=auditcenter): ElectionInput() {
         return "$manifestDir/${noblanks}BallotManifest.csv"
     }
 
-    override fun corlaCountyInput(countyName: String): CountyInput? {
+    override fun countyInput(countyName: String): CountyInput? {
         return when (countyName) {
             "Boulder" -> Boulder24Input()
             else -> CountyInputNoCvrs(countyName, manifestFile(countyName), year)

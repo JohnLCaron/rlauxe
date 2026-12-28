@@ -136,7 +136,7 @@ abstract class ElectionInput {
     open fun statewideManifest() = statewideManifest
     private val statewideManifest: StateManifest by lazy {
         val countyManifests = counties().map { county ->
-            val countyInput = corlaCountyInput(county)!!
+            val countyInput = countyInput(county)!!
             val manifestEntries = countyInput.readManifestEntries()
             CountyManifest(county, manifestEntries.manifestBatches)
         }
@@ -144,13 +144,13 @@ abstract class ElectionInput {
     }
     fun countyManifest(countyName: String): CountyManifestIF? {
         // return statewideManifest().manifests.find { it.county == countyName }
-        val countyInput = corlaCountyInput(countyName) ?: return null
+        val countyInput = countyInput(countyName) ?: return null
         val manifestEntries = countyInput.readManifestEntries()
         return CountyManifest(countyName, manifestEntries.manifestBatches)
     }
 
     //////////////////////////////////////////////////////
-    abstract fun corlaCountyInput(countyName: String): CountyInput? // not null if its a valid county name
+    abstract fun countyInput(countyName: String): CountyInput? // not null if its a valid county name
 
     open fun skipCounty(countyName: String) = skipCounties().contains(countyName)
     open fun skipCounties() = listOf("San Juan")
@@ -172,7 +172,7 @@ abstract class ElectionInput {
     private val countyPopulation: Map<String, Int> by lazy {
         counties().associate { it to countyPopulation(it)  }
     }
-    open fun countyPopulation(countyName: String) = corlaCountyInput(countyName)?.countyPopulation() ?: 0
+    open fun countyPopulation(countyName: String) = countyInput(countyName)?.countyPopulation() ?: 0
 
     //////////////////////////////////////
     // data class CanonicalContest(

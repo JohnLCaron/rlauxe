@@ -29,7 +29,7 @@ class TestEstCountyStyleNcards {
         val countyAcTabs = stateInput.countyTabsAllContests()[county]!!
         val contestInfoBuilder = CorlaStateContestInfoBuilder(stateInput)
         val converter = CountyTabsConverter(county, countyAcTabs, stateInput, contestInfoBuilder.infosByName)
-        val countyInput = stateInput.corlaCountyInput(county)!!
+        val countyInput = stateInput.countyInput(county)!!
 
         val styles = est.forCounty(county, converter, countyInput.countyPopulation(), show = true)
         styles.forEach { println(it) }
@@ -45,7 +45,7 @@ class TestEstCountyStyleNcards {
             val countyAcTabs = stateInput.countyTabsAllContests()[county]!!
             val contestInfoBuilder = CorlaStateContestInfoBuilder(stateInput)
             val converter = CountyTabsConverter(county, countyAcTabs, stateInput, contestInfoBuilder.infosByName)
-            val countyInput = stateInput.corlaCountyInput(county)!!
+            val countyInput = stateInput.countyInput(county)!!
 
             est.forCounty(county, converter, countyInput.countyPopulation())
         }

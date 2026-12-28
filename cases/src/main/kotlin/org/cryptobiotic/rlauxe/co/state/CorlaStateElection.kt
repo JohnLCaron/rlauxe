@@ -50,7 +50,7 @@ class CorlaStateElection(
     val statePools = mutableListOf<CardPool>()
     val stateStyles = mutableListOf<StyleIF>()
     val stateStyleMap: Map<Pair<String, Int>, StyleIF>
-    val countyAcPools = mutableListOf<CountyPools>()
+    val countyAcPools = mutableListOf<CountyTabulation>()
 
     // val countyCvrPools = mutableListOf<CountyPools>()
     val vunderPoolMap: Map<Pair<String, Int>, VunderPool>
@@ -100,7 +100,7 @@ class CorlaStateElection(
                 modifiedCountyStyles.addAll(poolsModified)
             }
 
-            val countyStyles = countyAuditRecord.readCardStyles()
+            val countyStyles = PersistedAuditManager(countyAuditRecord).styles()
             val stylesModified = countyStyles.map { cardStyleIF ->
                 val cardStyle = cardStyleIF as CardStyle
                 val nextStyleId = stateStyleId++
@@ -155,7 +155,7 @@ class CorlaStateElection(
 
             // used in viewer CountyPoolsTable
             countyAcPools.add(
-                CountyPools(
+                CountyTabulation(
                     countyName = countyName,
                     countyPoolsId = countyPoolsId++,
                     contestTabs = countyContestTabs,
@@ -239,7 +239,7 @@ class CorlaStateElection(
     override fun cardStyles() = stateStyles
     override fun cardPools() = statePools
 
-    override fun countyAcPools(): List<CountyPools> = countyAcPools // used by viewer
+    override fun countyAcPools(): List<CountyTabulation> = countyAcPools // used by viewer
 
     // these are the mvrs, we need to simulate the cvrs when they dont exist...
     override fun unsortedMvrsInternal() = null
@@ -298,7 +298,7 @@ fun makeCountyElections(
     val contestInfoBuilder = CorlaStateContestInfoBuilder(stateInput)
     stateInput.counties().forEach { countyName ->
         val countyDir = "$topdir/county/$countyName"
-        val countyInput = stateInput.corlaCountyInput(countyName)
+        val countyInput = stateInput.countyInput(countyName)
         requireNotNull(countyInput)
         Logging.addFileAppender("countyName", "$countyDir/logs.log")
 

@@ -9,8 +9,10 @@ import org.cryptobiotic.rlauxe.strata.Stratum
 import org.cryptobiotic.rlauxe.util.Stopwatch
 
 // abstract superclass of workflows
+// a workflow does all the steps to audit a round
  abstract class AuditWorkflow {
     abstract fun config() : Config
+    abstract fun auditManager() : AuditManager
     abstract fun mvrManager() : MvrManager
     abstract fun auditRounds(): MutableList<AuditRoundIF>
     abstract fun contestsUA(): List<ContestWithAssertions>
@@ -40,7 +42,7 @@ import org.cryptobiotic.rlauxe.util.Stopwatch
         val previousSamples = auditRounds.previousSamplePrns(roundIdx)
         val stopwatch = Stopwatch()
 
-        val mvrManager = mvrManager()
+        val auditManager = auditManager()
 
         // estimate how many samples are needed for each contest, to satisfy the risk function; side effects:
         ////   contestRound.estMvrs = estMvrs
@@ -50,13 +52,13 @@ import org.cryptobiotic.rlauxe.util.Stopwatch
         ////   useAssertionRound.estNewMvrs = newMvrs
         ////   assertionRound.estimationResult = estimationResult
         val estimate = EstimateAudit(
-            topdir = mvrManager.topdir(),
+            topdir = auditManager.topdir(),
             config,
             auditRound.roundIdx,
             auditRound.contestRounds,
-            mvrManager().pools(),
-            mvrManager().styles(),
-            mvrManager.sortedManifest(),
+            auditManager().pools(),
+            auditManager().styles(),
+            auditManager.sortedManifest(),
             contestOnly = onlyTask?.contestId,
         )
         val need: Map<Int, List<Int>> = estimate.run()
@@ -75,7 +77,7 @@ import org.cryptobiotic.rlauxe.util.Stopwatch
         //    contestRound.maxSampleAllowed = sampledCards.size
         removeContestsAndSample(
             config.round.sampling,
-            mvrManager.samplingCards(),
+            auditManager.samplingCards(),
             auditRound,
             previousSamples = previousSamples,
         )

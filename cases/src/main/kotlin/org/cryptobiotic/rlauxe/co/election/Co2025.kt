@@ -29,7 +29,7 @@ open class Co2025(val ac:String?=auditcenter): ElectionInput() {
         return "$manifestDir/${noblanks}Manifest.csv"
     }
 
-    override fun corlaCountyInput(countyName: String): CountyInput? {
+    override fun countyInput(countyName: String): CountyInput? {
         return when (countyName) {
             "Boulder" -> Boulder25Input()
             "Broomfield", "Larimer" -> CountyInput2025(countyName)
@@ -67,7 +67,7 @@ open class Co2025(val ac:String?=auditcenter): ElectionInput() {
     }
 
     override fun contestNameCleanup(county: String, exportContestName: String): String {
-        val countyInput = corlaCountyInput(county)
+        val countyInput = countyInput(county)
         return countyInput?.contestNameCleanup(exportContestName) ?: exportContestName
     }
 
@@ -75,7 +75,7 @@ open class Co2025(val ac:String?=auditcenter): ElectionInput() {
         return when (exportCandidateName) {
             "Bryon Charles Colvin" -> "Byron Charles Colvin"
             else -> {
-                val countyInput = corlaCountyInput(county)
+                val countyInput = countyInput(county)
                 countyInput?.candidateNameCleanup(exportCandidateName) ?: exportCandidateName
             }
         }

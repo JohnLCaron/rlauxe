@@ -13,7 +13,6 @@ import org.cryptobiotic.rlauxe.util.CloseableIterator
 import org.cryptobiotic.rlauxe.persist.csv.readCardsCsvIterator
 import org.cryptobiotic.rlauxe.persist.csv.writeCardCsvFile
 import org.cryptobiotic.rlauxe.persist.json.readSamplePrnsJsonFile
-import org.cryptobiotic.rlauxe.persist.validateOutputDirOfFile
 import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.util.Closer
 import org.cryptobiotic.rlauxe.util.ErrorMessages
@@ -21,12 +20,12 @@ import org.cryptobiotic.rlauxe.verify.verifyMvrCardPairs
 
 // assumes that the mvrs have been set externally into the election record, eg by EnterMvrsCli.
 // mvrWrite: skip writing when doing runRoundAgain
-open class PersistedMvrManager(val auditRecord: AuditRecord, val mvrWrite: Boolean = true): MvrManager {
+open class PersistedAuditManager(val auditRecord: AuditRecord, val mvrWrite: Boolean = true): AuditManager, MvrManager {
     val config = auditRecord.config
     val contestsUA = auditRecord.contests.filter { it.preAuditStatus == TestH0Status.InProgress } // note: only InProgress
     val publisher = Publisher(auditRecord.topdir)
 
-    val styles by lazy { auditRecord.readCardStyles() } // styles are preferred
+    val styles by lazy { auditRecord.readCardStyles2() + (auditRecord.readCardPools() ?: emptyList()) }
     val sortedManifest by lazy { auditRecord.readSortedManifest(styles) }
     val auditableCards: CloseableIterator<AuditableCard> by lazy {  sortedManifest.cardIterable.iterator() }
 
@@ -52,9 +51,9 @@ open class PersistedMvrManager(val auditRecord: AuditRecord, val mvrWrite: Boole
     override fun sortedManifest() = sortedManifest
     override fun styles() = styles
 
-    override fun pools() = auditRecord.readCardPools() // could test if batches are cardPools
-    override fun countyAcPools() = auditRecord.readCountyCardPools(styles)
-    override fun countyCvrPools() = auditRecord.readCountyCvrPools(styles)
+    override fun pools() = auditRecord.readCardPools()
+    override fun countyTabulations() = auditRecord.readCountyCardPools(styles)
+    override fun countyCvrTabulations() = auditRecord.readCountyCvrPools(styles)
 
     override fun makeMvrCardPairsForRound(round: Int): List<Pair<CvrIF, AuditableCard>>  {
         val mvrsForRound = readMvrsForRound(round)

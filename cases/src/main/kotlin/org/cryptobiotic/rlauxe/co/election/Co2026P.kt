@@ -49,7 +49,7 @@ open class Co2026P(val ac:String?=auditcenter): ElectionInput() {
     override fun statewideManifest() = statewideManifest
     private val statewideManifest: StateManifest by lazy {
         val countyManifests = counties().map { county ->
-            val countyInput = corlaCountyInput(county)!!
+            val countyInput = countyInput(county)!!
             val manifestEntries = countyInput.readManifestEntries()
             CountyManifest(county, manifestEntries.manifestBatches)
         }
@@ -58,7 +58,7 @@ open class Co2026P(val ac:String?=auditcenter): ElectionInput() {
 
     //////////////////////////////////////////////////////
 
-    override fun corlaCountyInput(countyName: String): CountyInput? {
+    override fun countyInput(countyName: String): CountyInput? {
         return when (countyName) {
             "Boulder" -> Boulder26PInput()
             "La Plata", "Morgan", "Weld" -> CountyInput2026p(countyName)

@@ -29,7 +29,7 @@ class Co2022P(val ac:String?=auditcenter): ElectionInput() {
     //     val manifestdir: String,
     //    override val year: String,
     //    override val countyName: String,
-    override fun corlaCountyInput(countyName: String): CountyInput =
+    override fun countyInput(countyName: String): CountyInput =
         CountyInputNoCvrs(countyName, manifestFile(countyName), year)
 
     // canonical contests and choices

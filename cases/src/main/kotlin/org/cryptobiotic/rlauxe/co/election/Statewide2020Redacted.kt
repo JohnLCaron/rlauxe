@@ -12,7 +12,7 @@ class Statewide2020Redacted(
 
     override val year = "2020r"
 
-    override fun corlaCountyInput(countyName: String): CountyInput? {
+    override fun countyInput(countyName: String): CountyInput? {
         if (cvrsMissing.contains(countyName)) return CountyInputNoCvrs(countyName, manifestFile(countyName), year)
         if (countyName == "Gunnison") return County2020Redacted(countyName)
         return if (counties().contains(countyName))

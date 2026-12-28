@@ -15,8 +15,6 @@ import org.cryptobiotic.rlauxe.persist.json.writeSamplePrnsJsonFile
 import org.cryptobiotic.rlauxe.util.ErrorMessages
 import org.cryptobiotic.rlauxe.util.Stopwatch
 import org.cryptobiotic.rlauxe.verify.VerifyAuditRoundCommitment
-import org.cryptobiotic.rlauxe.workflow.PersistedMvrManager
-import org.cryptobiotic.rlauxe.workflow.PersistedWorkflow
 import java.nio.file.Files.notExists
 import java.nio.file.Path
 
@@ -148,7 +146,7 @@ fun resampleAndSaveResults(topdir: String): Boolean {
 // for viewer
 fun resampleAndSaveResults(auditRecord: AuditRecord, lastRound: AuditRound): Boolean {
     try {
-        val mvrManager = PersistedMvrManager(auditRecord)
+        val mvrManager = PersistedAuditManager(auditRecord)
 
         // resample
         val previousSamples = auditRecord.rounds.previousSamplePrns(lastRound.roundIdx)

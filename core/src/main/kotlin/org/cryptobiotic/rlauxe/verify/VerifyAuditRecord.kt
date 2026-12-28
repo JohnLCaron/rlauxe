@@ -10,11 +10,11 @@ import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.persist.AuditRecordIF
 import org.cryptobiotic.rlauxe.persist.Publisher
 import org.cryptobiotic.rlauxe.persist.existsOrZip
-import org.cryptobiotic.rlauxe.workflow.PersistedMvrManager
+import org.cryptobiotic.rlauxe.workflow.PersistedAuditManager
 
 class VerifyAuditRecord(val topdir: String) {
     val auditRecord: AuditRecordIF
-    val mvrManager: PersistedMvrManager
+    val mvrManager: PersistedAuditManager
     val publisher: Publisher
     val config: Config
     val contests: List<ContestWithAssertions>
@@ -29,7 +29,7 @@ class VerifyAuditRecord(val topdir: String) {
             logger.error{ auditRecordResult.toString() }
             throw RuntimeException( auditRecordResult.toString() )
         }
-        mvrManager = PersistedMvrManager(auditRecord, false)
+        mvrManager = PersistedAuditManager(auditRecord, false)
 
         publisher = Publisher(topdir)
         config = auditRecord.config

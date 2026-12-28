@@ -12,7 +12,6 @@ import org.cryptobiotic.rlauxe.persist.csv.readCardsCsvIterator
 import org.cryptobiotic.rlauxe.persist.json.readCardStylesJsonFile
 import org.cryptobiotic.rlauxe.persist.protobuf.ProtoCardIterable
 import org.cryptobiotic.rlauxe.persist.protobuf.ProtoCardIterator
-import org.cryptobiotic.rlauxe.util.Locations.testdataDir
 import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.util.CloseableIterableInline
 import org.cryptobiotic.rlauxe.util.CloseableIterator
@@ -20,7 +19,7 @@ import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.util.Stopwatch
 import org.cryptobiotic.rlauxe.util.Welford
 import org.cryptobiotic.rlauxe.util.dfn
-import org.cryptobiotic.rlauxe.workflow.PersistedMvrManager
+import org.cryptobiotic.rlauxe.workflow.PersistedAuditManager
 import java.io.BufferedInputStream
 import java.io.File
 import java.util.concurrent.TimeUnit
@@ -100,7 +99,7 @@ class TimeCardReading {
     @Test
     fun timeReadCsv () {
         val auditRecord = AuditRecord.read(topdir) as AuditRecord
-        val mvrManager = PersistedMvrManager(auditRecord)
+        val mvrManager = PersistedAuditManager(auditRecord)
         val publisher = Publisher("$topdir")
         val styles = mvrManager.styles()
 
@@ -141,7 +140,7 @@ class TimeCardReading {
     @Test
     fun timeReadCsvAndMergeCardM () {
         val auditRecord = AuditRecord.read(topdir) as AuditRecord
-        val mvrManager = PersistedMvrManager(auditRecord)
+        val mvrManager = PersistedAuditManager(auditRecord)
         val publisher = Publisher("$topdir")
         val styles = mvrManager.styles()
 
@@ -176,7 +175,7 @@ class TimeCardReading {
     @Test
     fun timeReadProtoCardInline () {
         val auditRecord = AuditRecord.read(topdir) as AuditRecord
-        val mvrManager = PersistedMvrManager(auditRecord)
+        val mvrManager = PersistedAuditManager(auditRecord)
         val publisher = Publisher("$topdir")
         val styles = mvrManager.styles()
 
@@ -346,7 +345,7 @@ class TimeCardReading {
         val publisher = Publisher("$topdir")
 
         val countyAudit = AuditRecord.read(topdir) as CountyAuditRecord
-        val mvrManager = PersistedMvrManager(countyAudit)
+        val mvrManager = PersistedAuditManager(countyAudit)
         val styles = mvrManager.styles()
 
         val stopwatch = Stopwatch()
@@ -378,7 +377,7 @@ class TimeCardReading {
     fun timeFastSamplingCached() {
 
         val countyAudit = AuditRecord.read(topdir) as AuditRecord
-        val mvrManager = PersistedMvrManager(countyAudit)
+        val mvrManager = PersistedAuditManager(countyAudit)
         val cachedFastSampling = mvrManager.samplingCards()
 
         val stopwatch = Stopwatch()
@@ -410,7 +409,7 @@ class TimeCardReading {
     fun timeConsistentSampling () {
         val countyAudit = AuditRecord.read(topdir) as CountyAuditRecord
         // val contestNameMap = countyAudit.contests.associate { it.contest.info().name to it }
-        val mvrManager = PersistedMvrManager(countyAudit)
+        val mvrManager = PersistedAuditManager(countyAudit)
         val cards: CloseableIterable<AuditableCard> = mvrManager.sortedManifest().cardIterable
         val contestsUA = mvrManager.contestsUA
 

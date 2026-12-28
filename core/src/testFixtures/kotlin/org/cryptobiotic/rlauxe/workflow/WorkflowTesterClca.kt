@@ -15,6 +15,7 @@ class WorkflowTesterClca(
     val config: Config,
     contestsToAudit: List<ContestIF>, // the contests you want to audit
     raireContests: List<RaireContestWithAssertions>,
+    val auditManager: AuditManager,
     val mvrManager: MvrManager,
     Npops : Map<Int, Int> = emptyMap(), // TODO retrofit Npop
 ): AuditWorkflow() {
@@ -48,6 +49,7 @@ class WorkflowTesterClca(
     override fun config() =  this.config
     override fun auditRounds() = auditRounds
     override fun contestsUA(): List<ContestWithAssertions> = contestsUA
+    override fun auditManager() = auditManager
     override fun mvrManager() = mvrManager
 }
 

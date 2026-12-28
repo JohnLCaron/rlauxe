@@ -168,9 +168,9 @@ class CardPoolBuilder(
     }
 }
 
-// CountyPool: for one county, a pool of cards with multiple CardStyles.
-// we use it to record the auditcenter's county tab, and the county cvr's tab
-data class CountyPools (
+// CountyTabulation: for one county, a pool of cards with multiple CardStyles,
+// and contests with their vote tabulations.
+data class CountyTabulation (
     val countyName: String,
     val countyPoolsId: Int,
     val contestTabs: Map<Int, ContestTabulation>,
@@ -178,7 +178,7 @@ data class CountyPools (
     val styles: List<StyleIF>,
 ) {
     override fun toString() = buildString {
-        appendLine("CountyPools(countyName='$countyName', countyPoolsId=$countyPoolsId, totalCards=$cardCount")
+        appendLine("CountyTabulation(countyName='$countyName', countyPoolsId=$countyPoolsId, totalCards=$cardCount")
         styles.forEach{ appendLine("cardStyle:  $it")}
         contestTabs.forEach{ appendLine("  $it")}
     }

@@ -18,7 +18,7 @@ class TestCorlaWorkflow {
     fun testVunderPools() {
         val auditRecord = AuditRecord.read(topdir)!!
         val workflow = PersistedWorkflow(auditRecord)
-        val mvrManager = workflow.mvrManager()
+        val mvrManager = workflow.auditManager()
         val pools = mvrManager.pools()!!
         val styles = mvrManager.styles()
         val contestUA = auditRecord.contests.find { it.id == 472 }!!
@@ -27,10 +27,10 @@ class TestCorlaWorkflow {
         val cassertion = minAssertion as ClcaAssertion // minimum noerror
         val oacassorter = cassertion.cassorter as OneAuditClcaAssorter
         val passorter = oacassorter.assorter
-        val assortAvg = oacassorter.poolAverages.assortAverage[Pair("Baca", 2)]!!
+        val assortAvg = oacassorter.poolAverages.assortAverage[Pair("Baca", 113)]!!
         val vunderPools = VunderPools(pools)
 
-        val poolBaca = pools.find { it.countyId() == Pair("Baca", 2)}!!
+        val poolBaca = pools.find { it.countyId() == Pair("Baca", 113)}!!
         val tab = poolBaca.contestTab(472)!!
         val calcMargin = passorter.calcMarginFromRegVotes(tab.votes, poolBaca.ncards())
         val calcAvg = margin2mean(calcMargin)

@@ -24,6 +24,7 @@ class PersistedWorkflow(
     private val config: Config
     private val auditContests: List<ContestWithAssertions>
     private val auditRounds = mutableListOf<AuditRoundIF>()
+    private val auditManager: AuditManager
     private val mvrManager: MvrManager
     private val mvrSource: MvrSource
 
@@ -34,15 +35,18 @@ class PersistedWorkflow(
         auditContests = auditRecord.contests.filter { it.preAuditStatus == TestH0Status.InProgress } // note InProgress only
         auditRounds.addAll(auditRecord.rounds)
 
-        mvrManager = when {
-            (auditRecord is CompositeAuditRecord) -> CompositeMvrManager(auditRecord, config, auditContests)
-            (mvrSource == MvrSource.testClcaSimulated) -> PersistedMvrManagerSimulated(auditRecord as AuditRecord)
-            else -> PersistedMvrManager(auditRecord as AuditRecord, mvrWrite=mvrWrite)
+        auditManager = when {
+            (auditRecord is CompositeAuditRecord) -> CompositeAuditManager(auditRecord, config, auditContests)
+            (mvrSource == MvrSource.testClcaSimulated) -> PersistedAuditManagerSimulated(auditRecord as AuditRecord)
+            else -> PersistedAuditManager(auditRecord as AuditRecord, mvrWrite=mvrWrite)
         }
+        mvrManager = auditManager as MvrManager
     }
 
     override fun config() =  this.config
+    override fun auditManager() = auditManager
     override fun mvrManager() = mvrManager
+
     override fun auditRounds() = auditRounds
     override fun contestsUA(): List<ContestWithAssertions> = auditContests
     override fun strata(): List<Stratum>? {
@@ -78,8 +82,8 @@ class PersistedWorkflow(
         // TODO what if we wrote mvrs as part of startNewRound instead of runAuditRound ??
         //   in a real audit, need to set the real mvrs externally with EnterMvrsCli, which calls auditRecord.enterMvrs(mvrs)
         //   in a test audit, the test mvrs are generated from the cardManifest, with optional fuzzing
-        if (mvrManager is PersistedMvrManagerSimulated) {
-            val sampledMvrs = mvrManager.setMvrsForRoundIdx(nextRound.roundIdx)
+        if (auditManager is PersistedAuditManagerSimulated) {
+            val sampledMvrs = auditManager.setMvrsForRoundIdx(nextRound.roundIdx)
             logger.info {"  added ${sampledMvrs.size} mvrs to mvrManager"}
         }
 
@@ -100,7 +104,7 @@ class PersistedWorkflow(
             AuditType.CLCA -> runClcaAuditRound(config, auditRound, mvrManager, auditRound.roundIdx,
                 auditor = ClcaAssertionAuditor(quiet), onlyTask=onlyTask)
             AuditType.ONEAUDIT -> runClcaAuditRound(config, auditRound, mvrManager, auditRound.roundIdx,
-                auditor = OneAuditAssertionAuditor(mvrManager().pools()!!, quiet), onlyTask=onlyTask, )
+                auditor = OneAuditAssertionAuditor(auditManager().pools()!!, quiet), onlyTask=onlyTask, )
             AuditType.POLLING -> runPollingAuditRound(config, auditRound, mvrManager, auditRound.roundIdx)
         }
 
@@ -118,7 +122,7 @@ class PersistedWorkflow(
     }
 
     override fun toString(): String {
-        return "PersistentWorkflow(topdir='${auditRecord.topdir}', mode=$mvrSource, mvrManager=${mvrManager.javaClass.simpleName})"
+        return "PersistentWorkflow(topdir='${auditRecord.topdir}', mode=$mvrSource, mvrManager=${auditManager.javaClass.simpleName})"
     }
 
     companion object {

@@ -14,7 +14,7 @@ class TestCompositeRecord {
         println(compositeRecord)
 
         val workflow = PersistedWorkflow(compositeRecord, mvrWrite = false)
-        val manager = workflow.mvrManager()
+        val manager = workflow.auditManager()
         println("pools = ${manager.pools()}")
         println("batches = ${manager.styles()}")
         val manifest = manager.sortedManifest()
@@ -31,7 +31,7 @@ class TestCompositeRecord {
         assertTrue(compositeRecord is CompositeAuditRecord)
 
         val workflow = PersistedWorkflow(compositeRecord, mvrWrite = false)
-        val manager = workflow.mvrManager()
+        val manager = workflow.auditManager()
         println("pools = ${manager.pools()}")
         println("batches = ${manager.styles()}")
         val manifest = manager.sortedManifest()

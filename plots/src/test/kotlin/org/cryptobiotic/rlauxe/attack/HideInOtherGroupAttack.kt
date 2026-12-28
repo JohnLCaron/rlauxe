@@ -190,7 +190,7 @@ class ClcaSingleRoundWorkflowTaskGeneratorG(
                 OurPrng(Random.nextLong()), simFuzzPct=fuzzPct)
 
         return Pair(
-            WorkflowTesterClca(config, listOf(contestB), emptyList(), mvrManager, Npops = Nbs),
+            WorkflowTesterClca(config, listOf(contestB), emptyList(), mvrManager, mvrManager, Npops = Nbs),
             mvrManager
         )
     }

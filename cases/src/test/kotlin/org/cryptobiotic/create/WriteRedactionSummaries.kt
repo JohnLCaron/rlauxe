@@ -61,7 +61,7 @@ class WriteRedactionSummaries
         val counties = if (county != null) listOf(county) else input.counties()
         for (county in counties) {
             try {
-                val countyInput = input.corlaCountyInput(county)
+                val countyInput = input.countyInput(county)
                 if (countyInput == null) continue
                 println("===========================================================================================")
                 val output = "$baseOutput/$county-Redacted.csv"

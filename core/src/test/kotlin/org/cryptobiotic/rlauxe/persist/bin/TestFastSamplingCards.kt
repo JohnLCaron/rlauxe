@@ -11,7 +11,7 @@ import org.cryptobiotic.rlauxe.persist.protobuf.ProtoCardIterator
 import org.cryptobiotic.rlauxe.util.Locations.testdataDir
 import org.cryptobiotic.rlauxe.util.Closer
 import org.cryptobiotic.rlauxe.util.Stopwatch
-import org.cryptobiotic.rlauxe.workflow.PersistedMvrManager
+import org.cryptobiotic.rlauxe.workflow.PersistedAuditManager
 import java.util.concurrent.TimeUnit
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -27,7 +27,7 @@ class TestFastSamplingCards {
     @Test
     fun writeSamplingCards() {
         val countyAudit = AuditRecord.read(topdir) as CountyAuditRecord
-        val mvrManager = PersistedMvrManager(countyAudit)
+        val mvrManager = PersistedAuditManager(countyAudit)
         val styles = mvrManager.styles()
         val cardManifest = countyAudit.readSortedManifest(styles)
 
@@ -83,7 +83,7 @@ class TestFastSamplingCards {
         val publisher = Publisher(topdir)
 
         val countyAudit = AuditRecord.read(topdir) as CountyAuditRecord
-        val mvrManager = PersistedMvrManager(countyAudit)
+        val mvrManager = PersistedAuditManager(countyAudit)
         val styles = mvrManager.styles()
 
         val stopwatch = Stopwatch()
@@ -101,7 +101,7 @@ class TestFastSamplingCards {
     @Test
     fun testMakeFastCards() {
         val auditRecord = AuditRecord.read(topdir) as AuditRecord
-        val mvrManager = PersistedMvrManager(auditRecord)
+        val mvrManager = PersistedAuditManager(auditRecord)
         val styles = mvrManager.styles()
 
         val stopwatch = Stopwatch()
@@ -132,7 +132,7 @@ class TestFastSamplingCards {
     // @Test
     fun remakeFastCards() {
         val auditRecord = AuditRecord.read(topdir) as AuditRecord
-        val mvrManager = PersistedMvrManager(auditRecord)
+        val mvrManager = PersistedAuditManager(auditRecord)
         val styles = mvrManager.styles()
 
         val stopwatch = Stopwatch()

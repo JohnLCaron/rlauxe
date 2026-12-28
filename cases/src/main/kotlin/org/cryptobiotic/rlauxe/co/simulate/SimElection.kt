@@ -2,31 +2,26 @@ package org.cryptobiotic.rlauxe.co.simulate
 
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.betting.TestH0Status
-import org.cryptobiotic.rlauxe.core.AuditableCard
 import org.cryptobiotic.rlauxe.core.CardPool
 import org.cryptobiotic.rlauxe.core.ContestInfo
-import org.cryptobiotic.rlauxe.core.CountyPools
+import org.cryptobiotic.rlauxe.core.CountyTabulation
 import org.cryptobiotic.rlauxe.core.SamplingCardIF
 import org.cryptobiotic.rlauxe.core.StyleIF
-import org.cryptobiotic.rlauxe.estimate.AssertionTrialIF
-import org.cryptobiotic.rlauxe.estimate.AuditTrialTask
 import org.cryptobiotic.rlauxe.estimate.EstimateFastAudit
 import org.cryptobiotic.rlauxe.estimate.removeContestsAndSample
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
 import org.cryptobiotic.rlauxe.persist.SortedManifest
 import org.cryptobiotic.rlauxe.util.CloseableIterable
-import org.cryptobiotic.rlauxe.util.CloseableIterator
 import org.cryptobiotic.rlauxe.util.ConcurrentTask
 import org.cryptobiotic.rlauxe.util.ConcurrentTaskRunner
 import org.cryptobiotic.rlauxe.util.Stopwatch
-import org.cryptobiotic.rlauxe.util.Welford
-import org.cryptobiotic.rlauxe.util.showDecilesShort
 import org.cryptobiotic.rlauxe.workflow.AuditRound
 import org.cryptobiotic.rlauxe.workflow.AuditType
 import org.cryptobiotic.rlauxe.workflow.ClcaAssertionAuditor
 import org.cryptobiotic.rlauxe.workflow.Config
 import org.cryptobiotic.rlauxe.workflow.ContestRound
+import org.cryptobiotic.rlauxe.workflow.PersistedAuditManager
 import org.cryptobiotic.rlauxe.workflow.runClcaAuditRound
 import kotlin.math.sqrt
 
@@ -35,13 +30,13 @@ class SimElection(val topdir: String, val errorRate: Double?) {
     val auditRecord = CountyAuditRecord.readFrom(topdir)!!
     val contestsUAs = auditRecord.contests
     val config: Config
-    val cardStyles = auditRecord.readCardStyles()
+    val cardStyles = PersistedAuditManager(auditRecord).styles()
     val cardPools = auditRecord.readCardPools()
 
     val fastCards: List<SamplingCardIF>
     val infos: List<ContestInfo>
     val sortedManifest: SortedManifest
-    val countyPools: List<CountyPools>?
+    val countyPools: List<CountyTabulation>?
 
     init {
         println("-----------------------------------------------------\nerrorRate = $errorRate")
@@ -88,7 +83,7 @@ class SimElection(val topdir: String, val errorRate: Double?) {
         val pools: List<CardPool>?,
         val styles: List<StyleIF>,
         val sortedManifest: SortedManifest,
-        val countyPools: List<CountyPools>,
+        val countyPools: List<CountyTabulation>,
         val errorRate: Double?,
     ) : ConcurrentTask<AuditResult> {
 

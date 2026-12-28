@@ -22,7 +22,7 @@ class TestCvrFormatting {
             try {
                 val stopwatchCounty = Stopwatch()
 
-                val countyInput = input.corlaCountyInput(county)!!
+                val countyInput = input.countyInput(county)!!
                 println("===========================================================================================")
                 println("County $county from ${countyInput.cvrsSource}")
 
@@ -43,7 +43,7 @@ class TestCvrFormatting {
         val input = Statewide2020Redacted()
         input.counties().forEach { county ->
             try {
-                val countyInput = input.corlaCountyInput(county)!!
+                val countyInput = input.countyInput(county)!!
                 println("===========================================================================================")
                 println("County $county from ${countyInput.cvrsSource}")
 
@@ -103,7 +103,7 @@ class TestCvrFormatting {
         val input = Co2020G()
         input.counties().forEach { county ->
             try {
-                val countyInput = input.corlaCountyInput(county)!!
+                val countyInput = input.countyInput(county)!!
                 println("===========================================================================================")
                 println("County $county from ${countyInput.cvrsSource}")
 
@@ -130,7 +130,7 @@ class TestCvrFormatting {
         val input = Co2020G()
         input.counties().forEach { county ->
             try {
-                val countyInput = input.corlaCountyInput(county)!!
+                val countyInput = input.countyInput(county)!!
                 println("===========================================================================================")
 
                 val file = File(countyInput.cvrsSource)

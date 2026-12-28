@@ -60,7 +60,7 @@ class TestReadCountyCvrManifests {
     fun checkGunnisonManifests() {
         val input = Co2020G()
 
-        val countyInput = input.corlaCountyInput("Gunnison")!!
+        val countyInput = input.countyInput("Gunnison")!!
         val countyManifest = countyInput.readManifestEntries()
         println("Gunnison corlaCountyInput manifest totalCards = ${countyManifest.totalCards}")
         assertTrue ( countyManifest is ManifestEntries)
@@ -73,7 +73,7 @@ class TestReadCountyCvrManifests {
     fun checkGarfieldManifests() {
         val input = Co2020G()
 
-        val countyInput = input.corlaCountyInput("Garfield")!!
+        val countyInput = input.countyInput("Garfield")!!
         val countyManifest = countyInput.readManifestEntries()
         println("Gunnison countyInput.readManifestEntries() totalCards = ${countyManifest.totalCards}")
         assertTrue ( countyManifest is ClearBallotEntries)

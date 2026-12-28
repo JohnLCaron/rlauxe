@@ -53,8 +53,8 @@ class VunderBatches(val name: String, styles: List<StyleIF>, val onePool: Vunder
 
 // from CountyElectionSansCvrs TODO not used
 // use VunderBatches to constrain the votes to the CountyPools' Tabulation
-// does all of one style first, you better be permuting ...
-class CreateCardIteratorForCountyPools(val countyPool: CountyPools, val startCardno: Int) : Iterator<AuditableCard> {
+/* does all of one style first, you better be permuting ...
+class CreateCardIteratorForCountyPools(val countyPool: CountyTabulation, val startCardno: Int) : Iterator<AuditableCard> {
     val vunderBatches: VunderBatches // tracks all the cvrs for this county
     var cardPoolIter = countyPool.styles.iterator()
     var innerIter = CardsFromStyle(cardPoolIter.next())
@@ -110,7 +110,7 @@ class CreateCardIteratorForCountyPools(val countyPool: CountyPools, val startCar
 
         override fun hasNext() = countCards < cardPool.ncards()
     }
-}
+} */
 
 /////////////////////////////////////////////////////////////////////////////////
 // not used I think

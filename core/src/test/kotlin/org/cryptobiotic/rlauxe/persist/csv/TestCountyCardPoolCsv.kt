@@ -6,7 +6,7 @@ import kotlin.test.assertEquals
 
 import org.cryptobiotic.rlauxe.core.ContestInfo
 import org.cryptobiotic.rlauxe.core.CardStyle
-import org.cryptobiotic.rlauxe.core.CountyPools
+import org.cryptobiotic.rlauxe.core.CountyTabulation
 import org.cryptobiotic.rlauxe.util.Locations.testdataDir
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import org.cryptobiotic.rlauxe.util.makeContestsWithUndervotesAndPhantoms
@@ -46,7 +46,7 @@ class TestCountyCardPoolCsv {
     }
 
     var poolId = 0
-    fun makeRegPool(infos: MutableMap<Int, ContestInfo>): CountyPools {
+    fun makeRegPool(infos: MutableMap<Int, ContestInfo>): CountyTabulation {
         val candVotes = mutableListOf<Map<Int, Int>>()
         candVotes.add(mapOf(0 to 200, 1 to 123, 2 to 17))
         candVotes.add(mapOf(0 to 71, 1 to 123, 2 to 0, 3 to 77, 4 to 99))
@@ -66,6 +66,6 @@ class TestCountyCardPoolCsv {
         infos.putAll(myinfos)
 
         poolId++
-        return CountyPools(COUNTY, poolId, tabs, 42, listOf(style))
+        return CountyTabulation(COUNTY, poolId, tabs, 42, listOf(style))
     }
 }

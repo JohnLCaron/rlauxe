@@ -11,7 +11,7 @@ class TestCanonicalMatching {
     fun testCanonicalMatching2020Garfield() {
         val input = Co2020G()
         val county = "Garfield"
-        val countyInput = input.corlaCountyInput(county)!!
+        val countyInput = input.countyInput(county)!!
         val corlaCvrs = countyInput.readCorlaCvrs()
         val schema = corlaCvrs.schema
         schema.contests.forEach { scontest: SchemaContestInfo ->
@@ -39,7 +39,7 @@ class TestCanonicalMatching {
     fun testCanonicalMatching2020Gunnison() {
         val input = Co2020G()
         val county = "Gunnison"
-        val countyInput = input.corlaCountyInput(county)!!
+        val countyInput = input.countyInput(county)!!
         val corlaCvrs = countyInput.readCorlaCvrs()
         val schema = corlaCvrs.schema
         schema.contests.forEach { scontest: SchemaContestInfo ->
@@ -67,7 +67,7 @@ class TestCanonicalMatching {
     fun testCanonicalMatching2026LaPlata() {
         val input = Co2026PwithCvrs()
         val county = "La Plata"
-        val countyInput = input.corlaCountyInput(county)!!
+        val countyInput = input.countyInput(county)!!
         val corlaCvrs = countyInput.readCorlaCvrs()
         val schema = corlaCvrs.schema
         schema.contests.forEach { scontest: SchemaContestInfo ->

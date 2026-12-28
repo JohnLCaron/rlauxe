@@ -8,7 +8,7 @@ import org.cryptobiotic.rlauxe.core.ClcaAssertion
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.util.roundUp
 import org.cryptobiotic.rlauxe.persist.SortedManifest
-import org.cryptobiotic.rlauxe.workflow.PersistedMvrManager
+import org.cryptobiotic.rlauxe.workflow.PersistedAuditManager
 import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.math.abs
@@ -45,7 +45,7 @@ class TestCorlaEstimate {
     @Test
     fun testCountPhantoms() {
         val auditRecord = AuditRecord.read(topdir)!!
-        val mvrManager = PersistedMvrManager(auditRecord as AuditRecord)
+        val mvrManager = PersistedAuditManager(auditRecord as AuditRecord)
         countPhantoms(mvrManager.sortedManifest(), 116)
     }
 }

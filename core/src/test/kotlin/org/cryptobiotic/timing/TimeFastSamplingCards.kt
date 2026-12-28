@@ -6,12 +6,11 @@ import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
 import org.cryptobiotic.rlauxe.persist.Publisher
 import org.cryptobiotic.rlauxe.persist.bin.FastSamplingCard
 import org.cryptobiotic.rlauxe.persist.bin.FastSamplingCardIterator
-import org.cryptobiotic.rlauxe.util.Locations.testdataDir
 import org.cryptobiotic.rlauxe.util.CloseableIterator
 import org.cryptobiotic.rlauxe.util.Closer
 import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.util.Stopwatch
-import org.cryptobiotic.rlauxe.workflow.PersistedMvrManager
+import org.cryptobiotic.rlauxe.workflow.PersistedAuditManager
 import java.util.concurrent.TimeUnit
 import kotlin.test.Test
 
@@ -24,7 +23,7 @@ class TimeFastSamplingCards {
         val publisher = Publisher("$topdir")
 
         val countyAudit = AuditRecord.read(topdir) as CountyAuditRecord
-        val mvrManager = PersistedMvrManager(countyAudit)
+        val mvrManager = PersistedAuditManager(countyAudit)
         val styles = mvrManager.styles()!!
         val cardIter = FastSamplingCardIterator(publisher.fastSamplingFile(), styles, 100_000)
 
@@ -38,7 +37,7 @@ class TimeFastSamplingCards {
         val publisher = Publisher("$topdir")
 
         val countyAudit = AuditRecord.read(topdir) as CountyAuditRecord
-        val mvrManager = PersistedMvrManager(countyAudit)
+        val mvrManager = PersistedAuditManager(countyAudit)
 
         val stopwatch = Stopwatch()
         val styles = mvrManager.styles()!!
@@ -60,7 +59,7 @@ class TimeFastSamplingCards {
     @Test
     fun timeSamplingFromMvrManager() {
         val countyAudit = AuditRecord.read(topdir) as CountyAuditRecord
-        val mvrManager = PersistedMvrManager(countyAudit)
+        val mvrManager = PersistedAuditManager(countyAudit)
 
         runConsistentSampling(Closer(mvrManager.samplingCards().iterator()))
         // ncards = 4982786, included = 142470869 that took 30.67 s= 0.006154789710013635 ms/card
@@ -71,7 +70,7 @@ class TimeFastSamplingCards {
 
     fun runConsistentSampling(cardIter: CloseableIterator<SamplingCardIF>) {
         val countyAudit = AuditRecord.read(topdir) as CountyAuditRecord
-        val mvrManager = PersistedMvrManager(countyAudit)
+        val mvrManager = PersistedAuditManager(countyAudit)
         val contestsUA = mvrManager.contestsUA
 
         val stopwatch = Stopwatch()

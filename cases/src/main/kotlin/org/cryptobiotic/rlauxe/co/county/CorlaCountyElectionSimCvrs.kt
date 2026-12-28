@@ -43,7 +43,7 @@ class CorlaCountyElectionSimCvrs(
             contestTab.ncardsTabulated = ncards
         }
 
-        val countyPool = CountyPools(
+        val countyPool = CountyTabulation(
             countyName = county,
             countyPoolsId = countyPoolId++, // ??
             contestTabs = convertedCountyAcTabs,

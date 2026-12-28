@@ -77,7 +77,7 @@ class ClcaDistributions {
         val contest = makeContestsFromCvrs(testCvrs).first()
 
         val mvrManager = MvrManagerForTesting(testCvrs, testCvrs, config.createPrng()) // not using the mvrs here
-        val workflow = WorkflowTesterClca(config, listOf(contest), emptyList(), mvrManager)
+        val workflow = WorkflowTesterClca(config, listOf(contest), emptyList(), mvrManager, mvrManager)
         val contestRounds = workflow.contestsUA().map { ContestRound(it, 1) }
         val auditRound = AuditRound(1, contestRounds = contestRounds, samplePrns = emptyList())
 
@@ -114,12 +114,12 @@ class ClcaDistributions {
             )
             val testMvrs = makeFuzzedCvrsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct)
 
-            val ballotCards = MvrManagerForTesting(testCvrs, testMvrs, auditConfig.createPrng())
-            val workflow = WorkflowTesterClca(auditConfig, listOf(cu.contest), emptyList(), ballotCards)
+            val manager = MvrManagerForTesting(testCvrs, testMvrs, auditConfig.createPrng())
+            val workflow = WorkflowTesterClca(auditConfig, listOf(cu.contest), emptyList(), manager, manager)
 
             // heres the ConsistentSample permutation
             //             val sortedIndices = cvrsUA.indices.sortedBy { cvrsUA[it].sampleNumber() }
-            val sortedIndices = ballotCards.sortedCards.indices.sortedBy { ballotCards.sortedCards[it].prn() } // TODO?
+            val sortedIndices = manager.sortedCards.indices.sortedBy { manager.sortedCards[it].prn() } // TODO?
             val sortedCards = sortedIndices.map { testCvrs[it].toCard(it, 0) }
             val sortedMvrs = sortedIndices.map { testMvrs[it] }
 

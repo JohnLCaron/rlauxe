@@ -62,10 +62,10 @@ data class CompositeAuditRecord(
 
     override fun readOneShotMvrs() = emptyMap<Int, Int>()
 
-    override fun readCardStyles(): List<StyleIF> {
+    override fun readCardStyles2(): List<StyleIF> {
         val allBatches = mutableListOf<StyleIF>()
         for (component in componentRecords) {
-            val cbatches = component.readCardStyles()
+            val cbatches = component.readCardStyles2()
             if (cbatches != null) allBatches.addAll(cbatches)
         }
         return allBatches

@@ -58,7 +58,7 @@ class TestReadManifests {
     @Test
     fun testRedactionOneCounty() {
         val input = Co2020G()
-        val countyInput = input.corlaCountyInput("Jefferson")!!
+        val countyInput = input.countyInput("Jefferson")!!
         val corlaCvrs = countyInput.readCorlaCvrs()
         println(corlaCvrs.nrows())
         println(corlaCvrs.redaction())
@@ -68,7 +68,7 @@ class TestReadManifests {
 
     fun getCountyInput(input: ElectionInput, county: String) {
         println(county)
-        val countyInput = input.corlaCountyInput(county)
+        val countyInput = input.countyInput(county)
         if (countyInput != null) {
             println(countyInput.manifestSource)
             println(countyInput.readManifestEntries().totalCards)

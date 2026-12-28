@@ -28,10 +28,10 @@ class RaireContestAuditTaskGenerator(
             quiet = true,
         )
         val testMvrs = makeFuzzedCvrsForClca(listOf(rcontest.contest.info()), testCvrs, mvrsFuzzPct) // this will fail
-
+        val manager = MvrManagerForTesting(cvrs=testCvrs, mvrs=testMvrs, useConfig.createPrng())
         val clca = WorkflowTesterClca(
             useConfig, emptyList(), listOf(rcontest),
-            MvrManagerForTesting(cvrs=testCvrs, mvrs=testMvrs, useConfig.createPrng()),
+            manager, manager,
         )
         return SingleContestAuditTask(
             name(),
@@ -69,11 +69,8 @@ class RaireSingleRoundAuditTaskGenerator(
             quiet = true,
         )
         val testMvrs = makeFuzzedCvrsForClca(listOf(rcontest.contest.info()), testCvrs, mvrsFuzzPct) // this will fail
-
-        val raireAudit = WorkflowTesterClca(
-            useConfig, emptyList(), listOf(rcontest),
-            MvrManagerForTesting(testCvrs, testMvrs, useConfig.createPrng()),
-        )
+        val manager = MvrManagerForTesting(testCvrs, testMvrs, useConfig.createPrng())
+        val raireAudit = WorkflowTesterClca(useConfig, emptyList(), listOf(rcontest), manager, manager)
 
         return ClcaSingleRoundWorkflowTask(
             name(),

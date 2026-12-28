@@ -12,6 +12,7 @@ import org.cryptobiotic.rlauxe.persist.bin.FastSamplingCard
 import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.util.roundUp
 import org.cryptobiotic.rlauxe.workflow.AuditRound
+import org.cryptobiotic.rlauxe.workflow.AuditManager
 import org.cryptobiotic.rlauxe.workflow.MvrManager
 import kotlin.collections.mutableListOf
 import kotlin.random.Random
@@ -25,7 +26,7 @@ class SimMvrManager(val auditRecord: AuditRecord,
                     val pools: List<CardPool>?,
                     val styles: List<StyleIF>,
                     val sortedManifest: SortedManifest,
-                    val countyPools: List<CountyPools>,
+                    val countyPools: List<CountyTabulation>,
                     val errorRate: Double?): MvrManager {
 
     val topdir = auditRecord.topdir
@@ -38,11 +39,12 @@ class SimMvrManager(val auditRecord: AuditRecord,
 
     val previousPairs = mutableListOf<Pair<CvrIF, AuditableCard>>() // needed ??
 
-    override fun sortedManifest() = sortedManifest
-    override fun styles() = styles
-    override fun pools() = pools
-    override fun countyAcPools() = auditRecord.readCountyCardPools(styles)
-    override fun countyCvrPools() = auditRecord.readCountyCvrPools(styles)
+    fun sortedManifest() = sortedManifest
+    fun styles() = styles
+    fun pools() = pools
+    fun countyTabulations() = auditRecord.readCountyCardPools(styles)
+    fun countyCvrTabulations() = auditRecord.readCountyCvrPools(styles)
+    fun samplingCards(): CloseableIterable<SamplingCardIF> = CloseableIterable { simfastCards.iterator() }
 
     init {
         simfastCards = fastCards.shuffled()
@@ -67,8 +69,6 @@ class SimMvrManager(val auditRecord: AuditRecord,
         previousPairs.clear()
         batchMap = makeVunders() // start over
     }
-
-    override fun samplingCards(): CloseableIterable<SamplingCardIF> = CloseableIterable { simfastCards.iterator() }
 
     override fun makeMvrCardPairsForRound(round: Int): List<Pair<CvrIF, AuditableCard>> {
         val auditRound = auditRounds[round-1]

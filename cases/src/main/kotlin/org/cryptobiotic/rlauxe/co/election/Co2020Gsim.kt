@@ -6,7 +6,7 @@ import org.cryptobiotic.rlauxe.util.Locations.auditcenter
 
 open class Co2020Gsim(ac:String?=auditcenter): Co2020G(ac) {
 
-    override fun corlaCountyInput(countyName: String): CountyInput? {
+    override fun countyInput(countyName: String): CountyInput? {
         return if (counties().contains(countyName)) {
             CountyInputNoCvrs(countyName, manifestFile(countyName), year)
         } else null

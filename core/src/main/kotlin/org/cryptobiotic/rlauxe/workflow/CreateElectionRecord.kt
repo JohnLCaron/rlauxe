@@ -34,8 +34,8 @@ interface ElectionBuilder {
 
     fun cardStyles(): List<StyleIF>
     fun cardPools(): List<CardPoolIF>?
-    fun countyAcPools(): List<CountyPools>? = null
-    fun countyCvrPools(): List<CountyPools>? = null // for debugging
+    fun countyAcPools(): List<CountyTabulation>? = null
+    fun countyCvrPools(): List<CountyTabulation>? = null // for debugging
 
     // only used in CreateAuditRecord when sourceMvrs=testPrivateMvrs. supply one or these three:
     // transform mvrs to cardManifest; this iterator must remove the cvrs where needed, styles need not be merged

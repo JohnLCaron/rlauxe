@@ -1,4 +1,4 @@
-package org.cryptobiotic.rlauxe.workflow
+package org.cryptobiotic.rlauxe.co.election
 
 import org.cryptobiotic.rlauxe.core.ClcaAssertion
 import org.cryptobiotic.rlauxe.estimate.VunderPools
@@ -8,10 +8,11 @@ import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.util.Stopwatch
 import org.cryptobiotic.rlauxe.util.Welford
 import org.cryptobiotic.rlauxe.util.margin2mean
+import org.cryptobiotic.rlauxe.workflow.PersistedWorkflow
 import kotlin.test.Test
 import kotlin.use
 
-class TestCorlaWorkflow {
+class TestVunderPools {
     val topdir = "$cases/corla/2020"
 
     @Test
@@ -36,8 +37,8 @@ class TestCorlaWorkflow {
         val calcAvg = margin2mean(calcMargin)
         println("stored assort avg = $assortAvg  calcAvg = $calcAvg ncards = ${poolBaca.ncards()}")
 
-        val sortedManifest = mvrManager.sortedManifest()
-        val cardIterator = sortedManifest.cardIterable.iterator()
+        val sortedManifest = mvrManager.cardManifest()
+        val cardIterator = sortedManifest.iterator()
 
         val stopwatch = Stopwatch()
         var count = 0

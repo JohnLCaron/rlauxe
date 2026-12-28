@@ -1,4 +1,4 @@
-package org.cryptobiotic.rlauxe.cvr
+package org.cryptobiotic.rlauxe.co.redaction
 
 import org.cryptobiotic.rlauxe.util.Locations.votedatabase
 import kotlin.test.Test

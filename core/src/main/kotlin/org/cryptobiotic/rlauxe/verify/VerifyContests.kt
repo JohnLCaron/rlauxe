@@ -18,7 +18,6 @@ import org.cryptobiotic.rlauxe.util.margin2mean
 import org.cryptobiotic.rlauxe.util.mean2margin
 import org.cryptobiotic.rlauxe.util.pfn
 import org.cryptobiotic.rlauxe.util.tabulateOneAuditPools
-import org.cryptobiotic.rlauxe.persist.SortedManifest
 import org.cryptobiotic.rlauxe.util.sumContestTabulations
 import org.cryptobiotic.rlauxe.workflow.PersistedAuditManager
 import kotlin.collections.component1
@@ -35,7 +34,7 @@ class VerifyContests(val auditRecordLocation: String, val show: Boolean = false)
     val config: Config
     val allContests: List<ContestWithAssertions>?
     val allInfos: Map<Int, ContestInfo>?
-    val sortedManifest: SortedManifest
+    val cardManifest: CloseableIterable<AuditableCard>
     val cardPools: List<CardPoolIF>?
 
     init {
@@ -50,7 +49,7 @@ class VerifyContests(val auditRecordLocation: String, val show: Boolean = false)
 
         val mvrManager = PersistedAuditManager(auditRecord)
 
-        sortedManifest = mvrManager.sortedManifest()
+        cardManifest = mvrManager.cardManifest()
         cardPools = mvrManager.pools()
     }
 
@@ -67,14 +66,14 @@ class VerifyContests(val auditRecordLocation: String, val show: Boolean = false)
         val infos = allInfos ?: contests.associate { it.id to it.contest.info() }
         preAuditContestCheck(contests, config.sampling, results)
         println("preAuditContestCheck done")
-        val contestSummary = verifyManifest(config, contests, sortedManifest.cardIterable, infos, results)
+        val contestSummary = verifyManifest(config, contests, cardManifest, infos, results)
         println("verifyManifest done")
 
         // OA
         if (config.isOA) {
             if (cardPools != null) {
                 verifyOAagainstCards(contests, contestSummary, cardPools, infos, results, show = show)
-                verifyOAassortAvg(contests, sortedManifest.cardIterable.iterator(), results, show = show)
+                verifyOAassortAvg(contests, cardManifest.iterator(), results, show = show)
                 verifyOApools(contests, contestSummary, cardPools, results, show = show)
             }
         }
@@ -84,7 +83,7 @@ class VerifyContests(val auditRecordLocation: String, val show: Boolean = false)
             verifyClcaAgainstCards(contests, contestSummary, results, show = show)
             println("verifyClcaAgainstCards done")
 
-            verifyClcaAssortAvg(contests, sortedManifest.cardIterable.iterator(), results, show = show)
+            verifyClcaAssortAvg(contests, cardManifest.iterator(), results, show = show)
             println("verifyClcaAssortAvg done")
 
         }

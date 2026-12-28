@@ -1,4 +1,4 @@
-package org.cryptobiotic.rlauxe.corlaInput
+package org.cryptobiotic.rlauxe.co.state
 
 import org.cryptobiotic.rlauxe.co.election.*
 import kotlin.test.Test

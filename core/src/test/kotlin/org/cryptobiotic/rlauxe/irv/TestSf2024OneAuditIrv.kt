@@ -7,7 +7,6 @@ import org.cryptobiotic.rlauxe.oneaudit.OneAuditClcaAssorter
 import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.persist.Publisher
-import org.cryptobiotic.rlauxe.persist.SortedManifest
 import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.util.SubsetIterator
 
@@ -22,8 +21,8 @@ class TestSf2024OneAuditIrv() {
     val infos: Map<Int, ContestInfo>
     val cardPools: List<CardPool>
 
-    val cardManifest: SortedManifest
-    val mvrsIterable: CloseableIterable<AuditableCard>
+    // val cardManifest: SortedManifest
+    val cardManifest: CloseableIterable<AuditableCard>
     val mvrs = mutableListOf<AuditableCard>()
 
     init {
@@ -39,10 +38,9 @@ class TestSf2024OneAuditIrv() {
         // use the cvrs from the clca as the mvrs
         val cvrdir = "$cases/sf/sf2024/clca"
         val cvrPublisher = Publisher(cvrdir)
-        cardManifest = readSortedManifest(cvrPublisher, infos, auditRecord.electionInfo.totalCardCount)
-        mvrsIterable = cardManifest.cardIterable
+        cardManifest = readSortedManifest(cvrPublisher, infos)
 
-        mvrsIterable.iterator().use { iter ->
+        cardManifest.iterator().use { iter ->
             while (iter.hasNext() && mvrs.size < 1000 ) {
                 mvrs.add(iter.next())
             }
@@ -90,15 +88,15 @@ class TestSf2024OneAuditIrv() {
         val passorter = minAssertion.assorter
         println("rassorter dilutedMargin = ${mean2margin(passorter.dilutedMean())}")
 
-        val tab2k = tabulateAuditableCards(SubsetIterator(0, 2000, mvrsIterable.iterator()), infos14).values.first()
+        val tab2k = tabulateAuditableCards(SubsetIterator(0, 2000, cardManifest.iterator()), infos14).values.first()
         val tab2kmargin = passorter.calcMarginFromRegVotes(tab2k.votes, tab2k.ncards())
         println("  first 2000 calcMarginInVotes= ${tab2kmargin}")
 
-        val firstTab = tabulateAuditableCards(SubsetIterator(0, 1000, mvrsIterable.iterator()), infos14).values.first()
+        val firstTab = tabulateAuditableCards(SubsetIterator(0, 1000, cardManifest.iterator()), infos14).values.first()
         val firstMargin = passorter.calcMarginFromRegVotes(firstTab.votes, firstTab.ncards())
         println("  first 1000 calcMarginInVotes= ${firstMargin}")
 
-        val secondTab = tabulateAuditableCards(SubsetIterator(1000, 1000, mvrsIterable.iterator()), infos14).values.first()
+        val secondTab = tabulateAuditableCards(SubsetIterator(1000, 1000, cardManifest.iterator()), infos14).values.first()
         val secondMargin = passorter.calcMarginFromRegVotes(secondTab.votes, secondTab.ncards())
         println("  second 1000 calcMarginInVotes= ${secondMargin}")
 

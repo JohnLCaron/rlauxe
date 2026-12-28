@@ -1,4 +1,4 @@
-package org.cryptobiotic.rlauxe.corlaInput
+package org.cryptobiotic.rlauxe.auditcenter
 
 import org.cryptobiotic.rlauxe.co.auditcenter.BatchCountComparison
 import org.cryptobiotic.rlauxe.co.auditcenter.ManifestBatch

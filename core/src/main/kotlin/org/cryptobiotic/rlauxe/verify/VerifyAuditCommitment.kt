@@ -158,10 +158,10 @@ fun readAuditCommitment(topdir: String): Result<AuditCommitment, ErrorMessages> 
     val contests = auditRecord.contests
     val styles = mvrManager.styles()
     val pools = mvrManager.pools()
-    val sortedManifest = mvrManager.sortedManifest()
+    val sortedManifest = mvrManager.cardManifest()
 
     return if (errs.hasErrors()) Err(errs) else
-        Ok(AuditCommitment(electionInfo, config.creation, contests, styles, pools, sortedManifest.cardIterable.iterator()))
+        Ok(AuditCommitment(electionInfo, config.creation, contests, styles, pools, sortedManifest.iterator()))
 }
 
 interface VerifyVisitor {

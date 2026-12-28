@@ -1,6 +1,5 @@
-package org.cryptobiotic.rlauxe.corlaInput
+package org.cryptobiotic.rlauxe.co.election
 
-import org.cryptobiotic.rlauxe.co.election.Co2026P
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 

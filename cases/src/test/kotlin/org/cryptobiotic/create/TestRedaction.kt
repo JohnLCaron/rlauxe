@@ -6,7 +6,7 @@ import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.co.cvr.Anonomicer
 import org.cryptobiotic.rlauxe.co.cvr.CvrRow
 import org.cryptobiotic.rlauxe.co.cvr.Redaction
-import org.cryptobiotic.rlauxe.cvr.compareTwoRedactions
+import org.cryptobiotic.rlauxe.co.redaction.compareTwoRedactions
 import org.cryptobiotic.rlauxe.co.cvr.readCountyCvrs
 import org.cryptobiotic.rlauxe.util.Stopwatch
 import kotlin.test.Test

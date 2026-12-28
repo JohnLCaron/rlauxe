@@ -14,7 +14,7 @@ import org.cryptobiotic.rlauxe.util.dfn
 import org.cryptobiotic.rlauxe.util.doubleIsClose
 import org.cryptobiotic.rlauxe.util.doublePrecision
 import org.cryptobiotic.rlauxe.util.margin2mean
-import org.cryptobiotic.rlauxe.persist.SortedManifest
+import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.workflow.PersistedAuditManager
 import kotlin.String
 import kotlin.use
@@ -97,9 +97,8 @@ object RunCalcAssortAvg {
             }
 
             val mvrManager = PersistedAuditManager(auditRecord)
-            val cardManifest = mvrManager.sortedManifest()
+            val cardManifest = mvrManager.cardManifest()
             val publisher = Publisher(topdir)
-            println("cardManifest has ${cardManifest.ncards} cards")
 
             val usePrivate = (config.mvrSource == MvrSource.testPrivateMvrs)
             val mvrIter = if (usePrivate) mvrManager.readCardsAndMerge(publisher.sortedMvrsFile()) else null
@@ -116,12 +115,12 @@ object RunCalcAssortAvg {
 
     fun runCards(
         expectations: List<Expectation>,
-        sortedManifest: SortedManifest,
+        cardManifest: CloseableIterable<AuditableCard>,
         mvrIter: Iterator<AuditableCard>?,
         usePrivate: Boolean
     ) {
         var count = 0
-        sortedManifest.cardIterable.iterator().use { cardIter ->
+        cardManifest.iterator().use { cardIter ->
             while (cardIter.hasNext()) {
                 val card = cardIter.next()
                 val mvr = if (usePrivate) mvrIter!!.next() else card

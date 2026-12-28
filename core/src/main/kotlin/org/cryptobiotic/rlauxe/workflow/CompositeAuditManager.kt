@@ -2,11 +2,11 @@ package org.cryptobiotic.rlauxe.workflow
 
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.persist.SortedManifest
 import org.cryptobiotic.rlauxe.persist.CompositeRecordIF
 import org.cryptobiotic.rlauxe.persist.Publisher
 import org.cryptobiotic.rlauxe.persist.csv.readCardPoolCsvFile
 import org.cryptobiotic.rlauxe.persist.json.readCardStylesJsonFileUnwrapped
+import org.cryptobiotic.rlauxe.util.CloseableIterable
 import java.nio.file.Files
 import kotlin.io.path.Path
 
@@ -24,8 +24,12 @@ open class CompositeAuditManager(
         return readBatchesComposite(publisher)
     }
 
-    override fun sortedManifest(): SortedManifest {
-        return auditRecord.readSortedManifest(styles())
+    override fun cardManifest(): CloseableIterable<AuditableCard> {
+        TODO("Not yet implemented")
+    }
+
+    override fun samplingCards(): CloseableIterable<SamplingCardIF> {
+        TODO("Not yet implemented")
     }
 
     override fun pools(): List<CardPool>? {

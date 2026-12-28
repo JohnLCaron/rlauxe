@@ -28,8 +28,8 @@ open class PersistedAuditManager(val auditRecord: AuditRecord, val mvrWrite: Boo
     val publisher = Publisher(auditRecord.topdir)
 
     val styles by lazy { auditRecord.readCardStyles2() + (auditRecord.readCardPools() ?: emptyList()) }
-    val sortedManifest by lazy { auditRecord.readSortedManifest(styles) }
-    val auditableCards: CloseableIterator<AuditableCard> by lazy {  sortedManifest.cardIterable.iterator() }
+    // val sortedManifest by lazy { auditRecord.readSortedManifest(styles) }
+    // val auditableCards: CloseableIterator<AuditableCard> by lazy {  sortedManifest.cardIterable.iterator() }
 
     //// problem is that you lose the cache when you close and open the AuditRecord between samplings
     val cachedCards : List<SamplingCardIF>? by lazy {
@@ -44,13 +44,16 @@ open class PersistedAuditManager(val auditRecord: AuditRecord, val mvrWrite: Boo
         }
     }
 
+    override fun cardManifest(): CloseableIterable<AuditableCard> {
+        return CloseableIterable { readCardsCsvIterator(publisher.sortedCardsFile(), AddStyles(styles)) }
+    }
     override fun samplingCards(): CloseableIterable<SamplingCardIF> {
-        return if (cachedCards != null) CloseableIterable { cachedCards!!.iterator() } else sortedManifest().cardIterable
+        return if (cachedCards != null) CloseableIterable { cachedCards!!.iterator() } else cardManifest()
     }
 
     override fun topdir() = auditRecord.topdir
 
-    override fun sortedManifest() = sortedManifest
+    // override fun sortedManifest() = sortedManifest
     override fun styles() = styles
 
     override fun pools() = auditRecord.readCardPools()
@@ -77,7 +80,7 @@ open class PersistedAuditManager(val auditRecord: AuditRecord, val mvrWrite: Boo
         val mvrsForRound = readMvrsForRound(round)
         val sampleNumbers = mvrsForRound.map { it.prn }
 
-        val sampledCards = findSamples(sampleNumbers, auditableCards)
+        val sampledCards = findSamples(sampleNumbers, cardManifest().iterator())
         require(sampledCards.size == mvrsForRound.size)
         val mvrCardPairs = mvrsForRound.zip(sampledCards)
 

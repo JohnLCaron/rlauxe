@@ -1,4 +1,4 @@
-package org.cryptobiotic.rlauxe.cvr
+package org.cryptobiotic.rlauxe.co.redaction
 
 class TestAnonSynthData {
     val INPUT_DIR = "/home/stormy/datadrive/github/nealmcb/anonymize_cvr/testCases/unredacted"

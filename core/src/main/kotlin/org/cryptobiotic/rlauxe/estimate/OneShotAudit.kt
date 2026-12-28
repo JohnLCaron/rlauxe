@@ -19,7 +19,7 @@ class OneShotAudit(
     val config = record.config
 
     val mvrManager = PersistedAuditManager(record, false)
-    val cardManifest = mvrManager.sortedManifest()
+    val cardManifest = mvrManager.cardManifest()
     val cardPools = mvrManager.pools()
     val mvrs = mvrManager.readCardsAndMerge(Publisher(topdir).sortedMvrsFile())
 
@@ -56,7 +56,7 @@ class OneShotAudit(
         var countCards = 1 // 1 based
         var countCardsIncluded = 0
         var countPoolCards = 0
-        cardManifest.cardIterable.iterator().use { sortedCardIter ->
+        cardManifest.iterator().use { sortedCardIter ->
             while (sortedCardIter.hasNext()) {
                 // does any contest need more cards ?
                 if (!assertionAudits.any { it.wantsMore() }) break

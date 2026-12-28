@@ -3,11 +3,12 @@ package org.cryptobiotic.rlauxe.co.corla
 import org.cryptobiotic.rlauxe.workflow.*
 
 import org.cryptobiotic.rlauxe.betting.ClcaErrorCounts
+import org.cryptobiotic.rlauxe.core.AuditableCard
 import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.core.ClcaAssertion
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.util.roundUp
-import org.cryptobiotic.rlauxe.persist.SortedManifest
+import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.workflow.PersistedAuditManager
 import kotlin.collections.component1
 import kotlin.collections.component2
@@ -46,15 +47,15 @@ class TestCorlaEstimate {
     fun testCountPhantoms() {
         val auditRecord = AuditRecord.read(topdir)!!
         val mvrManager = PersistedAuditManager(auditRecord as AuditRecord)
-        countPhantoms(mvrManager.sortedManifest(), 116)
+        countPhantoms(mvrManager.cardManifest(), 116)
     }
 }
 
-fun countPhantoms(sortedManifest: SortedManifest, contestId: Int) {
+fun countPhantoms(sortedManifest: CloseableIterable<AuditableCard>, contestId: Int) {
     var count = 0
     var countPhantoms = 0
     var lastPhantoms = 0
-    sortedManifest.cardIterable.iterator().use { cardIter ->
+    sortedManifest.iterator().use { cardIter ->
         while (cardIter.hasNext()) {
             val card = cardIter.next()
             if (card.phantom() && card.possibleContests().contains(contestId)) {

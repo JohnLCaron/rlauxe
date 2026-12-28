@@ -4,7 +4,7 @@ import org.cryptobiotic.rlauxe.co.county.RedactionCount
 import org.cryptobiotic.rlauxe.co.county.readCorlaCvrs
 import org.cryptobiotic.rlauxe.co.election.*
 import org.cryptobiotic.rlauxe.co.cvr.*
-import org.cryptobiotic.rlauxe.cvr.compareTwoRedactions
+import org.cryptobiotic.rlauxe.co.redaction.compareTwoRedactions
 import org.cryptobiotic.rlauxe.persist.validateOutputDir
 import org.cryptobiotic.rlauxe.util.Locations.home
 import org.cryptobiotic.rlauxe.util.Stopwatch

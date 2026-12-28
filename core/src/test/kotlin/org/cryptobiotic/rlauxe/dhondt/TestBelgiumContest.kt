@@ -4,12 +4,13 @@ import org.cryptobiotic.rlauxe.workflow.*
 
 import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.core.AboveThreshold
+import org.cryptobiotic.rlauxe.core.AuditableCard
 import org.cryptobiotic.rlauxe.core.BelowThreshold
 import org.cryptobiotic.rlauxe.core.ContestInfo
 import org.cryptobiotic.rlauxe.core.ContestWithAssertions
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.util.doublePrecision
-import org.cryptobiotic.rlauxe.persist.SortedManifest
+import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.workflow.PersistedAuditManager
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -19,13 +20,13 @@ class TestBelgiumContest {
     val contests: List<ContestWithAssertions>
     val rounds: List<AuditRound>
     val infos: Map<Int, ContestInfo>
-    val sortedManifest: SortedManifest
+    val cardManifest: CloseableIterable<AuditableCard>
 
     init {
         val topdir = "$cases/belgium/belgium2024/Bruxelles"
         val auditRecord = AuditRecord.read(topdir) as AuditRecord
         val mvrManager = PersistedAuditManager(auditRecord)
-        sortedManifest = mvrManager.sortedManifest()
+        cardManifest = mvrManager.cardManifest()
         config = auditRecord.config
         contests = auditRecord.contests
         rounds = auditRecord.rounds

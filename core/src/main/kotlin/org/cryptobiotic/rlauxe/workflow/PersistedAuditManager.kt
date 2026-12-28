@@ -5,6 +5,8 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.betting.TestH0Status
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.core.CvrIF
+import org.cryptobiotic.rlauxe.estimate.VunderBatches
+import org.cryptobiotic.rlauxe.estimate.VunderPool
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.persist.Publisher
 import org.cryptobiotic.rlauxe.persist.csv.AddStyles
@@ -55,6 +57,22 @@ open class PersistedAuditManager(val auditRecord: AuditRecord, val mvrWrite: Boo
     override fun countyTabulations() = auditRecord.readCountyCardPools(styles)
     override fun countyCvrTabulations() = auditRecord.readCountyCvrPools(styles)
 
+    // each county gets a VunderPool that holds the county contest vote totals
+    // these can only be used once and cant be shared
+    override fun makeVunders() : Map<String, VunderBatches>  {
+        val countyTabs = auditRecord.readCountyCardPools(styles)
+        return if (countyTabs == null) emptyMap() else {
+            countyTabs.map { countyPool ->
+                val vunders = countyPool.contestTabs.mapValues {
+                    it.value.votesAndUndervotes(null, it.value.ncards(), true)
+                }
+                val onePool = VunderPool(vunders, Pair(countyPool.countyName, countyPool.countyPoolsId), true)
+                VunderBatches(countyPool.countyName, countyPool.styles, onePool)
+            }.associateBy { it.name }
+        }
+    }
+
+    //// mvrManager
     override fun makeMvrCardPairsForRound(round: Int): List<Pair<CvrIF, AuditableCard>>  {
         val mvrsForRound = readMvrsForRound(round)
         val sampleNumbers = mvrsForRound.map { it.prn }

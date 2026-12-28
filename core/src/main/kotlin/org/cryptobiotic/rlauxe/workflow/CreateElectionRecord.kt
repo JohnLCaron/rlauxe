@@ -97,12 +97,12 @@ fun createElectionRecord(election: ElectionBuilder, topdir: String, control: Con
         logger.info { "createElectionRecord write ${countyCvrPools.size} countyCvrPools to ${publisher.countyCvrPoolsFile()}" }
     }
 
-    val cards = election.cards()
+    /* val cards = election.cards()
     if (cards != null) { // null means it was already written
         val countCvrs = writeCardCsvFile(cards, publisher.cardManifestFile())
         // createZipFile(publisher.cardManifestFile(), delete = true)
         logger.info { "createElectionRecord write ${countCvrs} cards to ${publisher.cardManifestFile()}" }
-    }
+    } */
 
     val mcards = election.mcards()
     if (mcards != null) {

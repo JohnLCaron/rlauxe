@@ -2,6 +2,7 @@ package org.cryptobiotic.rlauxe.workflow
 
 import org.cryptobiotic.rlauxe.core.*
 import org.cryptobiotic.rlauxe.core.CvrIF
+import org.cryptobiotic.rlauxe.estimate.VunderBatches
 import org.cryptobiotic.rlauxe.persist.SortedManifest
 import org.cryptobiotic.rlauxe.util.CloseableIterable
 import org.cryptobiotic.rlauxe.util.CloseableIterator
@@ -9,7 +10,7 @@ import org.cryptobiotic.rlauxe.util.CloseableIterator
 interface AuditManager {
     fun sortedManifest(): SortedManifest // TODO
     fun pools(): List<CardPool>?
-    fun styles(): List<StyleIF>?
+    fun styles(): List<StyleIF>
 
     fun countyTabulations(): List<CountyTabulation>? = null
     fun countyCvrTabulations(): List<CountyTabulation>? = null
@@ -20,6 +21,8 @@ interface AuditManager {
 
     fun cardIterable(): CloseableIterable<AuditableCard> = sortedManifest().cardIterable
     fun samplingCards(): CloseableIterable<SamplingCardIF> = sortedManifest().cardIterable
+
+    fun makeVunders(): Map<String, VunderBatches> = emptyMap()
 }
 
 interface MvrManager {

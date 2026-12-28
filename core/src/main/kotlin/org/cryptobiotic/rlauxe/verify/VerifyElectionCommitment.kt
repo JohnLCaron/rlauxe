@@ -14,6 +14,7 @@ import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.persist.Publisher
 import org.cryptobiotic.rlauxe.persist.csv.AddStyles
 import org.cryptobiotic.rlauxe.persist.csv.readCardsCsvIterator
+import org.cryptobiotic.rlauxe.persist.csv.readManifestCards
 import org.cryptobiotic.rlauxe.util.CloseableIterator
 import org.cryptobiotic.rlauxe.util.ContestTabulation
 import org.cryptobiotic.rlauxe.util.ErrorMessages
@@ -29,6 +30,7 @@ class VerifyElectionCommitment(val topdir: String) {
     val contests: List<ContestWithAssertions>
     val infos: Map<Int, ContestInfo>
     val styles: Set<StyleIF>
+    val styleMap: Map<Int, StyleIF>
 
     init {
         val result = readElectionCommitment(topdir)
@@ -41,6 +43,7 @@ class VerifyElectionCommitment(val topdir: String) {
         contests = election.contests
         infos = contests.map{ it.contest.info() }.associateBy { it.id }
         styles = election.styles.toSet()
+        styleMap = election.styles.associateBy { it.id }
     }
 
     fun readElectionCommitment(topdir: String): Result<ElectionCommitment, ErrorMessages> {
@@ -63,20 +66,11 @@ class VerifyElectionCommitment(val topdir: String) {
         results.addMessage("---VerifyElection on $topdir")
         if (contests.size == 1) results.addMessage("  ${contests.first()} ")
 
-        val visitors = mutableListOf <(AuditableCard, Int) -> Unit>()
+        // the whole point of visitors is to only run through the cards once
+        val visitors = mutableListOf <(ManifestCard, Int) -> Unit>()
 
-        val verifyCardManifest = VerifyUnsortedCardManifest(auditType, contests, infos, styles)
+        val verifyCardManifest = VerifyUnsortedCardManifest(auditType, contests, infos, styles, styleMap)
         visitors.add(verifyCardManifest.visitor)
-
-        val verifyVisitor = if (auditType.isOA()) {
-            val verifyOAassort = VerifyOAassortAvg(contests)
-            visitors.add(verifyOAassort.visitor)
-            verifyOAassort
-        } else {
-            val verifyClcaAssort = VerifyClcaAssortAvg(contests)
-            visitors.add(verifyClcaAssort.visitor)
-            verifyClcaAssort
-        }
 
         // only iterate through the cards once
         val contestSummary = iterateUnsortedCardManifest(election.cardManifest(), infos, results) { card, count ->
@@ -85,29 +79,25 @@ class VerifyElectionCommitment(val topdir: String) {
 
         verifyCardManifest.check(contestSummary)
 
-
         // CLCA
         if (auditType.isClca()) {
-            verifyClcaAgainstCards(contests, contestSummary, verifyVisitor.result)
-            verifyVisitor.check(contestSummary)
+            verifyClcaAgainstCards(contests, contestSummary, results)
         }
 
         // OA
         if (auditType.isOA()) {
-            verifyOAagainstCards(contests, contestSummary, election.pools!!, infos, verifyVisitor.result)
-            verifyOApools(contests, contestSummary, election.pools, verifyVisitor.result)
-            verifyVisitor.check(contestSummary)
+            verifyOAagainstCards(contests, contestSummary, election.pools!!, infos, results)
+            verifyOApools(contests, contestSummary, election.pools, results)
         }
 
         return results
     }
 
-    // TODO do we really need to check both manifest and sorted manifest ??
     fun iterateUnsortedCardManifest(
-        cards: CloseableIterator<AuditableCard>,
+        cards: CloseableIterator<ManifestCard>,
         infos: Map<Int, ContestInfo>,
         results: VerifyResults,
-        visits: (AuditableCard, Int) -> Unit,
+        visits: (ManifestCard, Int) -> Unit,
     ): ContestSummary {
         results.addMessage("verifyCardManifest")
 
@@ -122,17 +112,18 @@ class VerifyElectionCommitment(val topdir: String) {
             while (cardIter.hasNext()) {
                 val card = cardIter.next()
                 visits(card, count)
+                val style = styleMap[card.styleId]!!
 
-                if (card.poolId() == null) {
-                    card.possibleContests().forEach { contestId -> // TODO or use possibleContests()
+                if (!style.isPool()) {
+                    style.possibleContests().forEach { contestId -> // TODO or use possibleContests()
                         val cvrTab = cvrTabs[contestId]!!
                         if (card.votes(contestId) != null) {
                             val cands = card.votes(contestId)!!
-                            cvrTab.addVotes(cands, card.phantom())
+                            cvrTab.addVotes(cands, card.phantom)
                         }
                     }
                 } else {
-                    card.possibleContests().forEach { contestId ->
+                    style.possibleContests().forEach { contestId ->
                         val poolTab = poolTabs.getOrPut(contestId) { ContestTabulation(infos[contestId]!!) }
                         poolTab.ncardsTabulated++
                     }
@@ -161,8 +152,9 @@ data class ElectionCommitment(val auditRecord: AuditRecord, val electionInfo: El
                               val styles: List<StyleIF>,
                               val pools: List<CardPoolIF>?,
 ) {
-    fun cardManifest(): CloseableIterator<AuditableCard> {
-        return readCardsCsvIterator(auditRecord.publisher.cardManifestFile(), AddStyles(styles))
+    // must be unsorted if its the election commiittment
+    fun cardManifest(): CloseableIterator<ManifestCard> {
+        return readManifestCards(auditRecord.publisher.manifestCardFile()) { it }
     }
 }
 
@@ -172,13 +164,13 @@ class VerifyUnsortedCardManifest(
     val contestsUA: List<ContestWithAssertions>,
     val infos: Map<Int, ContestInfo>,
     val styles: Set<StyleIF>,
-): VerifyVisitor {
+    val styleMap: Map<Int, StyleIF>,
+): VerifyMVisitor {
     override val result =  VerifyResults("verifyCardManifest")
 
     val cvrTabs = mutableMapOf<Int, ContestTabulation>()
     val poolTabs = mutableMapOf<Int, ContestTabulation>()
     val countyIds = mutableSetOf<String>()
-    val indexSet = mutableSetOf<Int>()
 
     init {
         infos.forEach { (contestId, info) ->
@@ -186,33 +178,32 @@ class VerifyUnsortedCardManifest(
         }
     }
 
-    override val visitor: (AuditableCard, Int) -> Unit = { card, count ->
+    override val visitor: (ManifestCard, Int) -> Unit = { card, count ->
         // 1. Check that all card locations and indices are unique
-        val countyId = "${card.county}:${card.id()}"
+        val countyId = "${card.county}:${card.id}"
         if (!countyIds.add(countyId)) {
             result.addError("$count duplicate card.id ${countyId}")
         }
-        if (!indexSet.add(card.index())) {
-            result.addError("$count duplicate card.index ${card.index()}")
-        }
+
+        val style = styleMap[card.styleId]
 
         // check that style exists
-        if (!CardStyle.useVotes(card.styleId) && !styles.contains(card.style)) {
-            result.addError("card $count ${card.id()} style ${card.style} not found")
-        }
-
-        if (card.poolId() == null) {
-            card.possibleContests().forEach { contestId ->
-                if (card.votes(contestId) != null) {
-                    val cvrTab = cvrTabs[contestId]!!
-                    val cands = card.votes(contestId)!!
-                    cvrTab.addVotes(cands, card.phantom())
-                }
-            }
+        if (style == null) {
+            result.addError("card $count ${card.id} has style ${card.styleId} not found")
         } else {
-            card.possibleContests().forEach { contestId ->
-                val poolTab = poolTabs.getOrPut(contestId) { ContestTabulation(infos[contestId]!!) }
-                poolTab.ncardsTabulated++
+            if (!style.isPool()) {
+                style.possibleContests().forEach { contestId ->
+                    if (card.votes(contestId) != null) {
+                        val cvrTab = cvrTabs[contestId]!!
+                        val cands = card.votes(contestId)!!
+                        cvrTab.addVotes(cands, card.phantom)
+                    }
+                }
+            } else {
+                style.possibleContests().forEach { contestId ->
+                    val poolTab = poolTabs.getOrPut(contestId) { ContestTabulation(infos[contestId]!!) }
+                    poolTab.ncardsTabulated++
+                }
             }
         }
     }
@@ -258,127 +249,8 @@ class VerifyUnsortedCardManifest(
     }
 }
 
-interface VerifyVisitor {
+interface VerifyMVisitor {
     val result: VerifyResults
-    val visitor: (AuditableCard, Int) -> Unit
+    val visitor: (ManifestCard, Int) -> Unit
     fun check(summary: ContestSummary)
-}
-
-class VerifyClcaAssortAvg(
-    val contestsUA: List<ContestWithAssertions>,
-    val show: Boolean = false
-): VerifyVisitor {
-    override val result = VerifyResults("verifyClcaAssortAvg")
-    var allOk = true
-    // sum all the assorter values in one pass across all the cvrs, including Pools
-    val cardAssortAvgs = mutableMapOf<Int, MutableMap<String, AssortAvg>>()  // contest -> assorter -> AssortAvg
-    val contestUAs = contestsUA.associateBy { it.id }
-
-    override val visitor: (AuditableCard, Int) -> Unit = { card, count ->
-
-        card.possibleContests().forEach { contestId ->
-            if (card.hasContest(contestId)) { // TODO versus card.votes(contestId) != null
-                val contestUA = contestUAs[contestId]!!
-                val assorters = cardAssortAvgs.getOrPut(contestId) { mutableMapOf() }
-                contestUA.clcaAssertions.forEach { cassertion ->
-                    val passorter = cassertion.assorter
-                    val assortAvg = assorters.getOrPut(passorter.hashcodeDesc()) { AssortAvg() }
-                    assortAvg.ncards++
-                    assortAvg.totalAssort += passorter.assort(card, usePhantoms = false) // implicit use of card.
-                }
-            }
-        }
-    }
-
-    override fun check(summary: ContestSummary) {
-
-        // 3. For each contest and each assorter, check that its diluted margin agrees with the average assort value across all contests.
-        contestsUA.forEach { contestUA ->
-            val cardAssortAvg = cardAssortAvgs[contestUA.id]
-            if (cardAssortAvg == null)
-                print("")
-            contestUA.assertions.forEach { assertion ->
-                val passorter = assertion.assorter
-                val assortAvg = cardAssortAvg!![passorter.hashcodeDesc()]!!
-                val margin = passorter.dilutedMargin()
-                if (!doubleIsClose(margin, assortAvg.margin())) {
-                    result.addError("  verifyClcaAssortAvg margin does not agree for contest ${contestUA.id} assorter='$passorter'")
-                    result.addError("     margin= ${pfn(margin)} cvrs.assortMargin= ${pfn(assortAvg.margin())} ncards=${assortAvg.ncards}")
-                    contestUA.preAuditStatus = TestH0Status.ContestMisformed
-                    allOk = false
-                } else {
-                    if (show) result.addMessage("  dilutedMargin agrees with cvrs.assortMargin= ${pfn(assortAvg.margin())} for contest ${contestUA.id} assorter='$passorter'")
-                }
-            }
-        }
-        result.addMessage("  verifyClcaAssortAvg allOk = $allOk")
-    }
-}
-
-
-// calculate diluted margin from assort values and poolAverages
-class VerifyOAassortAvg(
-    val contestsUA: List<ContestWithAssertions>,
-    val show: Boolean = false
-): VerifyVisitor {
-    override val result = VerifyResults("verifyOAassortAvg")
-    var allOk = true
-
-    // sum all the assorter values in one pass across all the cards, using PoolAverage when card is in a pool
-    val cardAssortAvgs = mutableMapOf<Int, MutableMap<String, AssortAvg>>()  // contest -> assorter -> average
-    val contestUAs = contestsUA.associateBy { it.id }
-
-    override val visitor: (AuditableCard, Int) -> Unit = { card, count ->
-
-        card.possibleContests().forEach { contestId ->
-            // if (card.hasContest(contestId)) {
-                val contestUA = contestUAs[contestId]!!
-                val avgs = cardAssortAvgs.getOrPut(contestId) { mutableMapOf() }
-                contestUA.clcaAssertions.forEach { cassertion ->
-                    if (cassertion.cassorter is OneAuditClcaAssorter) { //  may be Raire
-                        val oaCassorter = cassertion.cassorter
-                        val passorter = oaCassorter.assorter
-                        val assortAvg = avgs.getOrPut(passorter.hashcodeDesc()) { AssortAvg() }
-                        val assortVal = if (card.poolId() != null)
-                            oaCassorter.poolAverages.assortAverage[card.poolId()!!]!!
-                        else
-                            passorter.assort(card, usePhantoms = false)
-
-                        assortAvg.totalAssort += assortVal
-                        assortAvg.ncards++
-                    }
-                }
-           // }
-        }
-    }
-
-    override fun check(summary: ContestSummary) {
-
-        // compare the assortAverage with the margin in passorter.
-        cardAssortAvgs.forEach { (contestId, cardAssortAvg) ->
-            val contestUA = contestUAs[contestId]
-            if (contestUA == null) {
-                throw RuntimeException("missing ${contestId}")
-            }
-            contestUA.clcaAssertions.forEach { cassertion ->
-                val cassorter = cassertion.cassorter
-                val passorter = cassertion.assorter
-                if (cardAssortAvg[passorter.hashcodeDesc()] != null) {  //  may be Raire
-                    val assortAvg = cardAssortAvg[passorter.hashcodeDesc()]!!
-                    val margin = cassorter.assorterMargin
-                    if (!doubleIsClose(margin, assortAvg.margin())) {
-                        if (contestId == 226)
-                            print("")
-                        result.addError("  verifyOAassortAvg margin does not agree for contest ${contestUA.id} assorter '$passorter'")
-                        result.addError("     margin= ${pfn(margin)} cvrs.assortMargin= ${pfn(assortAvg.margin())} ncards=${assortAvg.ncards} Npop=${contestUA.Npop}")
-                        contestUA.preAuditStatus = TestH0Status.ContestMisformed
-                        allOk = false
-                    } else {
-                        if (show) result.addMessage("  dilutedMargin agrees with cvrs.assortMargin= ${pfn(assortAvg.margin())} for contest ${contestUA.id} assorter '$passorter'")
-                    }
-                }
-            }
-        }
-        result.addMessage("  verifyOAassortAvg allOk = $allOk")
-    }
 }

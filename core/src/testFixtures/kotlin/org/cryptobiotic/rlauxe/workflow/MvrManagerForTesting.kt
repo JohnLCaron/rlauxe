@@ -45,7 +45,7 @@ class MvrManagerForTesting(
     }
 
     override fun pools() = pools
-    override fun styles() = pools
+    override fun styles() = pools!!
 
     override fun makeMvrCardPairsForRound(round: Int): List<Pair<CvrIF, AuditableCard>> {
         if (mvrsForRound.isEmpty()) {
@@ -114,7 +114,7 @@ class MvrManagerForTestingA(
     }
 
     override fun pools() = pools
-    override fun styles() = pools
+    override fun styles() = pools!!
 
     override fun makeMvrCardPairsForRound(round: Int): List<Pair<CvrIF, AuditableCard>> {
         if (mvrsForRound.isEmpty()) {

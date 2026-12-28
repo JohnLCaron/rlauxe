@@ -156,6 +156,8 @@ class FastAuditTrialTask(
     val batchMap: Map<String, VunderBatches>
 ) : ConcurrentTask<List<AssertionTrialIF>> {
 
+    val flipper = SimulateErrors(config.round.simulation.errorRate, contestsToAudit.map { it.contestUA.contest.info()})
+
     override fun name() = "roundIdx $roundIdx Run $run"
 
     override fun run(): List<AssertionTrialIF> {
@@ -194,7 +196,7 @@ class FastAuditTrialTask(
                 if (!contestTrials.any { it.wantsMore() })
                     break
 
-                // generate card from fastCard
+                //// generate card from fastCard
                 val fastCard = sortedCardIter.next() as FastSamplingCard
                 val style = fastCard.style
                 val county = style.countyId().first
@@ -203,14 +205,16 @@ class FastAuditTrialTask(
                 val emptyCard = AuditableCard.empty("huey-dewey-louie", false, style.countyId())
                 val card = vunderBatch.simulatePooledCard(emptyCard)
                 card.setStyle(style)
+                ////
 
                 // on-the-fly simulation of mvrs: pretty cool
-                val mvr = when  {
+                var mvr = when  {
                     (card.inPool() && vunderPools != null) -> vunderPools.simulatePooledCard(card)
                     (vunderBatches != null) -> vunderBatches.simulatePooledCard(card)
                     (onePool != null) -> onePool.simulatePooledCard(card)
                     else -> card
                 }
+                mvr = flipper.flipChoices(mvr)
 
                 // feeding all the contests at once
                 var include = false

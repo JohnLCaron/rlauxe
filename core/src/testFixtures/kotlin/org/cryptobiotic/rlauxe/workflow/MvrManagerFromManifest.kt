@@ -35,7 +35,7 @@ class MvrManagerFromManifest(
     }
 
     override fun pools() = pools
-    override fun styles() = pools
+    override fun styles() = pools!!
 
     override fun makeMvrCardPairsForRound(round: Int): List<Pair<CvrIF, AuditableCard>>  {
         if (mvrsRound.isEmpty()) {  // for SingleRoundAudit.

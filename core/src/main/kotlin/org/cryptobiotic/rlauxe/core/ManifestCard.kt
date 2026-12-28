@@ -3,6 +3,7 @@ package org.cryptobiotic.rlauxe.core
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.cryptobiotic.rlauxe.core.CardStyle.Companion.dummyStyle
 
+// used in the unsorted manifest, before the seed is chosen
 data class ManifestCard (
     val county: String, // the county that the card belongs to.
     val id: String,     // enough info to find the card for a manual audit.
@@ -32,6 +33,7 @@ data class ManifestCard (
 
     fun votes(contestId: Int): IntArray? = votes?.get(contestId) // use instead of votes()
 
+    fun hasContest(contestId: Int) = votes(contestId) != null
     fun hasMarkFor(contestId: Int, candidateId: Int): Int {
         val contestVotes = votes(contestId)
         return if (contestVotes == null) 0

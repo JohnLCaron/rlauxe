@@ -71,10 +71,10 @@ class CountyAuditRecord(
         return tabs
     } */
 
-    // for viewer
+    /* for viewer
     fun readCountyCvrsAndTabulate(countyName: String) : Map<Int, ContestTabulation> {
         val countyPublisher = Publisher(publisher.countyAuditRecordTopdir(countyName))
-        val countyCvrFile = countyPublisher.cardManifestFile()
+        val countyCvrFile = countyPublisher.manifestCardFile()
         logger.debug { "readCountyCvrsAndTabulate on $countyCvrFile (exists=${exists(countyCvrFile)})"}
         if (!exists(countyCvrFile)) return emptyMap()
 
@@ -87,7 +87,7 @@ class CountyAuditRecord(
         val tabs =  tabulateAuditableCards(mvrs, infos)
         logger.debug { "got ${tabs.size} tabulations"}
         return tabs
-    }
+    } */
 
     // for viewer calling ConsistentCountySampling, for estimating distribution of mvrs needed....
     fun readCountyCards(countyName: String, limit: Int? = null) : MutableList<AuditableCard> {
@@ -95,16 +95,16 @@ class CountyAuditRecord(
         val countyTopdir = publisher.countyAuditRecordTopdir(countyName)
         val countyRecord = readPartialResult(countyTopdir).unwrap()
         val countyElectionInfo = countyRecord.electionInfo
-        val ncards = countyElectionInfo?.totalCardCount // we dont have sorted; good idea to mix it the unsorted cards up; we will sample every skip card
+        val ncards = countyElectionInfo.totalCardCount // we dont have sorted; good idea to mix it the unsorted cards up; we will sample every skip card
         val skip = when {
-            limit != null && ncards != null -> max(1, ncards/limit)
+            limit != null -> max(1, ncards/limit)
             else -> 1
         }
 
         val countyStyles = countyRecord.readCardStyles2()
 
         val countyPublisher = Publisher(countyTopdir)
-        val countyCvrFile = countyPublisher.cardManifestFile() // we dont have sorted; good idea to mix it up
+        val countyCvrFile = countyPublisher.manifestCardFile() // we dont have sorted; good idea to mix it up
         logger.debug { "readCountyCvrs on $countyCvrFile (exists=${exists(countyCvrFile)} limit = $limit"}
         if (!exists(countyCvrFile)) return mutableListOf()
 

@@ -10,15 +10,9 @@ import org.cryptobiotic.rlauxe.co.county.writeCountyContestData
 import org.cryptobiotic.rlauxe.estimate.VunderPool
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.persist.Publisher
-import org.cryptobiotic.rlauxe.persist.bin.writeFastSamplingCards
-import org.cryptobiotic.rlauxe.persist.csv.AddStyles
-import org.cryptobiotic.rlauxe.persist.csv.CardHeader
 import org.cryptobiotic.rlauxe.persist.csv.ManifestCardHeader
-import org.cryptobiotic.rlauxe.persist.csv.readCardsCsvIterator
 import org.cryptobiotic.rlauxe.persist.csv.readManifestCards
-import org.cryptobiotic.rlauxe.persist.csv.writeCardCsv
 import org.cryptobiotic.rlauxe.persist.csv.writeManifestCardCsv
-import org.cryptobiotic.rlauxe.persist.protobuf.writeProtoCards
 import org.cryptobiotic.rlauxe.persist.validateOutputDir
 import org.cryptobiotic.rlauxe.persist.validateOutputDirOfFile
 import org.cryptobiotic.rlauxe.strata.writeStrataData
@@ -67,9 +61,9 @@ class CorlaStateElection(
         // write the card manifest here, then generate mvrs against it
         // TODO put inside a use clause ??
         val publisher = Publisher(topdir)
-        validateOutputDirOfFile(publisher.cardManifestFile())
-        val cardManifestWriter: OutputStreamWriter = FileOutputStream(publisher.cardManifestFile()).writer()
-        cardManifestWriter.write(CardHeader)
+        validateOutputDirOfFile(publisher.manifestCardFile())
+        //val cardManifestWriter: OutputStreamWriter = FileOutputStream(publisher.cardManifestFile()).writer()
+        //cardManifestWriter.write(CardHeader)
         val manifestCardWriter: OutputStreamWriter = FileOutputStream(publisher.manifestCardFile()).writer()
         manifestCardWriter.write(ManifestCardHeader)
 
@@ -127,7 +121,7 @@ class CorlaStateElection(
             val countyPublisher = Publisher(countyDir)
 
             val countyStyleMap = countyStyles.associateBy { it.id }
-            val countyCardsIter = readCardsCsvIterator(countyPublisher.cardManifestFile()) { org ->
+            /* val countyCardsIter = readCardsCsvIterator(countyPublisher.cardManifestFile()) { org ->
                 if (countyStyleMap[org.styleId] == null)
                     logger.error { "cant find ${org.styleId} in countyStyleMap" }
                 val style = countyStyleMap[org.styleId]!!
@@ -138,29 +132,29 @@ class CorlaStateElection(
 
                 // reindex and assign global styleId
                 org.copy(index = stateCardIndex++, styleId = countyStyleIdMap[org.styleId]!!)
-            }
+            } */
 
             val countyManifestCards = readManifestCards(countyPublisher.manifestCardFile()) { org ->
                 if (countyStyleMap[org.styleId] == null)
                     logger.error { "cant find ${org.styleId} in countyStyleMap" }
-                org.copy(styleId = countyStyleIdMap[org.styleId]!!)
+                val style = countyStyleMap[org.styleId]!!
+                style.possibleContests().forEach { contestId ->
+                    val accum = countyPop.getOrDefault(contestId, 0)
+                    countyPop[contestId] = accum + 1
+                }
+                stateCardIndex++
+                org.copy(styleId = countyStyleIdMap[org.styleId]!!) // repalce with global id
             }
 
             // append county cards to the cardManifest
             var countyCardCount = 0
-            countyCardsIter.use { cardIter ->
+            countyManifestCards.use { cardIter ->
                 while (cardIter.hasNext()) {
-                    cardManifestWriter.write(writeCardCsv(cardIter.next()))
+                    manifestCardWriter.write(writeManifestCardCsv(cardIter.next()))
                     countyCardCount++
                 }
             }
             totalCvrCardCount += countyCardCount
-
-            countyManifestCards.use { cardIter ->
-                while (cardIter.hasNext()) {
-                    manifestCardWriter.write(writeManifestCardCsv(cardIter.next()))
-                }
-            }
 
             // these are the auditcenter tabs
             val countyContestTabs = mutableMapOf<Int, ContestTabulation>()
@@ -181,7 +175,7 @@ class CorlaStateElection(
                 )
             )
         } // end loop over counties
-        cardManifestWriter.close()
+        // cardManifestWriter.close()
         manifestCardWriter.close()
 
         val contests = stateContests.map { (contestId, countyList) ->
@@ -237,7 +231,8 @@ class CorlaStateElection(
 
         // stick all the phantoms at the end? or put them by county ??
         // if (variant.phantoms) println("phantomsByContest = ${statePhantoms}")
-        require(totalCvrCardCount == stateCardIndex - 1)
+        if (totalCvrCardCount != stateCardIndex - 1)
+            logger.error { "$totalCvrCardCount should equal ${stateCardIndex - 1}" }
         this.ncards = totalCvrCardCount // or totalPoolCardCount? */
 
         stateStyleMap = stateStyles.associate { it.countyId() to it }
@@ -259,10 +254,11 @@ class CorlaStateElection(
 
     override fun countyAcPools(): List<CountyTabulation> = countyAcPools // used by viewer
 
-    // these are the mvrs, we need to simulate the cvrs when they dont exist...
     override fun unsortedMvrsInternal() = null
     override fun unsortedMvrsExternal() = null
 
+    // the only way to get repeatable results is if the mvrs are created once and always used.
+    // simulation, OTOH, can just introduce random errors; you dont know the mvrs in advance
     // convert card to mvr on the fly. 0.0011 error rate, randomly change the choice.
     override fun cardToMvrTransformer(): ((AuditableCard) -> AuditableCard) {
         return { card ->
@@ -300,12 +296,6 @@ class CorlaStateElection(
     }
 }
 
-
-fun AuditableCard.replaceVotes(replaceVotes: Map<Int, IntArray>): AuditableCard {
-    val (contestIds, contestStarts, candidates) = makeFromVotes(replaceVotes)
-    return this.copy(contestIds=contestIds, contestStarts=contestStarts, candidates=candidates)
-}
-
 fun makeCountyElections(
     topdir: String,
     stateInput: ElectionInput,
@@ -341,16 +331,18 @@ fun makeCountyElections(
                 CorlaCountyElectionNoCvrs(countyInput, stateInput, contestInfoBuilder, mvrSource)
         }
         createElectionRecord(countyElection, topdir = countyDir)
+
+        /*
         val countyPublisher = Publisher(countyDir)
         val styles = countyElection.cardStyles()
 
-        //  write protobuf version of the unsorted manifest, for faster reading of county card manifest
-        val csvIter1 = readCardsCsvIterator(countyPublisher.cardManifestFile(), AddStyles(styles))
+        // write protobuf version of the unsorted manifest, for faster reading of county card manifest
+        val csvIter1 = readCardsCsvIterator(countyPublisher.sortedCardsFile(), AddStyles(styles))
         writeProtoCards(csvIter1, countyPublisher.unsortedCardsProtoFile())
 
         //  write fastCards with the unsorted manifest, for use in estimating county sample sizes
-        val csvIter2 = readCardsCsvIterator(countyPublisher.cardManifestFile(), AddStyles(styles))
-        writeFastSamplingCards(csvIter2, styles, countyPublisher.fastSamplingFile())
+        val csvIter2 = readCardsCsvIterator(countyPublisher.sortedCardsFile(), AddStyles(styles))
+        writeFastSamplingCards(csvIter2, styles, countyPublisher.fastSamplingFile()) */
     }
 }
 

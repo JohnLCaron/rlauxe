@@ -85,7 +85,9 @@ class ClcaDistributions {
         val optimistic = EstimateAudit("none", config,  auditRound.roundIdx, auditRound.contestRounds,
             mvrManager.pools(),
             mvrManager.styles(),
-            mvrManager.sortedManifest())
+            mvrManager.samplingCards(),
+            auditManager = mvrManager,
+            )
         return optimistic.run()
 
         /* was

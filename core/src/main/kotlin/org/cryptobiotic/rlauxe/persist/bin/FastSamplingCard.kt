@@ -15,6 +15,8 @@ import java.io.OutputStream
 data class FastSamplingCard(val prn : Long, val style: StyleIF) : SamplingCardIF {
     override fun prn() = prn
     override fun hasContest(contestId: Int) = style.hasContest( contestId)
+    override fun isPhantom() = style is PhantomStyle
+    override fun inPool() = style.isPool()
 }
 
 // reading from file: style list is in the same order when writing; max Short.MAX_VALUE styles

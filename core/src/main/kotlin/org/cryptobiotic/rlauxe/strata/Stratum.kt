@@ -94,7 +94,7 @@ fun writeStrataData(topdir: String, strata: List<Stratum>) {
     // misc data by county / strata
     val outputFilename = "$topdir/${CountyAuditRecord.countyDataFile}"
     val writer: OutputStreamWriter = FileOutputStream(outputFilename).writer()
-    writer.write("county,   nmvrs, ballotCardCount\n") // TODO use new form
+    writer.write("county,   nmvrs, ballotCardCount, countyMvrs\n")
     strata.sortedBy { it.strataName }.forEach {
         writer.write("${it.strataName}, ${nfn(it.nmvrs, 5)}, ${nfn(it.population, 5)}, ${nfn(it.countyMvrs, 5)}\n")
     }

@@ -52,7 +52,7 @@ class TimeCountyCards {
         val topdir = "$cases/corla/2020"
         val auditRecord = AuditRecord.read(topdir) as CountyAuditRecord
         val countyPublisher = Publisher(auditRecord.publisher.countyAuditRecordTopdir(county))
-        val countyCvrFile = countyPublisher.cardManifestFile()
+        val countyCvrFile = countyPublisher.manifestCardFile()
         println("read county cards from ${countyCvrFile}")
 
         val readCountyCvrs = auditRecord.readCountyCards(county, null)

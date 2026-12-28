@@ -32,6 +32,7 @@ data class ManifestCard (
 
     fun votes(contestId: Int): IntArray? = votes?.get(contestId) // use instead of votes()
 
+    fun hasContest(contestId: Int) = votes(contestId) != null
     fun hasMarkFor(contestId: Int, candidateId: Int): Int {
         val contestVotes = votes(contestId)
         return if (contestVotes == null) 0

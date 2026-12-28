@@ -127,7 +127,6 @@ fun readManifestCardCsv(line: String): ManifestCard {
     }
 }
 
-
 fun readManifestCards(csvFile: String, transform: (ManifestCard) -> ManifestCard): CloseableIterator<ManifestCard> {
     val useFilename: String = if (Files.exists(Path(csvFile))) csvFile
     else if (Files.exists(Path("$csvFile.zip"))) "$csvFile.zip" // TODO unzip

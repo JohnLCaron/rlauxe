@@ -16,15 +16,14 @@ $topdir/
 
     $auditdir/
         // election record - output of CreateElectionRecord
-        cardManifest.csv      // AuditableCardCsv, may be zipped
+        manifestCards.csv     // ManifestCardCsv, may be zipped
         cardPools.csv         // CardPoolCsv:    CardPoolIF -> CardPool (optional)
-        cardStyles.json       // CardStylesJson: CardStyleIF -> CardStyle (optional)
+        cardStyles.json       // CardStylesJson: CardStyleIF -> CardStyle
         contests.json         // ContestsUnderAuditJson
         electionInfo.json     // ElectionInfoJson
 
         // auditRecord - output of CreateAuditRecord
         auditCreationConfig.json  // AuditCreationConfigJson
-        auditRoundPrototype.json // AuditRoundConfigJson
         sortedCards.csv       // AuditableCardCsv, sorted by prn, may be zipped
         sortedCards.proto     // ProtoCard: same as sortedCards.csv in protobuf (4x faster than csv), optional
         fastSampling.bin      // just prn, styleId in binary (30-240x faster than proto), optional
@@ -46,18 +45,17 @@ const val auditdir = "auditrecord"
 
 class Publisher(val topdir: String) {
     val audit = "$topdir/$auditdir"
-    fun auditCreationConfigFile() = "$audit/auditCreationConfig.json" // maybe not part of auditrecord ??
-    fun auditRoundProtoFile() = "$audit/auditRoundConfig.json" // maybe not part of auditrecord ??
-    fun cardManifestFile() = "$audit/cardManifest.csv"
-    fun manifestCardFile() = "$audit/manifestCards.csv"
+    fun auditCreationConfigFile() = "$audit/creationConfig.json"
+    fun auditRoundProtoFile() = "$topdir/roundConfig.json" // maybe not part of auditrecord ??
+    // fun cardManifestFile() = "$audit/cardManifest.csv"
+    fun manifestCardFile() = "$audit/manifestCards.csv" // unsorted ManistCard
     fun cardPoolsFile() = "$audit/cardPools.csv"
-    fun countyCardPoolsFile() = "$audit/countyCardPools.csv" // maybe not part of auditrecord ??
-    fun countyCvrPoolsFile() = "$audit/countyCvrPools.csv" // maybe not part of auditrecord ??
+    fun countyCardPoolsFile() = "$topdir/countyCardPools.csv" // maybe not part of auditrecord ??
+    fun countyCvrPoolsFile() = "$topdir/countyCvrPools.csv" // maybe not part of auditrecord ??
     fun cardStylesFile() = "$audit/cardStyles.json"
     fun contestsFile() = "$audit/contests.json"
     fun electionInfoFile() = "$audit/electionInfo.json"
-    fun sortedCardsFile() = "$audit/sortedCards.csv" // sorted cardManifest
-    fun sortedManifestCardsFile() = "$audit/sortedMCards.csv"
+    fun sortedCardsFile() = "$audit/sortedCards.csv" // sorted AuditableCard
     fun unsortedCardsProtoFile() = "$topdir/unsortedCards.proto" // cardManifest
     fun sortedCardsProtoFile() = "$topdir/sortedCards.proto" // cardManifest
     fun fastSamplingFile() = "$topdir/fastSampling.bin" //make sampling fast

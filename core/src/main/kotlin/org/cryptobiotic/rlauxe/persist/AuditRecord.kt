@@ -180,7 +180,7 @@ open class AuditRecord(
             if (topdir == null) return false
             val publisher = Publisher(topdir)
             if (!exists(publisher.electionInfoFile())) return false
-            if (!exists(publisher.sortedCardsProtoFile()) && !exists(publisher.cardManifestFile())) return false
+            if (!exists(publisher.sortedCardsProtoFile()) && !exists(publisher.manifestCardFile())) return false
             if (!exists(publisher.contestsFile())) return false
             return true
         }

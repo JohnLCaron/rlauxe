@@ -90,8 +90,8 @@ fun createAuditRecord(config: Config,
 
 // assumes that the CardManifest has already been written
 fun sortManifestInternal(publisher: Publisher, config: Config,) {
-    val unsortedCards = readCardsCsvIterator(publisher.cardManifestFile()) { it }
-    val sortedCards = createSortedCardsInternal(unsortedCards, config.createPrng())
+    val unsortedManifestCards = readManifestCards(publisher.manifestCardFile()) { it }
+    val sortedCards = createSortedManifestCardsInternal(unsortedManifestCards, config.createPrng())
     val countCards = writeCardCsvFile(Closer(sortedCards.iterator()), publisher.sortedCardsFile())
     // createZipFile(publisher.sortedCardsFile(), delete = true)
     logger.info{"sortManifestInternal ${countCards} cards to ${publisher.sortedCardsFile()}"}
@@ -109,13 +109,27 @@ fun createSortedCardsInternal(unsortedCards: CloseableIterator<AuditableCard>, p
     return cards.sortedBy { it.prn }
 }
 
+fun createSortedManifestCardsInternal(unsortedCards: CloseableIterator<ManifestCard>, prng: Prng,) : List<AuditableCard> {
+    val cards = mutableListOf<AuditableCard>()
+    var index = 1
+    unsortedCards.use { cardIter ->
+        while (cardIter.hasNext()) {
+            val unsorted = cardIter.next()
+            val nextPrn = prng.next()
+            cards.add( unsorted.toAuditableCard(index = index, prn = nextPrn))
+            index++
+        }
+    }
+    return cards.sortedBy { it.prn }
+}
+
 // assumes that the CardManifest has already been written
 fun sortManifestExternal(topdir: String, publisher: Publisher, config: Config) {
-    val unsortedCards = readCardsCsvIterator(publisher.cardManifestFile()) { it } // no transform needed
-    externalSortAndWrite(topdir, publisher.sortedCardsFile(), unsortedCards, config.createPrng())
+    /* val unsortedCards = readCardsCsvIterator(publisher.cardManifestFile()) { it } // no transform needed
+    externalSortAndWrite(topdir, publisher.sortedCardsFile(), unsortedCards, config.createPrng()) */
 
-    val unsortedManifestCards = readManifestCards(publisher.manifestCardFile()) { it } // no transform needed
-    externalSortAndWriteManifestCards(topdir, publisher.sortedManifestCardsFile(), unsortedManifestCards, config.createPrng())
+    val unsortedManifestCards = readManifestCards(publisher.manifestCardFile()) { it }
+    externalSortAndWriteManifestCards(topdir, publisher.sortedCardsFile(), unsortedManifestCards, config.createPrng())
 }
 
 fun makeFastCards(publisher: Publisher, styles: List<StyleIF>): Int {

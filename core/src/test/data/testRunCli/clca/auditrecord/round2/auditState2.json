@@ -1,0 +1,570 @@
+{
+    "roundIdx": 2,
+    "contestRounds": [
+        {
+            "id": 0,
+            "assertionRounds": [
+                {
+                    "assorterDesc": "1/0 contest0",
+                    "roundIdx": 2,
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
+                    "auditResult": {
+                        "desc": "round=2 pmin=1.0000 plast=1.0000 nmvrs=0 samplesUsed=0 status=LimitReached measuredCounts=empty",
+                        "roundIdx": 2,
+                        "nmvrs": 0,
+                        "plast": 1.0,
+                        "pmin": 1.0,
+                        "samplesUsed": 0,
+                        "status": "LimitReached",
+                        "clcaErrorTracker": {
+                            "noerror": 0.5128834355828221,
+                            "upper": 1.0,
+                            "errorCounts": {},
+                            "count": 0,
+                            "mean": 0.0,
+                            "M2": 0.0
+                        },
+                        "params": {}
+                    },
+                    "status": "LimitReached",
+                    "roundProved": 0
+                }
+            ],
+            "roundIdx": 2,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
+            "done": false,
+            "included": true,
+            "status": "LimitReached",
+            "auditorMaxMvrs": 0
+        },
+        {
+            "id": 1,
+            "assertionRounds": [
+                {
+                    "assorterDesc": "3/0 contest1",
+                    "roundIdx": 2,
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
+                    "auditResult": {
+                        "desc": "round=2 pmin=1.0000 plast=1.0000 nmvrs=0 samplesUsed=0 status=LimitReached measuredCounts=empty",
+                        "roundIdx": 2,
+                        "nmvrs": 0,
+                        "plast": 1.0,
+                        "pmin": 1.0,
+                        "samplesUsed": 0,
+                        "status": "LimitReached",
+                        "clcaErrorTracker": {
+                            "noerror": 0.5258795520677189,
+                            "upper": 1.0,
+                            "errorCounts": {},
+                            "count": 0,
+                            "mean": 0.0,
+                            "M2": 0.0
+                        },
+                        "params": {}
+                    },
+                    "status": "LimitReached",
+                    "roundProved": 0
+                },
+                {
+                    "assorterDesc": "3/1 contest1",
+                    "roundIdx": 2,
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
+                    "auditResult": {
+                        "desc": "round=2 pmin=1.0000 plast=1.0000 nmvrs=0 samplesUsed=0 status=LimitReached measuredCounts=empty",
+                        "roundIdx": 2,
+                        "nmvrs": 0,
+                        "plast": 1.0,
+                        "pmin": 1.0,
+                        "samplesUsed": 0,
+                        "status": "LimitReached",
+                        "clcaErrorTracker": {
+                            "noerror": 0.6120061570035916,
+                            "upper": 1.0,
+                            "errorCounts": {},
+                            "count": 0,
+                            "mean": 0.0,
+                            "M2": 0.0
+                        },
+                        "params": {}
+                    },
+                    "status": "LimitReached",
+                    "roundProved": 0
+                },
+                {
+                    "assorterDesc": "3/2 contest1",
+                    "roundIdx": 2,
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
+                    "auditResult": {
+                        "desc": "round=2 pmin=1.0000 plast=1.0000 nmvrs=0 samplesUsed=0 status=LimitReached measuredCounts=empty",
+                        "roundIdx": 2,
+                        "nmvrs": 0,
+                        "plast": 1.0,
+                        "pmin": 1.0,
+                        "samplesUsed": 0,
+                        "status": "LimitReached",
+                        "clcaErrorTracker": {
+                            "noerror": 0.6356176063092828,
+                            "upper": 1.0,
+                            "errorCounts": {},
+                            "count": 0,
+                            "mean": 0.0,
+                            "M2": 0.0
+                        },
+                        "params": {}
+                    },
+                    "status": "LimitReached",
+                    "roundProved": 0
+                }
+            ],
+            "roundIdx": 2,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
+            "done": false,
+            "included": true,
+            "status": "LimitReached",
+            "auditorMaxMvrs": 0
+        },
+        {
+            "id": 2,
+            "assertionRounds": [
+                {
+                    "assorterDesc": "1/0 contest2",
+                    "roundIdx": 2,
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
+                    "auditResult": {
+                        "desc": "round=2 pmin=1.0000 plast=1.0000 nmvrs=0 samplesUsed=0 status=LimitReached measuredCounts=empty",
+                        "roundIdx": 2,
+                        "nmvrs": 0,
+                        "plast": 1.0,
+                        "pmin": 1.0,
+                        "samplesUsed": 0,
+                        "status": "LimitReached",
+                        "clcaErrorTracker": {
+                            "noerror": 0.5111462776936837,
+                            "upper": 1.0,
+                            "errorCounts": {},
+                            "count": 0,
+                            "mean": 0.0,
+                            "M2": 0.0
+                        },
+                        "params": {}
+                    },
+                    "status": "LimitReached",
+                    "roundProved": 0
+                }
+            ],
+            "roundIdx": 2,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
+            "done": false,
+            "included": true,
+            "status": "LimitReached",
+            "auditorMaxMvrs": 0
+        },
+        {
+            "id": 3,
+            "assertionRounds": [
+                {
+                    "assorterDesc": "0/1 contest3",
+                    "roundIdx": 2,
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
+                    "auditResult": {
+                        "desc": "round=2 pmin=1.0000 plast=1.0000 nmvrs=0 samplesUsed=0 status=LimitReached measuredCounts=empty",
+                        "roundIdx": 2,
+                        "nmvrs": 0,
+                        "plast": 1.0,
+                        "pmin": 1.0,
+                        "samplesUsed": 0,
+                        "status": "LimitReached",
+                        "clcaErrorTracker": {
+                            "noerror": 0.5090872066384972,
+                            "upper": 1.0,
+                            "errorCounts": {},
+                            "count": 0,
+                            "mean": 0.0,
+                            "M2": 0.0
+                        },
+                        "params": {}
+                    },
+                    "status": "LimitReached",
+                    "roundProved": 0
+                }
+            ],
+            "roundIdx": 2,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
+            "done": false,
+            "included": true,
+            "status": "LimitReached",
+            "auditorMaxMvrs": 0
+        },
+        {
+            "id": 4,
+            "assertionRounds": [
+                {
+                    "assorterDesc": "0/1 contest4",
+                    "roundIdx": 2,
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
+                    "auditResult": {
+                        "desc": "round=2 pmin=1.0000 plast=1.0000 nmvrs=0 samplesUsed=0 status=LimitReached measuredCounts=empty",
+                        "roundIdx": 2,
+                        "nmvrs": 0,
+                        "plast": 1.0,
+                        "pmin": 1.0,
+                        "samplesUsed": 0,
+                        "status": "LimitReached",
+                        "clcaErrorTracker": {
+                            "noerror": 0.5092744479495268,
+                            "upper": 1.0,
+                            "errorCounts": {},
+                            "count": 0,
+                            "mean": 0.0,
+                            "M2": 0.0
+                        },
+                        "params": {}
+                    },
+                    "status": "LimitReached",
+                    "roundProved": 0
+                },
+                {
+                    "assorterDesc": "0/2 contest4",
+                    "roundIdx": 2,
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
+                    "auditResult": {
+                        "desc": "round=2 pmin=1.0000 plast=1.0000 nmvrs=0 samplesUsed=0 status=LimitReached measuredCounts=empty",
+                        "roundIdx": 2,
+                        "nmvrs": 0,
+                        "plast": 1.0,
+                        "pmin": 1.0,
+                        "samplesUsed": 0,
+                        "status": "LimitReached",
+                        "clcaErrorTracker": {
+                            "noerror": 0.5488169703562688,
+                            "upper": 1.0,
+                            "errorCounts": {},
+                            "count": 0,
+                            "mean": 0.0,
+                            "M2": 0.0
+                        },
+                        "params": {}
+                    },
+                    "status": "LimitReached",
+                    "roundProved": 0
+                }
+            ],
+            "roundIdx": 2,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
+            "done": false,
+            "included": true,
+            "status": "LimitReached",
+            "auditorMaxMvrs": 0
+        },
+        {
+            "id": 5,
+            "assertionRounds": [
+                {
+                    "assorterDesc": "1/0 contest5",
+                    "roundIdx": 2,
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
+                    "auditResult": {
+                        "desc": "round=2 pmin=1.0000 plast=1.0000 nmvrs=0 samplesUsed=0 status=LimitReached measuredCounts=empty",
+                        "roundIdx": 2,
+                        "nmvrs": 0,
+                        "plast": 1.0,
+                        "pmin": 1.0,
+                        "samplesUsed": 0,
+                        "status": "LimitReached",
+                        "clcaErrorTracker": {
+                            "noerror": 0.5141451414514145,
+                            "upper": 1.0,
+                            "errorCounts": {},
+                            "count": 0,
+                            "mean": 0.0,
+                            "M2": 0.0
+                        },
+                        "params": {}
+                    },
+                    "status": "LimitReached",
+                    "roundProved": 0
+                }
+            ],
+            "roundIdx": 2,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
+            "done": false,
+            "included": true,
+            "status": "LimitReached",
+            "auditorMaxMvrs": 0
+        },
+        {
+            "id": 6,
+            "assertionRounds": [
+                {
+                    "assorterDesc": "1/0 contest6",
+                    "roundIdx": 2,
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
+                    "auditResult": {
+                        "desc": "round=2 pmin=1.0000 plast=1.0000 nmvrs=0 samplesUsed=0 status=LimitReached measuredCounts=empty",
+                        "roundIdx": 2,
+                        "nmvrs": 0,
+                        "plast": 1.0,
+                        "pmin": 1.0,
+                        "samplesUsed": 0,
+                        "status": "LimitReached",
+                        "clcaErrorTracker": {
+                            "noerror": 0.517464424320828,
+                            "upper": 1.0,
+                            "errorCounts": {},
+                            "count": 0,
+                            "mean": 0.0,
+                            "M2": 0.0
+                        },
+                        "params": {}
+                    },
+                    "status": "LimitReached",
+                    "roundProved": 0
+                }
+            ],
+            "roundIdx": 2,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
+            "done": false,
+            "included": true,
+            "status": "LimitReached",
+            "auditorMaxMvrs": 0
+        },
+        {
+            "id": 7,
+            "assertionRounds": [
+                {
+                    "assorterDesc": "0/2 contest7",
+                    "roundIdx": 2,
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
+                    "auditResult": {
+                        "desc": "round=2 pmin=1.0000 plast=1.0000 nmvrs=0 samplesUsed=0 status=LimitReached measuredCounts=empty",
+                        "roundIdx": 2,
+                        "nmvrs": 0,
+                        "plast": 1.0,
+                        "pmin": 1.0,
+                        "samplesUsed": 0,
+                        "status": "LimitReached",
+                        "clcaErrorTracker": {
+                            "noerror": 0.5149346867459855,
+                            "upper": 1.0,
+                            "errorCounts": {},
+                            "count": 0,
+                            "mean": 0.0,
+                            "M2": 0.0
+                        },
+                        "params": {}
+                    },
+                    "status": "LimitReached",
+                    "roundProved": 0
+                },
+                {
+                    "assorterDesc": "0/3 contest7",
+                    "roundIdx": 2,
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
+                    "auditResult": {
+                        "desc": "round=2 pmin=1.0000 plast=1.0000 nmvrs=0 samplesUsed=0 status=LimitReached measuredCounts=empty",
+                        "roundIdx": 2,
+                        "nmvrs": 0,
+                        "plast": 1.0,
+                        "pmin": 1.0,
+                        "samplesUsed": 0,
+                        "status": "LimitReached",
+                        "clcaErrorTracker": {
+                            "noerror": 0.5299255073208322,
+                            "upper": 1.0,
+                            "errorCounts": {},
+                            "count": 0,
+                            "mean": 0.0,
+                            "M2": 0.0
+                        },
+                        "params": {}
+                    },
+                    "status": "LimitReached",
+                    "roundProved": 0
+                },
+                {
+                    "assorterDesc": "0/1 contest7",
+                    "roundIdx": 2,
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
+                    "auditResult": {
+                        "desc": "round=2 pmin=1.0000 plast=1.0000 nmvrs=0 samplesUsed=0 status=LimitReached measuredCounts=empty",
+                        "roundIdx": 2,
+                        "nmvrs": 0,
+                        "plast": 1.0,
+                        "pmin": 1.0,
+                        "samplesUsed": 0,
+                        "status": "LimitReached",
+                        "clcaErrorTracker": {
+                            "noerror": 0.6017501215362178,
+                            "upper": 1.0,
+                            "errorCounts": {},
+                            "count": 0,
+                            "mean": 0.0,
+                            "M2": 0.0
+                        },
+                        "params": {}
+                    },
+                    "status": "LimitReached",
+                    "roundProved": 0
+                }
+            ],
+            "roundIdx": 2,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
+            "done": false,
+            "included": true,
+            "status": "LimitReached",
+            "auditorMaxMvrs": 0
+        },
+        {
+            "id": 8,
+            "assertionRounds": [
+                {
+                    "assorterDesc": "0/1 contest8",
+                    "roundIdx": 2,
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
+                    "auditResult": {
+                        "desc": "round=2 pmin=1.0000 plast=1.0000 nmvrs=0 samplesUsed=0 status=LimitReached measuredCounts=empty",
+                        "roundIdx": 2,
+                        "nmvrs": 0,
+                        "plast": 1.0,
+                        "pmin": 1.0,
+                        "samplesUsed": 0,
+                        "status": "LimitReached",
+                        "clcaErrorTracker": {
+                            "noerror": 0.5138231631382316,
+                            "upper": 1.0,
+                            "errorCounts": {},
+                            "count": 0,
+                            "mean": 0.0,
+                            "M2": 0.0
+                        },
+                        "params": {}
+                    },
+                    "status": "LimitReached",
+                    "roundProved": 0
+                }
+            ],
+            "roundIdx": 2,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
+            "done": false,
+            "included": true,
+            "status": "LimitReached",
+            "auditorMaxMvrs": 0
+        },
+        {
+            "id": 9,
+            "assertionRounds": [
+                {
+                    "assorterDesc": "1/0 contest9",
+                    "roundIdx": 2,
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
+                    "auditResult": {
+                        "desc": "round=2 pmin=1.0000 plast=1.0000 nmvrs=0 samplesUsed=0 status=LimitReached measuredCounts=empty",
+                        "roundIdx": 2,
+                        "nmvrs": 0,
+                        "plast": 1.0,
+                        "pmin": 1.0,
+                        "samplesUsed": 0,
+                        "status": "LimitReached",
+                        "clcaErrorTracker": {
+                            "noerror": 0.5173391350210971,
+                            "upper": 1.0,
+                            "errorCounts": {},
+                            "count": 0,
+                            "mean": 0.0,
+                            "M2": 0.0
+                        },
+                        "params": {}
+                    },
+                    "status": "LimitReached",
+                    "roundProved": 0
+                }
+            ],
+            "roundIdx": 2,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
+            "done": false,
+            "included": true,
+            "status": "LimitReached",
+            "auditorMaxMvrs": 0
+        },
+        {
+            "id": 10,
+            "assertionRounds": [
+                {
+                    "assorterDesc": "0/1 contest10",
+                    "roundIdx": 2,
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
+                    "auditResult": {
+                        "desc": "round=2 pmin=1.0000 plast=1.0000 nmvrs=0 samplesUsed=0 status=LimitReached measuredCounts=empty",
+                        "roundIdx": 2,
+                        "nmvrs": 0,
+                        "plast": 1.0,
+                        "pmin": 1.0,
+                        "samplesUsed": 0,
+                        "status": "LimitReached",
+                        "clcaErrorTracker": {
+                            "noerror": 0.5080226521944313,
+                            "upper": 1.0,
+                            "errorCounts": {},
+                            "count": 0,
+                            "mean": 0.0,
+                            "M2": 0.0
+                        },
+                        "params": {}
+                    },
+                    "status": "LimitReached",
+                    "roundProved": 0
+                }
+            ],
+            "roundIdx": 2,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
+            "done": false,
+            "included": true,
+            "status": "LimitReached",
+            "auditorMaxMvrs": 0
+        }
+    ],
+    "auditWasDone": true,
+    "auditIsComplete": false,
+    "nmvrs": 0,
+    "newmvrs": 0,
+    "mvrsUnused": 0,
+    "mvrsUsed": 0
+}

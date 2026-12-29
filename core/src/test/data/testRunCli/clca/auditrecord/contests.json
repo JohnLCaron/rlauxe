@@ -16,12 +16,12 @@
             "contest": {
                 "className": "Contest",
                 "votes": {
-                    "0": 4382,
-                    "1": 3866
+                    "1": 178,
+                    "0": 157
                 },
-                "Nc": 10000,
-                "Ncast": 10000,
-                "undervotes": 1752
+                "Nc": 418,
+                "Ncast": 418,
+                "undervotes": 83
             },
             "isComparison": true,
             "pollingAssertions": [
@@ -29,63 +29,8 @@
                     "className": "org.cryptobiotic.rlauxe.core.Assertion",
                     "assorter": {
                         "className": "PluralityAssorter",
-                        "reportedMargin": 0.0516,
-                        "dilutedMargin": 0.0516,
-                        "winner": 0,
-                        "loser": 1
-                    }
-                }
-            ],
-            "clcaAssertions": [
-                {
-                    "cassorter": {
-                        "className": "ClcaAssorter",
-                        "assorter": {
-                            "className": "PluralityAssorter",
-                            "reportedMargin": 0.0516,
-                            "dilutedMargin": 0.0516,
-                            "winner": 0,
-                            "loser": 1
-                        },
-                        "useReportedMargin": true
-                    }
-                }
-            ],
-            "status": "InProgress",
-            "Npop": 10000,
-            "hasStyle": true
-        },
-        {
-            "info": {
-                "name": "contest1",
-                "id": 1,
-                "candidateNames": {
-                    "cand0": 0,
-                    "cand1": 1
-                },
-                "choiceFunction": "PLURALITY",
-                "nwinners": 1,
-                "voteForN": 1,
-                "metadata": {}
-            },
-            "contest": {
-                "className": "Contest",
-                "votes": {
-                    "1": 3773,
-                    "0": 3318
-                },
-                "Nc": 9908,
-                "Ncast": 9908,
-                "undervotes": 2817
-            },
-            "isComparison": true,
-            "pollingAssertions": [
-                {
-                    "className": "org.cryptobiotic.rlauxe.core.Assertion",
-                    "assorter": {
-                        "className": "PluralityAssorter",
-                        "reportedMargin": 0.045922486879289466,
-                        "dilutedMargin": 0.045922486879289466,
+                        "reportedMargin": 0.050239234449760764,
+                        "dilutedMargin": 0.050239234449760764,
                         "winner": 1,
                         "loser": 0
                     }
@@ -97,18 +42,117 @@
                         "className": "ClcaAssorter",
                         "assorter": {
                             "className": "PluralityAssorter",
-                            "reportedMargin": 0.045922486879289466,
-                            "dilutedMargin": 0.045922486879289466,
+                            "reportedMargin": 0.050239234449760764,
+                            "dilutedMargin": 0.050239234449760764,
                             "winner": 1,
                             "loser": 0
-                        },
-                        "useReportedMargin": true
+                        }
                     }
                 }
             ],
             "status": "InProgress",
-            "Npop": 9908,
-            "hasStyle": true
+            "Npop": 418
+        },
+        {
+            "info": {
+                "name": "contest1",
+                "id": 1,
+                "candidateNames": {
+                    "cand0": 0,
+                    "cand1": 1,
+                    "cand2": 2,
+                    "cand3": 3
+                },
+                "choiceFunction": "PLURALITY",
+                "nwinners": 1,
+                "voteForN": 1,
+                "metadata": {}
+            },
+            "contest": {
+                "className": "Contest",
+                "votes": {
+                    "3": 2608,
+                    "0": 2021,
+                    "1": 425,
+                    "2": 63
+                },
+                "Nc": 5964,
+                "Ncast": 5964,
+                "undervotes": 847
+            },
+            "isComparison": true,
+            "pollingAssertions": [
+                {
+                    "className": "org.cryptobiotic.rlauxe.core.Assertion",
+                    "assorter": {
+                        "className": "PluralityAssorter",
+                        "reportedMargin": 0.09842387659289067,
+                        "dilutedMargin": 0.09842387659289067,
+                        "winner": 3,
+                        "loser": 0
+                    }
+                },
+                {
+                    "className": "org.cryptobiotic.rlauxe.core.Assertion",
+                    "assorter": {
+                        "className": "PluralityAssorter",
+                        "reportedMargin": 0.3660295103957076,
+                        "dilutedMargin": 0.3660295103957076,
+                        "winner": 3,
+                        "loser": 1
+                    }
+                },
+                {
+                    "className": "org.cryptobiotic.rlauxe.core.Assertion",
+                    "assorter": {
+                        "className": "PluralityAssorter",
+                        "reportedMargin": 0.42672702883970487,
+                        "dilutedMargin": 0.42672702883970487,
+                        "winner": 3,
+                        "loser": 2
+                    }
+                }
+            ],
+            "clcaAssertions": [
+                {
+                    "cassorter": {
+                        "className": "ClcaAssorter",
+                        "assorter": {
+                            "className": "PluralityAssorter",
+                            "reportedMargin": 0.09842387659289067,
+                            "dilutedMargin": 0.09842387659289067,
+                            "winner": 3,
+                            "loser": 0
+                        }
+                    }
+                },
+                {
+                    "cassorter": {
+                        "className": "ClcaAssorter",
+                        "assorter": {
+                            "className": "PluralityAssorter",
+                            "reportedMargin": 0.3660295103957076,
+                            "dilutedMargin": 0.3660295103957076,
+                            "winner": 3,
+                            "loser": 1
+                        }
+                    }
+                },
+                {
+                    "cassorter": {
+                        "className": "ClcaAssorter",
+                        "assorter": {
+                            "className": "PluralityAssorter",
+                            "reportedMargin": 0.42672702883970487,
+                            "dilutedMargin": 0.42672702883970487,
+                            "winner": 3,
+                            "loser": 2
+                        }
+                    }
+                }
+            ],
+            "status": "InProgress",
+            "Npop": 5964
         },
         {
             "info": {
@@ -126,12 +170,12 @@
             "contest": {
                 "className": "Contest",
                 "votes": {
-                    "1": 788,
-                    "0": 747
+                    "1": 2904,
+                    "0": 2580
                 },
-                "Nc": 1819,
-                "Ncast": 1819,
-                "undervotes": 284
+                "Nc": 7429,
+                "Ncast": 7429,
+                "undervotes": 1945
             },
             "isComparison": true,
             "pollingAssertions": [
@@ -139,8 +183,8 @@
                     "className": "org.cryptobiotic.rlauxe.core.Assertion",
                     "assorter": {
                         "className": "PluralityAssorter",
-                        "reportedMargin": 0.022539857064321055,
-                        "dilutedMargin": 0.022539857064321055,
+                        "reportedMargin": 0.04361286848835644,
+                        "dilutedMargin": 0.04361286848835644,
                         "winner": 1,
                         "loser": 0
                     }
@@ -152,18 +196,16 @@
                         "className": "ClcaAssorter",
                         "assorter": {
                             "className": "PluralityAssorter",
-                            "reportedMargin": 0.022539857064321055,
-                            "dilutedMargin": 0.022539857064321055,
+                            "reportedMargin": 0.04361286848835644,
+                            "dilutedMargin": 0.04361286848835644,
                             "winner": 1,
                             "loser": 0
-                        },
-                        "useReportedMargin": true
+                        }
                     }
                 }
             ],
             "status": "InProgress",
-            "Npop": 1819,
-            "hasStyle": true
+            "Npop": 7429
         },
         {
             "info": {
@@ -181,12 +223,12 @@
             "contest": {
                 "className": "Contest",
                 "votes": {
-                    "1": 3907,
-                    "0": 3492
+                    "0": 4402,
+                    "1": 4045
                 },
-                "Nc": 8089,
-                "Ncast": 8089,
-                "undervotes": 690
+                "Nc": 10000,
+                "Ncast": 10000,
+                "undervotes": 1553
             },
             "isComparison": true,
             "pollingAssertions": [
@@ -194,10 +236,10 @@
                     "className": "org.cryptobiotic.rlauxe.core.Assertion",
                     "assorter": {
                         "className": "PluralityAssorter",
-                        "reportedMargin": 0.05130424032636914,
-                        "dilutedMargin": 0.05130424032636914,
-                        "winner": 1,
-                        "loser": 0
+                        "reportedMargin": 0.0357,
+                        "dilutedMargin": 0.0357,
+                        "winner": 0,
+                        "loser": 1
                     }
                 }
             ],
@@ -207,18 +249,16 @@
                         "className": "ClcaAssorter",
                         "assorter": {
                             "className": "PluralityAssorter",
-                            "reportedMargin": 0.05130424032636914,
-                            "dilutedMargin": 0.05130424032636914,
-                            "winner": 1,
-                            "loser": 0
-                        },
-                        "useReportedMargin": true
+                            "reportedMargin": 0.0357,
+                            "dilutedMargin": 0.0357,
+                            "winner": 0,
+                            "loser": 1
+                        }
                     }
                 }
             ],
             "status": "InProgress",
-            "Npop": 8089,
-            "hasStyle": true
+            "Npop": 10000
         },
         {
             "info": {
@@ -237,13 +277,13 @@
             "contest": {
                 "className": "Contest",
                 "votes": {
-                    "0": 3467,
-                    "1": 3077,
-                    "2": 2410
+                    "0": 1435,
+                    "1": 1288,
+                    "2": 717
                 },
-                "Nc": 10000,
-                "Ncast": 10000,
-                "undervotes": 1046
+                "Nc": 4036,
+                "Ncast": 4036,
+                "undervotes": 596
             },
             "isComparison": true,
             "pollingAssertions": [
@@ -251,8 +291,8 @@
                     "className": "org.cryptobiotic.rlauxe.core.Assertion",
                     "assorter": {
                         "className": "PluralityAssorter",
-                        "reportedMargin": 0.039,
-                        "dilutedMargin": 0.039,
+                        "reportedMargin": 0.036422200198216056,
+                        "dilutedMargin": 0.036422200198216056,
                         "winner": 0,
                         "loser": 1
                     }
@@ -261,8 +301,8 @@
                     "className": "org.cryptobiotic.rlauxe.core.Assertion",
                     "assorter": {
                         "className": "PluralityAssorter",
-                        "reportedMargin": 0.1057,
-                        "dilutedMargin": 0.1057,
+                        "reportedMargin": 0.17789890981169476,
+                        "dilutedMargin": 0.17789890981169476,
                         "winner": 0,
                         "loser": 2
                     }
@@ -274,12 +314,11 @@
                         "className": "ClcaAssorter",
                         "assorter": {
                             "className": "PluralityAssorter",
-                            "reportedMargin": 0.039,
-                            "dilutedMargin": 0.039,
+                            "reportedMargin": 0.036422200198216056,
+                            "dilutedMargin": 0.036422200198216056,
                             "winner": 0,
                             "loser": 1
-                        },
-                        "useReportedMargin": true
+                        }
                     }
                 },
                 {
@@ -287,18 +326,16 @@
                         "className": "ClcaAssorter",
                         "assorter": {
                             "className": "PluralityAssorter",
-                            "reportedMargin": 0.1057,
-                            "dilutedMargin": 0.1057,
+                            "reportedMargin": 0.17789890981169476,
+                            "dilutedMargin": 0.17789890981169476,
                             "winner": 0,
                             "loser": 2
-                        },
-                        "useReportedMargin": true
+                        }
                     }
                 }
             ],
             "status": "InProgress",
-            "Npop": 10000,
-            "hasStyle": true
+            "Npop": 4036
         },
         {
             "info": {
@@ -316,12 +353,12 @@
             "contest": {
                 "className": "Contest",
                 "votes": {
-                    "0": 739,
-                    "1": 719
+                    "1": 185,
+                    "0": 162
                 },
-                "Nc": 1819,
-                "Ncast": 1819,
-                "undervotes": 361
+                "Nc": 418,
+                "Ncast": 418,
+                "undervotes": 71
             },
             "isComparison": true,
             "pollingAssertions": [
@@ -329,10 +366,10 @@
                     "className": "org.cryptobiotic.rlauxe.core.Assertion",
                     "assorter": {
                         "className": "PluralityAssorter",
-                        "reportedMargin": 0.010995052226498075,
-                        "dilutedMargin": 0.010995052226498075,
-                        "winner": 0,
-                        "loser": 1
+                        "reportedMargin": 0.05502392344497608,
+                        "dilutedMargin": 0.05502392344497608,
+                        "winner": 1,
+                        "loser": 0
                     }
                 }
             ],
@@ -342,103 +379,21 @@
                         "className": "ClcaAssorter",
                         "assorter": {
                             "className": "PluralityAssorter",
-                            "reportedMargin": 0.010995052226498075,
-                            "dilutedMargin": 0.010995052226498075,
-                            "winner": 0,
-                            "loser": 1
-                        },
-                        "useReportedMargin": true
+                            "reportedMargin": 0.05502392344497608,
+                            "dilutedMargin": 0.05502392344497608,
+                            "winner": 1,
+                            "loser": 0
+                        }
                     }
                 }
             ],
             "status": "InProgress",
-            "Npop": 1819,
-            "hasStyle": true
+            "Npop": 418
         },
         {
             "info": {
                 "name": "contest6",
                 "id": 6,
-                "candidateNames": {
-                    "cand0": 0,
-                    "cand1": 1,
-                    "cand2": 2
-                },
-                "choiceFunction": "PLURALITY",
-                "nwinners": 1,
-                "voteForN": 1,
-                "metadata": {}
-            },
-            "contest": {
-                "className": "Contest",
-                "votes": {
-                    "0": 3358,
-                    "1": 3252,
-                    "2": 913
-                },
-                "Nc": 8181,
-                "Ncast": 8181,
-                "undervotes": 658
-            },
-            "isComparison": true,
-            "pollingAssertions": [
-                {
-                    "className": "org.cryptobiotic.rlauxe.core.Assertion",
-                    "assorter": {
-                        "className": "PluralityAssorter",
-                        "reportedMargin": 0.012956851240679624,
-                        "dilutedMargin": 0.012956851240679624,
-                        "winner": 0,
-                        "loser": 1
-                    }
-                },
-                {
-                    "className": "org.cryptobiotic.rlauxe.core.Assertion",
-                    "assorter": {
-                        "className": "PluralityAssorter",
-                        "reportedMargin": 0.2988632196552989,
-                        "dilutedMargin": 0.2988632196552989,
-                        "winner": 0,
-                        "loser": 2
-                    }
-                }
-            ],
-            "clcaAssertions": [
-                {
-                    "cassorter": {
-                        "className": "ClcaAssorter",
-                        "assorter": {
-                            "className": "PluralityAssorter",
-                            "reportedMargin": 0.012956851240679624,
-                            "dilutedMargin": 0.012956851240679624,
-                            "winner": 0,
-                            "loser": 1
-                        },
-                        "useReportedMargin": true
-                    }
-                },
-                {
-                    "cassorter": {
-                        "className": "ClcaAssorter",
-                        "assorter": {
-                            "className": "PluralityAssorter",
-                            "reportedMargin": 0.2988632196552989,
-                            "dilutedMargin": 0.2988632196552989,
-                            "winner": 0,
-                            "loser": 2
-                        },
-                        "useReportedMargin": true
-                    }
-                }
-            ],
-            "status": "InProgress",
-            "Npop": 8181,
-            "hasStyle": true
-        },
-        {
-            "info": {
-                "name": "contest7",
-                "id": 7,
                 "candidateNames": {
                     "cand0": 0,
                     "cand1": 1
@@ -451,12 +406,12 @@
             "contest": {
                 "className": "Contest",
                 "votes": {
-                    "1": 1936,
-                    "0": 1664
+                    "1": 4426,
+                    "0": 3751
                 },
-                "Nc": 4419,
-                "Ncast": 4419,
-                "undervotes": 819
+                "Nc": 10000,
+                "Ncast": 10000,
+                "undervotes": 1823
             },
             "isComparison": true,
             "pollingAssertions": [
@@ -464,8 +419,8 @@
                     "className": "org.cryptobiotic.rlauxe.core.Assertion",
                     "assorter": {
                         "className": "PluralityAssorter",
-                        "reportedMargin": 0.06155238741796787,
-                        "dilutedMargin": 0.06155238741796787,
+                        "reportedMargin": 0.0675,
+                        "dilutedMargin": 0.0675,
                         "winner": 1,
                         "loser": 0
                     }
@@ -477,18 +432,117 @@
                         "className": "ClcaAssorter",
                         "assorter": {
                             "className": "PluralityAssorter",
-                            "reportedMargin": 0.06155238741796787,
-                            "dilutedMargin": 0.06155238741796787,
+                            "reportedMargin": 0.0675,
+                            "dilutedMargin": 0.0675,
                             "winner": 1,
                             "loser": 0
-                        },
-                        "useReportedMargin": true
+                        }
                     }
                 }
             ],
             "status": "InProgress",
-            "Npop": 4419,
-            "hasStyle": true
+            "Npop": 10000
+        },
+        {
+            "info": {
+                "name": "contest7",
+                "id": 7,
+                "candidateNames": {
+                    "cand0": 0,
+                    "cand1": 1,
+                    "cand2": 2,
+                    "cand3": 3
+                },
+                "choiceFunction": "PLURALITY",
+                "nwinners": 1,
+                "voteForN": 1,
+                "metadata": {}
+            },
+            "contest": {
+                "className": "Contest",
+                "votes": {
+                    "0": 2205,
+                    "2": 1846,
+                    "3": 1506,
+                    "1": 112
+                },
+                "Nc": 6189,
+                "Ncast": 6189,
+                "undervotes": 520
+            },
+            "isComparison": true,
+            "pollingAssertions": [
+                {
+                    "className": "org.cryptobiotic.rlauxe.core.Assertion",
+                    "assorter": {
+                        "className": "PluralityAssorter",
+                        "reportedMargin": 0.058006139925674584,
+                        "dilutedMargin": 0.058006139925674584,
+                        "winner": 0,
+                        "loser": 2
+                    }
+                },
+                {
+                    "className": "org.cryptobiotic.rlauxe.core.Assertion",
+                    "assorter": {
+                        "className": "PluralityAssorter",
+                        "reportedMargin": 0.1129423170140572,
+                        "dilutedMargin": 0.1129423170140572,
+                        "winner": 0,
+                        "loser": 3
+                    }
+                },
+                {
+                    "className": "org.cryptobiotic.rlauxe.core.Assertion",
+                    "assorter": {
+                        "className": "PluralityAssorter",
+                        "reportedMargin": 0.3381806430764259,
+                        "dilutedMargin": 0.3381806430764259,
+                        "winner": 0,
+                        "loser": 1
+                    }
+                }
+            ],
+            "clcaAssertions": [
+                {
+                    "cassorter": {
+                        "className": "ClcaAssorter",
+                        "assorter": {
+                            "className": "PluralityAssorter",
+                            "reportedMargin": 0.058006139925674584,
+                            "dilutedMargin": 0.058006139925674584,
+                            "winner": 0,
+                            "loser": 2
+                        }
+                    }
+                },
+                {
+                    "cassorter": {
+                        "className": "ClcaAssorter",
+                        "assorter": {
+                            "className": "PluralityAssorter",
+                            "reportedMargin": 0.1129423170140572,
+                            "dilutedMargin": 0.1129423170140572,
+                            "winner": 0,
+                            "loser": 3
+                        }
+                    }
+                },
+                {
+                    "cassorter": {
+                        "className": "ClcaAssorter",
+                        "assorter": {
+                            "className": "PluralityAssorter",
+                            "reportedMargin": 0.3381806430764259,
+                            "dilutedMargin": 0.3381806430764259,
+                            "winner": 0,
+                            "loser": 1
+                        }
+                    }
+                }
+            ],
+            "status": "InProgress",
+            "Npop": 6189
         },
         {
             "info": {
@@ -506,12 +560,12 @@
             "contest": {
                 "className": "Contest",
                 "votes": {
-                    "0": 4607,
-                    "1": 4140
+                    "0": 3159,
+                    "1": 2826
                 },
-                "Nc": 10000,
-                "Ncast": 10000,
-                "undervotes": 1253
+                "Nc": 6189,
+                "Ncast": 6189,
+                "undervotes": 204
             },
             "isComparison": true,
             "pollingAssertions": [
@@ -519,8 +573,8 @@
                     "className": "org.cryptobiotic.rlauxe.core.Assertion",
                     "assorter": {
                         "className": "PluralityAssorter",
-                        "reportedMargin": 0.0467,
-                        "dilutedMargin": 0.0467,
+                        "reportedMargin": 0.05380513814832768,
+                        "dilutedMargin": 0.05380513814832768,
                         "winner": 0,
                         "loser": 1
                     }
@@ -532,18 +586,16 @@
                         "className": "ClcaAssorter",
                         "assorter": {
                             "className": "PluralityAssorter",
-                            "reportedMargin": 0.0467,
-                            "dilutedMargin": 0.0467,
+                            "reportedMargin": 0.05380513814832768,
+                            "dilutedMargin": 0.05380513814832768,
                             "winner": 0,
                             "loser": 1
-                        },
-                        "useReportedMargin": true
+                        }
                     }
                 }
             ],
             "status": "InProgress",
-            "Npop": 10000,
-            "hasStyle": true
+            "Npop": 6189
         },
         {
             "info": {
@@ -561,12 +613,12 @@
             "contest": {
                 "className": "Contest",
                 "votes": {
-                    "1": 4625,
-                    "0": 4105
+                    "1": 4074,
+                    "0": 3548
                 },
-                "Nc": 10000,
-                "Ncast": 10000,
-                "undervotes": 1270
+                "Nc": 7847,
+                "Ncast": 7847,
+                "undervotes": 225
             },
             "isComparison": true,
             "pollingAssertions": [
@@ -574,8 +626,8 @@
                     "className": "org.cryptobiotic.rlauxe.core.Assertion",
                     "assorter": {
                         "className": "PluralityAssorter",
-                        "reportedMargin": 0.052,
-                        "dilutedMargin": 0.052,
+                        "reportedMargin": 0.06703198674652734,
+                        "dilutedMargin": 0.06703198674652734,
                         "winner": 1,
                         "loser": 0
                     }
@@ -587,18 +639,16 @@
                         "className": "ClcaAssorter",
                         "assorter": {
                             "className": "PluralityAssorter",
-                            "reportedMargin": 0.052,
-                            "dilutedMargin": 0.052,
+                            "reportedMargin": 0.06703198674652734,
+                            "dilutedMargin": 0.06703198674652734,
                             "winner": 1,
                             "loser": 0
-                        },
-                        "useReportedMargin": true
+                        }
                     }
                 }
             ],
             "status": "InProgress",
-            "Npop": 10000,
-            "hasStyle": true
+            "Npop": 7847
         },
         {
             "info": {
@@ -616,12 +666,12 @@
             "contest": {
                 "className": "Contest",
                 "votes": {
-                    "1": 3209,
-                    "0": 2848
+                    "0": 1029,
+                    "1": 961
                 },
-                "Nc": 8089,
-                "Ncast": 8089,
-                "undervotes": 2032
+                "Nc": 2153,
+                "Ncast": 2153,
+                "undervotes": 163
             },
             "isComparison": true,
             "pollingAssertions": [
@@ -629,10 +679,10 @@
                     "className": "org.cryptobiotic.rlauxe.core.Assertion",
                     "assorter": {
                         "className": "PluralityAssorter",
-                        "reportedMargin": 0.04462850785016689,
-                        "dilutedMargin": 0.04462850785016689,
-                        "winner": 1,
-                        "loser": 0
+                        "reportedMargin": 0.03158383650719926,
+                        "dilutedMargin": 0.03158383650719926,
+                        "winner": 0,
+                        "loser": 1
                     }
                 }
             ],
@@ -642,18 +692,16 @@
                         "className": "ClcaAssorter",
                         "assorter": {
                             "className": "PluralityAssorter",
-                            "reportedMargin": 0.04462850785016689,
-                            "dilutedMargin": 0.04462850785016689,
-                            "winner": 1,
-                            "loser": 0
-                        },
-                        "useReportedMargin": true
+                            "reportedMargin": 0.03158383650719926,
+                            "dilutedMargin": 0.03158383650719926,
+                            "winner": 0,
+                            "loser": 1
+                        }
                     }
                 }
             ],
             "status": "InProgress",
-            "Npop": 8089,
-            "hasStyle": true
+            "Npop": 2153
         }
     ],
     "rcontestsUnderAudit": []

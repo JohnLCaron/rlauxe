@@ -1,12 +1,20 @@
 # Colorado 2020 Simulated Audits
+12/29/2026
 
 ## RMS optimization
 
 Following  [Proposal: style-based sampling, a targeting rule, and optimal opportunistic sampling](https://github.com/nealmcb/auditcenter_analyze-private/blob/main/docs/modernization/sampling-and-targeting-proposal.md)
 
+We use the Colordo 2020 General election results because we have most of the Cvrs for it. We take the county vote subtotals
+and the distribution of county styles from the real election and create simulated elections. In the simulations, we use the 
+proposed algorithm (linked above) to choose which contests to sample, their risk limits, and optimal sample sizes for 
+the non-targeted contests to minimize the RMS measure of non-targeted risk.
+
 ### Variance of Nmvrs for targeted Contests
 
-Trials are sorted by total Nmvrs (targeted and non-targeted), for several values of error rate. 
+Here we show the variance of simulated election audits vs the error rate. 
+
+We run 100 trial simulation at each error rate, and show total Nmvrs needed (targeted and non-targeted) as a cumulative distribution: 
 
 <a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/sim2020.Linear.html" rel="NmvrVariance">![NmvrVariance](Corla20/sim2020.Linear.png)</a>
 
@@ -14,13 +22,13 @@ Trials are sorted by total Nmvrs (targeted and non-targeted), for several values
 * Larger error rates have a big effect.
 * Historical error rates are around .1% (1 in 1000)
 
-There is some variance in Nmvrs even when the error rate is zero, due to the random sampling of cards:
+Note there is some variance in Nmvrs even when the error rate is zero, due to the random sampling of cards:
 
 <a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/NmvrsNoErrors.html" rel="NmvrsNoErrors">![NmvrsNoErrors](Corla20/NmvrsNoErrors.png)</a>
 
 ### Measured Risk for non-targeted Contests
 
-Contests are sorted by measured risk over 10 trials, for several values of error rate.
+Here we show the achieved risks (average over 10 trials) for non-targeted contests for a subset of the error rates:
 
 <a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/risk.scatter.LogLinear.html" rel="RiskScatter">![RiskScatter](Corla20/risk.scatter.LogLinear.png)</a>
 
@@ -38,3 +46,23 @@ Contests are sorted by measured risk over 10 trials, for several values of error
 |   0.03%|  0.2040 | 
 |   0.04%|  0.2058 | 
 |   0.05%|  0.2156 | 
+
+### Effects of opportunistic sampling
+
+Opportunistic sampling are the extra samples one gets for a contest because the contest is included on a ballot that another contest wants:
+
+For a single randomly chosen simulation, here is a typical set of opportunistic samples for the 353 non-targeted contests (bin width is 1):
+
+<a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/oppNmvrs.html" rel="oppNmvrs">![oppNmvrs](Corla20/oppNmvrs.png)</a>
+
+The same simulation, showing only values greater than zero (bin width is 2):
+
+<a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/oppNmvrsNZ.html" rel="oppNmvrsNZ">![oppNmvrsNZ](Corla20/oppNmvrsNZ.png)</a>
+
+The effect of the extra mvrs depends on the margin of the contest. Here we show the reduction of risk due to the opportunistic samples for the same contests (bin width 0.5%):
+
+<a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/oppRisk.html" rel="oppRisk">![oppRisk](Corla20/oppRisk.png)</a>
+
+* 68 contests reduce risk between 0 and .25%. The largest risk reduction is 13%.
+
+

@@ -17,6 +17,8 @@ data class FastSamplingCard(val prn : Long, val style: StyleIF) : SamplingCardIF
     override fun hasContest(contestId: Int) = style.hasContest( contestId)
     override fun isPhantom() = style is PhantomStyle
     override fun inPool() = style.isPool()
+    override fun style() = style
+
 }
 
 // reading from file: style list is in the same order when writing; max Short.MAX_VALUE styles
@@ -75,7 +77,7 @@ fun writeFastSamplingCards(cards: CloseableIterator<AuditableCard>, styles: List
             val card = cards.next()
             dos.writeLong(card.prn()) // 8 bytes; might switch to normalized bytearray, see electionguard ByteString(8)
             if (card.phantom && (card.styleId < 0)) { // card.styleId = phantomStyle.id = -2; TODO dont need this check
-                dos.writeShort(-card.contestIds[0]) // phantom has a single contest
+                dos.writeInt(-card.contestIds[0]) // phantom has a single contest
             } else {
                 if (styleMap[card.styleId] == null)
                     throw RuntimeException("No styles for ${card.county}, ${styleMap[card.styleId]}")

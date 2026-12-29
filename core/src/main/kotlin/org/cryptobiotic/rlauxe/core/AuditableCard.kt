@@ -12,6 +12,7 @@ interface SamplingCardIF {
     fun prn(): Long
     fun isPhantom(): Boolean
     fun inPool(): Boolean
+    fun style(): StyleIF
 }
 
 // AuditableCard are used for the CardManifest, and also for the Mvrs when being audited.
@@ -62,13 +63,6 @@ data class AuditableCard (
         }
     }
 
-    /* private val useCvr = CardStyle.useVotes(styleId)
-    init {
-        if (useCvr && votes == null) {
-            throw RuntimeException("card with style fromCvr or phantom must have non-null votes")
-        }
-    } */
-
     // CvrIF
     override fun id() = id
     override fun phantom() = phantom
@@ -104,9 +98,9 @@ data class AuditableCard (
 
     // SamplingCardIF
     override fun prn() = prn
-
     fun location() = location
     fun index() = index
+    override fun style() = style
 
     fun votes(): Map<Int, IntArray>? = votes
 

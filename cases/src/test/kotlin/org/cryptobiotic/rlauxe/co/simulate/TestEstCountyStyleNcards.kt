@@ -1,8 +1,7 @@
-package org.cryptobiotic.rlauxe.simulate
+package org.cryptobiotic.rlauxe.co.simulate
 
 import org.cryptobiotic.rlauxe.co.auditcenter.TabulateCounty
 import org.cryptobiotic.rlauxe.co.election.*
-import org.cryptobiotic.rlauxe.co.simulate.EstCountyStyleNcards
 import org.cryptobiotic.rlauxe.co.state.CorlaStateContestInfoBuilder
 import org.cryptobiotic.rlauxe.co.county.CountyTabsConverter
 import org.cryptobiotic.rlauxe.co.election.ElectionInput

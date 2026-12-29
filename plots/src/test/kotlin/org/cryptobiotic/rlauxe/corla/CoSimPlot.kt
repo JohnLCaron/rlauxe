@@ -1,10 +1,19 @@
 package org.cryptobiotic.rlauxe.corla
 
+import org.cryptobiotic.rlauxe.betting.TestH0Status
+import org.cryptobiotic.rlauxe.betting.estRiskStandardBet
+import org.cryptobiotic.rlauxe.co.auditcenter.ContestSelection
 import org.cryptobiotic.rlauxe.estimate.makeHistogram
+import org.cryptobiotic.rlauxe.persist.AuditRecord
+import org.cryptobiotic.rlauxe.persist.AuditRecord.Companion.read
+import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
 import org.cryptobiotic.rlauxe.rlaplots.ScaleType
 import org.cryptobiotic.rlauxe.rlaplots.genericPlotter
 import org.cryptobiotic.rlauxe.rlaplots.genericScatter
+import org.cryptobiotic.rlauxe.rlaplots.plotDoubleHistogram
+import org.cryptobiotic.rlauxe.rlaplots.plotDoubleHistogram2
 import org.cryptobiotic.rlauxe.rlaplots.plotHistogram
+import org.cryptobiotic.rlauxe.util.Locations.cases
 import org.cryptobiotic.rlauxe.util.Locations.plotsDir
 import org.cryptobiotic.rlauxe.util.Welford
 import org.cryptobiotic.rlauxe.util.calcDecilesFromInt
@@ -162,6 +171,63 @@ class CoSimPlot {
             "ntrials",
             xvalues = nmvrs,
         )
+    }
+
+    data class Opp(val contestId: Int, val nmvrs: Int, val oppRisk: Double)
+
+    @Test
+    fun plotOpportunisticRisk() {
+        val auditRecord = read("$cases/corla/2020")!! as CountyAuditRecord
+        val auditRound = auditRecord.rounds.get(0)
+        val contests = auditRound.contestRounds.filter{ !it.targeted }
+        val opps = contests.map {
+            val noerror = it.contestUA.minNoerror()!!
+            val with = estRiskStandardBet(it.Npop, noerror, it.haveSampleSize)
+            val without = estRiskStandardBet(it.Npop, noerror, it.auditorMaxMvrs)
+            Opp(it.id, it.haveSampleSize - it.auditorMaxMvrs, without - with)
+        }
+
+        val plotSubdir = "$plotsDir/corla/2020"
+        val oppNmvrs = opps.map { it.nmvrs }
+        val writeFile = "$plotSubdir/oppNmvrs"
+        plotHistogram(
+            "Colorado2020G opportunistic mvrs for non-targeted contests",
+            "Optimal rms sampling",
+            writeFile = writeFile,
+            xname = "opportunistic mvrs",
+            yname = "ncontests",
+            xvalues = oppNmvrs,
+            binWidth = 1.0,
+            binAlign = 0.0,
+        )
+
+        val writeFile2 = "$plotSubdir/oppNmvrsNZ"
+        val oppNmvrsNonzero = oppNmvrs.filter { it > 0 }
+        plotHistogram(
+            "Colorado2020G opportunistic mvrs for non-targeted contests",
+            "Optimal rms sampling",
+            writeFile = writeFile2,
+            xname = "opportunistic mvrs > 0",
+            yname = "ncontests",
+            xvalues = oppNmvrsNonzero,
+            binWidth = 2.0,
+            binAlign = 0.0,
+        )
+        println("${oppNmvrsNonzero.size} nonzero out of ${oppNmvrs.size}")
+
+        val writeFile3 = "$plotSubdir/oppRisk"
+        val oppRisk = opps.filter { it.nmvrs > 0 }.map { 100.0 * it.oppRisk }
+        plotDoubleHistogram2(
+            "Colorado2020G risk reduction by opportunistic mvrs",
+            "Optimal rms sampling",
+            writeFile = writeFile3,
+            xname = "opportunistic risk deduction %",
+            yname = "ncontests",
+            xvalues = oppRisk,
+            binWidth = 0.5,
+            binAlign = 0.0,
+        )
+        println("${oppRisk.size} nonzero out of ${opps.size}")
     }
 
 }

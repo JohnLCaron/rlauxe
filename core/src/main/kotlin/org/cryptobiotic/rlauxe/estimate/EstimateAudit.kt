@@ -242,11 +242,11 @@ class AuditTrialTask(
                     break
 
                 //// generate card from fastCard
-                val fastCard = sortedCardIter.next() as FastSamplingCard
-                val style = fastCard.style
+                val fastCard = sortedCardIter.next() // as FastSamplingCard
+                val style = fastCard.style()
                 val county = style.countyId().first
                 val vunderBatch = batchMap[county]
-                if (vunderBatch == null) throw RuntimeException("Cant find $county in vunderBatches")
+                if (vunderBatch == null) throw RuntimeException("Cant find '$county' in vunderBatches")
                 val emptyCard = AuditableCard.empty("emptiness", false, style.countyId())
                 val card = vunderBatch.simulatePooledCard(emptyCard)
                 card.setStyle(style)

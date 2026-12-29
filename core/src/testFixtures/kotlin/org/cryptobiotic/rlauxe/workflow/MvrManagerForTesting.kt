@@ -39,7 +39,7 @@ class MvrManagerForTesting(
     }
 
     override fun pools() = pools
-    override fun styles() = pools!!
+    override fun styles() = pools ?: emptyList()
 
     override fun cardManifest() = CloseableIterable { sortedCards.iterator() }
     override fun samplingCards()  = CloseableIterable { sortedCards.iterator() }
@@ -110,7 +110,7 @@ class MvrManagerForTestingA(
     override fun samplingCards()  = CloseableIterable { sortedCards.iterator() }
 
     override fun pools() = pools
-    override fun styles() = pools!!
+    override fun styles() = pools ?: emptyList()
 
     override fun makeMvrCardPairsForRound(round: Int): List<Pair<CvrIF, AuditableCard>> {
         if (mvrsForRound.isEmpty()) {

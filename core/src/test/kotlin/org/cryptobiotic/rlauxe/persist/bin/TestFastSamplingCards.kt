@@ -66,7 +66,6 @@ class TestFastSamplingCards {
             styleId=CardStyle.phantomStyle.id, votes=votes).setStyle(CardStyle.phantomStyle)
         val cards = listOf(phantomCard)
 
-        val stopwatch = Stopwatch()
         val ncards = writeFastSamplingCards(Closer(cards.iterator()), emptyList(), testFastSamplingFile1)
 
         val cardIter = FastSamplingCardIterator(testFastSamplingFile1, emptyList<StyleIF>(), 100)

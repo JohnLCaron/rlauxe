@@ -1,4 +1,4 @@
-package org.cryptobiotic.rlauxe.simulate
+package org.cryptobiotic.rlauxe.co.simulate
 
 import org.cryptobiotic.rlauxe.co.simulate.SimElection
 import org.cryptobiotic.rlauxe.util.Locations.cases

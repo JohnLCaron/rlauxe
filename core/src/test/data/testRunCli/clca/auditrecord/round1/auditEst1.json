@@ -5,75 +5,59 @@
             "id": 0,
             "assertionRounds": [
                 {
-                    "assorterDesc": "0/1 contest0",
+                    "assorterDesc": "1/0 contest0",
                     "roundIdx": 1,
-                    "estSampleSize": 119,
-                    "estNewSampleSize": 119,
-                    "estimationResult": {
-                        "roundIdx": 1,
-                        "strategy": "EstimateAudit",
-                        "calcMvrsNeeded": 120,
-                        "startingTestStatistic": 1.0,
-                        "startingErrorRates": {},
-                        "estimatedDistribution": [
-                            119
-                        ],
-                        "lastIndex": 119,
-                        "quantile": 50,
-                        "ntrials": 1,
-                        "simNewMvrs": 119,
-                        "simMvrs": 119
-                    },
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
                     "status": "InProgress",
                     "roundProved": 0
                 }
             ],
             "roundIdx": 1,
-            "maxSampleAllowed": 586,
-            "estMvrs": 119,
-            "estNewMvrs": 119,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
             "done": false,
             "included": true,
             "status": "InProgress",
-            "haveSampleSize": 586,
-            "haveNewSampleSize": 586
+            "auditorMaxMvrs": 0
         },
         {
             "id": 1,
             "assertionRounds": [
                 {
-                    "assorterDesc": "1/0 contest1",
+                    "assorterDesc": "3/0 contest1",
                     "roundIdx": 1,
-                    "estSampleSize": 134,
-                    "estNewSampleSize": 134,
-                    "estimationResult": {
-                        "roundIdx": 1,
-                        "strategy": "EstimateAudit",
-                        "calcMvrsNeeded": 134,
-                        "startingTestStatistic": 1.0,
-                        "startingErrorRates": {},
-                        "estimatedDistribution": [
-                            134
-                        ],
-                        "lastIndex": 137,
-                        "quantile": 50,
-                        "ntrials": 1,
-                        "simNewMvrs": 134,
-                        "simMvrs": 134
-                    },
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
+                    "status": "InProgress",
+                    "roundProved": 0
+                },
+                {
+                    "assorterDesc": "3/1 contest1",
+                    "roundIdx": 1,
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
+                    "status": "InProgress",
+                    "roundProved": 0
+                },
+                {
+                    "assorterDesc": "3/2 contest1",
+                    "roundIdx": 1,
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
                     "status": "InProgress",
                     "roundProved": 0
                 }
             ],
             "roundIdx": 1,
-            "maxSampleAllowed": 586,
-            "estMvrs": 134,
-            "estNewMvrs": 134,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
             "done": false,
             "included": true,
             "status": "InProgress",
-            "haveSampleSize": 578,
-            "haveNewSampleSize": 578
+            "auditorMaxMvrs": 0
         },
         {
             "id": 2,
@@ -81,73 +65,41 @@
                 {
                     "assorterDesc": "1/0 contest2",
                     "roundIdx": 1,
-                    "estSampleSize": 255,
-                    "estNewSampleSize": 255,
-                    "estimationResult": {
-                        "roundIdx": 1,
-                        "strategy": "EstimateAudit",
-                        "calcMvrsNeeded": 275,
-                        "startingTestStatistic": 1.0,
-                        "startingErrorRates": {},
-                        "estimatedDistribution": [
-                            255
-                        ],
-                        "lastIndex": 1247,
-                        "quantile": 50,
-                        "ntrials": 1,
-                        "simNewMvrs": 255,
-                        "simMvrs": 255
-                    },
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
                     "status": "InProgress",
                     "roundProved": 0
                 }
             ],
             "roundIdx": 1,
-            "maxSampleAllowed": 952,
-            "estMvrs": 255,
-            "estNewMvrs": 255,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
             "done": false,
             "included": true,
             "status": "InProgress",
-            "haveSampleSize": 486,
-            "haveNewSampleSize": 486
+            "auditorMaxMvrs": 0
         },
         {
             "id": 3,
             "assertionRounds": [
                 {
-                    "assorterDesc": "1/0 contest3",
+                    "assorterDesc": "0/1 contest3",
                     "roundIdx": 1,
-                    "estSampleSize": 119,
-                    "estNewSampleSize": 119,
-                    "estimationResult": {
-                        "roundIdx": 1,
-                        "strategy": "EstimateAudit",
-                        "calcMvrsNeeded": 120,
-                        "startingTestStatistic": 1.0,
-                        "startingErrorRates": {},
-                        "estimatedDistribution": [
-                            119
-                        ],
-                        "lastIndex": 160,
-                        "quantile": 50,
-                        "ntrials": 1,
-                        "simNewMvrs": 119,
-                        "simMvrs": 119
-                    },
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
                     "status": "InProgress",
                     "roundProved": 0
                 }
             ],
             "roundIdx": 1,
-            "maxSampleAllowed": 586,
-            "estMvrs": 119,
-            "estNewMvrs": 119,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
             "done": false,
             "included": true,
             "status": "InProgress",
-            "haveSampleSize": 458,
-            "haveNewSampleSize": 458
+            "auditorMaxMvrs": 0
         },
         {
             "id": 4,
@@ -155,189 +107,107 @@
                 {
                     "assorterDesc": "0/1 contest4",
                     "roundIdx": 1,
-                    "estSampleSize": 157,
-                    "estNewSampleSize": 157,
-                    "estimationResult": {
-                        "roundIdx": 1,
-                        "strategy": "EstimateAudit",
-                        "calcMvrsNeeded": 159,
-                        "startingTestStatistic": 1.0,
-                        "startingErrorRates": {},
-                        "estimatedDistribution": [
-                            157
-                        ],
-                        "lastIndex": 157,
-                        "quantile": 50,
-                        "ntrials": 1,
-                        "simNewMvrs": 157,
-                        "simMvrs": 157
-                    },
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
                     "status": "InProgress",
                     "roundProved": 0
                 },
                 {
                     "assorterDesc": "0/2 contest4",
                     "roundIdx": 1,
-                    "estSampleSize": 58,
-                    "estNewSampleSize": 58,
-                    "estimationResult": {
-                        "roundIdx": 1,
-                        "strategy": "estSamples",
-                        "calcMvrsNeeded": 159,
-                        "startingTestStatistic": 1.0,
-                        "startingErrorRates": {},
-                        "estimatedDistribution": [],
-                        "lastIndex": 157,
-                        "quantile": 50,
-                        "ntrials": 1,
-                        "simNewMvrs": 58,
-                        "simMvrs": 58
-                    },
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
                     "status": "InProgress",
                     "roundProved": 0
                 }
             ],
             "roundIdx": 1,
-            "maxSampleAllowed": 586,
-            "estMvrs": 157,
-            "estNewMvrs": 157,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
             "done": false,
             "included": true,
             "status": "InProgress",
-            "haveSampleSize": 586,
-            "haveNewSampleSize": 586
+            "auditorMaxMvrs": 0
         },
         {
             "id": 5,
             "assertionRounds": [
                 {
-                    "assorterDesc": "0/1 contest5",
+                    "assorterDesc": "1/0 contest5",
                     "roundIdx": 1,
-                    "estSampleSize": 486,
-                    "estNewSampleSize": 486,
-                    "estimationResult": {
-                        "roundIdx": 1,
-                        "strategy": "EstimateAudit",
-                        "calcMvrsNeeded": 565,
-                        "startingTestStatistic": 1.0,
-                        "startingErrorRates": {},
-                        "estimatedDistribution": [
-                            486
-                        ],
-                        "lastIndex": 2523,
-                        "quantile": 50,
-                        "ntrials": 1,
-                        "simNewMvrs": 486,
-                        "simMvrs": 486
-                    },
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
                     "status": "InProgress",
                     "roundProved": 0
                 }
             ],
             "roundIdx": 1,
-            "maxSampleAllowed": 952,
-            "estMvrs": 486,
-            "estNewMvrs": 486,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
             "done": false,
             "included": true,
             "status": "InProgress",
-            "haveSampleSize": 486,
-            "haveNewSampleSize": 486
+            "auditorMaxMvrs": 0
         },
         {
             "id": 6,
             "assertionRounds": [
                 {
-                    "assorterDesc": "0/1 contest6",
+                    "assorterDesc": "1/0 contest6",
                     "roundIdx": 1,
-                    "estSampleSize": 466,
-                    "estNewSampleSize": 466,
-                    "estimationResult": {
-                        "roundIdx": 1,
-                        "strategy": "EstimateAudit",
-                        "calcMvrsNeeded": 479,
-                        "startingTestStatistic": 1.0,
-                        "startingErrorRates": {},
-                        "estimatedDistribution": [
-                            466
-                        ],
-                        "lastIndex": 586,
-                        "quantile": 50,
-                        "ntrials": 1,
-                        "simNewMvrs": 466,
-                        "simMvrs": 466
-                    },
-                    "status": "InProgress",
-                    "roundProved": 0
-                },
-                {
-                    "assorterDesc": "0/2 contest6",
-                    "roundIdx": 1,
-                    "estSampleSize": 20,
-                    "estNewSampleSize": 20,
-                    "estimationResult": {
-                        "roundIdx": 1,
-                        "strategy": "estSamples",
-                        "calcMvrsNeeded": 479,
-                        "startingTestStatistic": 1.0,
-                        "startingErrorRates": {},
-                        "estimatedDistribution": [],
-                        "lastIndex": 586,
-                        "quantile": 50,
-                        "ntrials": 1,
-                        "simNewMvrs": 20,
-                        "simMvrs": 20
-                    },
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
                     "status": "InProgress",
                     "roundProved": 0
                 }
             ],
             "roundIdx": 1,
-            "maxSampleAllowed": 586,
-            "estMvrs": 466,
-            "estNewMvrs": 466,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
             "done": false,
             "included": true,
             "status": "InProgress",
-            "haveSampleSize": 466,
-            "haveNewSampleSize": 466
+            "auditorMaxMvrs": 0
         },
         {
             "id": 7,
             "assertionRounds": [
                 {
-                    "assorterDesc": "1/0 contest7",
+                    "assorterDesc": "0/2 contest7",
                     "roundIdx": 1,
-                    "estSampleSize": 99,
-                    "estNewSampleSize": 99,
-                    "estimationResult": {
-                        "roundIdx": 1,
-                        "strategy": "EstimateAudit",
-                        "calcMvrsNeeded": 100,
-                        "startingTestStatistic": 1.0,
-                        "startingErrorRates": {},
-                        "estimatedDistribution": [
-                            99
-                        ],
-                        "lastIndex": 206,
-                        "quantile": 50,
-                        "ntrials": 1,
-                        "simNewMvrs": 99,
-                        "simMvrs": 99
-                    },
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
+                    "status": "InProgress",
+                    "roundProved": 0
+                },
+                {
+                    "assorterDesc": "0/3 contest7",
+                    "roundIdx": 1,
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
+                    "status": "InProgress",
+                    "roundProved": 0
+                },
+                {
+                    "assorterDesc": "0/1 contest7",
+                    "roundIdx": 1,
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
                     "status": "InProgress",
                     "roundProved": 0
                 }
             ],
             "roundIdx": 1,
-            "maxSampleAllowed": 583,
-            "estMvrs": 99,
-            "estNewMvrs": 99,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
             "done": false,
             "included": true,
             "status": "InProgress",
-            "haveSampleSize": 272,
-            "haveNewSampleSize": 272
+            "auditorMaxMvrs": 0
         },
         {
             "id": 8,
@@ -345,36 +215,20 @@
                 {
                     "assorterDesc": "0/1 contest8",
                     "roundIdx": 1,
-                    "estSampleSize": 131,
-                    "estNewSampleSize": 131,
-                    "estimationResult": {
-                        "roundIdx": 1,
-                        "strategy": "EstimateAudit",
-                        "calcMvrsNeeded": 132,
-                        "startingTestStatistic": 1.0,
-                        "startingErrorRates": {},
-                        "estimatedDistribution": [
-                            131
-                        ],
-                        "lastIndex": 131,
-                        "quantile": 50,
-                        "ntrials": 1,
-                        "simNewMvrs": 131,
-                        "simMvrs": 131
-                    },
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
                     "status": "InProgress",
                     "roundProved": 0
                 }
             ],
             "roundIdx": 1,
-            "maxSampleAllowed": 586,
-            "estMvrs": 131,
-            "estNewMvrs": 131,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
             "done": false,
             "included": true,
             "status": "InProgress",
-            "haveSampleSize": 586,
-            "haveNewSampleSize": 586
+            "auditorMaxMvrs": 0
         },
         {
             "id": 9,
@@ -382,79 +236,47 @@
                 {
                     "assorterDesc": "1/0 contest9",
                     "roundIdx": 1,
-                    "estSampleSize": 118,
-                    "estNewSampleSize": 118,
-                    "estimationResult": {
-                        "roundIdx": 1,
-                        "strategy": "EstimateAudit",
-                        "calcMvrsNeeded": 119,
-                        "startingTestStatistic": 1.0,
-                        "startingErrorRates": {},
-                        "estimatedDistribution": [
-                            118
-                        ],
-                        "lastIndex": 118,
-                        "quantile": 50,
-                        "ntrials": 1,
-                        "simNewMvrs": 118,
-                        "simMvrs": 118
-                    },
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
                     "status": "InProgress",
                     "roundProved": 0
                 }
             ],
             "roundIdx": 1,
-            "maxSampleAllowed": 586,
-            "estMvrs": 118,
-            "estNewMvrs": 118,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
             "done": false,
             "included": true,
             "status": "InProgress",
-            "haveSampleSize": 586,
-            "haveNewSampleSize": 586
+            "auditorMaxMvrs": 0
         },
         {
             "id": 10,
             "assertionRounds": [
                 {
-                    "assorterDesc": "1/0 contest10",
+                    "assorterDesc": "0/1 contest10",
                     "roundIdx": 1,
-                    "estSampleSize": 137,
-                    "estNewSampleSize": 137,
-                    "estimationResult": {
-                        "roundIdx": 1,
-                        "strategy": "EstimateAudit",
-                        "calcMvrsNeeded": 138,
-                        "startingTestStatistic": 1.0,
-                        "startingErrorRates": {},
-                        "estimatedDistribution": [
-                            137
-                        ],
-                        "lastIndex": 187,
-                        "quantile": 50,
-                        "ntrials": 1,
-                        "simNewMvrs": 137,
-                        "simMvrs": 137
-                    },
+                    "estSampleSize": 0,
+                    "estNewSampleSize": 0,
                     "status": "InProgress",
                     "roundProved": 0
                 }
             ],
             "roundIdx": 1,
-            "maxSampleAllowed": 586,
-            "estMvrs": 137,
-            "estNewMvrs": 137,
+            "maxSampleAllowed": 0,
+            "estMvrs": 0,
+            "estNewMvrs": 0,
             "done": false,
             "included": true,
             "status": "InProgress",
-            "haveSampleSize": 458,
-            "haveNewSampleSize": 458
+            "auditorMaxMvrs": 0
         }
     ],
     "auditWasDone": false,
     "auditIsComplete": false,
-    "nmvrs": 952,
-    "newmvrs": 952,
+    "nmvrs": 0,
+    "newmvrs": 0,
     "mvrsUnused": 0,
     "mvrsUsed": 0
 }

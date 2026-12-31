@@ -29,7 +29,7 @@ class WorkflowResultsIO(val filename: String) {
 
     fun writeResults(wrs: List<WorkflowResult>) {
         val writer: OutputStreamWriter = FileOutputStream(filename).writer()
-        writer.write("parameters, N, margin, status, nrounds, samplesUsed, notUsed, nmvrs, failPct, usedStddev, mvrMargin, extra/nrounds, distribution\n")
+        writer.write("parameters, N, margin, status, nrounds, samplesUsed, notUsed, nmvrs, failPct, usedStddev, mvrMargin, errors, distribution\n")
         // "auditType=3.0 nruns=10.0 fuzzPct=0.02 ", 50000, 0.04002, StatRejectNull, 2.0, 293.5, 261.9, 0.0
         wrs.forEach {
             writer.write(toCSV(it))
@@ -39,9 +39,16 @@ class WorkflowResultsIO(val filename: String) {
 
     fun toCSV(wr: WorkflowResult) = buildString {
         append("${writeParameters(wr.parameters)}, ${wr.Nc}, ${wr.margin}, ${wr.status.name}, ${wr.nrounds}, ")
-        append("${wr.samplesUsed}, 0.0, ${wr.nmvrs}, ${wr.failPct}, ${wr.usedStddev}, ${wr.mvrMargin}, ${wr.wtf},")
-        wr.dist.forEach { append(" $it")}
+        append("${wr.samplesUsed}, 0.0, ${wr.nmvrs}, ${wr.failPct}, ${wr.usedStddev}, ${wr.mvrMargin}, ${errorsToCsv(wr.errors)}")
+        wr.dist.forEach { append(", $it")}
         appendLine()
+    }
+
+    fun errorsToCsv(errors: Map<Double, Int>?) = buildString {
+        if (errors == null) append("")
+        else {
+            errors.toSortedMap().forEach { append("${it.key}:${it.value} ") }
+        }
     }
 
     fun writeParameters(params: Map<String, Any> ) = buildString {
@@ -81,7 +88,7 @@ class WorkflowResultsIO(val filename: String) {
         val failPct = ttokens[idx++].toDouble()
         val stddev = if (tokens.size > 9) ttokens[idx++].toDouble() else 0.0
         val mvrMargin = if (tokens.size > 10) ttokens[idx++].toDouble() else 0.0
-        val wtf = if (tokens.size > 11) ttokens[idx++].toDouble() else 0.0
+        val errors = if (tokens.size > 11) errorsFromCsv(ttokens[idx++]) else null
         val dist = if (tokens.size > 12 && tokens[12].isNotEmpty()) {
             ttokens.toList().drop(12).map { it.toInt() }
         } else emptyList()
@@ -94,12 +101,27 @@ class WorkflowResultsIO(val filename: String) {
             status,
             nrounds, samplesUsed, nmvrs,
             readParameters(parameters),
-            wtf = wtf,
+            errors = errors,
             failPct = failPct,
             usedStddev = stddev,
             mvrMargin=mvrMargin,
             dist = dist
         )
+    }
+
+    fun errorsFromCsv(errors: String?):  Map<Double, Int>? {
+        if (errors == null || errors.trim().isEmpty()) return null
+        else {
+            val result= mutableMapOf<Double, Int>()
+            val tokes = errors.split(" ")
+            var count = 0
+            while (count < tokes.size) {
+                val two = tokes[count].split(":")
+                result[two[0].toDouble()] = two[1].toInt()
+                count++
+            }
+            return result
+        }
     }
 
     fun readParameters(s: String): Map<String, String> {

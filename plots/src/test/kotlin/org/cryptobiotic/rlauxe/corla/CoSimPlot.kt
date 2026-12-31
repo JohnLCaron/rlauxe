@@ -3,29 +3,45 @@ package org.cryptobiotic.rlauxe.corla
 import org.cryptobiotic.rlauxe.betting.TestH0Status
 import org.cryptobiotic.rlauxe.betting.estRiskStandardBet
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestSelection
+import org.cryptobiotic.rlauxe.co.corla.estimateCorla
 import org.cryptobiotic.rlauxe.estimate.makeHistogram
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.persist.AuditRecord.Companion.read
 import org.cryptobiotic.rlauxe.persist.CountyAuditRecord
+import org.cryptobiotic.rlauxe.rlaplots.CatList
 import org.cryptobiotic.rlauxe.rlaplots.ScaleType
+import org.cryptobiotic.rlauxe.rlaplots.WorkflowResultsIO
 import org.cryptobiotic.rlauxe.rlaplots.genericPlotter
 import org.cryptobiotic.rlauxe.rlaplots.genericScatter
 import org.cryptobiotic.rlauxe.rlaplots.plotDoubleHistogram
 import org.cryptobiotic.rlauxe.rlaplots.plotDoubleHistogram2
 import org.cryptobiotic.rlauxe.rlaplots.plotHistogram
 import org.cryptobiotic.rlauxe.util.Locations.cases
+import org.cryptobiotic.rlauxe.util.Locations.home
 import org.cryptobiotic.rlauxe.util.Locations.plotsDir
+import org.cryptobiotic.rlauxe.util.Quantiles.percentiles
 import org.cryptobiotic.rlauxe.util.Welford
 import org.cryptobiotic.rlauxe.util.calcDecilesFromInt
 import org.cryptobiotic.rlauxe.util.calcHistogram
+import org.cryptobiotic.rlauxe.util.calcPercentiles
+import org.cryptobiotic.rlauxe.util.calcPercentilesFromInt
 import org.cryptobiotic.rlauxe.util.dfn
+import org.cryptobiotic.rlauxe.util.doubleIsClose
+import org.cryptobiotic.rlauxe.util.roundToClosest
+import org.cryptobiotic.rlauxe.util.roundUp
+import org.cryptobiotic.rlauxe.workflow.WorkflowResult
 import org.jetbrains.kotlinx.kandy.letsplot.settings.Symbol
 import org.jetbrains.kotlinx.kandy.util.color.Color
+import kotlin.collections.groupBy
+import kotlin.math.round
 import kotlin.test.Test
+import kotlin.test.assertNotNull
 
 // show incremental costs of including close contests
 // first run in viewer to set up the include flags and risk levels; run "Resample" to write to audit record
 class CoSimPlot {
+    val N = 100000
+    val risk = .03
 
     @Test
     fun makeCoSimNmvrPlot() {
@@ -134,18 +150,6 @@ class CoSimPlot {
             symbols = symbols.toMap(),
             colors = colors.toMap(),
         )
-
-        /* genericPlotter(
-            titleS = title,
-            subtitleS = subtitle,
-            writeFile = writeFile,
-            scaleType = scaleType,
-            data = allPlotData,
-            xname = "contests", xfld = { it.id.toDouble() },
-            yname = "risk", yfld = { it.meanRisk },
-            catName = "error rate", catfld = { it.cat },
-            addPoints = false,
-        ) */
     }
 
     // meanRisk over trials for each contest
@@ -230,4 +234,274 @@ class CoSimPlot {
         println("${oppRisk.size} nonzero out of ${opps.size}")
     }
 
+    data class DistData(val name: String, val dist:List<Double>)
+    data class NmvrDData(var xval: Int, val nmvrs: Double, val cat: String)
+
+    @Test
+    fun makeCoSimNmvrDistributionsAll() {
+        val name = "compareCorlaAndRlauxe"
+        val dirName = "$plotsDir/corla/$name"
+        val io = WorkflowResultsIO("$dirName/${name}.csv")
+        val data: List<WorkflowResult> = io.readResults()
+        val dataGrouped : Map<String, List<WorkflowResult>> = data.groupBy { (it.parameters["cat"]!! as String) } // type - errorRate
+
+        val nmvrDData = dataGrouped.map { (name, results) ->
+            val allList = results.map { it.dist }.flatten()
+            val percentiles = calcPercentilesFromInt(allList).toList()
+            percentiles.map { NmvrDData(it.first, it.second, name) }
+        }.flatten()
+
+        val title = "Colorado2020G mvr distribution by error rate"
+        val subtitle = "optimal rms sampling, ntrials=100"
+        val scaleType = ScaleType.LogLinear
+        val writeFile = "$dirName/distributions"
+
+        val order = dataGrouped.keys.toList().reversed()
+
+        genericPlotter(
+            titleS = title,
+            subtitleS = subtitle,
+            writeFile = writeFile,
+            scaleType = scaleType,
+            data = nmvrDData,
+            xname = "percentiles", xfld = { it.xval.toDouble() },
+            yname = "nmvrs", yfld = { it.nmvrs.toDouble() },
+            catName = "error rate", catfld = { it.cat },
+            addPoints = true,
+            catOrdering = CatList(order)
+        )
+    }
+
+    @Test
+    fun makeCoSimDistError() {
+        val name = "compareCorlaAndRlauxe"
+        val dirName = "$plotsDir/corla/$name"
+        val io = WorkflowResultsIO("$dirName/${name}.csv")
+        val data: List<WorkflowResult> = io.readResults()
+        val dataGrouped : Map<String, List<WorkflowResult>> = data.groupBy { (it.parameters["cat"]!! as String) } // type - errorRate
+
+        val nmvrDData = dataGrouped.map { (name, results) ->
+            val allList = results.map { it.dist }.flatten()
+            val percentiles = calcPercentilesFromInt(allList).toList() // SUMS OVER MARGINS ...
+            percentiles.map { NmvrDData(it.first, it.second, name) }
+        }.flatten()
+
+        for (errorRates in listOf(.0005, .001, .0015, .002)) {
+            val fpct = dfn(100.0 * errorRates, 2)
+
+            val useData = nmvrDData.filter { it.cat.contains(fpct) }
+            val title = "Colorado2020G mvr distribution with error rate = $fpct"
+            val subtitle = "optimal rms sampling, ntrials=100"
+            val scaleType = ScaleType.LogLinear
+            val writeFile = "$dirName/distribution$fpct"
+
+            genericPlotter(
+                titleS = title,
+                subtitleS = subtitle,
+                writeFile = writeFile,
+                scaleType = scaleType,
+                data = useData,
+                xname = "percentiles", xfld = { it.xval.toDouble() },
+                yname = "nmvrs", yfld = { it.nmvrs.toDouble() },
+                catName = "error rate", catfld = { it.cat },
+                addPoints = true,
+                // catOrdering = CatList(order)
+            )
+        }
+    }
+
+    @Test
+    fun makeCoSimDistErrorAndMargin() {
+        val name = "compareCorlaAndRlauxe"
+        val dirName = "$plotsDir/corla/$name"
+        val io = WorkflowResultsIO("$dirName/${name}.csv")
+        val data: List<WorkflowResult> = io.readResults()
+
+        for (margin in listOf(.003, .004, .006, .009, .013, .02)) {
+            val marginS = dfn(100.0 * margin, 1)
+
+            val marginData = data.filter{ doubleIsClose(it.margin, margin, .0001)}
+            // val dataGrouped : Map<String, List<WorkflowResult>> = marginData.groupBy { (it.parameters["cat"]!! as String) } // type - errorRate
+
+            for (errorRates in listOf(.0005, .001, .0015, .002)) {
+                val fpct = dfn(100.0 * errorRates, 2)
+
+                val errorMarginData = marginData.filter {
+                    val cat = it.parameters["cat"]!! as String
+                    cat.contains(fpct)
+                }
+                val useData = mutableListOf<NmvrDData>()
+                errorMarginData.forEach { work ->
+                    val cat = work.parameters["cat"]!! as String
+                    work.dist.sorted().forEachIndexed { idx, it -> useData.add(NmvrDData(idx, it.toDouble(), cat)) }
+                }
+
+                val title = "Colorado2020G mvr distribution error= $fpct% margin=$marginS%"
+                val subtitle = "optimal rms sampling, ntrials=100"
+                val scaleType = ScaleType.LogLinear
+                val writeFile = "$dirName/distribution$fpct.$marginS"
+
+                genericPlotter(
+                    titleS = title,
+                    subtitleS = subtitle,
+                    writeFile = writeFile,
+                    scaleType = scaleType,
+                    data = useData,
+                    xname = "percentiles", xfld = { it.xval.toDouble() },
+                    yname = "nmvrs", yfld = { it.nmvrs },
+                    catName = "error rate", catfld = { it.cat },
+                    addPoints = true,
+                )
+            }
+        }
+    }
+
+    @Test
+    fun makeCoSimDistErrorMargin1() {
+        val name = "compareCorlaAndRlauxe"
+        val dirName = "$plotsDir/corla/$name"
+        val io = WorkflowResultsIO("$dirName/${name}.csv")
+        val data: List<WorkflowResult> = io.readResults()
+
+        for (errorRates in listOf(.0005, .001, .0015, .002)) {
+            val fpct = dfn(100.0 * errorRates, 2)
+
+            val errorData = data.filter { work ->
+                val cat = work.parameters["cat"]!! as String
+                cat.contains(fpct)
+            }
+
+            val order = mutableListOf<String>()
+            val useData = mutableListOf<NmvrDData>()
+            errorData.forEach { work ->
+                val cat = work.parameters["cat"]!! as String
+                val tokns = cat.split("-")
+                val marginS = dfn(100.0 * work.margin, 1)
+                val newCat = "${tokns[0]} $marginS%"
+                order.add(newCat)
+                work.dist.sorted().forEachIndexed { idx, it -> useData.add(NmvrDData(idx, it.toDouble(), newCat)) }
+            }
+
+            val title = "Colorado2020G mvr distribution for errorRate= $fpct%"
+            val subtitle = "optimal rms sampling, ntrials=100"
+            val scaleType = ScaleType.LogLinear
+            val writeFile = "$dirName/distribution$fpct"
+
+            genericPlotter(
+                titleS = title,
+                subtitleS = subtitle,
+                writeFile = writeFile,
+                scaleType = scaleType,
+                data = useData,
+                xname = "percentiles", xfld = { it.xval.toDouble() },
+                yname = "nmvrs", yfld = { it.nmvrs },
+                catName = "margin %", catfld = { it.cat },
+                addPoints = true,
+                colorChoices = { colorChoices(it) },
+                catOrdering = CatList(order)
+            )
+        }
+    }
+
+    @Test
+    fun makeCoSimDistErrorMargin() {
+        val name = "compareCorlaAndRlauxe"
+        val dirName = "$plotsDir/corla/$name"
+        val io = WorkflowResultsIO("$dirName/${name}.csv")
+        val data: List<WorkflowResult> = io.readResults()
+
+        for (errorRates in listOf(.0005, .001, .0015, .002)) {
+            val fpct = dfn(100.0 * errorRates, 2)
+
+            val errorData = data.filter { work ->
+                val cat = work.parameters["cat"]!! as String
+                cat.contains(fpct)
+            }
+
+            val dataGrouped : Map<String, List<WorkflowResult>> = errorData.groupBy { work ->
+                val cat = work.parameters["cat"]!! as String
+                val tokns = cat.split("-")
+                val marginS = dfn(100.0 * work.margin, 1)
+                "${tokns[0]} $marginS%"
+            }
+            var ntrials = 0
+            val nmvrDData = dataGrouped.map { (name, results) ->
+                val allList = results.map { it.dist }.flatten()
+
+                ntrials = allList.size
+                // println("$name: ${allList.min()} .. ${allList.max()}")
+                val work = results.first() // only one
+                val sum = work.errors!!.values.sum()
+                println("'$name' errorRates=$errorRates errors=${work.errors} calcRate = ${dfn(sum/work.samplesUsed/ntrials, 4)}")
+
+                val percentiles = calcPercentilesFromInt(allList).toList() // SUMS OVER MARGINS ...
+                percentiles.map { NmvrDData(it.first, it.second, name) }
+            }.flatten().toMutableList()
+
+            val cats = mutableListOf<Pair<String, String>>()
+            val wtf = dataGrouped.keys.toList()
+            wtf.forEach {
+                val tokn = it.split(" ")
+                cats.add(Pair(tokn[1],tokn[0],))
+            }
+
+            val comparator = compareBy<Pair<String, String>>({ it.first }, { it.second })
+            val order = cats.sortedWith(comparator).map { "${it.second} ${it.first}" }
+
+           /* val N = 100000
+            val margins = listOf(.003, .005, .01, .02)
+            margins.forEach { margin ->
+                // fun estimateCorla(
+                //    riskLimit: Double,
+                //    dilutedMargin: Double,
+                //    gamma: Double = 1.03905,
+                //    twoOver: Int = 0,
+                //    oneOver: Int = 0,
+                //    oneUnder: Int = 0,
+                //    twoUnder: Int = 0,
+                //)
+                val marginS = dfn(100.0 * margin, 1)
+                val cat = "estCo $marginS%"
+                val nerr = roundToClosest(errorRates * N)
+
+                val corlaEst = estimateCorla(.03, margin, 1.03905, nerr, nerr, nerr, nerr)
+                repeat(101) { nmvrDData.add(NmvrDData(it, corlaEst.toDouble(), cat)) }
+            } */
+
+
+            val title = "Colorado2020G mvr distribution for errorRate= $fpct%"
+            val subtitle = "optimal rms sampling, ntrials=$ntrials"
+            val scaleType = ScaleType.LogLinear
+            val writeFile = "$dirName/distribution$fpct"
+
+            genericPlotter(
+                titleS = title,
+                subtitleS = subtitle,
+                writeFile = writeFile,
+                scaleType = scaleType,
+                data = nmvrDData,
+                xname = "percentiles", xfld = { it.xval.toDouble() },
+                yname = "nmvrs", yfld = { it.nmvrs },
+                catName = "margin %", catfld = { it.cat },
+                addPoints = true,
+                colorChoices = { distColorChoices(it) },
+                catOrdering = CatList(order)
+            )
+            println("ok")
+        }
+    }
+
+}
+
+fun distColorChoices(cats: Set<String>): Array<Pair<String, Color>> {
+    val result = mutableListOf<Pair<String, Color>>()
+    cats.forEach { cat ->
+        val color = when {
+            cat.contains("corla") -> Color.RED
+            cat.contains("estCo") -> Color.LIGHT_GREEN
+            else -> Color.BLUE
+        }
+        result.add(Pair(cat, color))
+    }
+    return result.toTypedArray()
 }

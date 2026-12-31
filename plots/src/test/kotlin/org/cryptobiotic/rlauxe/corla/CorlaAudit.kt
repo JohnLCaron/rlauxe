@@ -36,8 +36,10 @@ class CorlaSingleRoundAuditTaskGenerator(
             undervotePct = underVotePct,
             phantomPct = phantomPct
         )
-        val testMvrs = if (p2flips != null || p1flips != null) makeFlippedMvrs(testCvrs, Nc, p2flips, p1flips) else
-            makeFuzzedCvrsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct)
+        val testMvrs = if (p2flips != null || p1flips != null)
+            makeFlippedMvrs(testCvrs, Nc, p2flips, p1flips)
+        else
+            makeFuzzedCvrsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct, "corla")
 
         val manager = MvrManagerForTesting(testCvrs, testMvrs, useConfig.createPrng())
         val clcaWorkflow = WorkflowTesterClca(useConfig, listOf(cu.contest), emptyList(), manager, manager)
@@ -147,6 +149,7 @@ class CorlaAuditor(val quiet: Boolean = true): ClcaAssertionAuditorIF {
             noerror = cassorter.noerror(),
             p1 = 0.0, p2 = 0.0, p3 = 0.0, p4 = 0.0, // TODO
         )
+
         val testH0Result = testFn.testH0(samplerTracker.nmvrs(), terminateOnNullReject = true) { samplerTracker.sample() }
         val samplesNeeded = testH0Result.sampleCount
 
@@ -157,11 +160,12 @@ class CorlaAuditor(val quiet: Boolean = true): ClcaAssertionAuditorIF {
             pmin = testH0Result.pvalueMin,
             samplesUsed = samplesNeeded,
             status = testH0Result.status,
-            clcaErrorTracker = null,
+            clcaErrorTracker = samplerTracker.clcaErrorTracker,
             firstBet = testH0Result.firstBet,
         )
 
         if (!quiet) println(" ${contestUA.name} ${assertionRound.auditResult}")
+        // println("corla ${samplerTracker.measuredClcaErrorCounts().show()}")
         return testH0Result
     }
 }

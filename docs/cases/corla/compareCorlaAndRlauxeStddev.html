@@ -1,0 +1,248 @@
+            <iframe src='about:blank' style='border:none !important;' width='600' height='400' srcdoc="&lt;html lang=&quot;en&quot;>
+   &lt;head>
+       &lt;meta charset=&quot;UTF-8&quot;>
+       &lt;style> html, body { margin: 0; padding: 0; overflow: hidden; } &lt;/style>
+       &lt;script type=&quot;text/javascript&quot; data-lets-plot-script=&quot;library&quot; src=&quot;https://cdn.jsdelivr.net/gh/JetBrains/lets-plot@v4.7.3/js-package/distr/lets-plot.min.js&quot;>&lt;/script>
+   &lt;/head>
+   &lt;body>
+          &lt;div id=&quot;QdHXbV&quot;>&lt;/div>
+   &lt;script type=&quot;text/javascript&quot; data-lets-plot-script=&quot;plot&quot;>
+   
+   (function() {
+   // ----------
+   
+   const forceImmediateRender = false;
+   const responsive = false;
+   
+   let sizing = {
+       width_mode: &quot;FIXED&quot;,
+       height_mode: &quot;FIXED&quot;,
+       width: 600.0, 
+       height: 400.0 
+   };
+   
+   const preferredWidth = document.body.dataset.letsPlotPreferredWidth;
+   if (preferredWidth !== undefined) {
+       sizing = {
+           width_mode: 'FIXED',
+           height_mode: 'SCALED',
+           width: parseFloat(preferredWidth)
+       };
+   }
+   
+   const containerDiv = document.getElementById(&quot;QdHXbV&quot;);
+   let fig = null;
+   
+   function renderPlot() {
+       if (fig === null) {
+           const plotSpec = {
+&quot;ggtitle&quot;:{
+&quot;text&quot;:&quot;compareCorlaAndRlauxe samples needed&quot;,
+&quot;subtitle&quot;:&quot;Nc=100000 nruns=1000 riskLimit=0.03&quot;
+},
+&quot;mapping&quot;:{
+},
+&quot;data&quot;:{
+},
+&quot;kind&quot;:&quot;plot&quot;,
+&quot;scales&quot;:[{
+&quot;aesthetic&quot;:&quot;x&quot;,
+&quot;limits&quot;:[null,null]
+},{
+&quot;aesthetic&quot;:&quot;color&quot;,
+&quot;discrete&quot;:true
+},{
+&quot;aesthetic&quot;:&quot;x&quot;,
+&quot;limits&quot;:[null,null]
+},{
+&quot;aesthetic&quot;:&quot;y&quot;,
+&quot;limits&quot;:[null,null]
+},{
+&quot;aesthetic&quot;:&quot;color&quot;,
+&quot;values&quot;:[&quot;#ee6666&quot;,&quot;#5470c6&quot;,&quot;#ee6666&quot;,&quot;#ee6666&quot;,&quot;#ee6666&quot;,&quot;#5470c6&quot;,&quot;#5470c6&quot;,&quot;#5470c6&quot;],
+&quot;limits&quot;:[&quot;corla-0.10&quot;,&quot;rlaux-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.20&quot;,&quot;corla-0.15&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.20&quot;]
+},{
+&quot;aesthetic&quot;:&quot;x&quot;,
+&quot;limits&quot;:[null,null]
+},{
+&quot;aesthetic&quot;:&quot;y&quot;,
+&quot;limits&quot;:[null,null]
+}],
+&quot;layers&quot;:[{
+&quot;mapping&quot;:{
+&quot;x&quot;:&quot;margin&quot;,
+&quot;ymin&quot;:&quot;ylowers&quot;,
+&quot;ymax&quot;:&quot;yuppers&quot;,
+&quot;color&quot;:&quot;type.fuzz&quot;,
+&quot;group&quot;:&quot;&amp;merged_groups&quot;
+},
+&quot;stat&quot;:&quot;identity&quot;,
+&quot;data&quot;:{
+&quot;&amp;merged_groups&quot;:[&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;],
+&quot;margin&quot;:[0.0029961200000000006,0.004999490000000008,0.009988499999999999,0.019977079999999994,0.0030026800000000006,0.004992830000000007,0.009991740000000013,0.019978419999999986,0.0029988699999999985,0.0049986300000000004,0.009992740000000016,0.019990140000000007,0.003012732426303863,0.004983179999999999,0.009947100000000002,0.019934500000000004,0.0029880243161094283,0.004985409999999995,0.009973910000000006,0.019946570000000014,0.0029906699999999956,0.004991499999999992,0.009982280000000003,0.01997732000000001,0.0029974400000000036,0.0049937200000000044,0.009973410000000014,0.01995222,0.0029862799999999926,0.004997090000000009,0.009964309999999992,0.019948630000000012],
+&quot;ylowers&quot;:[137.92860504606506,669.6407545472828,475.435777742094,259.56367155122643,1376.4763552758034,862.757483916903,504.42449813904705,271.1822018192937,1334.787012836425,988.4654562339288,524.2062599599597,290.99259899943604,-5390.948475373036,-971.5179639128669,344.68628685024225,247.87748782846097,-4005.782741367606,142.37308533195255,416.72829922940116,258.6283371043443,1253.857219300734,727.8860741734202,445.50246031144746,242.99651262931252,1631.8590120005074,763.9797490265094,407.1821334815015,227.9657796655025,1894.155934867883,790.8886927738049,395.4850669518926,216.17571385631734],
+&quot;yuppers&quot;:[9118.153394953943,3418.109245452718,1221.344222257907,524.3663284487734,5278.503644724199,2760.448516083099,1116.8795018609528,500.743798180706,4965.470987163578,2487.680543766069,1061.9657400400415,470.5314010005633,27807.29994929592,8377.90796391286,1756.7817131497554,614.7785121715389,22022.595304690814,5164.746914668038,1521.4657007706,559.5496628956546,7655.408780699264,3726.075925826581,1402.8755396885515,570.9834873706884,9896.93298799951,4462.466250973489,1588.8438665184983,631.7702203344978,12258.782065132109,5447.129307226197,1828.0509330481084,684.4162861436832],
+&quot;type.fuzz&quot;:[&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;]
+},
+&quot;sampling&quot;:&quot;none&quot;,
+&quot;width&quot;:0.5,
+&quot;inherit_aes&quot;:false,
+&quot;position&quot;:&quot;dodge&quot;,
+&quot;geom&quot;:&quot;errorbar&quot;,
+&quot;data_meta&quot;:{
+&quot;series_annotations&quot;:[{
+&quot;type&quot;:&quot;str&quot;,
+&quot;column&quot;:&quot;type.fuzz&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;ylowers&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;yuppers&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;samplesNeeded&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;margin&quot;
+},{
+&quot;type&quot;:&quot;str&quot;,
+&quot;column&quot;:&quot;&amp;merged_groups&quot;
+}]
+}
+},{
+&quot;mapping&quot;:{
+&quot;x&quot;:&quot;margin&quot;,
+&quot;y&quot;:&quot;samplesNeeded&quot;,
+&quot;color&quot;:&quot;type.fuzz&quot;,
+&quot;group&quot;:&quot;&amp;merged_groups&quot;
+},
+&quot;stat&quot;:&quot;identity&quot;,
+&quot;data&quot;:{
+&quot;margin&quot;:[0.0029961200000000006,0.004999490000000008,0.009988499999999999,0.019977079999999994,0.0030026800000000006,0.004992830000000007,0.009991740000000013,0.019978419999999986,0.0029988699999999985,0.0049986300000000004,0.009992740000000016,0.019990140000000007,0.003012732426303863,0.004983179999999999,0.009947100000000002,0.019934500000000004,0.0029880243161094283,0.004985409999999995,0.009973910000000006,0.019946570000000014,0.0029906699999999956,0.004991499999999992,0.009982280000000003,0.01997732000000001,0.0029974400000000036,0.0049937200000000044,0.009973410000000014,0.01995222,0.0029862799999999926,0.004997090000000009,0.009964309999999992,0.019948630000000012],
+&quot;&amp;merged_groups&quot;:[&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;],
+&quot;samplesNeeded&quot;:[4628.041000000004,2043.8750000000005,848.3900000000004,391.9649999999999,3327.490000000001,1811.603000000001,810.6519999999999,385.96299999999985,3150.1290000000013,1738.072999999999,793.0860000000006,380.76199999999966,11208.175736961442,3703.1949999999965,1050.7339999999988,431.3279999999999,9008.406281661604,2653.5599999999954,969.0970000000005,409.08899999999943,4454.632999999999,2226.9810000000007,924.1889999999995,406.99000000000046,5764.396000000008,2613.222999999999,998.0129999999999,429.86800000000017,7076.4689999999955,3119.009000000001,1111.7680000000005,450.2960000000003],
+&quot;type.fuzz&quot;:[&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;]
+},
+&quot;sampling&quot;:&quot;none&quot;,
+&quot;inherit_aes&quot;:false,
+&quot;position&quot;:&quot;identity&quot;,
+&quot;geom&quot;:&quot;line&quot;,
+&quot;data_meta&quot;:{
+&quot;series_annotations&quot;:[{
+&quot;type&quot;:&quot;str&quot;,
+&quot;column&quot;:&quot;type.fuzz&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;ylowers&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;yuppers&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;samplesNeeded&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;margin&quot;
+},{
+&quot;type&quot;:&quot;str&quot;,
+&quot;column&quot;:&quot;&amp;merged_groups&quot;
+}]
+}
+},{
+&quot;mapping&quot;:{
+&quot;x&quot;:&quot;margin&quot;,
+&quot;y&quot;:&quot;samplesNeeded&quot;,
+&quot;group&quot;:&quot;&amp;merged_groups&quot;
+},
+&quot;stat&quot;:&quot;identity&quot;,
+&quot;data&quot;:{
+&quot;margin&quot;:[0.0029961200000000006,0.004999490000000008,0.009988499999999999,0.019977079999999994,0.0030026800000000006,0.004992830000000007,0.009991740000000013,0.019978419999999986,0.0029988699999999985,0.0049986300000000004,0.009992740000000016,0.019990140000000007,0.003012732426303863,0.004983179999999999,0.009947100000000002,0.019934500000000004,0.0029880243161094283,0.004985409999999995,0.009973910000000006,0.019946570000000014,0.0029906699999999956,0.004991499999999992,0.009982280000000003,0.01997732000000001,0.0029974400000000036,0.0049937200000000044,0.009973410000000014,0.01995222,0.0029862799999999926,0.004997090000000009,0.009964309999999992,0.019948630000000012],
+&quot;&amp;merged_groups&quot;:[&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;],
+&quot;samplesNeeded&quot;:[4628.041000000004,2043.8750000000005,848.3900000000004,391.9649999999999,3327.490000000001,1811.603000000001,810.6519999999999,385.96299999999985,3150.1290000000013,1738.072999999999,793.0860000000006,380.76199999999966,11208.175736961442,3703.1949999999965,1050.7339999999988,431.3279999999999,9008.406281661604,2653.5599999999954,969.0970000000005,409.08899999999943,4454.632999999999,2226.9810000000007,924.1889999999995,406.99000000000046,5764.396000000008,2613.222999999999,998.0129999999999,429.86800000000017,7076.4689999999955,3119.009000000001,1111.7680000000005,450.2960000000003],
+&quot;type.fuzz&quot;:[&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;]
+},
+&quot;size&quot;:1.0,
+&quot;shape&quot;:1.0,
+&quot;color&quot;:&quot;#5470c6&quot;,
+&quot;sampling&quot;:&quot;none&quot;,
+&quot;inherit_aes&quot;:false,
+&quot;position&quot;:&quot;identity&quot;,
+&quot;geom&quot;:&quot;point&quot;,
+&quot;data_meta&quot;:{
+&quot;series_annotations&quot;:[{
+&quot;type&quot;:&quot;str&quot;,
+&quot;column&quot;:&quot;type.fuzz&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;ylowers&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;yuppers&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;samplesNeeded&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;margin&quot;
+},{
+&quot;type&quot;:&quot;str&quot;,
+&quot;column&quot;:&quot;&amp;merged_groups&quot;
+}]
+},
+&quot;tooltips&quot;:{
+&quot;variables&quot;:[&quot;margin&quot;,&quot;samplesNeeded&quot;,&quot;type.fuzz&quot;],
+&quot;disable_splitting&quot;:true
+}
+}],
+&quot;data_meta&quot;:{
+&quot;series_annotations&quot;:[{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;margin&quot;
+}]
+},
+&quot;spec_id&quot;:&quot;11&quot;
+};
+           fig = LetsPlot.buildPlotFromProcessedSpecs(plotSpec, containerDiv, sizing);
+       } else {
+           fig.updateView({});
+       }
+   }
+   
+   const renderImmediately = 
+       forceImmediateRender || (
+           sizing.width_mode === 'FIXED' &amp;&amp; 
+           (sizing.height_mode === 'FIXED' || sizing.height_mode === 'SCALED')
+       );
+   
+   if (renderImmediately) {
+       renderPlot();
+   }
+   
+   if (!renderImmediately || responsive) {
+       // Set up observer for initial sizing or continuous monitoring
+       var observer = new ResizeObserver(function(entries) {
+           for (let entry of entries) {
+               if (entry.contentBoxSize &amp;&amp; 
+                   entry.contentBoxSize[0].inlineSize > 0) {
+                   if (!responsive &amp;&amp; observer) {
+                       observer.disconnect();
+                       observer = null;
+                   }
+                   renderPlot();
+                   if (!responsive) {
+                       break;
+                   }
+               }
+           }
+       });
+       
+       observer.observe(containerDiv);
+   }
+   
+   // ----------
+   })();
+   
+   &lt;/script>
+   &lt;/body>
+&lt;/html>"></iframe>    

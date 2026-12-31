@@ -94,7 +94,6 @@ class ClcaSingleRoundAssortTask(
                 testH0Result.sampleCount.toDouble(),
                 testH0Result.sampleCount.toDouble(),  // wtf ??
                 parameters=parameters,
-                0.0,
                 mvrMargin = margin,
                 startingRates = null,
                 measuredCounts = null,

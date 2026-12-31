@@ -76,19 +76,14 @@ data class AuditableCard (
       return style.hasExactContests() ?: false  // could fail on no style ??
     }
 
-    fun possibleContests() : IntArray { // could fail on no style ??
-        return style.possibleContests() ?: votes!!.keys.toList().sorted().toIntArray()
-
-        //return when {
-        //    (!useCvr && style != null) -> style!!.possibleContests()
-        //    else -> votes!!.keys.toList().sorted().toIntArray() // assumes cvrsContainUndervotes, set style if not.
-        //}
+    fun possibleContests() : IntArray {
+        return if (styleId < 0) contestIds else style.possibleContests()
     }
 
     override fun votes(contestId: Int): IntArray? = votes?.get(contestId) // use instead of votes()
 
     override fun hasContest(contestId: Int): Boolean {
-        return style.hasContest(contestId) ?: contestIds.contains(contestId)
+        return if (styleId < 0) contestIds.contains(contestId) else style.hasContest(contestId)
     }
     override fun hasMarkFor(contestId: Int, candidateId: Int): Int {
         val contestVotes = votes(contestId)

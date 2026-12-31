@@ -78,7 +78,7 @@ class SingleContestAuditTask(
                 samplesUsed = lastRoundResult.samplesUsed.toDouble(),
                 nmvrs = nmvrs.toDouble(),
                 otherParameters,
-                wtf = (nmvrs - lastRoundResult.samplesUsed) / minAssertion.roundProved.toDouble(),
+                errors = lastRoundResult.clcaErrorTracker?.errorCounts,
                 failPct = if (lastRoundResult.status != TestH0Status.StatRejectNull) 100.0 else 0.0
             )
         }

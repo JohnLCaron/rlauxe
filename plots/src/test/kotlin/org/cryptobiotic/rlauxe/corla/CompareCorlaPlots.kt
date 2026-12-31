@@ -4,6 +4,7 @@ import org.cryptobiotic.rlauxe.util.Locations.testdataDir
 import org.cryptobiotic.rlauxe.util.ConcurrentTask
 import org.cryptobiotic.rlauxe.persist.validateOutputDir
 import org.cryptobiotic.rlauxe.rlaplots.*
+import org.cryptobiotic.rlauxe.util.Locations.plotsDir
 import org.cryptobiotic.rlauxe.util.Stopwatch
 import org.cryptobiotic.rlauxe.workflow.*
 import kotlin.test.Test
@@ -15,8 +16,8 @@ import kotlin.io.path.Path
 class CompareCorlaPlots {
     val nruns = 10
     val nSimTrials = 10
-    val name = "corlaWithPhantoms2"
-    val dirName = "$testdataDir/plots/corla/$name"
+    val name = "compareCorlaPlots"
+    val dirName = "$plotsDir/corla/$name"
     val N = 100000
 
     @Test
@@ -24,13 +25,13 @@ class CompareCorlaPlots {
         val margins =
             listOf(.003, .004, .005, .006, .008, .01, .012, .016, .02, .03, .04, .05, .10)
         val config = Config.from(AuditType.CLCA, nsimTrials = nSimTrials)
+        var phantomPct = 0.0
 
         val stopwatch = Stopwatch()
 
         val tasks = mutableListOf<ConcurrentTask<List<WorkflowResult>>>()
         margins.forEach { margin ->
             var fuzzPct = .0
-            var phantomPct = 0.0
             var name = "000"
 
             val corla0 = CorlaSingleRoundAuditTaskGenerator(
@@ -45,6 +46,7 @@ class CompareCorlaPlots {
             )
             tasks.add(RepeatedWorkflowRunner(nruns, clca0))
 
+            /*
             phantomPct = 0.002
             name = "002"
             val corla1 = CorlaSingleRoundAuditTaskGenerator(
@@ -99,7 +101,7 @@ class CompareCorlaPlots {
                 N, margin, 0.0, phantomPct, fuzzPct,
                 parameters = mapOf("nruns" to nruns, "cat" to "rlauxe.$name"),
             )
-            tasks.add(RepeatedWorkflowRunner(nruns, clca4))
+            tasks.add(RepeatedWorkflowRunner(nruns, clca4)) */
         }
 
         // run tasks concurrently and average the results

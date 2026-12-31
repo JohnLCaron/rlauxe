@@ -140,5 +140,14 @@ class PluralityErrorTracker(val noerror: Double) : Tracker {
         val p =  pluralityErrorCounts().map { it / numberOfSamples().toDouble()  /* skip p0 */ }
         return listOf(p[1], p[2], p[3], p[4])
     }
+
+    fun show() = buildString {
+        append("[")
+        if (countP2o != 0) append("p2o=$countP2o, ")
+        if (countP1o != 0) append("p1o=$countP1o, ")
+        if (countP1u != 0) append("p1u=$countP1u, ")
+        if (countP2u != 0) append("p2u=$countP2u, ")
+        append("]")
+    }
 }
 

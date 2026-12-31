@@ -1,0 +1,185 @@
+            <iframe src='about:blank' style='border:none !important;' width='600' height='400' srcdoc="&lt;html lang=&quot;en&quot;>
+   &lt;head>
+       &lt;meta charset=&quot;UTF-8&quot;>
+       &lt;style> html, body { margin: 0; padding: 0; overflow: hidden; } &lt;/style>
+       &lt;script type=&quot;text/javascript&quot; data-lets-plot-script=&quot;library&quot; src=&quot;https://cdn.jsdelivr.net/gh/JetBrains/lets-plot@v4.7.3/js-package/distr/lets-plot.min.js&quot;>&lt;/script>
+   &lt;/head>
+   &lt;body>
+          &lt;div id=&quot;Scxj8J&quot;>&lt;/div>
+   &lt;script type=&quot;text/javascript&quot; data-lets-plot-script=&quot;plot&quot;>
+   
+   (function() {
+   // ----------
+   
+   const forceImmediateRender = false;
+   const responsive = false;
+   
+   let sizing = {
+       width_mode: &quot;FIXED&quot;,
+       height_mode: &quot;FIXED&quot;,
+       width: 600.0, 
+       height: 400.0 
+   };
+   
+   const preferredWidth = document.body.dataset.letsPlotPreferredWidth;
+   if (preferredWidth !== undefined) {
+       sizing = {
+           width_mode: 'FIXED',
+           height_mode: 'SCALED',
+           width: parseFloat(preferredWidth)
+       };
+   }
+   
+   const containerDiv = document.getElementById(&quot;Scxj8J&quot;);
+   let fig = null;
+   
+   function renderPlot() {
+       if (fig === null) {
+           const plotSpec = {
+&quot;ggtitle&quot;:{
+&quot;text&quot;:&quot;Corla vs Rlauxe&quot;,
+&quot;subtitle&quot;:&quot;Nc=100000 nruns=1000 riskLimit=0.03&quot;
+},
+&quot;mapping&quot;:{
+},
+&quot;data&quot;:{
+},
+&quot;kind&quot;:&quot;plot&quot;,
+&quot;scales&quot;:[{
+&quot;aesthetic&quot;:&quot;x&quot;,
+&quot;limits&quot;:[null,null],
+&quot;trans&quot;:&quot;LOG10&quot;
+},{
+&quot;aesthetic&quot;:&quot;y&quot;,
+&quot;limits&quot;:[null,null],
+&quot;trans&quot;:&quot;LOG10&quot;
+},{
+&quot;aesthetic&quot;:&quot;color&quot;,
+&quot;discrete&quot;:true
+},{
+&quot;aesthetic&quot;:&quot;x&quot;,
+&quot;limits&quot;:[null,null],
+&quot;trans&quot;:&quot;LOG10&quot;
+},{
+&quot;aesthetic&quot;:&quot;y&quot;,
+&quot;limits&quot;:[null,null],
+&quot;trans&quot;:&quot;LOG10&quot;
+}],
+&quot;layers&quot;:[{
+&quot;mapping&quot;:{
+&quot;x&quot;:&quot;margin %&quot;,
+&quot;y&quot;:&quot;avg samplesNeeded&quot;,
+&quot;color&quot;:&quot;error rate %&quot;,
+&quot;group&quot;:&quot;&amp;merged_groups&quot;
+},
+&quot;stat&quot;:&quot;identity&quot;,
+&quot;data&quot;:{
+&quot;avg samplesNeeded&quot;:[11208.175736961442,3703.1949999999965,1050.7339999999988,431.3279999999999,7076.4689999999955,3119.009000000001,1111.7680000000005,450.2960000000003,9008.406281661604,2653.5599999999954,969.0970000000005,409.08899999999943,5764.396000000008,2613.222999999999,998.0129999999999,429.86800000000017,4628.041000000004,2043.8750000000005,848.3900000000004,391.9649999999999,4454.632999999999,2226.9810000000007,924.1889999999995,406.99000000000046,3150.1290000000013,1738.072999999999,793.0860000000006,380.76199999999966,3327.490000000001,1811.603000000001,810.6519999999999,385.96299999999985],
+&quot;&amp;merged_groups&quot;:[&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;],
+&quot;margin %&quot;:[0.3012732426303863,0.4983179999999999,0.9947100000000002,1.9934500000000004,0.2986279999999993,0.49970900000000085,0.9964309999999992,1.9948630000000012,0.29880243161094283,0.49854099999999946,0.9973910000000006,1.9946570000000015,0.29974400000000034,0.4993720000000004,0.9973410000000014,1.995222,0.29961200000000004,0.4999490000000008,0.9988499999999999,1.9977079999999994,0.2990669999999996,0.49914999999999915,0.9982280000000003,1.997732000000001,0.29988699999999985,0.49986300000000006,0.9992740000000015,1.9990140000000007,0.3002680000000001,0.4992830000000007,0.9991740000000013,1.9978419999999986],
+&quot;error rate %&quot;:[&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;]
+},
+&quot;sampling&quot;:&quot;none&quot;,
+&quot;inherit_aes&quot;:false,
+&quot;position&quot;:&quot;identity&quot;,
+&quot;geom&quot;:&quot;line&quot;,
+&quot;data_meta&quot;:{
+&quot;series_annotations&quot;:[{
+&quot;type&quot;:&quot;str&quot;,
+&quot;column&quot;:&quot;error rate %&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;margin %&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;avg samplesNeeded&quot;
+},{
+&quot;type&quot;:&quot;str&quot;,
+&quot;column&quot;:&quot;&amp;merged_groups&quot;
+}]
+}
+},{
+&quot;mapping&quot;:{
+&quot;x&quot;:&quot;margin %&quot;,
+&quot;y&quot;:&quot;avg samplesNeeded&quot;,
+&quot;group&quot;:&quot;&amp;merged_groups&quot;
+},
+&quot;stat&quot;:&quot;identity&quot;,
+&quot;data&quot;:{
+&quot;margin %&quot;:[0.3012732426303863,0.4983179999999999,0.9947100000000002,1.9934500000000004,0.2986279999999993,0.49970900000000085,0.9964309999999992,1.9948630000000012,0.29880243161094283,0.49854099999999946,0.9973910000000006,1.9946570000000015,0.29974400000000034,0.4993720000000004,0.9973410000000014,1.995222,0.29961200000000004,0.4999490000000008,0.9988499999999999,1.9977079999999994,0.2990669999999996,0.49914999999999915,0.9982280000000003,1.997732000000001,0.29988699999999985,0.49986300000000006,0.9992740000000015,1.9990140000000007,0.3002680000000001,0.4992830000000007,0.9991740000000013,1.9978419999999986],
+&quot;avg samplesNeeded&quot;:[11208.175736961442,3703.1949999999965,1050.7339999999988,431.3279999999999,7076.4689999999955,3119.009000000001,1111.7680000000005,450.2960000000003,9008.406281661604,2653.5599999999954,969.0970000000005,409.08899999999943,5764.396000000008,2613.222999999999,998.0129999999999,429.86800000000017,4628.041000000004,2043.8750000000005,848.3900000000004,391.9649999999999,4454.632999999999,2226.9810000000007,924.1889999999995,406.99000000000046,3150.1290000000013,1738.072999999999,793.0860000000006,380.76199999999966,3327.490000000001,1811.603000000001,810.6519999999999,385.96299999999985],
+&quot;&amp;merged_groups&quot;:[&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;],
+&quot;error rate %&quot;:[&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;corla-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;rlaux-0.20&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;corla-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;rlaux-0.15&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;corla-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;rlaux-0.10&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;corla-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;,&quot;rlaux-0.05&quot;]
+},
+&quot;size&quot;:1.0,
+&quot;shape&quot;:1.0,
+&quot;color&quot;:&quot;#5470c6&quot;,
+&quot;sampling&quot;:&quot;none&quot;,
+&quot;inherit_aes&quot;:false,
+&quot;position&quot;:&quot;identity&quot;,
+&quot;geom&quot;:&quot;point&quot;,
+&quot;data_meta&quot;:{
+&quot;series_annotations&quot;:[{
+&quot;type&quot;:&quot;str&quot;,
+&quot;column&quot;:&quot;error rate %&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;margin %&quot;
+},{
+&quot;type&quot;:&quot;float&quot;,
+&quot;column&quot;:&quot;avg samplesNeeded&quot;
+},{
+&quot;type&quot;:&quot;str&quot;,
+&quot;column&quot;:&quot;&amp;merged_groups&quot;
+}]
+},
+&quot;tooltips&quot;:{
+&quot;variables&quot;:[&quot;margin %&quot;,&quot;avg samplesNeeded&quot;,&quot;error rate %&quot;],
+&quot;disable_splitting&quot;:true
+}
+}],
+&quot;spec_id&quot;:&quot;9&quot;
+};
+           fig = LetsPlot.buildPlotFromProcessedSpecs(plotSpec, containerDiv, sizing);
+       } else {
+           fig.updateView({});
+       }
+   }
+   
+   const renderImmediately = 
+       forceImmediateRender || (
+           sizing.width_mode === 'FIXED' &amp;&amp; 
+           (sizing.height_mode === 'FIXED' || sizing.height_mode === 'SCALED')
+       );
+   
+   if (renderImmediately) {
+       renderPlot();
+   }
+   
+   if (!renderImmediately || responsive) {
+       // Set up observer for initial sizing or continuous monitoring
+       var observer = new ResizeObserver(function(entries) {
+           for (let entry of entries) {
+               if (entry.contentBoxSize &amp;&amp; 
+                   entry.contentBoxSize[0].inlineSize > 0) {
+                   if (!responsive &amp;&amp; observer) {
+                       observer.disconnect();
+                       observer = null;
+                   }
+                   renderPlot();
+                   if (!responsive) {
+                       break;
+                   }
+               }
+           }
+       });
+       
+       observer.observe(containerDiv);
+   }
+   
+   // ----------
+   })();
+   
+   &lt;/script>
+   &lt;/body>
+&lt;/html>"></iframe>    

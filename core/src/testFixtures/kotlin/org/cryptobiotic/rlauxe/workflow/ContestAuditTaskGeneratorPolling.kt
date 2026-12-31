@@ -134,7 +134,7 @@ class PollingSingleRoundAuditTask(
                 samplesUsed = lastRound.samplesUsed.toDouble(),
                 nmvrs = nmvrs.toDouble(),
                 otherParameters,
-                wtf = (nmvrs - lastRound.samplesUsed) / minAssertion.roundProved.toDouble(),
+                errors = lastRound.clcaErrorTracker?.errorCounts,
                 failPct = if (lastRound.status != TestH0Status.StatRejectNull) 100.0 else 0.0,
                 mvrMargin=mvrMargin,
             )

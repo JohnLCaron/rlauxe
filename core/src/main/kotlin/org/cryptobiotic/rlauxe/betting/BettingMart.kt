@@ -82,6 +82,7 @@ class BettingMart(
             if (pvalueLast < pvalueMin) pvalueMin = pvalueLast
 
             if (terminateOnNullReject && (pvalueLast < riskLimit)) {
+                // println("betting ${tracker.measuredClcaErrorCounts().show()}")
                 break
             }
         }

@@ -49,20 +49,22 @@ Here we show the achieved risks (average over 10 trials) for non-targeted contes
 
 ### Effects of opportunistic sampling
 
-Opportunistic sampling are the extra samples one gets for a contest because the contest is included on a ballot that another contest wants:
+Opportunistic samples are the extra samples one gets for a contest because the contest is included on a ballot that another contest wants.
 
 For a single randomly chosen simulation, here is a typical set of opportunistic samples for the 353 non-targeted contests (bin width is 1):
 
 <a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/oppNmvrs.html" rel="oppNmvrs">![oppNmvrs](Corla20/oppNmvrs.png)</a>
 
+* 129 contests out of 353 non-targeted contests have some opportunistic risk reduction.
+
 The same simulation, showing only values greater than zero (bin width is 2):
 
 <a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/oppNmvrsNZ.html" rel="oppNmvrsNZ">![oppNmvrsNZ](Corla20/oppNmvrsNZ.png)</a>
 
-The effect of the extra mvrs depends on the margin of the contest. Here we show the reduction of risk due to the opportunistic samples for the same contests (bin width 0.5%):
+The effect of the extra mvrs depends on the margin of the contest. Here we show the reduction of risk due to the opportunistic samples (bin width 0.5%):
 
 <a href="https://johnlcaron.github.io/rlauxe/docs/cases/Corla20/oppRisk.html" rel="oppRisk">![oppRisk](Corla20/oppRisk.png)</a>
 
-* 68 contests reduce risk between 0 and .25%. The largest risk reduction is 13%.
+* 68 contests have risk reduction between 0 and .25%. The largest risk reduction is 13%.
 
 

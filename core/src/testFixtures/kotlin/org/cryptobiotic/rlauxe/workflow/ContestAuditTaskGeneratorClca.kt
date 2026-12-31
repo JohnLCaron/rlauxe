@@ -81,7 +81,7 @@ class ClcaSingleRoundAuditTaskGenerator(
         val testMvrs =  if (p2flips != null || p1flips != null) {
             makeFlippedMvrs(testCvrs, Nc, p2flips, p1flips)
         } else {
-            makeFuzzedCvrsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct)
+            makeFuzzedCvrsForClca(listOf(cu.contest.info()), testCvrs, mvrsFuzzPct, "clca")
         }
 
         //val nphantoms = testCvrs.count { it.phantom }
@@ -159,11 +159,11 @@ class ClcaSingleRoundWorkflowTask(
                 nmvrs = maxEstMvrs.toDouble(),
                 parameters + auditResult.params,
                 failPct = if (auditResult.status != TestH0Status.StatRejectNull) 100.0 else 0.0,
-                wtf = (maxEstMvrs - auditResult.samplesUsed) / minAssertion.roundProved.toDouble(),
+                errors = auditResult.clcaErrorTracker?.errorCounts,
 
                 mvrMargin=mvrMargin,
                 startingRates=null,
-                measuredCounts=auditResult.clcaErrorTracker!!.measuredClcaErrorCounts(),
+                measuredCounts=auditResult.clcaErrorTracker?.measuredClcaErrorCounts(),
             )
         }
     }
@@ -178,8 +178,7 @@ fun runClcaSingleRoundAudit(
 ): Int {
     val oneRound = AuditRound(1, contestRounds, samplePrns = emptyList())
 
-    runClcaAuditRound(workflow.config(), oneRound, workflow.mvrManager(), 1,
-        auditor = auditor, parameters=parameters)
+    runClcaAuditRound(workflow.config(), oneRound, workflow.mvrManager(), 1, auditor = auditor, parameters=parameters)
 
     var maxEstMvrs = 0
     contestRounds.forEach { contest->

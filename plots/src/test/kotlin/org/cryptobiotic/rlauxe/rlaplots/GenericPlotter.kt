@@ -157,6 +157,7 @@ fun <T> genericPlotter(
         scaleType: ScaleType = ScaleType.Linear,
         addHLineAt: Double? = null,
         addVLineAt: Double? = null,
+        colorChoices: ((Set<String>) -> Array<Pair<String, Color>>)? = null,
         catOrdering: Comparator<String>? = null,  // what order should the categories be in ?
 ) {
 
@@ -193,7 +194,14 @@ fun <T> genericPlotter(
             line {
                 x(xname) { scale = xScale }
                 y(yname) { scale = yScale }
-                color(catName)
+
+                if (colorChoices != null) {
+                    color(catName) {
+                        scale = categorical(*colorChoices(groups.keys))
+                    }
+                } else {
+                    color(catName)
+                }
             }
 
             if (addPoints) {
@@ -367,6 +375,12 @@ class ReverseOrder: Comparator<String> {
 }
 
 class CatOrdering(vararg val cats: String): Comparator<String> {
+    override fun compare(o1: String, o2: String): Int {
+        return cats.indexOf(o1).compareTo(cats.indexOf(o2))
+    }
+}
+
+class CatList(val cats: List<String>): Comparator<String> {
     override fun compare(o1: String, o2: String): Int {
         return cats.indexOf(o1).compareTo(cats.indexOf(o2))
     }

@@ -90,6 +90,7 @@ class Corla(
         }
         val status = if (pvalue <= riskLimit) TestH0Status.StatRejectNull else TestH0Status.LimitReached
 
+        // println("corla ${prevSamples.show()}")
         return TestH0Result(status, sampleNumber, pvalueMin, pvalue)
     }
 }

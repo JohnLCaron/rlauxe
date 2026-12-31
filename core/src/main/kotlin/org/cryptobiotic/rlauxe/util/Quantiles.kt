@@ -1,5 +1,6 @@
 package org.cryptobiotic.rlauxe.util
 
+import org.cryptobiotic.rlauxe.util.Quantiles.percentiles
 import java.util.*
 import kotlin.math.min
 
@@ -702,6 +703,21 @@ fun calcDecilesFromInt(distribution: List<Int>): Map<Int, Int> {
     val decilePcts = IntArray(10) { 10 * (it+1) }
     val raw = Quantiles.percentiles().indexes(*decilePcts).compute(*distribution.toIntArray())
     return raw?.mapValues { roundUp(it.value) } ?: emptyMap()
+}
+
+fun calcPercentiles(distribution: List<Double>): List<Double> {
+    val pct = IntArray(101) { it }
+    return percentiles()
+        .indexes(*pct)
+        .compute(distribution)!!
+        .values.toList()
+}
+
+fun calcPercentilesFromInt(distribution: List<Int>): Map<Int, Double> {
+    val pct = IntArray(101) { it }
+    return percentiles()
+        .indexes(*pct)
+        .compute(*distribution.toIntArray())!!
 }
 
 fun calcProbabilityMassFunction(dataset: List<Int>, numBins: Int, show: Boolean = true): Map<Pair<Int, Int>, Double> {

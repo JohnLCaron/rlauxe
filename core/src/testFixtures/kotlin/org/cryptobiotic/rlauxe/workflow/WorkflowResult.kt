@@ -31,7 +31,7 @@ data class WorkflowResult(
     val samplesUsed: Double,  // difference from nmvrs is the extra
     val nmvrs: Double, // nmvrs for this contest and round; avg nmvrs for successes
     val parameters: Map<String, Any>,
-    val wtf: Double = 0.0,  // experimental, temporary field for whatever
+    val errors: Map<Double, Int>? = null,
     // only when averaging
     val failPct: Double = 100.0,
     val usedStddev: Double = 0.0, // success only
@@ -40,11 +40,10 @@ data class WorkflowResult(
     ////
     val startingRates: ClcaErrorCounts? = null, // starting error rates (clca only)
     val measuredCounts: ClcaErrorCounts? = null, // measured error counts (clca only)
-
     ///
     val dist: List<Int> = emptyList()
 
-    ) {
+) {
     fun Dparam(key: String): Double {
         return (parameters[key]!! as String).toDouble()
     }
@@ -59,7 +58,6 @@ data class WorkflowResult(
 
 fun avgWorkflowResult(runs: List<WorkflowResult>): WorkflowResult {
     val successRuns = runs.filter { it.status.success }
-    val dist = mutableListOf<Int>()
 
     val result =  if (runs.isEmpty()) { // TODO why all empty?
         WorkflowResult(
@@ -89,7 +87,18 @@ fun avgWorkflowResult(runs: List<WorkflowResult>): WorkflowResult {
         val Nc = first.Nc
         val welford = Welford()
         successRuns.forEach { welford.update(it.samplesUsed) }
-        successRuns.forEach { dist.add( roundToClosest(it.nmvrs)) }
+
+        val nmvrs = successRuns.map { it.nmvrs }.average()
+        val dist = successRuns.map { it.samplesUsed.toInt() }
+
+        val sumErrors = mutableMapOf<Double, Int>()
+        successRuns.filter { it.errors != null } .forEach {  work ->
+            work.errors!!.forEach { (key, value) ->
+                val accum = sumErrors.getOrDefault(key, 0)
+                sumErrors[key] = accum + value
+            }
+        }
+
 
         WorkflowResult(
             first.name,
@@ -99,13 +108,13 @@ fun avgWorkflowResult(runs: List<WorkflowResult>): WorkflowResult {
             nrounds = successRuns.filter{ it.nrounds > 0 } .map { it.nrounds }.average(),
             samplesUsed = welford.mean, // success only
             // nmvrs = successPct * successRuns.map { it.nmvrs }.average() + failPct * Nc, TODO why weighted ?
-            nmvrs = successRuns.map { it.nmvrs }.average(),
+            nmvrs = nmvrs,
             first.parameters,
-            wtf = runs.map { it.wtf }.average(),  // TODO runs or successRuns?
-
+            errors = if (sumErrors.isEmpty()) null else sumErrors,
             failPct = 100.0 * failPct,
             usedStddev=sqrt(welford.variance()), // success only
             mvrMargin=runs.filter{ it.nrounds > 0 }.map { it.mvrMargin }.average(), // TODO runs or successRuns?
+            dist = dist
         )
     }
 

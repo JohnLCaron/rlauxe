@@ -7,6 +7,7 @@ import org.cryptobiotic.rlauxe.betting.ClcaSamplerErrorTracker
 import org.cryptobiotic.rlauxe.core.ClcaAssertion
 import org.cryptobiotic.rlauxe.core.Cvr
 import org.cryptobiotic.rlauxe.rlaplots.genericPlotter
+import org.cryptobiotic.rlauxe.util.Locations.plotsDir
 import org.cryptobiotic.rlauxe.util.makeContestsFromCvrs
 import org.cryptobiotic.rlauxe.util.margin2mean
 import kotlin.test.Test
@@ -20,7 +21,7 @@ class ClcaDistributions {
     val simFuzzPct = .04
 
     val name = "estErrorRatesDouble"
-    val dirName = "$testdataDir/plots/dist"
+    val dirName = "$plotsDir/dist"
 
     // Used in docs: Under/Over estimating CLCA sample sizes, show distributions
 

@@ -1,5 +1,8 @@
 package org.cryptobiotic.rlauxe.corla
 
+import org.cryptobiotic.rlauxe.betting.ClcaErrorRates
+import org.cryptobiotic.rlauxe.betting.TausRateTable
+import org.cryptobiotic.rlauxe.betting.TausRates
 import org.cryptobiotic.rlauxe.util.Locations.home
 import org.cryptobiotic.rlauxe.util.ConcurrentTask
 import org.cryptobiotic.rlauxe.persist.validateOutputDir
@@ -27,6 +30,9 @@ class PlotCorlaAndRlauxe {
 
         val fuzzPcts = listOf(.0005, .001, .0015, .002) // listOf(.00, .001, .0025, .005, .0075, .01)
 
+       // val clcaErrorRates: ClcaErrorRates = TausRateTable.makeErrorRates(2, .001, N, .042, 1.0)
+       // val apriori = TausRates(clcaErrorRates.errorRates)
+       // val clcaConfig = ClcaConfig(apriori = apriori)
         val config = Config.from(AuditType.CLCA, riskLimit = risk)
 
         val stopwatch = Stopwatch()

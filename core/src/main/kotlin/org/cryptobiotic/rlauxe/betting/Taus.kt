@@ -96,7 +96,7 @@ from ClcaErrors.md
 // uses all 7 names, but may have only a subset. Use getNamedRate() to look for name aliases.
 // the rate must be multiplied by noerror to get bassort values.
 data class TausRates(val rates: Map<String, Double>) {  // name -> rate over population
-    val noerrorRate = 1.0 - rates.filter { it.key != "errror" }.map{ it.value }.sum()
+    val noerrorRate = 1.0 - rates.filter { it.key != "noerror" }.map{ it.value }.sum()
 
     init {
         rates.forEach { require(names7.contains(it.key)) }

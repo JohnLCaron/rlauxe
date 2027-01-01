@@ -1,9 +1,12 @@
-package org.cryptobiotic.rlauxe.co.corla
+package org.cryptobiotic.rlauxe.corla
 
+import org.cryptobiotic.rlauxe.betting.ClcaErrorCounts
+import org.cryptobiotic.rlauxe.betting.ClcaErrorTracker
 import org.cryptobiotic.rlauxe.betting.RiskMeasuringFn
 import org.cryptobiotic.rlauxe.betting.TestH0Result
 import org.cryptobiotic.rlauxe.betting.TestH0Status
 import org.cryptobiotic.rlauxe.corla.PluralityErrorTracker
+import org.cryptobiotic.rlauxe.util.noerror2margin
 import org.cryptobiotic.rlauxe.util.roundUp
 import java.lang.Math.pow
 import kotlin.math.ceil
@@ -160,6 +163,8 @@ fun pValueApproximation(
     p2u: Int = 0, // twoUnder
 ): Double {
 
+    if (p2o > 0)
+        print("")
     // Contest c appears on Nc of the N cast ballots
     // “inflator” γ > 1
     // µ is the diluted margin V /N
@@ -186,9 +191,38 @@ fun pValueApproximation(
     val term4n = pow(term4, -p2u.toDouble())
 
     val result = termn * term1n * term2n * term3n * term4n
-    return min(1.0, result)  // TODO cant be bigger than 1.0. discuss
+    // return min(1.0, result)  // TODO cant be bigger than 1.0. discuss
+    return result
 }
 
+fun pValueApproximation(errCounts: ClcaErrorCounts): Double {
+    val nsamples = errCounts.totalSamples
+    val margin = noerror2margin(errCounts.noerror, errCounts.upper)
+
+    val p2o = errCounts.getNamedCount("p2o") ?: 0
+    val p1o = errCounts.getNamedCount("p1o") ?: 0
+    val p1u = errCounts.getNamedCount("p1u") ?: 0
+    val p2u = errCounts.getNamedCount("p2u") ?: 0
+
+    return pValueApproximation(nsamples, margin, 1.03905, p2o, p1o, p1u, p2u)
+}
+
+fun estimateCorla(
+    riskLimit: Double,
+    margin: Double,
+    gamma: Double = 1.03905,
+    errCounts: ClcaErrorCounts
+): Int {
+    val nsamples = errCounts.totalSamples
+    val margin = noerror2margin(errCounts.noerror, errCounts.upper)
+
+    val p2o = errCounts.getNamedCount("p2o") ?: 0
+    val p1o = errCounts.getNamedCount("p1o") ?: 0
+    val p1u = errCounts.getNamedCount("p1u") ?: 0
+    val p2u = errCounts.getNamedCount("p2u") ?: 0
+
+    return estimateCorla(riskLimit, margin, gamma, p2o, p1o, p1u, p2u)
+}
 
 /**
  * From colorado-rla Audit.optimistic().
@@ -216,8 +250,6 @@ fun estimateCorla(
 ): Int {
     val two_under_term = if (twoUnder == 0) 0.0 else twoUnder * ln( 1 + 1 / gamma)
     val one_under_term = if (oneUnder == 0) 0.0 else oneUnder * ln( 1 + 1 / (2 * gamma))
-    val temp = 1 / (2 * gamma)
-    val temp2 = 1 - 1 / (2 * gamma)
     val one_over_term = if (oneOver == 0) 0.0 else oneOver * ln( 1 - 1 / (2 * gamma))
     val two_over_term = if (twoOver == 0) 0.0 else twoOver * ln( 1 - 1 / gamma)
 
@@ -229,6 +261,7 @@ fun estimateCorla(
     return roundUp(max(r, over_under_sum))
 }
 
+//// these are the same except estimate rounds up. see CompareEstimateAndOptimistic
 fun optimistic(
     riskLimit: Double,
     dilutedMargin: Double,
@@ -246,7 +279,7 @@ fun optimistic(
 
     val result: Double
     val invgamma = 1/gamma
-    val twogamma = 2/gamma
+    val twogamma = 2 * gamma
     val invtwogamma = 1/twogamma
 
     val over_under_sum = (twoUnder + oneUnder + oneOver + twoOver).toDouble()
@@ -255,7 +288,8 @@ fun optimistic(
     val one_over = oneOver * ln(1-invtwogamma)
     val two_over = twoOver * ln(1-invgamma)
 
-    val numerator: Double = - twogamma * ln(riskLimit + two_under + one_under + one_over + two_over)
+    val term1: Double = ln(riskLimit) + two_under + one_under + one_over + two_over
+    val numerator: Double = - twogamma * term1
 
     val ceil = numerator / dilutedMargin
     result = max( ceil, over_under_sum)

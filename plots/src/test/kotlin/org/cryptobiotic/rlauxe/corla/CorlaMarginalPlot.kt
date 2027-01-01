@@ -68,7 +68,6 @@ class CorlaMarginalPlot {
         )
     }
 
-
     data class MarginalPlotData(val ncontests: Double, val nmvrs: Double, val cat: String)
 
     fun makeMarginalPlot(writeFile: String, title: String, subtitle: String, data: List<MarginalPlotData>, scaleType: ScaleType) {

@@ -1,8 +1,10 @@
 package org.cryptobiotic.rlauxe.workflow
 
 import io.github.oshai.kotlinlogging.KotlinLogging
+import org.cryptobiotic.rlauxe.betting.ClcaErrorTracker
 import org.cryptobiotic.rlauxe.core.ClcaAssertion
 import org.cryptobiotic.rlauxe.betting.ClcaSamplerErrorTracker
+import org.cryptobiotic.rlauxe.betting.ErrorTracker
 import org.cryptobiotic.rlauxe.betting.PollingSamplerTracker
 import org.cryptobiotic.rlauxe.betting.Taus
 import org.cryptobiotic.rlauxe.core.CvrIF
@@ -16,7 +18,8 @@ import org.cryptobiotic.rlauxe.util.nfn
 import org.cryptobiotic.rlauxe.util.sfn
 import org.cryptobiotic.rlauxe.util.trunc
 import org.cryptobiotic.rlauxe.core.*
-import org.cryptobiotic.rlauxe.workflow.*
+import org.cryptobiotic.rlauxe.corla.pValueApproximation
+import org.cryptobiotic.rlauxe.util.Welford
 import java.nio.file.Files.notExists
 import java.nio.file.Path
 
@@ -34,9 +37,11 @@ fun runRoundAgain(topdir: String, contestRound: ContestRound, assertionRound: As
         val roundIdx = assertionRound.roundIdx
         val assertion = assertionRound.assertion
         val cassertion: ClcaAssertion? = if (assertion is ClcaAssertion) assertion else null // only for clca ??
+        val assorter = assertion.assorter
         val noerror = cassertion?.cassorter?.noerror()
-        val taus = Taus(assertion.assorter.upperBound())
+        val taus = Taus(assorter.upperBound())
         val oaAssorter: OneAuditClcaAssorter? = if (cassertion?.cassorter is OneAuditClcaAssorter) cassertion.cassorter else null
+        val clcaErrorTracker = ClcaErrorTracker(noerror!!, assorter.upperBound(), Welford(), errorCounts=mutableMapOf())
 
         val auditRecord = AuditRecord.read(topdir)
         if (auditRecord == null) {
@@ -72,7 +77,8 @@ fun runRoundAgain(topdir: String, contestRound: ContestRound, assertionRound: As
                 val pvalues = seq.pvalues()
                 val count = seq.xs.size
                 append("${sfn("idx", 4)},   ${sfn("xs", 8)},   ${sfn("bet", 8)},   ${sfn("payoff", 8)}, ${sfn("Tj", 8)}, ${sfn("pvalue", 8)}, ")
-                appendLine("${sfn("location", 25)}, ${sfn("mvr votes", 10)}, ${sfn("card votes", 10)}")
+                append("${sfn("corla", 8)}, ")
+                appendLine("${sfn("location", 20)}, ${sfn("mvr votes", 10)}, ${sfn("card votes", 10)}")
                 repeat(count) {
                     val x = seq.xs[it]
                     val pair = sampler.next()
@@ -80,16 +86,20 @@ fun runRoundAgain(topdir: String, contestRound: ContestRound, assertionRound: As
                     val card = pair.second
                     val cardVotes = card.votes(contestId)?.contentToString() ?: "N/A"
                     val err = if (noerror == null || x == noerror || (card.poolId() != null)) "" else "*${taus.nameOf(x/noerror)}"
-                    if (card.poolId() != null) {
+                    if (card.inPool()) {
                         countPoolCards++
                         if (mvrVotes == "missing") countPoolCardsMissing++
                     }
 
+                    clcaErrorTracker.addSample(x, !card.inPool())
+                    val corla = pValueApproximation(clcaErrorTracker.measuredClcaErrorCounts())
+
                     append("${nfn(it+1, 4)}, ${dfn(x, 8)}$err, ${dfn(seq.bets[it], 8)}, ${dfn(seq.tjs[it], 8)}")
                     append(", ${trunc(seq.testStatistics[it].toString(), 8)}, ${trunc(pvalues[it].toString(), 8)}")
-                    append(", ${sfn(pair.first.id(), 25)}")
+                    append(", ${trunc(corla.toString(), 8)}")
+                    append(", ${sfn(pair.first.id(), 20)}")
                     append(", ${sfn(mvrVotes, 10)}")
-                    if (card.poolId() != null) append(", pool=${card.poolId()}, poolAvg=${df(oaAssorter?.poolAverage(card.poolId()!!))}")
+                    if (card.inPool()) append(", pool=${card.poolId()}, poolAvg=${df(oaAssorter?.poolAverage(card.poolId()!!))}")
                         else append(", votes=${cardVotes}")
                     appendLine()
                     if (!card.hasContest(contestId))

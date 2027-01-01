@@ -1,26 +1,10 @@
 package org.cryptobiotic.rlauxe.core
 
-import org.cryptobiotic.rlauxe.core.CardPoolIF
-import org.cryptobiotic.rlauxe.betting.BettingFn
-import org.cryptobiotic.rlauxe.betting.BettingMart
-import org.cryptobiotic.rlauxe.betting.ClcaErrorCounts
-import org.cryptobiotic.rlauxe.betting.ClcaErrorRates
 import org.cryptobiotic.rlauxe.betting.ClcaErrorTracker
 import org.cryptobiotic.rlauxe.betting.GeneralAdaptiveBetting
-import org.cryptobiotic.rlauxe.betting.GeneralOptimalLambda
-import org.cryptobiotic.rlauxe.betting.TrackerImpl
-import org.cryptobiotic.rlauxe.betting.populationMeanIfH0
 import org.cryptobiotic.rlauxe.oneaudit.OneAuditClcaAssorter
-import org.cryptobiotic.rlauxe.oneaudit.OneAuditRatesFromPools
-import org.cryptobiotic.rlauxe.oneaudit.makeOneAuditTest
 import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.util.Locations.cases
-import org.cryptobiotic.rlauxe.util.Welford
-import org.cryptobiotic.rlauxe.util.df
-import org.cryptobiotic.rlauxe.util.dfn
-import org.cryptobiotic.rlauxe.util.makeDeciles
-import org.cryptobiotic.rlauxe.workflow.ClcaSampler
-import org.cryptobiotic.rlauxe.workflow.Sampler
 import kotlin.test.Test
 
 class TestOneAuditAdaptiveBetting {

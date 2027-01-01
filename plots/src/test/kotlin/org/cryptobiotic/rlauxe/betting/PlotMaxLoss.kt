@@ -1,8 +1,8 @@
 package org.cryptobiotic.rlauxe.betting
-import org.cryptobiotic.rlauxe.util.Locations.testdataDir
 import org.cryptobiotic.rlauxe.persist.validateOutputDir
 import org.cryptobiotic.rlauxe.rlaplots.ScaleType
 import org.cryptobiotic.rlauxe.rlaplots.genericPlotter
+import org.cryptobiotic.rlauxe.util.Locations.plotsDir
 import org.cryptobiotic.rlauxe.util.df
 import org.cryptobiotic.rlauxe.util.doubleIsClose
 import org.cryptobiotic.rlauxe.util.doublePrecision
@@ -22,7 +22,7 @@ data class MaxLoss(
 )
 
 class PlotMaxLoss {
-    val dirName = "$testdataDir/plots/betting/maxLoss"
+    val dirName = "$plotsDir/betting/maxLoss"
     val filename = "maxLoss2"
 
     @Test

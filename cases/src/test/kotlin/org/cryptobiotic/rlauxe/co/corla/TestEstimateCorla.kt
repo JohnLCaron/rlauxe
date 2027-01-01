@@ -1,6 +1,10 @@
 package org.cryptobiotic.rlauxe.co.corla
 
+import org.cryptobiotic.rlauxe.corla.estimateCorla
+import org.cryptobiotic.rlauxe.corla.pValueApproximation
+import org.cryptobiotic.rlauxe.util.doubleIsClose
 import kotlin.test.Test
+import kotlin.test.assertTrue
 
 class TestEstimateCorla {
     val riskLimit = .03
@@ -31,6 +35,20 @@ class TestEstimateCorla {
         // dilutedMargin = 0.6164073866815892 estSamples = 12.0
         // dilutedMargin = 0.0695191620742147 estSamples = 105.0
         // dilutedMargin = 0.0699 estSamples = 105.0
+    }
+
+    @Test
+    fun sanityCheck() {
+        for (margin in listOf(0.005, 0.01, 0.02)) {
+            println("margin = $margin")
+            repeat(4) { nerr ->
+                val samples = estimateCorla(riskLimit, margin, gamma, nerr, nerr, nerr, nerr)
+                val pvalue = pValueApproximation(samples, margin, gamma, nerr, nerr, nerr, nerr)
+                println("  nerr=$nerr samples=$samples pvalue=$pvalue diff = ${riskLimit - pvalue}")
+                assertTrue(doubleIsClose(riskLimit, pvalue, atol = .002))
+            }
+        }
+
     }
 
 }

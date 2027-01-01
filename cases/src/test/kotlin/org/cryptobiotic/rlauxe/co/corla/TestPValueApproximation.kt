@@ -1,5 +1,6 @@
 package org.cryptobiotic.rlauxe.co.corla
 
+import org.cryptobiotic.rlauxe.corla.pValueApproximation
 import org.cryptobiotic.rlauxe.util.dfn
 import kotlin.test.Test
 import kotlin.test.assertEquals

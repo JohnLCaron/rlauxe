@@ -4,7 +4,6 @@ import org.cryptobiotic.rlauxe.persist.AuditRecord
 import org.cryptobiotic.rlauxe.betting.TestH0Status
 import org.cryptobiotic.rlauxe.betting.estRiskStandardBet
 import org.cryptobiotic.rlauxe.co.auditcenter.ContestSelection
-import org.cryptobiotic.rlauxe.co.corla.pValueApproximation
 import org.cryptobiotic.rlauxe.co.input.ContestMergedInfo
 import org.cryptobiotic.rlauxe.co.county.estStateSamples
 import org.cryptobiotic.rlauxe.co.election.Co2020G
@@ -24,7 +23,7 @@ import kotlin.test.Test
 // run consistent sampling to get the opportunistic risks
 // all w are doing here is measuring first round estimated nmvrs
 
-class CompareCorlaAndRlauxe {
+class CompareCorlaAndRlauxe2020 {
 
     data class RlauxeData(val what: String, val target:Int, val success: Int, val welford: Welford)
     data class Data(val what: String, val corlaMvrs: Int, val corlaTarget: Int, val corlaSuccess: Int, val rlauxe: List<RlauxeData>)

@@ -1,6 +1,7 @@
 package org.cryptobiotic.rlauxe.co.corla
 
 import org.cryptobiotic.rlauxe.corla.PluralityErrorRates
+import org.cryptobiotic.rlauxe.corla.estimateCorla
 import org.cryptobiotic.rlauxe.shangrla.OptimalLambda
 import java.lang.Math.pow
 import kotlin.math.ceil

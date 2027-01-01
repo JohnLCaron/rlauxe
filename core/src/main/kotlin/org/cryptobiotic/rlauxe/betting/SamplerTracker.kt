@@ -263,7 +263,6 @@ data class ClcaErrorTracker(val noerror: Double, val upper: Double, val welford:
     // when the sample is from an OA pool, the value is not a CLCA error
     fun addSample(sample : Double, isClcaError: Boolean = true) {
         welford.update(sample)
-
         if (isClcaError && noerror != 0.0) {
             if (sample != noerror) {
                 val counter = errorCounts.getOrPut(sample) { 0 }

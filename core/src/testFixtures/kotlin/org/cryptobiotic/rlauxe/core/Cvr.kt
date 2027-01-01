@@ -38,6 +38,7 @@ data class Cvr(
     // OA bassort() uses poolId to branch between pooled and Cvr cards
     override fun poolId() = poolId
     override fun styleIsExact() = styleIsExact
+    override fun inPool() = (poolId != null)
 
     // Let 1candidate(bi) = 1 if ballot i has a mark for candidate, and 0 if not; SHANGRLA section 2, page 4
     override fun hasMarkFor(contestId: Int, candidateId: Int): Int {

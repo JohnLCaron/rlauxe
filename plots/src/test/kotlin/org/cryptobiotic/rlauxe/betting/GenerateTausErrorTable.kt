@@ -5,7 +5,6 @@ import org.cryptobiotic.rlauxe.estimate.MultiContestTestData
 import org.cryptobiotic.rlauxe.workflow.makeFuzzedCardsForClca
 import kotlin.test.Test
 
-
 // simulate multiple contests with different numbers of candidates. Fuzz the cvrs and measure the error counts.
 // convert the counts to tauErrorRates (divide out the noerror factor) and then normalize by fuzzPct.
 // now we have tauErrorRates that can be multiplied by the fuzzPct and noerror to simulate the error rates:

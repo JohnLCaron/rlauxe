@@ -111,7 +111,7 @@ class CorlaStateElections {
             roundConfig = corlaRoundSettings(stateInput.year),
             variant = ElectionVariantEnum.OnePool,
             startFirstRound = true,
-            alreadyMadeCounties = true,
+            alreadyMadeCounties = false,
         )
     }
 

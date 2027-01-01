@@ -10,7 +10,8 @@ import kotlin.text.toInt
 
 private val logger = KotlinLogging.logger("ReadCsvFiles")
 
-//         writer.write("error, trial, rmsRisk, round1, round2, round3, round4, ... \n")
+// NOT USED
+// "parameters, N, margin, status, nrounds, samplesUsed, notUsed, nmvrs, failPct, usedStddev, mvrMargin, errors, distribution\n")
 data class CoSimResult(
     val error: Double,
     val trial: Int,
@@ -33,7 +34,7 @@ data class CoSimResult(
 
             CSVParser.parse(file, defaultCharset, format).use { parser ->
                 for (record in parser) {
-                    val error = record.get("error").toDouble()
+                    val error = record.get("errors").toDouble()
                     val trial = record.get("trial").toInt()
                     val rmsRisk = record.get("rmsRisk").toDouble()
 

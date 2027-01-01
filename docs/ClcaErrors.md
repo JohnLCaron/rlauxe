@@ -126,7 +126,7 @@ To examine this, first we set the margin = .01 and upper = 1.0, and show the dep
 
 Only p2o is strongly dependent on the choice of lamda.
 
-Now we fix lamda = 1.82 (the "standard bet = 2.0/gamma") and show the dependence on margin for various values of upper:
+Now we fix lamda = 1.9248 (the "standard bet = 2.0/gamma") and show the dependence on margin for various values of upper:
 
 <a href="https://johnlcaron.github.io/rlauxe/docs/plots2/betting/errorComp/byMargin.html" rel="byMargin">![byLamda](plots2/betting/errorComp/byMargin.png)</a>
 <a href="https://johnlcaron.github.io/rlauxe/docs/plots2/betting/errorComp/byUpper2.html" rel="byUpper2">![byUpper2](plots2/betting/errorComp/byUpper2.png)</a>

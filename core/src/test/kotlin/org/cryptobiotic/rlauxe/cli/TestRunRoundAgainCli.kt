@@ -24,12 +24,12 @@ class TestRunRoundAgainCli {
 
     @Test
     fun testRunRoundAgainClca() {
-        val topdir = "$cases/belgium/belgium2024/Bruxelles"
+        val topdir = "$cases/corla/2020"
 
         RunRoundAgainCli.main(
             arrayOf(
                 "-topdir", topdir,
-                "-contest", "2",
+                "-contest", "553",
                 "-round", "1",
                 "-assertion", "first",
             )

@@ -4,7 +4,7 @@ interface CvrIF {
     fun id(): String
     fun phantom(): Boolean
     fun poolId(): Pair<String, Int>?
-    // fun styleId(): Pair<String, Int>?
+    fun inPool(): Boolean
     fun hasContest(contestId: Int): Boolean // Cvr: "has contest"; AuditableCard: "may have contest"
     fun styleIsExact(): Boolean // for bassort
 

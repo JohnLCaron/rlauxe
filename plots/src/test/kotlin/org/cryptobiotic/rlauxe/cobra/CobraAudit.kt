@@ -46,8 +46,7 @@ class CobraSingleRoundAuditTaskGenerator(
 
         // maybe bogus
         val cobraWorkflow2 = CobraAudit(auditConfig, listOf(contest),
-            MvrManagerForTesting(testCvrs, sampler.mvrs, auditConfig.createPrng()),
-            p2prior)
+            MvrManagerForTesting(testCvrs, sampler.mvrs, auditConfig.createPrng()), p2prior)
 
         return ClcaSingleRoundWorkflowTask(
             name(),

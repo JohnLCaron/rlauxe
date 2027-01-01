@@ -1,8 +1,8 @@
-package org.cryptobiotic.rlauxe.corla
+package org.cryptobiotic.rlauxe.co
 
-import org.cryptobiotic.rlauxe.co.corla.pValueApproximation
 import org.cryptobiotic.rlauxe.co.election.Co2020G
 import org.cryptobiotic.rlauxe.co.election.Co2026G
+import org.cryptobiotic.rlauxe.corla.pValueApproximation
 import org.cryptobiotic.rlauxe.persist.validateOutputDir
 import org.cryptobiotic.rlauxe.rlaplots.ScaleType
 import org.cryptobiotic.rlauxe.rlaplots.genericPlotter

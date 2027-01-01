@@ -3,6 +3,7 @@ package org.cryptobiotic.rlauxe.betting
 import org.cryptobiotic.rlauxe.betting.TausRates.Companion.alias
 import org.cryptobiotic.rlauxe.util.doubleIsClose
 
+// bassort = (1-o/u)*noerror = tau * noerror
 // may have 5 or 7 values, depending if upper=1 or not..
 // use7override means use7 in any case
 class Taus(upper: Double, use7override: Boolean = false) {
@@ -19,6 +20,7 @@ class Taus(upper: Double, use7override: Boolean = false) {
         } else {
             // tau = [0,       1/2u,    1-1/2u,  1,       2-1/2u,  1+1/2u,  2]
             //       [win-los, win-oth, oth-los, noerror, los-oth, oth-win, los-win]
+            //       [p2o,     p1o,     p1o      noerror, p1u,     p1u,      p2u]
             tauValues = listOf(0.0, u12, 1-u12, 1.0, 2-u12, 1+u12, 2.0)
             tauNames = TausRates.names7
         }
@@ -214,7 +216,7 @@ object TausRateTable {
     }
 
     init {
-        // 2/7/26
+        // 2/7/26, GenerateTausErrorTable
         // tauErrorRates N=1000000
         normalizedRates[2] = TausRates(mapOf( "win-los" to 0.21339818181818182, "win-oth" to 0.2664109090909091, "oth-los" to 0.2664109090909091, "los-oth" to 0.2591127272727273, "oth-win" to 0.2591127272727273, "los-win" to 0.20853636363636363))
         normalizedRates[3] = TausRates(mapOf( "win-los" to 0.13128727272727272, "win-oth" to 0.3697027272727273, "oth-los" to 0.3697027272727273, "los-oth" to 0.26815272727272726, "oth-win" to 0.26815272727272726, "los-win" to 0.0780790909090909))

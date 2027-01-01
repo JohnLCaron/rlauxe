@@ -1,9 +1,10 @@
 package org.cryptobiotic.rlauxe.betting
 
-import org.cryptobiotic.rlauxe.util.Locations.home
+import org.cryptobiotic.rlauxe.corla.estimateCorla
 import org.cryptobiotic.rlauxe.persist.validateOutputDir
 import org.cryptobiotic.rlauxe.rlaplots.ScaleType
 import org.cryptobiotic.rlauxe.rlaplots.genericPlotter
+import org.cryptobiotic.rlauxe.util.Locations
 import org.cryptobiotic.rlauxe.util.df
 import org.cryptobiotic.rlauxe.util.dfn
 import org.cryptobiotic.rlauxe.util.doubleIsClose
@@ -12,8 +13,8 @@ import kotlin.test.Test
 import kotlin.io.path.Path
 import kotlin.math.ln
 
-class PlotErrorCompensation {
-    val dirName = "$home/rla/plots/betting/errorComp"
+class PlotErrorCompensation() {
+    val dirName = "${Locations.plotsDir}/betting/errorComp"
     val margins = listOf(.005, .006, .008, .01, .0125, .015, .02, .03, .04, .05, .06, .07, .08, .10)
 
     @Test
@@ -180,6 +181,51 @@ class PlotErrorCompensation {
     }
 
     @Test
+    fun plotCorlaCompByMargin() {
+        val gamma = 1.03905
+        val lamda = 2.0 / gamma // stdBet
+        val upper = 1.0
+        val taus = Taus(upper)
+        val N = 100_000
+
+        val results = mutableListOf<BettingPayoffRatio>()
+        margins.forEach { margin ->
+
+            taus.namesNoErrors().forEach { tauName ->
+                var twoOver = 0
+                var oneOver = 0
+                var oneUnder = 0
+                var twoUnder = 0
+
+                when (tauName) {
+                    "p2o" -> twoOver = 1
+                    "p1o" -> oneOver = 1
+                    "p1u" -> oneUnder = 1
+                    "p2u" -> twoUnder = 1
+                }
+
+                val sampleNoError = estimateCorla(risk, margin, gamma)
+                val sampleOneError = estimateCorla(risk, margin, gamma, twoOver=twoOver,  oneOver=oneOver,  oneUnder=oneUnder,  twoUnder=twoUnder, )
+                val samplesToCompensate = sampleOneError - sampleNoError
+
+                results.add(BettingPayoffRatio(cat=tauName, payoffRatio=samplesToCompensate.toDouble(), lamda=lamda, margin=margin))
+            }
+        }
+
+        plotByMargin(results, "Corla", "upper=$upper lamda=${df(lamda)}", scale = ScaleType.Linear)
+    }
+
+    // fun pValueApproximation(
+    //    n: Int, // n = auditedBallots the number of ballots audited so far
+    //    dilutedMargin: Double, // probably minimum margin of the contest's assertions,
+    //    gamma: Double,  // “inflator” γ > 1; same purpose as MaxRisk I think. Corla uses 1.03905.
+    //    p2o: Int, // twoOver
+    //    p1o: Int, // oneOver
+    //    p1u: Int = 0, // oneUnder
+    //    p2u: Int = 0, // twoUnder
+    //)
+
+    @Test
     fun plotPhantomsByUpper() {
         val lamda = 2.0 / 1.03905 // stdBet
         val uppers = listOf(.526, 1.0, 10.0)
@@ -270,17 +316,24 @@ data class BettingPayoffRatio(
     val noerror: Double = 0.0,
 )
 
-fun calcNtau(bet: Double, noerror: Double, tau: Double): Pair<Double, Double> {
+data class SampleSize(val nsamples: Double, val n_tau: Double)
+
+// return n_tau = How many "noerror" samples are equivilent to a single sample whose assort value = tau * noerror ?
+// return sample size = How many "noerror" samples are needed to reach the risk limit?
+fun calcNtau(bet: Double, noerror: Double, tau: Double, risk: Double = .05): SampleSize {
+
     //    payoff_noerror = (1 + λ * (noerror − 1/2))  ;  (µ_i is approximately 1/2)
     //    payoff_tau = (1 + λ * (tau * noerror − 1/2))
-    //    payoff_noerror^n_tau * payoff_tau = 1.0
+
+    // How many "noerror" samples are equivilent to a single sample whose assort value = tau * noerror ?
+    //    payoff_noerror^n_tau * payoff_tau = 1.0 (eq 1)
     //    n_tau = -ln(payoff_tau) / ln(payoff_noerror)
 
-    val payoff_p2o = 1 + bet * (tau * noerror - 0.5)
+    val payoff_tau = 1 + bet * (tau * noerror - 0.5)
     val payoff_noerror = 1 + bet * (noerror - 0.5)
-    val n_p2o = -ln(payoff_p2o) / ln(payoff_noerror)
-    val n = ln(1/.05) / ln(payoff_noerror)
-    return Pair(n, n_p2o)
+    val n_tau = -ln(payoff_tau) / ln(payoff_noerror)
+    val n = ln(1/risk) / ln(payoff_noerror)
+    return SampleSize(n, n_tau)
 }
 
 /*

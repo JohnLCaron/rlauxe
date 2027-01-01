@@ -1,6 +1,5 @@
 package org.cryptobiotic.rlauxe.corla
 
-import org.cryptobiotic.rlauxe.util.Locations.testdataDir
 import org.cryptobiotic.rlauxe.util.ConcurrentTask
 import org.cryptobiotic.rlauxe.persist.validateOutputDir
 import org.cryptobiotic.rlauxe.rlaplots.*
@@ -13,7 +12,7 @@ import kotlin.io.path.Path
 
 // not that interesting, maybe delete
 
-class CompareCorlaPlots {
+class CompareCorlaPlotsOld {
     val nruns = 10
     val nSimTrials = 10
     val name = "compareCorlaPlots"

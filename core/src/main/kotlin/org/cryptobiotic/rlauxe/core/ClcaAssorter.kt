@@ -71,7 +71,7 @@ open class ClcaAssorter(
 
     // expected sample size if there are no errors
     open fun sampleSizeNoErrors(Npop: Int, bet: Double, alpha: Double): Int {
-        return  estSampleSize(Npop, bet, noerror, alpha) // use WOR
+        return estSampleSize(Npop, bet, noerror, alpha) // use WOR
 
        // payoff = 1 + λ_i * (x - mui)
         //val payoff = 1 + bet * (noerror - 0.5)  // mui ~= 1/2

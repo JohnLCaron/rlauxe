@@ -1,0 +1,154 @@
+@file:OptIn(ExperimentalAtomicApi::class)
+
+package org.cryptobiotic.rlauxe.betting
+
+import io.github.oshai.kotlinlogging.KotlinLogging
+import org.apache.commons.math3.analysis.UnivariateFunction
+import org.apache.commons.math3.optim.MaxEval
+import org.apache.commons.math3.optim.nonlinear.scalar.GoalType
+import org.apache.commons.math3.optim.univariate.BrentOptimizer
+import org.apache.commons.math3.optim.univariate.SearchInterval
+import org.apache.commons.math3.optim.univariate.UnivariateObjectiveFunction
+import org.apache.commons.math3.optim.univariate.UnivariatePointValuePair
+import org.cryptobiotic.rlauxe.oneaudit.OneAuditAssortValueRates
+import org.cryptobiotic.rlauxe.util.dfn
+import org.cryptobiotic.rlauxe.util.doubleIsClose
+import kotlin.concurrent.atomics.AtomicInt
+import kotlin.concurrent.atomics.ExperimentalAtomicApi
+import kotlin.math.ln
+import kotlin.math.max
+import kotlin.math.min
+
+// new design
+//  first round: use apriori and nphantoms for initial rate estimate
+//  estimation will jigger the tracker in gaBetting.bet(tracker) to continue on from previous round
+//  audit always starts from beginning
+//  bets will do shrinkTrunc of starting and measured.
+
+data class AdaptiveTailBetting(
+    val Npop: Int, // population size for this contest
+    val aprioriErrorRates: ClcaErrorRates, // apriori rates not counting phantoms, non-null so we always have noerror and upper
+    val nphantoms: Int, // number of phantoms in the population
+    val maxLoss: Double, // between 0 and 1; this bounds how close lam can get to 2.0; maxBet = maxLoss / mui
+
+    val oaAssortRates: OneAuditAssortValueRates?, // non-null for OneAudit
+    val d: Int = 100,  // trunc weight
+) : BettingFn {
+    val noerror = aprioriErrorRates.noerror
+    val upper = aprioriErrorRates.upper
+    val taus = Taus(upper)
+    val aprioriRates: Map<Double, Double>  // bassort -> rate
+
+    var prevBet: Double = 0.0
+    var prevRates: Map<Double, Double> = emptyMap()
+    var avoidSeqCount = 0
+
+    init {
+        aprioriRates = makeAprioriErrorRates(aprioriErrorRates, nphantoms/Npop.toDouble())
+    }
+
+    fun estimatedErrorRates(trackerErrors: ClcaErrorCounts? = null): Map<Double, Double> { // bassort -> rate
+        if (trackerErrors == null || trackerErrors.errorCounts.isEmpty()) return aprioriRates
+
+        val errorRates = trackerErrors.errorRates()
+        val scaled = if (oaAssortRates == null) 1.0 else (Npop - oaAssortRates.ncardsInPools) / Npop.toDouble()
+
+        val estRates = taus.namesNoErrors().map { name ->
+            val tauValue = taus.valueOf(name)!!
+            val bassort = tauValue * noerror
+            val aprioriRate = aprioriRates[bassort] ?: 0.0
+            val rate = scaled * shrinkTruncEstimateRate(
+                aprioriRate = aprioriRate,
+                measuredRate = errorRates[bassort] ?: 0.0,
+                sampleNum = trackerErrors.totalSamples, // TODO total samples increases, which would effect the rate
+            )
+            Pair(bassort, rate)
+        }.toMap()
+
+        return estRates
+    }
+
+    // ease the first d samples in gradually
+    // changes from COBRA: 1) use maxBet instead of eps_k; k != 2, its 5 or 7 (see ClcaErrors.md).
+    //  For k ∈ {1, 2} we set a value d_k ≥ 0, capturing the degree of shrinkage to the a priori estimate p̃_k ,
+    //  and a truncation factor eps_k ≥ 0, enforcing a lower bound on the estimated rate.
+    //  Let p̂_ki be the sample rates at time i, e.g., p̂_2i = Sum(1{Xj = 0})/i , j=1..i
+    //  Then the shrink-trunc estimate is:
+    //    p_̃ki := (d_k * p̃_k + i * p̂_k(i−1)) / (d_k + i − 1) ∨ epsk  ; COBRA eq (4)
+
+    private fun shrinkTruncEstimateRate(
+        aprioriRate: Double,
+        measuredRate: Double,
+        sampleNum: Int,
+    ): Double {
+        if (sampleNum == 0) return aprioriRate
+        val d1 = max(1, d)
+        val est = (d1 * aprioriRate + sampleNum * measuredRate) / (d1 + sampleNum - 1)
+        return est
+    }
+
+    override fun bet(prevSamples: Tracker, show: Boolean): Double {
+        val errorTracker = prevSamples as ErrorTracker
+        val trackerErrors = errorTracker.measuredClcaErrorCounts()
+
+        // calling routine should check if mui < 0 or > assorter.upperBound() before calling bet()
+        val mui = populationMeanIfH0(Npop, withoutReplacement=true, prevSamples)
+        val maxBet = maxLoss / mui
+
+        allCount.fetchAndAdd(1)
+
+        val errorRates = trackerErrors.errorRates()
+        val nonzeroRates = errorRates.filter { it.value > 0 }
+
+        // detect when optimization will always return maxBet
+        if (nonzeroRates.isEmpty() && oaAssortRates == null) return maxBet
+
+        // for OneAudit we have trackerErrors.totalSamples changing. So only avoid for 10 samples at a time
+        if (prevSamples.numberOfSamples() > 10 && errorRates == prevRates && avoidSeqCount < 10) {
+            avoidSeqCount++
+            avoidCount.fetchAndAdd(1)
+            return min(prevBet, maxBet) // comment out to run anyway and see how we would do...
+        }
+        avoidSeqCount = 0
+        prevRates = errorRates
+
+        val kelly = GeneralOptimalLambda(errorTracker.noerror(), nonzeroRates, oaAssortRates, mui=mui, maxBet=maxBet, debug = debug)
+        val bet = kelly.solve()
+        if (show && bet > 2.0) {
+            println("bet $bet > 2; maxBet = $maxBet mui=$mui, nsamplesLeft=${Npop - prevSamples.numberOfSamples()}")
+        }
+
+        if (showAvoid) {
+            // TODO how sensitive is payoff to small changes in the bet ??
+            //   according ClcaErrors.md, to "Only p2o is strongly dependent on the choice of lamda"
+            //   and BettingRiskFunctions "Betting Patoff" plot show that the payoff (sum) curve changes slowly
+            if (doubleIsClose(bet, prevBet, .0001)) count0001.fetchAndAdd(1)
+            else if (doubleIsClose(bet, prevBet, .001)) count001.fetchAndAdd(1)
+            else if (doubleIsClose(bet, prevBet, .01)) count01.fetchAndAdd(1)
+            else if (doubleIsClose(bet, prevBet, .05)) count05.fetchAndAdd(1)
+        }
+
+        prevBet = bet
+        return bet
+    }
+
+    companion object {
+        private val logger = KotlinLogging.logger("GeneralAdaptiveBetting")
+        private val debug = false
+        private val showAvoid = true
+
+        // not clear we need AtomicInt; objects may be thread confined
+        val avoidCount = AtomicInt(0)
+        val allCount = AtomicInt(0)
+        val count05 = AtomicInt(0)
+        val count01 = AtomicInt(0)
+        val count001 = AtomicInt(0)
+        val count0001 = AtomicInt(0)
+
+        fun showCounts(prefix: String = "") {
+            val avoidPct = avoidCount.load() / allCount.load().toDouble()
+            println("$prefix avoid = $avoidCount ($avoidPct %) betCounts = $count0001 $count001 $count01 $count05 ")
+            logger.info{ "$prefix avoid = $avoidCount ($avoidPct %) betCounts = $count0001 $count001 $count01 $count05 " }
+        }
+    }
+}

@@ -108,10 +108,11 @@ fun estRisk(Npop: Int, bet:Double, noerror: Double, nsamples: Int): Double {
     val tracker = TrackerImpl()
     var Twor = 1.0
     repeat (nsamples) {
-        tracker.update(noerror)
         val mj = populationMeanIfH0(N = Npop, withoutReplacement = true, tracker)
+        // println("$it $mj diff = ${0.5-mj}")
         val payoff = 1.0 + bet * (noerror - mj)
         Twor *= payoff
+        tracker.update(noerror)
     }
     return 1.0/Twor
 }

@@ -1,4 +1,4 @@
-package org.cryptobiotic.rlauxe.corla
+package org.cryptobiotic.rlauxe.co
 
 import org.cryptobiotic.rlauxe.betting.estRiskStandardBet
 import org.cryptobiotic.rlauxe.persist.AuditRecord
@@ -163,8 +163,8 @@ class CompareCorlaSampling {
 
         plotCumulRisk(
             writeFile = "$dirName/${name[useIndex]}",
-            title=title,
-            subtitle=subtitle,
+            title = title,
+            subtitle = subtitle,
             percentiles,
             ScaleType.Linear
         )

@@ -78,6 +78,7 @@ class PlotCorlaAndRlauxe {
         println("took = $stopwatch")
         // 100 trials on joncifer took = 258.8 s
         // 100 trials on stormy took = 284.5 s
+        // 1000 trials on stormy 3065 s
     }
 
 

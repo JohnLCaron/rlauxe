@@ -26,10 +26,8 @@ class CoSimPlot {
     val N = 100000
     val risk = .03
 
-    val topPlot = "$plotsDir/corla/compareCorlaAndRlauxe100"
-    val csvfile = "$topPlot/compareCorlaAndRlauxe100.csv"
-    // val name = "compareCorlaAndRlauxe100"
-
+    val topPlot = "$plotsDir/corla/compareCorlaAndRlauxe"
+    val csvfile = "$topPlot/compareCorlaAndRlauxe.csv"
 
     @Test
     fun makeCoSimNmvrPlot() {
@@ -115,7 +113,7 @@ class CoSimPlot {
             }
         }
 
-        val title = "Colorado2020G measured risk for non-targeted contests"
+        val title = "Corla vs Rlauxe  measured risk for non-targeted contests"
         val subtitle = "optimal rms sampling, avg over $ntrials trials"
         val scaleType = ScaleType.LogLinear
         val writeFile = "$topPlot/$name.scatter.$scaleType"
@@ -152,7 +150,7 @@ class CoSimPlot {
         val nmvrs = zeroResults.map { it.nmvrs }
 
         plotHistogram(
-            "Colorado2020G simulated nmvrs variance for error rate = 0",
+            "Corla vs Rlauxe  simulated nmvrs variance for error rate = 0",
             "Optimal rms sampling",
              writeFile = writeFile,
             "number of nmvrs needed",
@@ -235,7 +233,7 @@ class CoSimPlot {
             percentiles.map { NmvrDData(it.first, it.second, name) }
         }.flatten()
 
-        val title = "Colorado2020G mvr distribution by error rate"
+        val title = "Corla vs Rlauxe  mvr distribution by error rate"
         val subtitle = "optimal rms sampling, ntrials=100"
         val scaleType = ScaleType.LogLinear
         val writeFile = "$topPlot/distributions"
@@ -272,7 +270,7 @@ class CoSimPlot {
             val fpct = dfn(100.0 * errorRates, 2)
 
             val useData = nmvrDData.filter { it.cat.contains(fpct) }
-            val title = "Colorado2020G mvr distribution with error rate = $fpct"
+            val title = "Corla vs Rlauxe  mvr distribution with error rate = $fpct"
             val subtitle = "optimal rms sampling, ntrials=100"
             val scaleType = ScaleType.LogLinear
             val writeFile = "$topPlot/distribution$fpct"
@@ -316,7 +314,7 @@ class CoSimPlot {
                     work.dist.sorted().forEachIndexed { idx, it -> useData.add(NmvrDData(idx, it.toDouble(), cat)) }
                 }
 
-                val title = "Colorado2020G mvr distribution error= $fpct% margin=$marginS%"
+                val title = "Corla vs Rlauxe  mvr distribution error= $fpct% margin=$marginS%"
                 val subtitle = "optimal rms sampling, ntrials=100"
                 val scaleType = ScaleType.LogLinear
                 val writeFile = "$topPlot/distribution$fpct.$marginS"
@@ -360,7 +358,7 @@ class CoSimPlot {
                 work.dist.sorted().forEachIndexed { idx, it -> useData.add(NmvrDData(idx, it.toDouble(), newCat)) }
             }
 
-            val title = "Colorado2020G mvr distribution for errorRate= $fpct%"
+            val title = "Corla vs Rlauxe  mvr distribution for errorRate= $fpct%"
             val subtitle = "optimal rms sampling, ntrials=100"
             val scaleType = ScaleType.LogLinear
             val writeFile = "$topPlot/distribution$fpct"
@@ -445,7 +443,7 @@ class CoSimPlot {
             } */
 
 
-            val title = "Colorado2020G mvr distribution for errorRate= $fpct%"
+            val title = "Corla vs Rlauxe mvr distribution for errorRate= $fpct%"
             val subtitle = "optimal rms sampling, ntrials=$ntrials"
             val scaleType = ScaleType.LogLinear
             val writeFile = "$topPlot/distribution$fpct"

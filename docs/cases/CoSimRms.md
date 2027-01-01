@@ -73,13 +73,13 @@ Currently rlauxe uses the error rate to flip a random vote on each contest, on a
 
 Simulated distributions at several values of the error rate:
 
-<a href="https://johnlcaron.github.io/rlauxe/docs/cases/corla/distribution0.05.html" rel="distribution0.05">![distribution0.05](Corla20/distribution0.05.png)</a>
+<a href="https://johnlcaron.github.io/rlauxe/docs/cases/corla/distribution0.05.html" rel="distribution0.05">![distribution0.05](corla/distribution0.05.png)</a>
 
-<a href="https://johnlcaron.github.io/rlauxe/docs/cases/corla/distribution0.10.html" rel="distribution0.10">![distribution0.10](Corla20/distribution0.10.png)</a>
+<a href="https://johnlcaron.github.io/rlauxe/docs/cases/corla/distribution0.10.html" rel="distribution0.10">![distribution0.10](corla/distribution0.10.png)</a>
 
-<a href="https://johnlcaron.github.io/rlauxe/docs/cases/corla/distribution0.15.html" rel="distribution0.15">![distribution0.15](Corla20/distribution0.15.png)</a>
+<a href="https://johnlcaron.github.io/rlauxe/docs/cases/corla/distribution0.15.html" rel="distribution0.15">![distribution0.15](corla/distribution0.15.png)</a>
 
-<a href="https://johnlcaron.github.io/rlauxe/docs/cases/corla/distribution0.20.html" rel="distribution0.20">![distribution0.20](Corla20/distribution0.20.png)</a>
+<a href="https://johnlcaron.github.io/rlauxe/docs/cases/corla/distribution0.20.html" rel="distribution0.20">![distribution0.20](corla/distribution0.20.png)</a>
 
 * At .5% error rate, corla does better than rlauxe. At .1% error rate, corla does better than rlauxe when the margin is 1% or more.
 * At .1% error rate with margins < 1%, rlauxe does better in the last 10% of the distribution 
